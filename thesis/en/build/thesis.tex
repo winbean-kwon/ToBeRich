@@ -1904,7 +1904,20 @@ one pair at 0.03, in which the original policy had unusually high
 turnover. Because α\_eff lay between 0.99 and 1 in every run under both
 losses, these tests can show only that no inertia emerged, not that the
 two losses yield the same α\_eff; other hyperparameters were not varied,
-and convergence was not checked.
+and convergence was not checked. In a further pre-registered test on one
+market at the 1\% fee, the six pairs were retrained and inertia among
+assets was measured with the L1 analogue of α\_eff, comparing a start
+concentrated in one stock with an equal-weight start; no modified policy
+had a value below 0.5 (0.63--0.99, against 0.58--1.00 for the
+originals), and the modification lowered it by more than 0.05 in two
+pairs, one of them narrowly, and raised it by more than 0.05 in two
+others. Restoring the cost gradient therefore did not induce inertia in
+the allocation among assets either. Retraining with the same seeds and
+settings did not reproduce these runs exactly: α\_eff agreed to within
+0.03\%, but two of the six original-loss runs converged to policies with
+different market exposure and turnover, so counts based on exposure or
+turnover may change between training runs, whereas those based on α\_eff
+did not.
 
 The same question was asked, in a pre-registered test, of a published
 implementation whose training signal does respond to transaction costs
