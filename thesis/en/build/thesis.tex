@@ -406,9 +406,10 @@ contribution.
   to the published EIIE and EI3 implementations of FinRL's
   portfolio-optimization environment, and to two implementations whose
   training signal responds to the cost, WaveCorr and the original EIIE
-  code, found no learned inertia and no material effect, although for
-  the original EIIE code only inertia in market exposure could be
-  measured; the Relation-Aware Transformer could not be measured.
+  code, found no learned inertia and no material effect, with inertia in
+  the original EIIE code measured both in market exposure and in the
+  allocation among assets; the Relation-Aware Transformer could not be
+  measured.
 \item
   A reproduction funnel over 69 RL portfolio papers with fixed stages
   and a human-checked code-availability stage, which separates papers
@@ -1942,9 +1943,14 @@ models α\_eff was 1, and starting the test from a warm-up holding
 instead of cash changed the final portfolio value by a median of 0.25\%,
 about the cost of the first purchase, and the Sharpe ratio by less than
 10⁻⁴. Because these policies held essentially no cash and both test
-starts shifted every asset's score equally, the test shows only that no
-inertia appeared in market exposure; it cannot exclude inertia in the
-allocation among assets.
+starts shifted every asset's score equally, that test measured inertia
+only in market exposure. A second pre-registered test of the allocation
+among assets, comparing a start concentrated in one coin with an
+equal-weight start, gave an L1 α\_eff of 0.81--0.95 in the three models,
+well above the pre-specified threshold of 0.5, so no inertia among
+assets was learned either; on average the start's influence was 2--5\%
+at the first decision and vanished within 60 decisions, although at a
+few starting points it persisted longer.
 
 \section{Further checks}\label{further-checks}
 
@@ -3800,8 +3806,10 @@ policy's damping and the market's first days. In the published EIIE and
 EI3 implementations of FinRL's portfolio-optimization environment and in
 WaveCorr and the original EIIE code, whose training signals respond to
 the cost, the policies showed no learned inertia and the effect was not
-material (for the original EIIE code, inertia could be measured only in
-market exposure); the Relation-Aware Transformer could not be measured.
+material (for the original EIIE code, in both market exposure and the
+allocation among assets; the effect of the start among assets was
+examined only descriptively); the Relation-Aware Transformer could not
+be measured.
 
 \section{Information and checks that would have allowed direct
 verdicts}\label{information-and-checks-that-would-have-allowed-direct-verdicts}
