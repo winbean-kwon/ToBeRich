@@ -1,0 +1,166 @@
+WARNING:tensorflow:From /home/ksbda/f4work/adrl/p37/lib/python3.7/site-packages/tensorflow_core/python/compat/v2_compat.py:68: disable_resource_variables (from tensorflow.python.ops.variable_scope) is deprecated and will be removed in a future version.
+Instructions for updating:
+non-resource variables are not supported in the long term
+/home/ksbda/f4work/pgss/repo/pgportfolio/marketdata/datamatrices.py:51: FutureWarning: 
+Panel is deprecated and will be removed in a future version.
+The recommended way to represent these types of 3-dimensional data are with a MultiIndex on a DataFrame, via the Panel.to_frame() method
+Alternatively, you can use the xarray package http://xarray.pydata.org/en/stable/.
+Pandas provides a `.to_xarray()` method to help automate this conversion.
+
+  features=type_list)
+/home/ksbda/f4work/pgss/repo/pgportfolio/marketdata/globaldatamatrix.py:118: FutureWarning: 
+Panel is deprecated and will be removed in a future version.
+The recommended way to represent these types of 3-dimensional data are with a MultiIndex on a DataFrame, via the Panel.to_frame() method
+Alternatively, you can use the xarray package http://xarray.pydata.org/en/stable/.
+Pandas provides a `.to_xarray()` method to help automate this conversion.
+
+  panel = panel_fillna(panel, "both")
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/tradertrainer.py:62: The name tf.set_random_seed is deprecated. Please use tf.compat.v1.set_random_seed instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/tradertrainer.py:62: The name tf.set_random_seed is deprecated. Please use tf.compat.v1.set_random_seed instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/network.py:12: The name tf.ConfigProto is deprecated. Please use tf.compat.v1.ConfigProto instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/network.py:12: The name tf.ConfigProto is deprecated. Please use tf.compat.v1.ConfigProto instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/network.py:13: The name tf.Session is deprecated. Please use tf.compat.v1.Session instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/network.py:13: The name tf.Session is deprecated. Please use tf.compat.v1.Session instead.
+
+2026-11-29 00:14:07.524234: I tensorflow/core/platform/cpu_feature_guard.cc:142] Your CPU supports instructions that this TensorFlow binary was not compiled to use: AVX2 FMA
+2026-11-29 00:14:07.527943: I tensorflow/core/platform/profile_utils/cpu_utils.cc:94] CPU Frequency: 2400005000 Hz
+2026-11-29 00:14:07.528732: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x6427c0e85210 initialized for platform Host (this does not guarantee that XLA will be used). Devices:
+2026-11-29 00:14:07.528750: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Host, Default Version
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/network.py:18: The name tf.placeholder is deprecated. Please use tf.compat.v1.placeholder instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/network.py:18: The name tf.placeholder is deprecated. Please use tf.compat.v1.placeholder instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/adrl/p37/lib/python3.7/site-packages/tflearn/initializations.py:110: calling UniformUnitScaling.__init__ (from tensorflow.python.ops.init_ops) with dtype is deprecated and will be removed in a future version.
+Instructions for updating:
+Call initializer instance with the dtype argument instead of passing it to the constructor
+WARNING:tensorflow:From /home/ksbda/f4work/adrl/p37/lib/python3.7/site-packages/tflearn/initializations.py:110: calling UniformUnitScaling.__init__ (from tensorflow.python.ops.init_ops) with dtype is deprecated and will be removed in a future version.
+Instructions for updating:
+Call initializer instance with the dtype argument instead of passing it to the constructor
+WARNING:tensorflow:From /home/ksbda/f4work/adrl/p37/lib/python3.7/site-packages/tensorflow_core/python/util/deprecation.py:507: UniformUnitScaling.__init__ (from tensorflow.python.ops.init_ops) is deprecated and will be removed in a future version.
+Instructions for updating:
+Use tf.initializers.variance_scaling instead with distribution=uniform to get equivalent behavior.
+WARNING:tensorflow:From /home/ksbda/f4work/adrl/p37/lib/python3.7/site-packages/tensorflow_core/python/util/deprecation.py:507: UniformUnitScaling.__init__ (from tensorflow.python.ops.init_ops) is deprecated and will be removed in a future version.
+Instructions for updating:
+Use tf.initializers.variance_scaling instead with distribution=uniform to get equivalent behavior.
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/network.py:115: The name tf.get_variable is deprecated. Please use tf.compat.v1.get_variable instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/network.py:115: The name tf.get_variable is deprecated. Please use tf.compat.v1.get_variable instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/nnagent.py:30: The name tf.log is deprecated. Please use tf.math.log instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/nnagent.py:30: The name tf.log is deprecated. Please use tf.math.log instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/nnagent.py:126: The name tf.get_collection is deprecated. Please use tf.compat.v1.get_collection instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/nnagent.py:126: The name tf.get_collection is deprecated. Please use tf.compat.v1.get_collection instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/nnagent.py:126: The name tf.GraphKeys is deprecated. Please use tf.compat.v1.GraphKeys instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/nnagent.py:126: The name tf.GraphKeys is deprecated. Please use tf.compat.v1.GraphKeys instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/nnagent.py:133: The name tf.train.exponential_decay is deprecated. Please use tf.compat.v1.train.exponential_decay instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/nnagent.py:133: The name tf.train.exponential_decay is deprecated. Please use tf.compat.v1.train.exponential_decay instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/nnagent.py:139: The name tf.train.AdamOptimizer is deprecated. Please use tf.compat.v1.train.AdamOptimizer instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/nnagent.py:139: The name tf.train.AdamOptimizer is deprecated. Please use tf.compat.v1.train.AdamOptimizer instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/nnagent.py:42: The name tf.train.Saver is deprecated. Please use tf.compat.v1.train.Saver instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/nnagent.py:42: The name tf.train.Saver is deprecated. Please use tf.compat.v1.train.Saver instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/nnagent.py:46: The name tf.global_variables_initializer is deprecated. Please use tf.compat.v1.global_variables_initializer instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/nnagent.py:46: The name tf.global_variables_initializer is deprecated. Please use tf.compat.v1.global_variables_initializer instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/nnagent.py:89: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/nnagent.py:89: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+/home/ksbda/f4work/pgss/repo/pgportfolio/marketdata/datamatrices.py:51: FutureWarning: 
+Panel is deprecated and will be removed in a future version.
+The recommended way to represent these types of 3-dimensional data are with a MultiIndex on a DataFrame, via the Panel.to_frame() method
+Alternatively, you can use the xarray package http://xarray.pydata.org/en/stable/.
+Pandas provides a `.to_xarray()` method to help automate this conversion.
+
+  features=type_list)
+/home/ksbda/f4work/pgss/repo/pgportfolio/marketdata/globaldatamatrix.py:118: FutureWarning: 
+Panel is deprecated and will be removed in a future version.
+The recommended way to represent these types of 3-dimensional data are with a MultiIndex on a DataFrame, via the Panel.to_frame() method
+Alternatively, you can use the xarray package http://xarray.pydata.org/en/stable/.
+Pandas provides a `.to_xarray()` method to help automate this conversion.
+
+  panel = panel_fillna(panel, "both")
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/tradertrainer.py:145: The name tf.summary.scalar is deprecated. Please use tf.compat.v1.summary.scalar instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/tradertrainer.py:145: The name tf.summary.scalar is deprecated. Please use tf.compat.v1.summary.scalar instead.
+
+From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/tradertrainer.py:145: The name tf.summary.scalar is deprecated. Please use tf.compat.v1.summary.scalar instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/tradertrainer.py:150: The name tf.summary.histogram is deprecated. Please use tf.compat.v1.summary.histogram instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/tradertrainer.py:150: The name tf.summary.histogram is deprecated. Please use tf.compat.v1.summary.histogram instead.
+
+From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/tradertrainer.py:150: The name tf.summary.histogram is deprecated. Please use tf.compat.v1.summary.histogram instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/tradertrainer.py:151: The name tf.trainable_variables is deprecated. Please use tf.compat.v1.trainable_variables instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/tradertrainer.py:151: The name tf.trainable_variables is deprecated. Please use tf.compat.v1.trainable_variables instead.
+
+From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/tradertrainer.py:151: The name tf.trainable_variables is deprecated. Please use tf.compat.v1.trainable_variables instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/tradertrainer.py:156: The name tf.summary.merge_all is deprecated. Please use tf.compat.v1.summary.merge_all instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/tradertrainer.py:156: The name tf.summary.merge_all is deprecated. Please use tf.compat.v1.summary.merge_all instead.
+
+From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/tradertrainer.py:156: The name tf.summary.merge_all is deprecated. Please use tf.compat.v1.summary.merge_all instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/tradertrainer.py:158: The name tf.summary.FileWriter is deprecated. Please use tf.compat.v1.summary.FileWriter instead.
+
+WARNING:tensorflow:From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/tradertrainer.py:158: The name tf.summary.FileWriter is deprecated. Please use tf.compat.v1.summary.FileWriter instead.
+
+From /home/ksbda/f4work/pgss/repo/pgportfolio/learn/tradertrainer.py:158: The name tf.summary.FileWriter is deprecated. Please use tf.compat.v1.summary.FileWriter instead.
+
+WARNING:root:the portfolio value train No.99 is 1.8089116 log_mean is 0.00043264663, the training time is 1 seconds
+the portfolio value train No.99 is 1.8089116 log_mean is 0.00043264663, the training time is 1 seconds
+/home/ksbda/f4work/pgss/repo/pgportfolio/marketdata/datamatrices.py:51: FutureWarning: 
+Panel is deprecated and will be removed in a future version.
+The recommended way to represent these types of 3-dimensional data are with a MultiIndex on a DataFrame, via the Panel.to_frame() method
+Alternatively, you can use the xarray package http://xarray.pydata.org/en/stable/.
+Pandas provides a `.to_xarray()` method to help automate this conversion.
+
+  features=type_list)
+/home/ksbda/f4work/pgss/repo/pgportfolio/marketdata/globaldatamatrix.py:118: FutureWarning: 
+Panel is deprecated and will be removed in a future version.
+The recommended way to represent these types of 3-dimensional data are with a MultiIndex on a DataFrame, via the Panel.to_frame() method
+Alternatively, you can use the xarray package http://xarray.pydata.org/en/stable/.
+Pandas provides a `.to_xarray()` method to help automate this conversion.
+
+  panel = panel_fillna(panel, "both")
+/home/ksbda/f4work/pgss/repo/pgportfolio/marketdata/datamatrices.py:51: FutureWarning: 
+Panel is deprecated and will be removed in a future version.
+The recommended way to represent these types of 3-dimensional data are with a MultiIndex on a DataFrame, via the Panel.to_frame() method
+Alternatively, you can use the xarray package http://xarray.pydata.org/en/stable/.
+Pandas provides a `.to_xarray()` method to help automate this conversion.
+
+  features=type_list)
+/home/ksbda/f4work/pgss/repo/pgportfolio/marketdata/globaldatamatrix.py:118: FutureWarning: 
+Panel is deprecated and will be removed in a future version.
+The recommended way to represent these types of 3-dimensional data are with a MultiIndex on a DataFrame, via the Panel.to_frame() method
+Alternatively, you can use the xarray package http://xarray.pydata.org/en/stable/.
+Pandas provides a `.to_xarray()` method to help automate this conversion.
+
+  panel = panel_fillna(panel, "both")
+ENV pandas 0.24.2 PIL 9.5.0
+G1 coins ['reversed_USDT', 'ETH', 'XRP', 'DASH', 'STR', 'LTC', 'XMR', 'ZEC', 'BTS', 'VTC', 'STRAT'] shape (3, 11, 17521) nan 0
+G2 100 steps s 0.77
+training at 99 started
+SMOKE keys ['alpha_L1', 'alpha_points', 'aux_test', 'check_code_backtest_norolling', 'coins', 'conc_coin_index_per_point', 'degenerate', 'denominator_L1', 'gap', 'gap_head5', 'gap_sum', 'gap_sum_per_point', 'idx', 'n_test', 'n_train', 'seconds', 'seed'] rel<1e-6 True ngap 60 den 1.818181818181818 secs 24
+SMOKE_DONE
+EXIT=0
