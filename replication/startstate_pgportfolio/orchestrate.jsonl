@@ -1,0 +1,11 @@
+{"ev": "start", "c_free_kb": 7861388, "t": "2026-11-28 16:09:31"}
+{"ev": "train_start", "seed": 0, "attempt": 1, "c_free_kb": 7861388, "t": "2026-11-28 16:09:31"}
+{"ev": "train_end", "seed": 0, "attempt": 1, "rc": 0, "done": true, "disk_stop": false, "sec": 1300.8561370372772, "c_free_kb": 7777640, "t": "2026-11-28 16:31:12"}
+{"ev": "measure_end", "seed": 0, "rc": 0, "ok": true, "disk_stop": false, "sec": 1597.2428109645844, "c_free_kb": 7539804, "t": "2026-11-28 16:57:49"}
+{"ev": "train_start", "seed": 1, "attempt": 1, "c_free_kb": 7512828, "t": "2026-11-28 17:00:49"}
+{"ev": "train_end", "seed": 1, "attempt": 1, "rc": 0, "done": true, "disk_stop": false, "sec": 1337.8716626167297, "c_free_kb": 7299464, "t": "2026-11-28 17:23:07"}
+{"ev": "measure_end", "seed": 1, "rc": 0, "ok": true, "disk_stop": false, "sec": 1612.5497093200684, "c_free_kb": 7853724, "t": "2026-11-28 17:49:59"}
+{"ev": "train_start", "seed": 2, "attempt": 1, "c_free_kb": 7847692, "t": "2026-11-28 17:52:59"}
+{"ev": "train_end", "seed": 2, "attempt": 1, "rc": 0, "done": true, "disk_stop": false, "sec": 1320.9978277683258, "c_free_kb": 7652196, "t": "2026-11-28 18:15:00"}
+{"ev": "measure_end", "seed": 2, "rc": 0, "ok": true, "disk_stop": false, "sec": 1613.4754972457886, "c_free_kb": 7407628, "t": "2026-11-28 18:41:54"}
+{"ev": "all_done", "total_s": 9143.31038403511, "t": "2026-11-28 18:41:54"}
