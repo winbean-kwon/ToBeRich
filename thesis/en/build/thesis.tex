@@ -404,9 +404,11 @@ contribution.
   by an automated re-coding of 15, none used a warm-up before evaluation
   or reported sensitivity to the initial holding. The same test applied
   to the published EIIE and EI3 implementations of FinRL's
-  portfolio-optimization environment, and to WaveCorr, whose training
-  signal responds to the cost, found no learned inertia and no material
-  effect; the Relation-Aware Transformer could not be measured.
+  portfolio-optimization environment, and to two implementations whose
+  training signal responds to the cost, WaveCorr and the original EIIE
+  code, found no learned inertia and no material effect, although for
+  the original EIIE code only inertia in market exposure could be
+  measured; the Relation-Aware Transformer could not be measured.
 \item
   A reproduction funnel over 69 RL portfolio papers with fixed stages
   and a human-checked code-availability stage, which separates papers
@@ -1916,8 +1918,20 @@ before the test period left the reported Sharpe ratio unchanged
 (differences below 10⁻⁶). In this architecture the previous weights
 enter through a single coefficient shared across assets, which training
 set close to zero. The result concerns one implementation at a fee of
-0.05\%; a second, the Relation-Aware Transformer, could not be measured
-within the available computing resources.
+0.05\%; another, the Relation-Aware Transformer, could not be measured
+within the available computing resources. The same test was applied to
+the original EIIE implementation (Jiang et al., 2017), whose training
+signal also responds to the cost (Section 7.1), with its default
+settings at a 0.25\% fee but on 2017 data (about eleven months of
+training and a one-month test period in December 2017), so the results
+are not a reproduction of the paper's figures. In all three trained
+models α\_eff was 1, and starting the test from a warm-up holding
+instead of cash changed the final portfolio value by a median of 0.25\%,
+about the cost of the first purchase, and the Sharpe ratio by less than
+10⁻⁴. Because these policies held essentially no cash and both test
+starts shifted every asset's score equally, the test shows only that no
+inertia appeared in market exposure; it cannot exclude inertia in the
+allocation among assets.
 
 \section{Further checks}\label{further-checks}
 
@@ -3771,9 +3785,10 @@ what the pre-registered study adds is a test, for RL policies with
 inertia, of how the evaluation's initial holding interacts with the
 policy's damping and the market's first days. In the published EIIE and
 EI3 implementations of FinRL's portfolio-optimization environment and in
-WaveCorr, whose training signal responds to the cost, the policies did
-not learn inertia and the effect was not material; the Relation-Aware
-Transformer could not be measured.
+WaveCorr and the original EIIE code, whose training signals respond to
+the cost, the policies showed no learned inertia and the effect was not
+material (for the original EIIE code, inertia could be measured only in
+market exposure); the Relation-Aware Transformer could not be measured.
 
 \section{Information and checks that would have allowed direct
 verdicts}\label{information-and-checks-that-would-have-allowed-direct-verdicts}
