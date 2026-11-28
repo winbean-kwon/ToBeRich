@@ -1,0 +1,41 @@
+{
+ "tag": "l1_G1_EIIE_BR10_s1",
+ "cond": "G1",
+ "arch": "EIIE",
+ "market": "BR10",
+ "seed": 1,
+ "fee": 0.01,
+ "placebo_lambda": null,
+ "alpha_eff": 0.9999997259635007,
+ "gap0": 2.740353920671623e-07,
+ "turnover": 0.02747902605554268,
+ "mean_exposure": 0.9997752939533994,
+ "years": {
+  "2020": {
+   "turnover": 0.027953884745430615,
+   "log_growth": 1.0039458911748091,
+   "bench_ew_log_growth": 0.5101295113563538,
+   "excess": 0.4938163798184554,
+   "mean_exposure": 0.9999200188764797,
+   "online_log_growth": 1.1379189356289756
+  },
+  "2021": {
+   "turnover": 0.025498133861852176,
+   "log_growth": 0.12411378742596708,
+   "bench_ew_log_growth": -0.06273382902145386,
+   "excess": 0.18684761644742093,
+   "mean_exposure": 0.9997524759447206,
+   "online_log_growth": 0.13654631582887475
+  },
+  "2022": {
+   "turnover": 0.028985059559345244,
+   "log_growth": 0.13123917766221774,
+   "bench_ew_log_growth": 0.11064266413450241,
+   "excess": 0.020596513527715327,
+   "mean_exposure": 0.9996533870389976,
+   "online_log_growth": 0.1112135174381214
+  }
+ },
+ "train_seconds": 621,
+ "total_seconds": 674
+}
