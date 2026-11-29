@@ -38,19 +38,27 @@ def save(fig, name):
 
 
 # ---------------------------------------------------------------- Figure 1
+# Papers whose official code was located at the F1 check, and papers that passed F4/F5 before
+# every completed paper was judged, are counted at their final stage (as in Table 1).
+FINAL_STAGE = {
+    "jiang2017crypto": ("F4", "실행 불가"),
+    "Y26-01": ("F6", ""),
+    "Y26-03": ("F3", ""),
+    "W22_PretoriusVanZyl": ("F5", "한도 초과"),
+    "P24-07": ("F7", ""),
+}
 ROWS = [  # (label, predicate on (stage, result))
     ("F0  Not eligible", lambda st, r: st == "F0"),
     ("F1  No official code found", lambda st, r: st == "F1" and r.startswith("찾지 못함")),
     ("F1  Link dead", lambda st, r: st == "F1" and r.startswith("링크 사망")),
     ("F1  Third-party code only", lambda st, r: st == "F1" and r == "제3자만"),
     ("F1  Full text unavailable", lambda st, r: st == "F1" and r == "원문 미확보"),
-    ("Code located at F1 check (exploratory)", lambda st, r: st == "F1재확인"),
     ("F2  Incomplete code", lambda st, r: st == "F2"),
+    ("F6  No reported values", lambda st, r: st == "F6"),
     ("F3  Data not obtainable", lambda st, r: st == "F3"),
     ("F4  Not executable", lambda st, r: st == "F4" and r == "실행 불가"),
     ("F4  Not tested", lambda st, r: st == "F4" and r.startswith("미시험")),
     ("F5  Over compute budget", lambda st, r: st == "F5" and r == "한도 초과"),
-    ("Passed F4/F5, no F7 place", lambda st, r: r.endswith("(F7 자리 없음)")),
     ("F7  Verdict reached", lambda st, r: st == "F7"),
 ]
 SAMPLES = [("S56", "S56 (n = 52)", S1), ("S-Q", "S-Q (n = 12)", S2), ("보충", "Supplementary (n = 5)", S3)]
@@ -62,7 +70,10 @@ def figure1():
     for r in rows:
         if r["group"] not in counts:
             continue  # T1–T4 are outside the funnel
-        hit = [lab for lab, f in ROWS if f(r["stage"], r["result"])]
+        st, res = FINAL_STAGE.get(r["id"], (r["stage"], r["result"]))
+        if res.endswith("(F7 자리 없음)"):
+            st, res = "F7", ""
+        hit = [lab for lab, f in ROWS if f(st, res)]
         assert len(hit) == 1, (r["id"], r["stage"], r["result"], hit)
         counts[r["group"]][hit[0]] += 1
     assert sum(sum(c.values()) for c in counts.values()) == 69

@@ -175,6 +175,12 @@ cat > "$TMP/template.tex" <<'TEX'
 \newunicodechar{ᵇ}{\textsuperscript{b}}
 \newunicodechar{ᶜ}{\textsuperscript{c}}
 \newunicodechar{ᵈ}{\textsuperscript{d}}
+\newunicodechar{ᵉ}{\textsuperscript{e}}
+\newunicodechar{ᶠ}{\textsuperscript{f}}
+\newunicodechar{ᵍ}{\textsuperscript{g}}
+\newunicodechar{ʰ}{\textsuperscript{h}}
+\newunicodechar{ⁱ}{\textsuperscript{i}}
+\newunicodechar{ʲ}{\textsuperscript{j}}
 \newunicodechar{⁻}{\textsuperscript{\ensuremath{-}}}
 \newunicodechar{¹}{\textsuperscript{1}}
 \newunicodechar{³}{\textsuperscript{3}}

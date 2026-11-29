@@ -114,7 +114,7 @@ repro = [
     "## 4.1 Results of the funnel", sec(fun, "X.4").replace("[Insert Table 1 from `notes/paper_tables_draft.md`.]", table(1)),
     "## 4.2 Check of the code-availability judgments", x3_rest,
     "## 4.3 Reproduction verdicts", sec(ver, "Y.2").replace("[Insert Table 2 from `notes/paper_tables_draft.md`.]", table(2)),
-    "## 4.4 Exploratory verdicts outside the fixed order", sec(ver, "Y.3") + "\n\n" + table(3),
+    "## 4.4 Verdicts for the other funnel papers", sec(ver, "Y.3"),
     "## 4.5 What the verdicts do and do not show", sec(ver, "Y.4"),
     "## 4.6 Static reading for leakage (pre-registered, descriptive)", sec(ver, "Y.5"),
     "@@CH7@@",

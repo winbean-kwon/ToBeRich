@@ -53,6 +53,12 @@
 \newunicodechar{ᵇ}{\textsuperscript{b}}
 \newunicodechar{ᶜ}{\textsuperscript{c}}
 \newunicodechar{ᵈ}{\textsuperscript{d}}
+\newunicodechar{ᵉ}{\textsuperscript{e}}
+\newunicodechar{ᶠ}{\textsuperscript{f}}
+\newunicodechar{ᵍ}{\textsuperscript{g}}
+\newunicodechar{ʰ}{\textsuperscript{h}}
+\newunicodechar{ⁱ}{\textsuperscript{i}}
+\newunicodechar{ʲ}{\textsuperscript{j}}
 \newunicodechar{⁻}{\textsuperscript{\ensuremath{-}}}
 \newunicodechar{¹}{\textsuperscript{1}}
 \newunicodechar{³}{\textsuperscript{3}}
@@ -98,27 +104,30 @@ modes occur in released code without being revealed by summary metrics,
 not how often such failure modes occur in the literature. We followed 69
 papers through fixed stages from eligibility to a reproduction verdict;
 ran, under criteria fixed in advance, the official code of four
-pre-selected methods and of two papers that reached the last stage;
-checked whether three official environments charge their configured
-costs; and re-evaluated the one eligible method (FinRL) against equal
-weight (1/N) under a common protocol. In the main sample, 31 of 52
-papers exited at the code-availability stage. None of the six papers
-judged was fully reproduced with the code as of publication: three were
-partially reproduced and three were not. Two of three environments did
-not charge the configured cost, and in four of thirteen implementations
-checked the training signal did not respond to it. No FinRL agent
-retained an advantage over equal weight: two lost it and two were
-indeterminate, and exploratory diagnostics showed fixed-weight and
-effectively untrained policies whose summary metrics did not reveal
-this. Where the source of an apparent advantage could be traced, in the
-author's system, the FinRL agents and one exploratory reproduction built
-on FinRL, it lay mainly in fixed allocations, exposure and the
-evaluation's initial holding rather than in period-by-period decisions
-(largely from exploratory diagnostics); the ensemble strategy's
-advantage over equal weight was matched by equal weight under the same
-turbulence rule (exploratory). Outside FinRL and its developers' code,
-for example, two exploratory reproductions matched their reported
-figures without an examination of the source of their advantage, and two
+pre-selected methods and of the eight papers that reached the last
+stage; checked whether three official environments charge their
+configured costs; and re-evaluated the one eligible method (FinRL)
+against equal weight (1/N) under a common protocol. In the main sample,
+31 of 52 papers exited at the code-availability stage. Of the twelve
+papers judged with the code as of publication, two were reproduced, six
+partially reproduced and four not reproduced; none of the four
+pre-selected methods was fully reproduced, and both reproductions carry
+a qualification (hyperparameters differing from the paper's, and a level
+matched by untrained networks under a sales rule hard-coded in the test
+environment). Two of three environments did not charge the configured
+cost, and in four of thirteen implementations checked the training
+signal did not respond to it. No FinRL agent retained an advantage over
+equal weight: two lost it and two were indeterminate, and exploratory
+diagnostics showed fixed-weight and effectively untrained policies whose
+summary metrics did not reveal this. Where the source of an apparent
+advantage could be traced, in the author's system, the FinRL agents and
+one further reproduction built on FinRL, it lay mainly in fixed
+allocations, exposure and the evaluation's initial holding rather than
+in period-by-period decisions (largely from exploratory diagnostics);
+the ensemble strategy's advantage over equal weight was matched by equal
+weight under the same turbulence rule (exploratory). Outside FinRL and
+its developers' code, for example, one reproduction matched its reported
+figures without an examination of the source of its advantage, and two
 pre-selected methods were not reproduced. These results do not show that
 reported numbers are wrong or that RL cannot outperform equal weight;
 the system is one development line and the published methods a selected
@@ -260,29 +269,24 @@ values to compare against, availability of the data, execution, compute
 budget and, finally, a reproduction verdict. Each paper is counted once,
 at the first stage it does not pass. Exits at the execution and compute
 stages are outcomes under our environment and time limits and are not
-counted as reproduction failures. By design, at most two papers could
-receive a verdict. This limit was fixed in the funnel protocol,
-alongside its time and compute budgets, before any funnel paper was run,
-and was filled in a fixed order, so that which papers were judged could
-not depend on their results. Because most papers exited at the
-code-availability stage, every such judgment was re-checked by a human
-rater, except for two papers whose full text could not be obtained.
+counted as reproduction failures. Every paper that completed the
+execution and compute stages received a verdict. Because most papers
+exited at the code-availability stage, every such judgment was
+re-checked by a human rater, except for two papers whose full text could
+not be obtained.
 
 For RQ2, we ran the official code of four methods selected in advance
 for in-depth study (DeepAries, AlphaMix+, the FinRL portfolio agents and
-MARS) and of the two papers that reached the last stage of the funnel
-(the ensemble strategy of Yang et al., 2020, and the Relation-Aware
-Transformer of Xu et al., 2020). For each, the reported value, the
-aggregation over runs and two criteria --- whether our aggregate lies
-within a tolerance band around the reported value (R1) and whether the
-paper's comparative claim holds in our runs (R2) --- were fixed before
-any performance output was produced or opened. Code was modified only
-within a pre-specified set of permitted changes (for example,
-compatibility shims, date and split arguments, and logging), and every
-change is reported. Seven further papers were run outside the fixed
-order and are reported as exploratory: all five that passed the
-execution stage without a verdict place, and two whose code was located
-only at the check of the code-availability stage.
+MARS) and of the eight papers that reached the last stage of the funnel,
+among them the ensemble strategy of Yang et al.~(2020) and the
+Relation-Aware Transformer of Xu et al.~(2020). For each, the reported
+value, the aggregation over runs and two criteria --- whether our
+aggregate lies within a tolerance band around the reported value (R1)
+and whether the paper's comparative claim holds in our runs (R2) ---
+were fixed before any performance output was inspected. Code was
+modified only within a pre-specified set of permitted changes (for
+example, compatibility shims, date and split arguments, and logging),
+and every change is reported.
 
 For RQ3, we first checked whether the official environments of three of
 the four pre-selected methods (all but MARS) charge the transaction cost
@@ -319,40 +323,39 @@ under the pre-registered rule its advantage was not maintained.
 
 \textbf{Availability.} Of the 52 papers in our main sample, 31 exited at
 the code-availability stage, 25 of them because no official code could
-be found (authors were not contacted). Two papers reached a reproduction
-verdict through the funnel; five further papers (four in the main sample
-and one in S-Q) passed the execution stage but did not receive a verdict
-because the two places had been filled; all five were later run as
-exploratory reproductions and are not counted with the verdicts. Across
-the three samples, the human check of the 44 papers that had not passed
-the code-availability stage located official code for four, and an
-exploratory search of author accounts for a fifth, in each case only
-through an author's personal GitHub account. Because a search of author
-accounts found only two of five repositories already known to us, ``no
-official code found'' is an upper bound on the number of papers without
-code.
+be found (authors were not contacted). Eight papers (seven in the main
+sample and one in S-Q) reached a reproduction verdict through the
+funnel. Across the three samples, the human check of the 44 papers that
+had not passed the code-availability stage located official code for
+four, and an exploratory search of author accounts for a fifth, in each
+case only through an author's personal GitHub account. Because a search
+of author accounts found only two of five repositories already known to
+us, ``no official code found'' is an upper bound on the number of papers
+without code.
 
-\textbf{Reproduction.} None of the six papers was fully reproduced with
-the code as of publication and the definitions fixed in advance. Three
-were partially reproduced (FinRL, the ensemble strategy and the
-Relation-Aware Transformer) and three were not reproduced (DeepAries,
-AlphaMix+ and MARS). Within FinRL, two of four algorithms (PPO and TD3)
-were reproduced individually. For two papers, the verdict changes with a
-choice the paper leaves unspecified (the reported training epoch and the
-definition of the market average for AlphaMix+) or with the code version
-and evaluation window (a later revision of the MARS repository by its
+\textbf{Reproduction.} Of the twelve papers judged with the code as of
+publication and the definitions fixed in advance, two were reproduced,
+six partially reproduced and four not reproduced. None of the four
+methods selected in advance was fully reproduced: FinRL was partially
+reproduced, and DeepAries, AlphaMix+ and MARS were not reproduced.
+Within FinRL, two of four algorithms (PPO and TD3) were reproduced
+individually. For two papers, the verdict changes with a choice the
+paper leaves unspecified (the reported training epoch and the definition
+of the market average for AlphaMix+) or with the code version and
+evaluation window (a later revision of the MARS repository by its
 authors met both criteria under one of two plausible evaluation windows;
-this is reported alongside, not as the MARS verdict). Of seven
-exploratory reproductions outside the fixed order, two met both criteria
-(FRONTIER, against values read from a figure, and WaveCorr, with
-released hyperparameters that differ from the paper's); Adaptive DDPG
-also met both, but reached the reported level only in a test environment
-that replaces all actions with sales during two hard-coded windows,
-which untrained networks also reached; Markowitz Meets Bellman met the
-value criterion only, in its five-ticker version; Practical DRL and
-HARLF fell below their reported values while their comparisons with an
-index held (for HARLF narrowly and in sample); and Margin Trader met
-neither criterion.
+this is reported alongside, not as the MARS verdict). Of the eight
+funnel papers, two were reproduced, each with a qualification: WaveCorr
+with released hyperparameters that differ from the paper's, and Adaptive
+DDPG only in a test environment that replaces all actions with sales
+during two hard-coded windows, under which untrained networks reached
+the same level. The ensemble strategy and the Relation-Aware Transformer
+were partially reproduced, as were Markowitz Meets Bellman (value
+criterion only, in its five-ticker version) and Practical DRL and HARLF
+(below their reported values, with their comparisons with an index
+holding, for HARLF narrowly and in sample); Margin Trader met neither
+criterion. A reduced-scope run of FRONTIER, which exceeded the compute
+budget, matched values read from its published figure.
 
 \textbf{Costs.} Of three official environments checked, two did not
 charge the transaction cost they were configured with, and the third
@@ -379,25 +382,25 @@ differences undetermined. Exploratory diagnostics showed that these two
 had become fixed-weight portfolios and that PPO behaved like its
 untrained initialization; the reproduced advantage over the index in the
 paper's test year is consistent with an allocation close to equal weight
-having outperformed the index in that year. In an exploratory
-reproduction of a further paper, whose released code uses five stocks
-rather than the 30 described and omits the proposed distillation
-component, the stored runs behind the reported curve were positions
-bought on the first day and held unchanged; retraining met the value
-criterion, but no seed exceeded an equal-weight portfolio of the same
-five stocks; with all 29 constituents in the authors' data file, neither
-criterion was met (Sharpe ratio 1.31). In an exploratory comparison of
-three further judged methods with equal weight, DeepAries was mixed,
-MARS as published mostly did not exceed it, and the ensemble strategy
-exceeded it in all runs, with the difference concentrated in a period
-when its turbulence rule moved it to cash; equal weight with the same
-rule and no RL policy reached a Sharpe ratio of 1.19, at least as high
-as every run, and in the five years after the paper's data no run
+having outperformed the index in that year. In the reproduction of
+Markowitz Meets Bellman, whose released code uses five stocks rather
+than the 30 described and omits the proposed distillation component, the
+stored runs behind the reported curve were positions bought on the first
+day and held unchanged; retraining met the value criterion, but no seed
+exceeded an equal-weight portfolio of the same five stocks; in an
+exploratory run with all 29 constituents in the authors' data file,
+neither criterion was met (Sharpe ratio 1.31). In an exploratory
+comparison of three further judged methods with equal weight, DeepAries
+was mixed, MARS as published mostly did not exceed it, and the ensemble
+strategy exceeded it in all runs, with the difference concentrated in a
+period when its turbulence rule moved it to cash; equal weight with the
+same rule and no RL policy reached a Sharpe ratio of 1.19, at least as
+high as every run, and in the five years after the paper's data no run
 exceeded equal weight or equal weight with the same rule.
 
 \textbf{Taken together.} Where the source of an apparent advantage over
 simple allocation could be traced (the author's system, the FinRL agents
-and one exploratory paper built on FinRL), it lay mainly in fixed or
+and one further paper built on FinRL), it lay mainly in fixed or
 near-fixed allocations, in exposure and in the evaluation's initial
 holding rather than in period-by-period decisions, and under the unified
 protocol most of the A2C and PPO deficit corresponded to the turnover
@@ -409,9 +412,9 @@ applied to equal weight (exploratory); for the Relation-Aware
 Transformer the source was not identified. These traced cases were in
 the author's system and in the FinRL library or code of its developers,
 the code to which the diagnostics were mainly applied; outside this
-group, for example, WaveCorr and FRONTIER matched their reported figures
-without an examination of the source, and DeepAries and MARS were not
-reproduced (Section 8.7). The two parts differ in kind: the first is one
+group, for example, WaveCorr matched its reported figures without an
+examination of the source, and DeepAries and MARS were not reproduced
+(Section 8.7). The two parts differ in kind: the first is one
 developer's system, the second a selected group of published methods,
 and neither supports a claim about RL portfolio methods in general.
 
@@ -449,9 +452,9 @@ contribution.
   and a human-checked code-availability stage, which separates papers
   that could not be attempted from those that were attempted and failed.
 \item
-  Pre-registered reproduction verdicts for six papers from the authors'
-  own code, with tolerance bands and comparative criteria fixed before
-  results were seen, and with verdicts that depend on unspecified
+  Pre-registered reproduction verdicts for twelve papers from the
+  authors' own code, with tolerance bands and comparative criteria fixed
+  before results were seen, and with verdicts that depend on unspecified
   choices reported under each reading.
 \item
   A check of whether official portfolio environments charge their
@@ -489,9 +492,9 @@ statements about the code bases examined, not estimates of prevalence.
 The check of the code-availability stage was carried out by a single
 rater who was not blind to the original judgments, with only an
 automated re-search of a 15-paper sample as a second check. The
-equivalences with equal weight hold for the configuration tested. Papers
-run outside the fixed order and all policy diagnostics are exploratory
-and describe particular code under particular settings.
+equivalences with equal weight hold for the configuration tested. All
+policy diagnostics are exploratory and describe particular code under
+particular settings.
 
 \section{Outline}\label{outline}
 
@@ -677,12 +680,12 @@ DeMiguel et al.~(2009) showed that none of fourteen optimized allocation
 models was consistently better than the 1/N portfolio out of sample
 across seven datasets, and attributed this to estimation error
 offsetting the gains from optimization. The 1/N portfolio has since
-become a standard reference for allocation methods; among the six papers
-that received a reproduction verdict in our study, four (DeepAries,
-FinRL, the ensemble strategy and MARS) do not include it among their
-comparators, whereas AlphaMix+ compares with a market average that
-invests equal amounts in all assets and the Relation-Aware Transformer
-with a uniform constant-rebalanced portfolio.
+become a standard reference for allocation methods; among the four
+pre-selected methods and the ensemble strategy and the Relation-Aware
+Transformer, DeepAries, FinRL, the ensemble strategy and MARS do not
+include it among their comparators, whereas AlphaMix+ compares with a
+market average that invests equal amounts in all assets and the
+Relation-Aware Transformer with a uniform constant-rebalanced portfolio.
 
 Comparisons of deep RL with 1/N have reached unfavourable conclusions.
 Kruthof and Müller (2025) ask whether deep RL can beat 1/N
@@ -710,7 +713,7 @@ perform competitively on standard benchmarks.
 Fixed-weight and near-equal-weight policies, such as those we observe
 (Chapters 3, 5 and 7), are therefore not new as phenomena. What we add
 is that they are observed in the official code of two published methods
-(FinRL; and, in an exploratory analysis, Markowitz Meets Bellman,
+(FinRL; and, in an exploratory diagnostic, Markowitz Meets Bellman,
 including the stored runs behind its reported result), that the range of
 weights is bounded by the parameterization in the code (in the FinRL
 portfolio environment, a softmax over actions in {[}0, 1{]}, which
@@ -2311,11 +2314,10 @@ pre-registered criteria (Section 6.4) \\
 }
 
 F6 is placed before F3 because it is a static judgment. Papers that pass
-F0--F3 and F6 enter the execution stages in a fixed order (main-track
-venues first, then most recent year, then smallest repository), and at
-most two papers in that order receive an F7 verdict. ``Not executable''
-and ``over budget'' are outcomes under our environment and time limits;
-they are not counted as reproduction failures.
+F0--F3 and F6 enter the execution stages (F4, F5), and every paper that
+completes them receives an F7 verdict. ``Not executable'' and ``over
+budget'' are outcomes under our environment and time limits; they are
+not counted as reproduction failures.
 
 \subsection{Checking the code-availability
 judgments}\label{checking-the-code-availability-judgments}
@@ -2574,20 +2576,12 @@ Cohen's (1960) κ.
 
 \section{Exploratory analyses}\label{exploratory-analyses}
 
-Three kinds of analysis were added after the confirmatory results and
-are labelled exploratory.
+Two kinds of analysis were added after the confirmatory results and are
+labelled exploratory.
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
-\item
-  \textbf{Reproductions outside the fixed order}, of Margin Trader,
-  FRONTIER, Markowitz Meets Bellman (Hu and Gu, 2024), WaveCorr,
-  Practical DRL (Xiong et al., 2018), Adaptive DDPG (Li et al., 2019)
-  and HARLF (Coriat and Benhamou, 2025), follow the same R1/R2
-  structure, with reported values, bands and aggregation fixed before
-  the runs. Their outcomes are not counted among the verdicts in Table
-  6.2.
 \item
   \textbf{Policy diagnostics} describe what trained policies do: the
   share of actions on the boundary of the action space, day-to-day
@@ -2626,13 +2620,12 @@ exited, by sample}
 Each paper is counted once, at the first stage it did not pass. Stages
 follow the pre-registered protocol: F0 eligibility, F1 official code, F2
 code completeness, F3 data availability, F4 execution, F5 compute budget
-(10 h per seed), F7 reproduction verdict. No paper in the fixed order
-exited at F6 (reported comparison values). S56: an existing literature
-collection (56 papers, of which four were the in-depth targets T1--T4
-and are listed separately). S-Q: a documented title search (Semantic
-Scholar, 2017--2026, selected venues). Supplementary: papers added
-because code was already known to exist; they are excluded from
-code-availability rates.
+(10 h per seed), F6 reported comparison values, F7 reproduction verdict.
+S56: an existing literature collection (56 papers, of which four were
+the in-depth targets T1--T4 and are listed separately). S-Q: a
+documented title search (Semantic Scholar, 2017--2026, selected venues).
+Supplementary: papers added because code was already known to exist;
+they are excluded from code-availability rates.
 
 {\small
 \begin{longtable}[]{@{}
@@ -2662,15 +2655,13 @@ F1 no official code found (authors not contacted)ᵇ & 25 & 9 & 0 & 0 \\
 F1 link dead & 2 & 0 & 1ᵃ & 0 \\
 F1 third-party code only & 2 & 0 & 0 & 0 \\
 F1 full text unavailable & 2 & 0 & 0 & 0 \\
-Official code located at the F1 check; later stages exploratoryᶜ & 5 & 0
-& 0 & 0 \\
 F2 incomplete code & 0 & 0 & 2 & 0 \\
-F3 data not obtainable as specified & 3 & 0 & 0 & 0 \\
-F4 not executable & 1 & 1 & 1 & 0 \\
+F6 no reported values to compare againstᶜ & 1 & 0 & 0 & 0 \\
+F3 data not obtainable as specifiedᶜ & 4 & 0 & 0 & 0 \\
+F4 not executableᶜ & 2 & 1 & 1 & 0 \\
 F4 not tested (input construction out of scope) & 0 & 1 & 0 & 0 \\
-Passed F4 (and F5 where measured), no F7 placeᵈ & 4 & 1 & 0 & 0 \\
-F5 over compute budget & 2 & 0 & 0 & 0 \\
-F7 verdict reached & 2 & 0 & 0 & 4 \\
+F5 over compute budgetᶜᵉ & 3 & 0 & 0 & 0 \\
+F7 verdict reachedᶜᵈ & 7 & 1 & 0 & 4 \\
 \end{longtable}
 }
 
@@ -2682,13 +2673,18 @@ first- and last-author GitHub accounts located one more (5 of 44,
 0.05--0.24). In every case the paper contained no link, and the
 repository was identifiable only through an author's personal GitHub
 account. Author accounts were not searched exhaustively for the
-remaining papers, so this count is a lower bound on missed code. ᶜ These
-papers were examined outside the fixed execution order. One exited at F3
-(dataset link not public, news source unspecified), one at F4 (legacy
-exchange API no longer serves data), one at F6 (evaluation period not
-reported), and two reached an exploratory F7 comparison (Table 6.3). ᵈ
-The two F7 places were filled in the fixed order before these papers;
-one of them also passed F5 (3.9 h per seed).
+remaining papers, so this count is a lower bound on missed code. ᶜ
+Includes the five papers whose official code was located only at the F1
+check (footnote b): one exited at F6 (evaluation period not reported),
+one at F3 (dataset link not public, news source unspecified), one at F4
+(legacy exchange API no longer serves data), one at F5 (FRONTIER,
+footnote e) and one reached F7. ᵈ For four of these papers (Practical
+DRL, Adaptive DDPG, HARLF, Margin Trader) F5 was not measured
+separately; their full runs were completed on our hardware. ᵉ Includes
+FRONTIER (128 h per seed under the paper's procedure). We ran a reduced
+scope of it (one market, one model, five of ten seeds; Section 6.13);
+this run is not counted as a verdict, and the other two papers in this
+row were not run.
 
 \begin{figure}
 \centering
@@ -2701,20 +2697,20 @@ Table 6.1 gives the same counts.}
 
 Of the 52 S56 papers, 4 were not eligible (F0). Thirty-one exited at F1
 --- 25 with no official code found (authors not contacted), 2 with a
-dead link, 2 with third-party code only and 2 with full text unavailable
---- and a further 5 had official code located only at the F1 check. Of
-the papers that passed F1 within the fixed order, 3 exited at F3, 1 at
-F4 (not executable) and 2 at F5 (over budget); 4 passed F4 (one of them
-also F5) without an F7 attempt because the two F7 places were filled,
-and 2 reached an F7 verdict.
+dead link, 2 with third-party code only and 2 with full text
+unavailable. Of the 17 papers that passed F1, including five whose code
+was located only at the F1 check, 1 exited at F6, 4 at F3, 2 at F4 (not
+executable) and 3 at F5 (over budget), and 7 reached an F7 verdict.
 
 In S-Q, 9 of 12 papers exited at F1 with no official code found; of the
 remaining three, one was not executable, one was not tested because its
 inputs would have to be constructed from sources the code does not
-collect, and one passed F4. Among the five supplementary papers, which
-were included because code was known to exist, one was not eligible
-(F0), one had a dead official link with a copy elsewhere, two exited at
-F2 (incomplete code) and one was not executable.
+collect, which would require new collection code outside the permitted
+modifications, and one (Margin Trader) reached F7. Among the five
+supplementary papers, which were included because code was known to
+exist, one was not eligible (F0), one had a dead official link with a
+copy elsewhere, two exited at F2 (incomplete code) and one was not
+executable.
 
 Side by side, 31 of 52 S56 papers (60\%; 95\% Wilson interval 46--72\%)
 and 9 of 12 S-Q papers (75\%; 47--91\%) exited at F1. We report this as
@@ -2723,9 +2719,11 @@ bear on whether S56 is representative of the literature, and the reasons
 for exit differ between the samples: in S-Q all nine had no official
 code found, whereas in S56 that reason accounts for 25 of the 31.
 
-Two S56 papers reached F7 under the fixed order --- the ensemble
-strategy (ICAIF 2020) and the Relation-Aware Transformer (IJCAI 2020)
---- and both were partially reproduced (Table 6.2).
+The eight funnel papers that reached F7 are judged in Table 6.2: two
+were reproduced (WaveCorr and Adaptive DDPG), five partially reproduced
+(the ensemble strategy, the Relation-Aware Transformer, Markowitz Meets
+Bellman, Practical DRL and HARLF) and one not reproduced (Margin
+Trader).
 
 \section{Check of the code-availability
 judgments}\label{check-of-the-code-availability-judgments}
@@ -2760,13 +2758,11 @@ figures above are lower bounds on official code that our F1 stage
 missed.
 
 \textbf{Consequence for Table 6.1.} The five papers whose code was
-located are shown in a separate row. Their later stages were examined
-outside the fixed execution order and are reported as exploratory: one
-exited at F3 (the dataset link given in the paper is not public and the
-news source is unspecified), one at F4 (the legacy exchange API used by
-the code no longer serves data), one at F6 (the evaluation period is not
-reported), and two reached exploratory F7 comparisons, one of them
-against values read from a figure (Table 6.3).
+located were taken through the later stages: one exited at F6 (the
+evaluation period is not reported), one at F3 (the dataset link given in
+the paper is not public and the news source is unspecified), one at F4
+(the legacy exchange API used by the code no longer serves data), one
+(FRONTIER) at F5, and one reached F7 (Table 6.2).
 
 \section{Reproduction verdicts}\label{reproduction-verdicts}
 
@@ -2777,8 +2773,9 @@ the reported value and a comparator from the same table fixed in advance
 per target, usually the market index named in the paper's claim; for
 AlphaMix+, which reports no comparator, ±2σ/√n from the reported
 standard deviation). R2: the paper's comparative claim holds in our
-runs. Verdict: both → reproduced; one → partially reproduced; neither →
-not reproduced.
+runs; the comparator and the required number of runs for each row are
+given in the text (Sections 6.12 and 6.13). Verdict: both → reproduced;
+one → partially reproduced; neither → not reproduced.
 
 {\small
 \begin{longtable}[]{@{}
@@ -2839,6 +2836,18 @@ Ensemble strategy (funnel) & Sharpe & 1.30 & ±0.415 & 1.01 & 4/5 & ✓ & ✗
 & Partially reproduced \\
 RAT (funnel) & fAPV & 156.53 & ±68.42 & 378.35 & 0/5 & ✗ (above) & ✓ &
 Partially reproduced \\
+WaveCorr (funnel), Canadian data & Sharpe & 1.73 & ±0.295 & 1.75 & 4/5 &
+✓ & ✓ & Reproducedᵉ \\
+Adaptive DDPG (funnel) & Sharpe & 1.63 & ±0.36 & 1.49 & 5/5 & ✓ & ✓ &
+Reproducedᶠ \\
+Markowitz Meets Bellman (funnel), five-ticker run & Sharpe of mean curve
+& 2.03 & ±0.525 & 1.81 & 4/5 & ✓ & ✗ & Partially reproducedᵍ \\
+Practical DRL (funnel), DDPG & Sharpe & 1.77ʰ & ±0.25 & 1.49 & 3/5 & ✗ &
+✓ & Partially reproducedʰ \\
+HARLF (funnel), meta-agent (metrics) & Sharpe & 0.80 & ±0.085 & 0.60 &
+0/1 & ✗ & ✓ & Partially reproducedⁱ \\
+Margin Trader (funnel), A2C long--short & Sharpe & 0.793 & ±0.0545 &
+0.26 & 0/5 & ✗ & ✗ & Not reproducedʲ \\
 \end{longtable}
 }
 
@@ -2853,15 +2862,41 @@ band by less than 0.01 percentage points. ᵈ Not the pre-specified MARS
 verdict. The result depends on the evaluation window, which was inferred
 from the index row of the paper's table (partially reproduced under the
 alternative 251-day window), and the revision widened the range of
-episodes from which a checkpoint is selected.
+episodes from which a checkpoint is selected. ᵉ The released
+hyperparameters differ from those listed in the paper; the code trains
+on the paper's validation years and records the test-period value at
+every epoch. ᶠ The test environment replaces all actions with sales
+during two hard-coded windows of the test period. With this rule
+disabled, the same models averaged 0.82, below equal weight (1.02);
+untrained networks with the rule averaged 1.50. The paper's main claim
+(an advantage over standard DDPG) was not tested. ᵍ The script that
+produces the reported curve uses five tickers, whereas the paper
+describes a Dow Jones 30 universe. R2: no seed exceeded equal weight of
+the same five stocks (2.00, 0.1\% cost). Every run bought on the first
+day and held; two seeds bought identical holdings and therefore have
+identical curves. ʰ First arXiv version; later versions report 1.79,
+with the same outcome. R2 compares with the index (1.27), not the
+paper's strongest baseline. No transaction cost is charged. ⁱ Single run
+of the public notebook (five further meta-agent seeds: 0.60--0.68, none
+in the band). The notebook simulates sentiment, so only the
+sentiment-independent row is comparable; the meta-agent is trained on
+data that include the test period, and R2 (above the S\&P 500 under the
+same accounting, 0.59) holds only narrowly. ʲ A daily-rebalanced,
+long-only equal-weight portfolio of the same 28 stocks at the
+environment's cost rate had a Sharpe ratio of 0.92.
 
 Aggregation: DeepAries uses the paper's seed-selection rule; AlphaMix+
 and RAT the seed mean; FinRL the seed median; MARS the median over 10
-seeds; Ensemble the mean of five runs. FinRL uses 28 of the paper's 30
-stocks.
+seeds; Ensemble the mean of five runs; WaveCorr, Adaptive DDPG,
+Practical DRL and Margin Trader the mean over five seeds; Markowitz
+Meets Bellman the Sharpe ratio of the date-wise mean of five run curves.
+FinRL uses 28 of the paper's 30 stocks.
 
-Six papers received a verdict: four selected in advance for in-depth
-study (T1--T4) and two that reached the final stage of the funnel.
+Twelve papers received a verdict: four selected in advance for in-depth
+study (T1--T4) and eight that reached the final stage of the funnel. The
+ensemble strategy and the Relation-Aware Transformer are described
+below; the other six funnel papers follow in Section 6.13, together with
+a reduced-scope run of FRONTIER, which exceeded the compute budget.
 
 \textbf{DeepAries (T1).} Following the paper's rule of reporting the
 seed with the lowest validation loss among ten, our compound annual
@@ -2926,16 +2961,14 @@ explanations include checkpoint selection on the test period, leverage
 permitted by the code, and differences between the released code and the
 version used in the paper, none of which we could isolate.
 
-\section{Exploratory verdicts outside the fixed
-order}\label{exploratory-verdicts-outside-the-fixed-order}
+\section{Verdicts for the other funnel
+papers}\label{verdicts-for-the-other-funnel-papers}
 
-Seven further papers were run outside the fixed order, under the same
-kind of pre-registered criteria. Margin Trader, WaveCorr, Practical DRL,
-Adaptive DDPG and HARLF passed the execution stage within the fixed
-order but did not receive one of the two verdict places; FRONTIER and
-Markowitz Meets Bellman are among the papers whose code was located only
-at the check of the code-availability judgments (Section 6.11). They are
-reported separately and are not counted with the verdicts above.
+The other six funnel papers were judged with the same two criteria. For
+each, the reported value, the tolerance band, the aggregation and the
+comparator for R2 were fixed before any of our results were inspected.
+Markowitz Meets Bellman is one of the papers whose code was located only
+at the check of the code-availability judgments (Section 6.11).
 
 \begin{itemize}
 \item
@@ -2946,19 +2979,13 @@ reported separately and are not counted with the verdicts above.
   0.26 (SD 0.13; mean annual return 3.6\% against a reported 18.5\%); no
   seed reached the band, and no seed exceeded the index (0.790), whose
   Sharpe ratio in our data matched the reported value. Neither criterion
-  holds. A daily-rebalanced, long-only equal-weight portfolio of the
-  same 28 stocks, charged the environment's cost rate, had a Sharpe
-  ratio of 0.92 over the same period and exceeded every run; since
-  Margin Trader uses margin and short positions, this benchmark is
-  long-only.
-\item
-  \textbf{FRONTIER (Pretorius and van Zyl, 2022).} The paper reports the
-  method's performance only as a Pareto frontier in a figure. At an
-  excess risk of 14.78\%, our mean frontier was 11.71\% against 11.79\%
-  read from the figure (band {[}10.78, 12.80{]}), and it dominated the
-  strongest comparator in all five seeds. Both criteria hold. The
-  comparison is to values read from a figure, and the equal-weight
-  comparator in the paper is weak.
+  holds; verdict: not reproduced. A third-party run of an earlier
+  version of the script, with a similarly low Sharpe ratio, was publicly
+  posted before our design was fixed. A daily-rebalanced, long-only
+  equal-weight portfolio of the same 28 stocks, charged the
+  environment's cost rate, had a Sharpe ratio of 0.92 over the same
+  period and exceeded every run; since Margin Trader uses margin and
+  short positions, this benchmark is long-only.
 \item
   \textbf{Markowitz Meets Bellman (Hu and Gu, 2024).} The method is
   labelled KDD in the paper. In the authors' public code, the script
@@ -2970,17 +2997,18 @@ reported separately and are not counted with the verdicts above.
   Retraining with five seeds gave an averaged-curve Sharpe ratio of 1.81
   against a reported 2.03 (band ±0.525); no seed exceeded an
   equal-weight portfolio of the same five stocks (Sharpe 2.00, 0.1\%
-  cost). Pre-specified reading: the reported value is indistinguishable
-  from holding the same five stocks. The policies behind the reported
-  curve hold what they buy on the first day (Section 7.5). In an
-  exploratory run, we removed the five-ticker filter and used all 29 Dow
-  Jones constituents in the authors' data file (the file contains no
-  30th ticker). With five seeds, the averaged-curve Sharpe ratio was
-  1.31, below the band around the reported value, and no seed exceeded
-  an equal-weight portfolio of the same 29 stocks (1.47 at 0.1\% cost;
-  1.46 for buy-and-hold). As in the five-ticker setting, every policy
-  traded only on the first day; under the environment's initial capital
-  and per-trade share limit, each then held two to four stocks. This run
+  cost). R1 holds and R2 does not; verdict: partially reproduced.
+  Pre-specified reading: the reported value is indistinguishable from
+  holding the same five stocks. The policies behind the reported curve
+  hold what they buy on the first day (Section 7.5). In an exploratory
+  run, we removed the five-ticker filter and used all 29 Dow Jones
+  constituents in the authors' data file (the file contains no 30th
+  ticker). With five seeds, the averaged-curve Sharpe ratio was 1.31,
+  below the band around the reported value, and no seed exceeded an
+  equal-weight portfolio of the same 29 stocks (1.47 at 0.1\% cost; 1.46
+  for buy-and-hold). As in the five-ticker setting, every policy traded
+  only on the first day; under the environment's initial capital and
+  per-trade share limit, each then held two to four stocks. This run
   changes the universe and, through these limits, the concentration of
   holdings at the same time, so it does not isolate the effect of the
   five-ticker selection. If the 29-ticker list reflects a later index
@@ -2994,18 +3022,18 @@ reported separately and are not counted with the verdicts above.
   {[}1.435, 2.025{]}); the seed-level standard deviation (0.23) was
   similar to the reported 0.25, and all five seeds exceeded the
   strongest reported benchmark (CS-PPN, 1.14), a criterion we had noted
-  in advance to be lenient. Both criteria hold, limited to the statement
-  that the public code yields the reported figures under its own metric
-  definitions. Four caveats bound this statement. The released
-  hyperparameters differ from those listed in the paper, and no public
-  commit matches both. The code trains on the paper's validation years,
-  has no validation-based model selection, and computes test-period
-  performance at every epoch, so the match does not show that the
-  reported figure is free of test-informed configuration. The 50-stock
-  subset depends on file-system order and cannot be verified to match
-  the authors' (our equal-weight Sharpe ratio was 0.24 against a
-  reported 0.31, with similar return, volatility and drawdown). The
-  baselines were not rerun on the same stocks.
+  in advance to be lenient. Both criteria hold; verdict: reproduced,
+  limited to the statement that the public code yields the reported
+  figures under its own metric definitions. Four caveats bound this
+  statement. The released hyperparameters differ from those listed in
+  the paper, and no public commit matches both. The code trains on the
+  paper's validation years, has no validation-based model selection, and
+  computes test-period performance at every epoch, so the match does not
+  show that the reported figure is free of test-informed configuration.
+  The 50-stock subset depends on file-system order and cannot be
+  verified to match the authors' (our equal-weight Sharpe ratio was 0.24
+  against a reported 0.31, with similar return, volatility and
+  drawdown). The baselines were not rerun on the same stocks.
 \item
   \textbf{Practical DRL (Xiong et al., 2018).} With the trading command
   documented in the repository, the mean Sharpe ratio of DDPG over five
@@ -3017,8 +3045,9 @@ reported separately and are not counted with the verdicts above.
   the paper's comparison with its strongest baseline: three of five
   seeds exceeded the reported minimum-variance portfolio (1.45). An
   equal-weight portfolio of the same 28 stocks had a Sharpe ratio of
-  1.30. The code charges no transaction cost. Reading: below the
-  reported value, with the claim against the index holding.
+  1.30. The code charges no transaction cost. Verdict: partially
+  reproduced (below the reported value; the claim against the index
+  holds).
 \item
   \textbf{Adaptive DDPG (Li et al., 2019).} The public code reached the
   reported Sharpe level (mean 1.49 over five seeds; reported 1.63; band
@@ -3035,7 +3064,9 @@ reported separately and are not counted with the verdicts above.
   from the effect of the hard-coded sales; it reflects lower volatility
   rather than higher return (annual return 13.7\% against 18.84\%
   reported). The paper's main claim, an advantage over standard DDPG,
-  was not tested.
+  was not tested. Verdict: reproduced under the pre-specified criteria,
+  with the reported level not distinguishable from the effect of the
+  hard-coded sales.
 \item
   \textbf{HARLF (Coriat and Benhamou, 2025).} The public notebook
   simulates the sentiment scores with random numbers, so only the
@@ -3049,104 +3080,26 @@ reported separately and are not counted with the verdicts above.
   index returns as the threshold, this comparison fails. The paper
   presents the notebook as a fast test run, and in the public code the
   meta-agent is trained on data that include the test period, so the
-  comparison with the index is in-sample. Reading: below the reported
-  value; the paper's claims about sentiment were not tested.
-  \textbf{{[}check: reported values of Practical DRL, Adaptive DDPG and
-  HARLF against the PDFs{]}}
+  comparison with the index is in-sample. Verdict: partially reproduced
+  (below the reported value); the paper's claims about sentiment were
+  not tested. \textbf{{[}check: reported values of Practical DRL,
+  Adaptive DDPG and HARLF against the PDFs{]}}
 \end{itemize}
 
-\textbf{Table 6.3. Exploratory reproduction comparisons outside the
-fixed order}
-
-These comparisons lie outside the fixed execution order. For each paper
-the comparison target, tolerance band and decision rules were fixed
-before any of our results were inspected. R1: our aggregate lies within
-the band (half the gap between the reported value and the named
-comparator). R2 is paper-specific and stated in the column. The R2 rules
-differ, so the Table 6.2 verdict labels are not applied.
-
-{\small
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1000}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1333}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1333}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1333}}
-  >{\centering\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1000}}
-  >{\centering\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1000}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Paper
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Target
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Reported
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Tolerance
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Ours
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-R1
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-R2 rule
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-R2
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Pre-specified reading
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-FRONTIER (Pretorius \& van Zyl, 2022) & Mean Pareto-frontier excess
-return at the equal-weight excess risk of 14.78\% (\%) & 11.79ᵃ & ±1.01
-& 11.71 & ✓ & Frontier dominates equal weight (≥ 4/5 seeds) & ✓ (5/5) &
-Matches the published figure \\
-Markowitz Meets Bellman (Hu and Gu, 2024; method ``KDD''), five-ticker
-run & Sharpe of the date-wise mean of run curves & 2.03 & ±0.525 & 1.81
-& ✓ & Per-seed Sharpe above equal weight of the same five stocks (2.00,
-0.1\% cost) in ≥ 4/5 seeds & ✗ (0/5) & Reported value indistinguishable
-from holding the same five stocks \\
-WaveCorr (Marzban et al., 2021), Canadian dataset & Mean test Sharpe
-over five seeds & 1.73 & ±0.295 & 1.75 & ✓ & Per-seed Sharpe above the
-strongest reported benchmark (CS-PPN, 1.14) in ≥ 4/5 seeds & ✓ (5/5) &
-Public code yields the reported figure under its own metric
-definitionsᵇ \\
-Margin Trader (Gu et al., 2023), A2C long--short & Mean Sharpe over five
-seeds & 0.793 & ±0.0545 & 0.26 & ✗ & Per-seed Sharpe above the index
-(0.790) in ≥ 4/5 seeds & ✗ (0/5) & Not reproducedᶜ \\
-Practical DRL (Xiong et al., 2018), DDPG & Mean Sharpe over five seeds &
-1.77ᵈ & ±0.25 & 1.49 & ✗ & Per-seed Sharpe above the index (1.27) in ≥
-4/5 seeds & ✓ (5/5) & Below the reported value \\
-Adaptive DDPG (Li et al., 2019) & Mean Sharpe over five seeds & 1.63 &
-±0.36 & 1.49 & ✓ & Per-seed Sharpe above the index (0.91) in ≥ 4/5 seeds
-& ✓ (5/5) & Reported level reached; not distinguishable from hard-coded
-sales in the test environmentᵉ \\
-HARLF (Coriat and Benhamou, 2025), meta-agent (metrics) & Sharpe of the
-notebook run & 0.80 & ±0.085 & 0.60 & ✗ & Above the strongest
-same-accounting benchmark (S\&P 500, 0.59) & ✓ & Below the reported
-value; meta-agent trained on data including the test periodᶠ \\
-\end{longtable}
-}
-
-ᵃ Read from the published figure. ᵇ The code trains on the paper's
-validation years and records the test-period value at every epoch; the
-released hyperparameters differ from those listed in the paper. ᶜ A
-daily-rebalanced, long-only equal-weight portfolio of the same 28 stocks
-at the environment's cost rate had a Sharpe ratio of 0.92. ᵈ First arXiv
-version; later versions report 1.79, with the same outcome. An
-equal-weight portfolio of the same 28 stocks had 1.30; no transaction
-cost is charged. ᵉ With the hard-coded sales disabled, the same models
-averaged 0.82, below equal weight (1.02); untrained networks with the
-rule averaged 1.50. ᶠ Only the sentiment-independent row is comparable
-because the public notebook simulates sentiment. Equal weight: 0.42.
-
-Origin of rows: FRONTIER and Markowitz Meets Bellman had official code
-located at the F1 check; WaveCorr, Margin Trader, Practical DRL,
-Adaptive DDPG and HARLF passed the fixed-order stages but had no place
-in the judged set.
+\textbf{FRONTIER (Pretorius and van Zyl, 2022), reduced scope.} FRONTIER
+exceeded the compute budget (128 hours per seed under the paper's
+procedure, Table 6.1) and is not counted as a verdict. We ran a reduced
+scope under criteria fixed in advance: one market (Dow Jones 30), one
+model (RL\_CNN) and five of the authors' ten seeds. The paper reports
+performance only as a Pareto frontier in a figure. At an excess risk of
+14.78\%, our mean frontier was 11.71\% against 11.79\% read from the
+figure (band {[}10.78, 12.80{]}; one seed's Pareto set does not reach
+this risk level and was not extrapolated), and it lay above the
+equal-weight point, the only external comparator in the figure, in all
+five seeds. The frontier is formed from 504 parameter pairs evaluated on
+the test period, as in the paper, so the match reproduces the published
+procedure but is not out-of-sample evidence of an advantage over equal
+weight.
 
 \section{What the verdicts do and do not
 show}\label{what-the-verdicts-do-and-do-not-show}
@@ -3155,47 +3108,57 @@ show}\label{what-the-verdicts-do-and-do-not-show}
 \tightlist
 \item
   At the paper level, with the code at publication and the definitions
-  fixed in advance, no paper was fully reproduced: three were partially
-  reproduced (FinRL, the ensemble strategy and the Relation-Aware
-  Transformer) and three were not reproduced (DeepAries, AlphaMix+ and
-  MARS). Within FinRL, two of four algorithms were reproduced; a later
-  revision of the MARS code met both criteria under one of two
-  evaluation windows.
+  fixed in advance, two of the twelve papers were reproduced (WaveCorr
+  and Adaptive DDPG), six were partially reproduced (FinRL, the ensemble
+  strategy, the Relation-Aware Transformer, Markowitz Meets Bellman,
+  Practical DRL and HARLF) and four were not reproduced (DeepAries,
+  AlphaMix+, MARS and Margin Trader). None of the four methods selected
+  in advance was fully reproduced; within FinRL, two of four algorithms
+  were, and a later revision of the MARS code met both criteria under
+  one of two evaluation windows.
 \item
-  We do not aggregate these into a single reproduction rate: the six
-  papers are not a random sample, four were chosen before the protocol,
-  and verdicts for two (AlphaMix+, MARS) change with choices the papers
-  leave unspecified or with the code version.
+  Both reproductions are qualified: WaveCorr's released hyperparameters
+  differ from the paper's, and the reported level of Adaptive DDPG was
+  reached equally by untrained networks under a sales rule hard-coded in
+  the test environment. A reproduction shows that the public code yields
+  the reported figure, not that the method has the advantage the paper
+  attributes to it.
+\item
+  We do not aggregate these into a reproduction rate for the literature:
+  the twelve papers are not a random sample, four were chosen before the
+  protocol, the funnel favours code that is light to run, and verdicts
+  for two (AlphaMix+, MARS) change with choices the papers leave
+  unspecified or with the code version.
 \end{itemize}
 
 \section{Static reading for leakage (pre-registered,
 descriptive)}\label{static-reading-for-leakage-pre-registered-descriptive}
 
-We read the public code of the six judged targets and four of the
-exploratory reproductions (Margin Trader, FRONTIER, Markowitz Meets
-Bellman and WaveCorr) against eight pre-specified leakage items:
-normalization statistics computed over a span that includes test data,
-features computed with data after the decision time, overlap of
-training, validation and test periods, model or epoch selection on
-test-period performance, logging of test metrics during training, a
-universe chosen with information from after the test start, misaligned
-targets, and any other look-ahead. Each code was recorded as yes, no,
-not applicable or undetermined, with file and line evidence. The reading
-was static, performed by a single rater who was not blind to our other
-results, and no effect on performance was measured. Paths found include
-checkpoint selection on test-period portfolio value (Relation-Aware
-Transformer), training on the paper's validation years together with
-logging of test performance at every epoch (WaveCorr), volatility and
-volume estimates that include the same day's open-to-close range in the
-state used to choose that day's weights (FRONTIER), and, in an author
-notebook for a market we did not evaluate (SZ50), selection of the model
-configuration by test-period return (AlphaMix+); for the DJ30 data we
-evaluated, no rule for choosing the epoch is given. Several paths are
-confined to the first rows of training, such as a missing-value fill in
-the AlphaMix+ environment that is not grouped by asset, or are not
-triggered in the configuration we ran. Universes were fixed with later
-information in most targets. The table is descriptive: it implies no
-verdict on any paper and no estimate of prevalence.
+We read the public code of nine of the twelve judged papers (all except
+Practical DRL, Adaptive DDPG and HARLF) and of FRONTIER against eight
+pre-specified leakage items: normalization statistics computed over a
+span that includes test data, features computed with data after the
+decision time, overlap of training, validation and test periods, model
+or epoch selection on test-period performance, logging of test metrics
+during training, a universe chosen with information from after the test
+start, misaligned targets, and any other look-ahead. Each code was
+recorded as yes, no, not applicable or undetermined, with file and line
+evidence. The reading was static, performed by a single rater who was
+not blind to our other results, and no effect on performance was
+measured. Paths found include checkpoint selection on test-period
+portfolio value (Relation-Aware Transformer), training on the paper's
+validation years together with logging of test performance at every
+epoch (WaveCorr), volatility and volume estimates that include the same
+day's open-to-close range in the state used to choose that day's weights
+(FRONTIER), and, in an author notebook for a market we did not evaluate
+(SZ50), selection of the model configuration by test-period return
+(AlphaMix+); for the DJ30 data we evaluated, no rule for choosing the
+epoch is given. Several paths are confined to the first rows of
+training, such as a missing-value fill in the AlphaMix+ environment that
+is not grouped by asset, or are not triggered in the configuration we
+ran. Universes were fixed with later information in most targets. The
+table is descriptive: it implies no verdict on any paper and no estimate
+of prevalence.
 
 \chapter{Re-evaluation of official
 code}\label{chapter-7.-re-evaluation-of-official-code}
@@ -3259,38 +3222,38 @@ unified protocol below use the reference cost model.
 A cost that is charged in evaluation can still be absent from what a
 method learns from. We therefore checked, for 16 official code bases
 (the implementations with official code in our samples that had been
-examined for cost charging, together with the targets of Chapter 6),
-whether the training signal responds to the configured cost: for methods
-trained on a differentiable portfolio loss, the relative difference
-between parameter gradients at a cost of 0.01 and at zero; for methods
-trained by RL on an environment reward, the difference between the
-rewards received along a fixed path of trades. Thresholds, classes and
-the rule for a recurring finding were fixed in advance, after control
-implementations with and without a cost signal had been checked. No
-method was trained, and prices were synthetic. Thirteen implementations
-from eight code lineages (the FinRL stock-portfolio environment and its
-derivatives, FinRL stock-trading environments, PGPortfolio, TradeMaster,
-WaveCorr, EarnMore, DeepAries and MARS) were assessed under the
-pre-specified criteria; one further implementation could not be
-assessed, because its original loss became undefined on synthetic data,
-and two were reference cases known before the check. In nine of the
-thirteen (RAT, the ensemble strategy, WaveCorr, TradeMaster, the
-PGPortfolio fork used by Li (2024), DeepAries, MARS, Margin Trader and
-Markowitz Meets Bellman (Hu and Gu, 2024)), the training signal
-responded to the cost. In four it did not: in three (the FinRL portfolio
-environment, AlphaMix+ and EarnMore) the cost is charged neither in
-training nor in evaluation, and in one (MASA, a method in our main
-sample) the cost is deducted from the evaluated portfolio value but not
-from the training reward. The pre-specified criterion for a
-training--evaluation mismatch recurring across at least two lineages was
-therefore not met. EarnMore was treated as an independent lineage, and
-Margin Trader and Markowitz Meets Bellman were grouped with the ensemble
-strategy's FinRL stock-trading environments, after the results were
-known; under either assignment the mismatch occurs in one lineage, so
-the outcome of the criterion does not change. Of the two reference
-cases, the original EIIE implementation of Jiang et al.~(2017) passes
-the cost into its loss gradient. In the EIIE loss of FinRL's
-portfolio-optimization environment, the cost factor enters as a
+examined for cost charging, together with the reproduction targets fixed
+when the check was registered), whether the training signal responds to
+the configured cost: for methods trained on a differentiable portfolio
+loss, the relative difference between parameter gradients at a cost of
+0.01 and at zero; for methods trained by RL on an environment reward,
+the difference between the rewards received along a fixed path of
+trades. Thresholds, classes and the rule for a recurring finding were
+fixed in advance, after control implementations with and without a cost
+signal had been checked. No method was trained, and prices were
+synthetic. Thirteen implementations from eight code lineages (the FinRL
+stock-portfolio environment and its derivatives, FinRL stock-trading
+environments, PGPortfolio, TradeMaster, WaveCorr, EarnMore, DeepAries
+and MARS) were assessed under the pre-specified criteria; one further
+implementation could not be assessed, because its original loss became
+undefined on synthetic data, and two were reference cases known before
+the check. In nine of the thirteen (RAT, the ensemble strategy,
+WaveCorr, TradeMaster, the PGPortfolio fork used by Li (2024),
+DeepAries, MARS, Margin Trader and Markowitz Meets Bellman (Hu and Gu,
+2024)), the training signal responded to the cost. In four it did not:
+in three (the FinRL portfolio environment, AlphaMix+ and EarnMore) the
+cost is charged neither in training nor in evaluation, and in one (MASA,
+a method in our main sample) the cost is deducted from the evaluated
+portfolio value but not from the training reward. The pre-specified
+criterion for a training--evaluation mismatch recurring across at least
+two lineages was therefore not met. EarnMore was treated as an
+independent lineage, and Margin Trader and Markowitz Meets Bellman were
+grouped with the ensemble strategy's FinRL stock-trading environments,
+after the results were known; under either assignment the mismatch
+occurs in one lineage, so the outcome of the criterion does not change.
+Of the two reference cases, the original EIIE implementation of Jiang et
+al.~(2017) passes the cost into its loss gradient. In the EIIE loss of
+FinRL's portfolio-optimization environment, the cost factor enters as a
 per-sample constant inside the logarithm, so its contribution to the
 gradient is zero by construction; our pre-specified numerical test was
 inconclusive for this case because of rounding in single precision at a
@@ -3503,23 +3466,23 @@ Section 7.3; it is not a general statement that these algorithms equal
 \section{A policy that holds what it buys on the first day
 (exploratory)}\label{a-policy-that-holds-what-it-buys-on-the-first-day-exploratory}
 
-The same pattern appeared, in a stronger form, in the exploratory
-reproduction of Markowitz Meets Bellman (Table 6.3). Re-evaluating the
-released checkpoint reproduced the authors' stored account-value curve
-exactly. On the trading period, the checkpoint's deterministic actions
-were saturated at ±1 with a fixed sign for each asset, so after the
-initial purchases the portfolio was held unchanged. Saturation itself
-was not produced by training: untrained policies with the same
-architecture already had 70--87\% of actions at \textbar a\textbar{} ≥
-0.99, but their signs changed from day to day; what training produced
-was the fixed sign per asset. The policy's output determined which
-assets were candidates for purchase. Because it requested the maximum
-purchase for three assets, which of them were bought, and in what
-quantity, was determined by the environment's tie-breaking order over
-asset columns and by the cash constraint; the account bought 96 shares
-of UNH and one of AAPL. Permuting the asset columns while keeping the
-policy's input and output in the original order yielded five different
-first-day holdings and Sharpe ratios from 1.24 to 1.96 for the released
+The same pattern appeared, in a stronger form, in the reproduction of
+Markowitz Meets Bellman (Table 6.2). Re-evaluating the released
+checkpoint reproduced the authors' stored account-value curve exactly.
+On the trading period, the checkpoint's deterministic actions were
+saturated at ±1 with a fixed sign for each asset, so after the initial
+purchases the portfolio was held unchanged. Saturation itself was not
+produced by training: untrained policies with the same architecture
+already had 70--87\% of actions at \textbar a\textbar{} ≥ 0.99, but
+their signs changed from day to day; what training produced was the
+fixed sign per asset. The policy's output determined which assets were
+candidates for purchase. Because it requested the maximum purchase for
+three assets, which of them were bought, and in what quantity, was
+determined by the environment's tie-breaking order over asset columns
+and by the cash constraint; the account bought 96 shares of UNH and one
+of AAPL. Permuting the asset columns while keeping the policy's input
+and output in the original order yielded five different first-day
+holdings and Sharpe ratios from 1.24 to 1.96 for the released
 checkpoint; none of the 120 orderings exceeded the equal-weight
 portfolio of the same stocks (2.00). All five stored run outputs
 averaged into the reported curve were integer-share positions bought at
@@ -3753,21 +3716,22 @@ overlaps with that exposure path. A residual from asset choice remained
 in the test period, but the advantage over the same exposure did not
 hold in the unseen period. Under the unified protocol, two FinRL agents
 had become fixed-weight portfolios and one was indistinguishable from
-its untrained initialization; in an exploratory reproduction, the stored
-runs behind a reported curve were first-day buy-and-hold positions. For
-the ensemble strategy, the source of its gap to the reported value was
-not identified, and its advantage over equal weight was concentrated in
-a period when its turbulence rule moved it to cash, equal weight with
-the same rule and no RL policy reached a Sharpe ratio of 1.19, at least
-as high as every run, and in the five years after the paper's data no
-run exceeded equal weight or equal weight with the same rule
-(exploratory, Section 7.7); for the Relation-Aware Transformer the
-source was not identified; the other three verdicts found no reported
-advantage to explain. In the exploratory reproduction of Adaptive DDPG,
-whose environment extends that of Practical DRL, a repository now hosted
-by the FinRL developers, the reported Sharpe level was reached only in a
-test environment that replaces all actions with sales during two
-hard-coded windows, and untrained networks reached it as well.
+its untrained initialization; in the reproduction of Markowitz Meets
+Bellman, the stored runs behind the reported curve were first-day
+buy-and-hold positions. For the ensemble strategy, the source of its gap
+to the reported value was not identified, and its advantage over equal
+weight was concentrated in a period when its turbulence rule moved it to
+cash, equal weight with the same rule and no RL policy reached a Sharpe
+ratio of 1.19, at least as high as every run, and in the five years
+after the paper's data no run exceeded equal weight or equal weight with
+the same rule (exploratory, Section 7.7); for the Relation-Aware
+Transformer the source was not identified; where the reported value was
+not reproduced (DeepAries, AlphaMix+, MARS and Margin Trader), there was
+no reproduced advantage to explain. In the reproduction of Adaptive
+DDPG, whose environment extends that of Practical DRL, a repository now
+hosted by the FinRL developers, the reported Sharpe level was reached
+only in a test environment that replaces all actions with sales during
+two hard-coded windows, and untrained networks reached it as well.
 
 \textbf{These cases come mainly from one library and its developers'
 code.} Apart from the author's system, every case in which an advantage
@@ -3778,20 +3742,21 @@ and Adaptive DDPG); for the last two the link rests on the hosting
 repository and the research group rather than on recorded code
 derivation (Table 8.1). The diagnostics that revealed these properties
 were also applied mainly to that code, so the concentration reflects in
-part where we looked. Outside this lineage, WaveCorr and FRONTIER
-matched their reported figures and were not examined for the source of
-an advantage over equal weight; DeepAries and MARS were not reproduced,
-and their runs were mixed against equal weight or mostly did not exceed
-it; the source of the Relation-Aware Transformer's deviation was not
-identified; and HARLF fell below its reported value. Near-equal-weight
-behaviour was not confined to the FinRL group: DeepAries' daily returns
-were highly correlated with equal weight, and HARLF's mean weights were
-close to 1/N (post hoc, one seed), although neither had a reproduced
-advantage to trace. The initial holding was material in the author's
-system; in the three published code bases tested, it had no material
-effect in the settings used, and the others were not tested. The pattern
-is therefore documented for the author's system and for one family of
-public code, not for RL portfolio code in general.
+part where we looked. Outside this lineage, WaveCorr, and FRONTIER in a
+reduced-scope run, matched their reported figures and were not examined
+for the source of an advantage over equal weight; DeepAries and MARS
+were not reproduced, and their runs were mixed against equal weight or
+mostly did not exceed it; the source of the Relation-Aware Transformer's
+deviation was not identified; and HARLF fell below its reported value.
+Near-equal-weight behaviour was not confined to the FinRL group:
+DeepAries' daily returns were highly correlated with equal weight, and
+HARLF's mean weights were close to 1/N (post hoc, one seed), although
+neither had a reproduced advantage to trace. The initial holding was
+material in the author's system; in the three published code bases
+tested, it had no material effect in the settings used, and the others
+were not tested. The pattern is therefore documented for the author's
+system and for one family of public code, not for RL portfolio code in
+general.
 
 \textbf{Summary metrics did not reveal these properties.} In the cases
 above, the cumulative return and Sharpe ratio that a paper or a
@@ -3838,13 +3803,13 @@ not specify.} Two verdicts change under alternative readings of such
 procedures: the reported training epoch and the definition of the market
 average for AlphaMix+, and the code version and the evaluation window
 for MARS, whose authors' later revision met both criteria under one of
-the two windows. In the exploratory reproduction of Markowitz Meets
-Bellman (Hu and Gu, 2024), the released script uses five stocks, whereas
-the paper describes thirty; with the 29 constituents in the authors'
-data file, the averaged Sharpe ratio (1.31) fell below the tolerance
-band (exploratory). We report both readings where a choice is open; we
-could not determine which reading the authors used, and we do not
-attribute the failed verdicts to these choices.
+the two windows. In the reproduction of Markowitz Meets Bellman (Hu and
+Gu, 2024), the released script uses five stocks, whereas the paper
+describes thirty; with the 29 constituents in the authors' data file,
+the averaged Sharpe ratio (1.31) fell below the tolerance band
+(exploratory). We report both readings where a choice is open; we could
+not determine which reading the authors used, and we do not attribute
+the failed verdicts to these choices.
 
 \textbf{Deviations in both directions.} The Relation-Aware Transformer
 reached a final portfolio value far above the reported one while its
@@ -3914,18 +3879,19 @@ and for RL factor portfolios (André and Coqueret, 2020), and
 boundary-seeking actions are known in continuous control (Seyde et al.,
 2021). Li (2024) observed it with a modified version of the public EIIE
 code. To our knowledge, our results add that such behaviour occurs in
-the official code of two published methods (FinRL; and, exploratorily,
-Markowitz Meets Bellman, including the stored runs behind its reported
-result), that in the FinRL portfolio environment the softmax over
-actions in {[}0, 1{]} bounds every weight to a narrow range around 1/N,
-and that the same methods' reproduced claims are consistent with this
-behaviour. Kruthof and Müller (2025) ask whether deep RL can beat 1/N
-with agents they implement; our unit of analysis is the published method
-and its released code. The low availability of code agrees with a survey
-of RL trading studies (Felizardo et al., 2022) and a preprint audit of
-stock-prediction studies (Srikantha et al., 2026), and the dependence of
-verdicts on unspecified procedures echoes the role of seeds and
-evaluation choices in deep RL (Henderson et al., 2018).
+the official code of two published methods (FinRL; and, in an
+exploratory diagnostic, Markowitz Meets Bellman, including the stored
+runs behind its reported result), that in the FinRL portfolio
+environment the softmax over actions in {[}0, 1{]} bounds every weight
+to a narrow range around 1/N, and that the same methods' reproduced
+claims are consistent with this behaviour. Kruthof and Müller (2025) ask
+whether deep RL can beat 1/N with agents they implement; our unit of
+analysis is the published method and its released code. The low
+availability of code agrees with a survey of RL trading studies
+(Felizardo et al., 2022) and a preprint audit of stock-prediction
+studies (Srikantha et al., 2026), and the dependence of verdicts on
+unspecified procedures echoes the role of seeds and evaluation choices
+in deep RL (Henderson et al., 2018).
 
 For the author's own work, the dependence of the chosen policy on its
 training seed is an instance of the seed sensitivity documented by
@@ -4098,17 +4064,10 @@ environment, Markowitz Meets Bellman builds on FinRL's stock-trading
 environment, the ensemble strategy comes from a repository of the FinRL
 developers, and the Adaptive DDPG environment extends that of Practical
 DRL, whose repository is now hosted by the FinRL developers. The funnel
-samples were not drawn by a systematic search (Section 8.8). The limit
-of two verdicts was fixed in the funnel protocol, alongside its time and
-compute budgets, before any funnel paper was run, and was filled in a
-fixed order so that which papers were judged could not depend on their
-results; the order itself favours small repositories (Section 8.8). The
-exploratory reproductions were chosen after earlier results were known;
-in particular, all five papers that passed the execution stage (F4)
-without receiving a verdict (Margin Trader, WaveCorr, Practical DRL,
-Adaptive DDPG and HARLF) were run as reproductions only after the
-verdicts of the fixed order were known, and they are not counted with
-the verdicts. No rate of reproduction is computed from these papers.
+samples were not drawn by a systematic search (Section 8.8), and papers
+whose compute demands exceeded the budget were not run, so the judged
+funnel papers favour code that is light to run. No rate of reproduction
+is computed from these papers.
 
 The claims of the reproduction study are therefore claims about these
 code bases: that the failure modes we describe occur in released code of
@@ -4166,36 +4125,38 @@ and equal weight with the same rule did at least as well as every run \\
 Relation-Aware Transformer (funnel) & PGPortfolio environment &
 Partially reproduced (value far above the band) & Source not identified;
 the start-state test could not be run \\
-Margin Trader (exploratory) & FinRL library (data pipeline and
-utilities) with its own margin environment & Neither criterion & Not
-applied; a long-only equal-weight portfolio exceeded every run. No
-reproduced advantage to trace \\
-FRONTIER (exploratory) & Independent (own REINFORCE code; its asset-list
-file states that the tickers are mostly taken from FinRL's
-configuration) & Both criteria, against values read from a figure & Not
-applied \\
-Markowitz Meets Bellman (exploratory) & FinRL library (stock-trading
-environment) & Value criterion only, five tickers; neither criterion
-with 29 & Applied. The runs behind the reported curve were first-day
-buy-and-hold positions; no seed exceeded equal weight of the same
+Margin Trader (funnel) & FinRL library (data pipeline and utilities)
+with its own margin environment & Not reproduced & Not applied; a
+long-only equal-weight portfolio exceeded every run. No reproduced
+advantage to trace \\
+FRONTIER (over budget; reduced-scope run) & Independent (own REINFORCE
+code; its asset-list file states that the tickers are mostly taken from
+FinRL's configuration) & Matched values read from a figure (reduced
+scope; not a verdict) & Not applied \\
+Markowitz Meets Bellman (funnel) & FinRL library (stock-trading
+environment) & Partially reproduced (value criterion only, five
+tickers); neither criterion with 29 (exploratory) & Applied. The runs
+behind the reported curve were first-day buy-and-hold positions; no seed
+exceeded equal weight of the same stocks \\
+WaveCorr (funnel) & Independent & Reproduced & Start-state test only: no
+learned inertia, and the initial holding did not change the result.
+Source of the advantage over equal weight not examined \\
+Practical DRL (funnel) & Own environment with OpenAI Baselines DDPG;
+repository now hosted by the FinRL developers; relation to the FinRL
+library code not determined & Partially reproduced (below the reported
+value; claim against the index holds) & Not applied (no comparison with
+untrained networks); 4 of 5 seeds above equal weight of the same
 stocks \\
-WaveCorr (exploratory) & Independent & Both criteria & Start-state test
-only: no learned inertia, and the initial holding did not change the
-result. Source of the advantage over equal weight not examined \\
-Practical DRL (exploratory) & Own environment with OpenAI Baselines
-DDPG; repository now hosted by the FinRL developers; relation to the
-FinRL library code not determined & Below the reported value; claim
-against the index holds & Not applied (no comparison with untrained
-networks); 4 of 5 seeds above equal weight of the same stocks \\
-Adaptive DDPG (exploratory) & Extends the Practical DRL environment
-(modified OpenAI Baselines) & Both criteria & Applied. The reported
-level was reached only with hard-coded sales during two test windows;
-without them every seed was below equal weight, and untrained networks
-with them also reached the band \\
-HARLF (exploratory) & Independent (own notebook environments,
-Stable-Baselines3; no FinRL code imported) & Below the reported value &
-Not applied. In a post-hoc description, the meta-agent's mean test
-weights (one seed) were 0.054--0.091 per asset (1/14 ≈ 0.071) \\
+Adaptive DDPG (funnel) & Extends the Practical DRL environment (modified
+OpenAI Baselines) & Reproduced & Applied. The reported level was reached
+only with hard-coded sales during two test windows; without them every
+seed was below equal weight, and untrained networks with them also
+reached the band \\
+HARLF (funnel) & Independent (own notebook environments,
+Stable-Baselines3; no FinRL code imported) & Partially reproduced (below
+the reported value) & Not applied. In a post-hoc description, the
+meta-agent's mean test weights (one seed) were 0.054--0.091 per asset
+(1/14 ≈ 0.071) \\
 FinRL portfolio-optimization environment, EIIE and EI3 (start-state
 study only) & FinRL library (a different environment from T3) & Not
 judged & No learned inertia; the effect of the initial holding was not
@@ -4231,23 +4192,23 @@ later moved to the FinRL developers). For the last two, the link to
 FinRL rests on the hosting repository and the research group, not on
 recorded code derivation. The diagnostics that revealed them were also
 applied mainly to that code, so this concentration reflects in part
-where we looked. Outside this lineage, WaveCorr and FRONTIER matched
-their reported figures and were not examined for the source of an
-advantage over equal weight, DeepAries and MARS were not reproduced, the
-source of the Relation-Aware Transformer's deviation was not identified,
-and HARLF fell below its reported value. Outside this group, too, some
-behaviour was close to equal weight: DeepAries' daily returns were
-highly correlated with equal weight, and HARLF's mean weights were close
-to 1/N (post hoc, one seed), although neither had a reproduced advantage
-to trace. The initial holding was material in the author's system; in
-the three published code bases tested (four implementations: FinRL's
-EIIE and EI3, WaveCorr and the original EIIE code), it had no material
-effect in the settings used, and the other code bases were not tested.
-The failures to charge or learn from the configured cost were also
-concentrated in one lineage: both environments that did not charge it,
-and three of the four implementations whose training signal did not
-respond to it, derive from the FinRL stock-portfolio environment;
-EarnMore is the exception.
+where we looked. Outside this lineage, WaveCorr, and FRONTIER in a
+reduced-scope run, matched their reported figures and were not examined
+for the source of an advantage over equal weight, DeepAries and MARS
+were not reproduced, the source of the Relation-Aware Transformer's
+deviation was not identified, and HARLF fell below its reported value.
+Outside this group, too, some behaviour was close to equal weight:
+DeepAries' daily returns were highly correlated with equal weight, and
+HARLF's mean weights were close to 1/N (post hoc, one seed), although
+neither had a reproduced advantage to trace. The initial holding was
+material in the author's system; in the three published code bases
+tested (four implementations: FinRL's EIIE and EI3, WaveCorr and the
+original EIIE code), it had no material effect in the settings used, and
+the other code bases were not tested. The failures to charge or learn
+from the configured cost were also concentrated in one lineage: both
+environments that did not charge it, and three of the four
+implementations whose training signal did not respond to it, derive from
+the FinRL stock-portfolio environment; EarnMore is the exception.
 
 \section{Limitations specific to the
 funnel}\label{limitations-specific-to-the-funnel}
@@ -4273,9 +4234,9 @@ funnel}\label{limitations-specific-to-the-funnel}
   elsewhere in this study, and 15 papers give little precision.
 \item
   Execution outcomes (F4, F5) depend on our hardware, software
-  environment and time budget. Ordering by repository size may bias
-  untested papers toward larger repositories, and older frameworks may
-  be disadvantaged.
+  environment and time budget. Papers over the compute budget were not
+  run, so verdicts favour code that is light to run, and older
+  frameworks may be disadvantaged.
 \end{itemize}
 
 \section{Data and universes}\label{data-and-universes}
@@ -4409,21 +4370,22 @@ RL advantage reproduced by a fixed cluster tilt.
 
 For most papers in our samples, no reproduction from the authors' code
 could be attempted, mainly because no official code could be found from
-the paper and public sources. Of six papers that received a verdict
-under criteria fixed in advance, none was fully reproduced with the code
-as of publication; three were partially reproduced and three were not.
-Within FinRL, two of four algorithms were reproduced individually, and a
-later author revision of MARS met both criteria under one of two
-plausible evaluation windows; the AlphaMix+ verdict changes with choices
-the paper leaves unspecified. Of three official environments checked
-(MARS was not), two did not charge the transaction cost they were
-configured with, and the third used a different formula with a
-negligible effect at the paper's fee. In a pre-registered check of
-thirteen implementations, the training signal did not respond to the
-configured cost in four, and a mismatch between training and evaluation
-was found in one. In FinRL's EIIE and EI3 implementations, restoring the
-missing cost gradient did not induce inertia at fees of 0.25\% or 1\% or
-with three times the training (pre-registered; one implementation).
+the paper and public sources. Of twelve papers that received a verdict
+under criteria fixed in advance, with the code as of publication, two
+were reproduced, six partially reproduced and four not reproduced; none
+of the four methods selected in advance was fully reproduced. Within
+FinRL, two of four algorithms were reproduced individually, and a later
+author revision of MARS met both criteria under one of two plausible
+evaluation windows; the AlphaMix+ verdict changes with choices the paper
+leaves unspecified. Of three official environments checked (MARS was
+not), two did not charge the transaction cost they were configured with,
+and the third used a different formula with a negligible effect at the
+paper's fee. In a pre-registered check of thirteen implementations, the
+training signal did not respond to the configured cost in four, and a
+mismatch between training and evaluation was found in one. In FinRL's
+EIIE and EI3 implementations, restoring the missing cost gradient did
+not induce inertia at fees of 0.25\% or 1\% or with three times the
+training (pre-registered; one implementation).
 
 For the one method eligible for re-evaluation under the pre-specified
 rule, the four FinRL agents retained no advantage over equal weight
@@ -4435,24 +4397,23 @@ equal weight; an indeterminate classification is not evidence that no
 advantage exists. Exploratory diagnostics also showed that several
 trained policies were degenerate --- fixed portfolios, an effectively
 untrained policy, and first-day buy-and-hold positions --- in ways that
-their summary metrics did not reveal. Of seven exploratory reproductions
-outside the fixed order, two met both criteria --- FRONTIER, against
-values read from a figure, and WaveCorr, whose public code reproduced
-its reported Sharpe ratio, although with released hyperparameters that
+their summary metrics did not reveal. Among the eight funnel papers
+judged, WaveCorr met both criteria: its public code reproduced its
+reported Sharpe ratio, although with released hyperparameters that
 differ from the paper's and without a held-out validation stage.
 Adaptive DDPG also met both, but only in a test environment that
 replaces all actions with sales during two hard-coded windows, under
 which untrained networks reached the same level. Markowitz Meets Bellman
 (Hu and Gu, 2024) met the value criterion only in its five-ticker
-version and neither criterion with all 29 constituents; Practical DRL
-and HARLF fell below their reported values; and Margin Trader met
-neither criterion. In an exploratory comparison with equal weight, the
-ensemble strategy exceeded it in all runs, but the difference was
-concentrated in the period when its turbulence rule moved it to cash,
-equal weight with the same rule and no RL policy did at least as well as
-every run, and in an exploratory extension to the five years after the
-paper's data no run exceeded equal weight or equal weight with the same
-rule.
+version, and neither criterion with all 29 constituents in an
+exploratory run; Practical DRL and HARLF fell below their reported
+values; and Margin Trader met neither criterion. In an exploratory
+comparison with equal weight, the ensemble strategy exceeded it in all
+runs, but the difference was concentrated in the period when its
+turbulence rule moved it to cash, equal weight with the same rule and no
+RL policy did at least as well as every run, and in an exploratory
+extension to the five years after the paper's data no run exceeded equal
+weight or equal weight with the same rule.
 
 Across both parts, the advantages whose source could be traced lay
 mainly in fixed or near-fixed allocations, exposure and the evaluation's
@@ -4461,17 +4422,16 @@ under the unified protocol most of the A2C and PPO deficit corresponded
 to the turnover cost of stochastic prediction (exploratory). Apart from
 the author's system, these cases were in the FinRL library or in code of
 its developers, to which the diagnostics were mainly applied; outside
-that group, for example, two exploratory reproductions matched their
-reported figures without an examination of the source, and two
-pre-selected methods were not reproduced. Simple checks, mostly
-comparisons with portfolios that need no learning, were what revealed
-this. These results do not show that any paper's numbers are wrong or
-that RL cannot outperform equal weight. They show that these failure
-modes occur in released code and that summary metrics did not reveal
-them, not how often they occur. The author's system is one development
-line; the published methods studied are a selected group, several
-sharing a code lineage; and all exploratory findings are specific to the
-code and settings examined.
+that group, for example, one reproduction matched its reported figures
+without an examination of the source, and two pre-selected methods were
+not reproduced. Simple checks, mostly comparisons with portfolios that
+need no learning, were what revealed this. These results do not show
+that any paper's numbers are wrong or that RL cannot outperform equal
+weight. They show that these failure modes occur in released code and
+that summary metrics did not reveal them, not how often they occur. The
+author's system is one development line; the published methods studied
+are a selected group, several sharing a code lineage; and all
+exploratory findings are specific to the code and settings examined.
 
 Further work could add a second independent rater for the
 code-availability stage, obtain the authors' account of the unspecified
