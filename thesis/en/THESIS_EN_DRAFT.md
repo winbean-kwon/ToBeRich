@@ -504,7 +504,7 @@ Each paper passes through a fixed sequence of stages and is counted once, at the
 | F5 Compute | Does one seed fit the budget? | ≤ 10 hours per seed on the stated device, extrapolated from a short run by a formula fixed in advance |
 | F7 Verdict | Are the reported values reproduced? | Per-target pre-registered criteria (Section 6.4) |
 
-F6 is placed before F3 because it is a static judgment. Papers that pass F0–F3 and F6 enter the execution stages (F4, F5), and every paper that completes them receives an F7 verdict. "Not executable" and "over budget" are outcomes under our environment and time limits; they are not counted as reproduction failures.
+F6 is placed before F3 because it is a static judgment. Papers that pass F0–F3 and F6 enter the execution stages (F4, F5), and every paper that completes them receives an F7 verdict. The protocol initially limited the verdict stage to two papers; this limit was later removed, and every paper that completed the execution stages was judged under criteria fixed before its own run. "Not executable" and "over budget" are outcomes under our environment and time limits; they are not counted as reproduction failures.
 
 ### 6.2.3 Checking the code-availability judgments
 
