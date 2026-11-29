@@ -8,7 +8,7 @@
 
 For each target we fixed, before running anything, the reported value to be compared, the aggregation over runs, and two criteria.
 
-- **R1 (value).** Our aggregate lies within a tolerance band around the reported value. The half-width of the band is half the gap between the reported value and a comparator taken from the same table and fixed in advance for each target: usually the market index against which the paper states its advantage, or the strongest reported baseline where the claim is made against learned baselines. A result therefore counts as reproduced only if it is closer to the reported value than to the comparator.
+- **R1 (value).** Our aggregate lies within a tolerance band around the reported value. The half-width of the band is half the gap between the reported value and a comparator taken from the same table and fixed in advance for each target: usually the market index against which the paper states its advantage, or the strongest reported baseline where the claim is made against learned baselines. A result therefore counts as reproduced only if it is closer to the reported value than to the comparator. There is no field-wide definition of a reproduced result, and large replication projects define their own criteria: the Open Science Collaboration (2015) reported several, including whether the original effect lies within the replication's 95% confidence interval, and Raff (2019) judged each paper by whether most of its claims could be reproduced. We fixed this criterion in advance and report the effect of three alternatives in Section Y.4.
 - **R2 (claim).** The paper's comparative claim — typically that the method outperforms its strongest reported baseline — holds in our runs, with a minimum number of runs specified per target.
 
 A target is *reproduced* if both criteria hold, *partially reproduced* if exactly one holds, and *not reproduced* if neither holds. Aggregation follows the paper where it is stated (for example, a seed-selection rule) and is otherwise fixed in advance (mean or median over seeds). We used the authors' public code at the version closest to publication, modifying it only within the pre-specified set of permitted changes (Section 3.2 of the methods), and we report every such change.
@@ -47,9 +47,32 @@ The other six funnel papers were judged with the same two criteria. For each, th
 
 ## Y.4 What the verdicts do and do not show
 
-- At the paper level, with the code at publication and the definitions fixed in advance, two of the twelve papers were reproduced (WaveCorr and Adaptive DDPG), six were partially reproduced (FinRL, the ensemble strategy, the Relation-Aware Transformer, Markowitz Meets Bellman, Practical DRL and HARLF) and four were not reproduced (DeepAries, AlphaMix+, MARS and Margin Trader). None of the four methods selected in advance was fully reproduced; within FinRL, two of four algorithms were, and a later revision of the MARS code met both criteria under one of two evaluation windows.
+- At the paper level, with the code at publication and the definitions fixed in advance, two of the twelve papers were reproduced (WaveCorr and Adaptive DDPG), six were partially reproduced (FinRL, the ensemble strategy, the Relation-Aware Transformer, Markowitz Meets Bellman, Practical DRL and HARLF) and four were not reproduced (DeepAries, AlphaMix+, MARS and Margin Trader). Under this criterion, none of the four methods selected in advance was fully reproduced; within FinRL, two of four algorithms were, and a later revision of the MARS code met both criteria under one of two evaluation windows.
 - Both reproductions are qualified: WaveCorr's released hyperparameters differ from the paper's, and the reported level of Adaptive DDPG was reached equally by untrained networks under a sales rule hard-coded in the test environment. A reproduction shows that the public code yields the reported figure, not that the method has the advantage the paper attributes to it.
 - We do not aggregate these into a reproduction rate for the literature: the twelve papers are not a random sample, four were chosen before the protocol, the funnel favours code that is light to run, and verdicts for two (AlphaMix+, MARS) change with choices the papers leave unspecified or with the code version.
+- **Sensitivity to the value criterion (exploratory).** After the verdicts were known, we re-judged the twelve papers with three alternative value criteria, with R2 and the family rules unchanged: the reported value lies inside the 95% t-interval of the mean of our runs (B) or inside the range of our runs (C), or our aggregate lies within 10% of the reported value (D). The alternatives were written down before they were computed but chosen with the values of Table 2 in view; D is a function of them. Table 3 gives the results. Two papers were reproduced under the main criterion and three under each alternative; four, five, four and six were not reproduced. WaveCorr and Adaptive DDPG were reproduced, the Relation-Aware Transformer, Practical DRL and HARLF partially reproduced, and MARS and Margin Trader not reproduced under every criterion. The FinRL family was reproduced under all three alternatives, because DDPG, outside the main band by less than 0.01 percentage points, lies inside each of them; the statement that none of the four pre-selected methods was fully reproduced therefore holds only under the main criterion. The ensemble strategy, which meets the main band, is not reproduced under any alternative because the reported value lies above all of our runs. Markowitz Meets Bellman is not reproduced under B and C for a structural reason: its reported value is the Sharpe ratio of an averaged curve, which exceeds that of every constituent run, including the authors' own (1.61–1.81). DeepAries becomes partially reproduced under the range criterion and AlphaMix+ under the interval and range criteria. With five runs the t-interval is wide, so B favours targets with large variation between runs, and D scales with the size of the metric.
+
+**Table 3. Verdicts under alternative value criteria (exploratory)**
+
+A: the pre-specified tolerance band (Table 2). B: the reported value lies inside the 95% t-interval of the mean of our runs. C: the reported value lies inside the range of our runs. D: our aggregate lies within 10% of the reported value. R2 and the family rules (FinRL, AlphaMix+) are as in Table 2. R: reproduced; P: partially reproduced; N: not reproduced.
+
+| Paper | A | B | C | D |
+|---|:-:|:-:|:-:|:-:|
+| DeepAries (T1) | N | N | P | N |
+| AlphaMix+ (T2) | N | P | P | N |
+| FinRL (T3) | P | R | R | R |
+| MARS (T4), code at publication | N | N | N | N |
+| Ensemble strategy | P | N | N | N |
+| Relation-Aware Transformer | P | P | P | P |
+| WaveCorr | R | R | R | R |
+| Adaptive DDPG | R | R | R | R |
+| Practical DRL | P | P | P | P |
+| Markowitz Meets Bellman | P | N | N | N |
+| HARLF | P | P | P | P |
+| Margin Trader | N | N | N | N |
+| Reproduced / partially / not | 2 / 6 / 4 | 3 / 4 / 5 | 3 / 5 / 4 | 3 / 3 / 6 |
+
+For DeepAries, whose aggregate is the seed selected by the paper's rule, B and C use all ten seeds. For HARLF, judged on one notebook run in Table 2, B and C use the five meta-agent seeds. For Markowitz Meets Bellman, B and C compare per-seed Sharpe ratios with a value computed from an averaged curve and are not suited to this target.
 
 ## Y.5 Static reading for leakage (pre-registered, descriptive)
 

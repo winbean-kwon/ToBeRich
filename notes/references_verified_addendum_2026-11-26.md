@@ -52,6 +52,7 @@
 | Hoffstein 2019 | Hoffstein, Sibears, Faber. Rebalance timing luck: The difference between hired and fired. Journal of Index Investing 10(1):27–36 | 10.3905/jii.2019.1.070; SSRN 10.2139/ssrn.3319045 | 시작일·리밸런싱 시점 민감도 후보 2 |
 | Braun 2023 | Braun, Hoffstein, Israelov, Nze Ndong. The hidden cost in costless put-spread collars: Rebalance timing luck. Journal of Alternative Investments 26(2):60–74 | 10.3905/jai.2023.1.196 | 후보 3(옵션 전략, 부차적) |
 | Hoffstein 2020 | Hoffstein, Faber, Braun. Rebalance timing luck: The (dumb) luck of smart beta | SSRN 10.2139/ssrn.3673910 | 동료 심사 게재 못 찾음 → SSRN WP |
+| Open Science Collaboration 2015 | Open Science Collaboration. Estimating the reproducibility of psychological science. Science 349(6251):aac4716, 2015 | 10.1126/science.aac4716 | Crossref 대조 일치(2026-11-30). 재현 기준을 여러 개 병용(유의성, 원 효과가 재현 신뢰구간 안 등) |
 
 ## 내용 메모(초록·본문 수준)
 - **EarnHFT(1):** 초록 — 1단계에서 "동적 계획법으로 최적 행동가치를 계산한 Q-teacher", 3단계 분 단위 라우터가 초 단위 에이전트 풀에서 선택. 초록은 "6개 기준선, 6개 지표에서 크게 앞섬, 2위 대비 수익성 30%"라고 씀. 본문(arXiv HTML, Table 1): 크립토 데이터 4개(BTC/TUSD, BTC/USDT, ETH/USDT, GALA/USDT), 기준선 6개는 PPO, DRA, DQN, CDQNRP, MACD, IV. → "PPO·DQN 기준선을 4개 크립토 데이터에서 앞섬"과 "DP 교사 Q*" 모두 **확인**. 단, "앞섬"은 저자 보고이며 모든 데이터·지표에서 일관되게 앞서는지는 표를 직접 대조하지 않았다(**미확인**).
