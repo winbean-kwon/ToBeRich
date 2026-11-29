@@ -1,0 +1,21 @@
+{
+ "attempt": 1,
+ "run_dir": "/Users/seungbin/f4mac/harlf/f7x_run1",
+ "rc": 0,
+ "capped": false,
+ "seconds": 5160.0,
+ "marker": {
+  "roi": true,
+  "pv": true,
+  "super": true,
+  "judge_inputs": true
+ },
+ "cells_done": 44,
+ "cells_total": 44,
+ "all_done": true,
+ "status": "완료",
+ "data": {
+  "stock_closing_prices.csv": "477704e8cc80b0a65540c73b343cd503dbb4880e980081cab2e05a8ec94bae4b",
+  "clean_data.csv": "b36a47883f2901936791da2be6b1b39e1b6017817904d48b6ba19beba0e99d6d"
+ }
+}
