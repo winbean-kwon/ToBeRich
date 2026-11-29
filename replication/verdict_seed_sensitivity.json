@@ -1,0 +1,1398 @@
+{
+ "prereg": "notes/verdict_seed_sensitivity_prereg.md",
+ "B": 10000,
+ "rng_seed": 20261129,
+ "targets": {
+  "DeepAries": {
+   "orig": {
+    "agg": 5.041,
+    "R1": false,
+    "R2": false,
+    "verdict": "미재현",
+    "sel": 2
+   },
+   "gate_pass": true,
+   "expect": {
+    "R1": false,
+    "R2": false,
+    "verdict": "미재현",
+    "sel": 2
+   },
+   "boot": {
+    "R1_same": 0.999,
+    "R2_same": 0.9988,
+    "joint_same": 0.9979,
+    "dist": {
+     "미재현": 0.9979,
+     "부분 재현": 0.002,
+     "재현": 0.0001
+    },
+    "agg_p2.5_p97.5": [
+     4.231,
+     6.244
+    ],
+    "n_agg_none": 0,
+    "label": "안정",
+    "selected_seed_share": {
+     "0": 0.0218,
+     "1": 0.0008,
+     "2": 0.6501,
+     "3": 0.2429,
+     "6": 0.0002,
+     "7": 0.0053,
+     "9": 0.0789
+    }
+   },
+   "loo": [
+    {
+     "dropped": "0",
+     "agg": 5.041,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": false
+    },
+    {
+     "dropped": "1",
+     "agg": 5.041,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": false
+    },
+    {
+     "dropped": "2",
+     "agg": 6.244,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": false
+    },
+    {
+     "dropped": "3",
+     "agg": 5.041,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": false
+    },
+    {
+     "dropped": "4",
+     "agg": 5.041,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": false
+    },
+    {
+     "dropped": "5",
+     "agg": 5.041,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": false
+    },
+    {
+     "dropped": "6",
+     "agg": 5.041,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": false
+    },
+    {
+     "dropped": "7",
+     "agg": 5.041,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": false
+    },
+    {
+     "dropped": "8",
+     "agg": 5.041,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": false
+    },
+    {
+     "dropped": "9",
+     "agg": 5.041,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": false
+    }
+   ],
+   "loo_changed": "0/10"
+  },
+  "AlphaMix+": {
+   "orig": {
+    "agg": {
+     "S2021": {
+      "mean": 18.467032207143696,
+      "R1": false,
+      "R2": false
+     },
+     "S2020": {
+      "mean": 9.419096062041145,
+      "R1": false,
+      "R2": false
+     },
+     "S2019": {
+      "mean": 26.088585745884405,
+      "R1": true,
+      "R2": false
+     }
+    },
+    "R1": false,
+    "R2": false,
+    "verdict": "미재현",
+    "n_r1": 1,
+    "n_r2": 0
+   },
+   "gate_pass": true,
+   "expect": {
+    "R1": false,
+    "R2": false,
+    "verdict": "미재현",
+    "n_r1": 1,
+    "n_r2": 0
+   },
+   "boot": {
+    "R1_same": 0.833,
+    "R2_same": 0.811,
+    "joint_same": 0.6799,
+    "dist": {
+     "미재현": 0.6799,
+     "부분 재현": 0.2842,
+     "재현": 0.0359
+    },
+    "label": "중간",
+    "per_year_R1_same": {
+     "S2021": 0.769,
+     "S2020": 0.9789,
+     "S2019": 0.6681
+    },
+    "per_year_R2_same": {
+     "S2021": 0.6344,
+     "S2020": 0.94,
+     "S2019": 0.5628
+    }
+   },
+   "boot_joint_seed_appendix": {
+    "R1_same": 0.739,
+    "R2_same": 0.9485,
+    "joint_same": 0.7086,
+    "dist": {
+     "미재현": 0.7086,
+     "부분 재현": 0.2703,
+     "재현": 0.0211
+    },
+    "label": "중간"
+   },
+   "loo": [
+    {
+     "dropped": "S2021/12345",
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "n_r1": 1,
+     "changed": false
+    },
+    {
+     "dropped": "S2021/23451",
+     "R1": true,
+     "R2": false,
+     "verdict": "부분 재현",
+     "n_r1": 2,
+     "changed": true
+    },
+    {
+     "dropped": "S2021/34512",
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "n_r1": 1,
+     "changed": false
+    },
+    {
+     "dropped": "S2021/45123",
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "n_r1": 1,
+     "changed": false
+    },
+    {
+     "dropped": "S2021/51234",
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "n_r1": 1,
+     "changed": false
+    },
+    {
+     "dropped": "S2020/12345",
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "n_r1": 1,
+     "changed": false
+    },
+    {
+     "dropped": "S2020/23451",
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "n_r1": 1,
+     "changed": false
+    },
+    {
+     "dropped": "S2020/34512",
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "n_r1": 1,
+     "changed": false
+    },
+    {
+     "dropped": "S2020/45123",
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "n_r1": 1,
+     "changed": false
+    },
+    {
+     "dropped": "S2020/51234",
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "n_r1": 1,
+     "changed": false
+    },
+    {
+     "dropped": "S2019/12345",
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "n_r1": 1,
+     "changed": false
+    },
+    {
+     "dropped": "S2019/23451",
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "n_r1": 1,
+     "changed": false
+    },
+    {
+     "dropped": "S2019/34512",
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "n_r1": 1,
+     "changed": false
+    },
+    {
+     "dropped": "S2019/45123",
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "n_r1": 1,
+     "changed": false
+    },
+    {
+     "dropped": "S2019/51234",
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "n_r1": 0,
+     "changed": false
+    }
+   ],
+   "loo_changed": "1/15"
+  },
+  "FinRL": {
+   "orig": {
+    "a2c": {
+     "agg": 35.35547581828238,
+     "R1": false,
+     "R2": true,
+     "verdict": "부분 재현"
+    },
+    "ppo": {
+     "agg": 36.41070271452671,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현"
+    },
+    "ddpg": {
+     "agg": 37.60489108545138,
+     "R1": false,
+     "R2": true,
+     "verdict": "부분 재현"
+    },
+    "td3": {
+     "agg": 37.98528613348808,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현"
+    }
+   },
+   "orig_lineage": "부분 재현",
+   "gate_pass": true,
+   "inputs": {
+    "dji": 34.06858750802706,
+    "mv": 21.828533259571103,
+    "ar": {
+     "a2c": [
+      35.10926641144418,
+      37.359727952488385,
+      35.35547581828238,
+      33.68180502518305,
+      35.67566184947732
+     ],
+     "ppo": [
+      36.92745402515569,
+      38.91714526210186,
+      36.41070271452671,
+      34.36457350907236,
+      36.01600950622077
+     ],
+     "ddpg": [
+      41.9437517517798,
+      36.695080720811845,
+      38.93311474774024,
+      34.76202546792149,
+      37.60489108545138
+     ],
+     "td3": [
+      41.63253251474526,
+      35.8268216913326,
+      39.23283429357682,
+      35.75264932053879,
+      37.98528613348808
+     ]
+    }
+   },
+   "boot": {
+    "a2c": {
+     "R1_same": 1.0,
+     "R2_same": 0.7325,
+     "joint_same": 0.7325,
+     "dist": {
+      "미재현": 0.2675,
+      "부분 재현": 0.7325
+     },
+     "agg_p2.5_p97.5": [
+      33.68180502518305,
+      37.359727952488385
+     ],
+     "n_agg_none": 0,
+     "label": "중간"
+    },
+    "ppo": {
+     "R1_same": 0.874,
+     "R2_same": 1.0,
+     "joint_same": 0.874,
+     "dist": {
+      "부분 재현": 0.126,
+      "재현": 0.874
+     },
+     "agg_p2.5_p97.5": [
+      34.36457350907236,
+      38.91714526210186
+     ],
+     "n_agg_none": 0,
+     "label": "중간"
+    },
+    "ddpg": {
+     "R1_same": 0.6915,
+     "R2_same": 1.0,
+     "joint_same": 0.6915,
+     "dist": {
+      "부분 재현": 0.6915,
+      "재현": 0.3085
+     },
+     "agg_p2.5_p97.5": [
+      34.76202546792149,
+      41.9437517517798
+     ],
+     "n_agg_none": 0,
+     "label": "중간"
+    },
+    "td3": {
+     "R1_same": 0.6827,
+     "R2_same": 1.0,
+     "joint_same": 0.6827,
+     "dist": {
+      "부분 재현": 0.3173,
+      "재현": 0.6827
+     },
+     "agg_p2.5_p97.5": [
+      35.75264932053879,
+      41.63253251474526
+     ],
+     "n_agg_none": 0,
+     "label": "중간"
+    },
+    "lineage": {
+     "same": 0.7872,
+     "dist": {
+      "미재현": 0.0277,
+      "부분 재현": 0.7872,
+      "재현": 0.1851
+     }
+    }
+   },
+   "loo": [
+    {
+     "dropped": "a2c/s0",
+     "agg": 35.515568833879854,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": true,
+     "lineage": "부분 재현",
+     "lineage_changed": false
+    },
+    {
+     "dropped": "a2c/s1",
+     "agg": 35.232371114863284,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": true,
+     "lineage": "부분 재현",
+     "lineage_changed": false
+    },
+    {
+     "dropped": "a2c/s2",
+     "agg": 35.39246413046075,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": true,
+     "lineage": "부분 재현",
+     "lineage_changed": false
+    },
+    {
+     "dropped": "a2c/s3",
+     "agg": 35.515568833879854,
+     "R1": false,
+     "R2": true,
+     "verdict": "부분 재현",
+     "changed": false,
+     "lineage": "부분 재현",
+     "lineage_changed": false
+    },
+    {
+     "dropped": "a2c/s4",
+     "agg": 35.232371114863284,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": true,
+     "lineage": "부분 재현",
+     "lineage_changed": false
+    },
+    {
+     "dropped": "ppo/s0",
+     "agg": 36.21335611037374,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현",
+     "changed": false,
+     "lineage": "부분 재현",
+     "lineage_changed": false
+    },
+    {
+     "dropped": "ppo/s1",
+     "agg": 36.21335611037374,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현",
+     "changed": false,
+     "lineage": "부분 재현",
+     "lineage_changed": false
+    },
+    {
+     "dropped": "ppo/s2",
+     "agg": 36.47173176568823,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현",
+     "changed": false,
+     "lineage": "부분 재현",
+     "lineage_changed": false
+    },
+    {
+     "dropped": "ppo/s3",
+     "agg": 36.6690783698412,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현",
+     "changed": false,
+     "lineage": "부분 재현",
+     "lineage_changed": false
+    },
+    {
+     "dropped": "ppo/s4",
+     "agg": 36.6690783698412,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현",
+     "changed": false,
+     "lineage": "부분 재현",
+     "lineage_changed": false
+    },
+    {
+     "dropped": "ddpg/s0",
+     "agg": 37.14998590313161,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현",
+     "changed": true,
+     "lineage": "재현",
+     "lineage_changed": true
+    },
+    {
+     "dropped": "ddpg/s1",
+     "agg": 38.26900291659581,
+     "R1": false,
+     "R2": true,
+     "verdict": "부분 재현",
+     "changed": false,
+     "lineage": "부분 재현",
+     "lineage_changed": false
+    },
+    {
+     "dropped": "ddpg/s2",
+     "agg": 37.14998590313161,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현",
+     "changed": true,
+     "lineage": "재현",
+     "lineage_changed": true
+    },
+    {
+     "dropped": "ddpg/s3",
+     "agg": 38.26900291659581,
+     "R1": false,
+     "R2": true,
+     "verdict": "부분 재현",
+     "changed": false,
+     "lineage": "부분 재현",
+     "lineage_changed": false
+    },
+    {
+     "dropped": "ddpg/s4",
+     "agg": 37.81409773427605,
+     "R1": false,
+     "R2": true,
+     "verdict": "부분 재현",
+     "changed": false,
+     "lineage": "부분 재현",
+     "lineage_changed": false
+    },
+    {
+     "dropped": "td3/s0",
+     "agg": 36.90605391241034,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현",
+     "changed": false,
+     "lineage": "부분 재현",
+     "lineage_changed": false
+    },
+    {
+     "dropped": "td3/s1",
+     "agg": 38.60906021353245,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현",
+     "changed": false,
+     "lineage": "부분 재현",
+     "lineage_changed": false
+    },
+    {
+     "dropped": "td3/s2",
+     "agg": 36.90605391241034,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현",
+     "changed": false,
+     "lineage": "부분 재현",
+     "lineage_changed": false
+    },
+    {
+     "dropped": "td3/s3",
+     "agg": 38.60906021353245,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현",
+     "changed": false,
+     "lineage": "부분 재현",
+     "lineage_changed": false
+    },
+    {
+     "dropped": "td3/s4",
+     "agg": 37.52982799245471,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현",
+     "changed": false,
+     "lineage": "부분 재현",
+     "lineage_changed": false
+    }
+   ],
+   "loo_changed": {
+    "a2c": "4/5",
+    "ppo": "0/5",
+    "ddpg": "2/5",
+    "td3": "0/5"
+   },
+   "loo_lineage_changed": "2/20"
+  },
+  "MARS L": {
+   "orig": {
+    "agg": 15.263923205949169,
+    "agg_sr": 1.430702858862573,
+    "R1": false,
+    "R2": false,
+    "verdict": "미재현"
+   },
+   "gate_pass": true,
+   "expect": {
+    "R1": false,
+    "R2": false,
+    "verdict": "미재현"
+   },
+   "boot": {
+    "R1_same": 1.0,
+    "R2_same": 0.9417,
+    "joint_same": 0.9417,
+    "dist": {
+     "미재현": 0.9417,
+     "부분 재현": 0.0583
+    },
+    "agg_p2.5_p97.5": [
+     14.582739796499066,
+     18.979261613410415
+    ],
+    "n_agg_none": 0,
+    "label": "안정"
+   },
+   "loo": [
+    {
+     "dropped": "42",
+     "agg": 15.348950769665981,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": false
+    },
+    {
+     "dropped": "123",
+     "agg": 15.178895642232359,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": false
+    },
+    {
+     "dropped": "0",
+     "agg": 15.348950769665981,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": false
+    },
+    {
+     "dropped": "1",
+     "agg": 15.178895642232359,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": false
+    },
+    {
+     "dropped": "2",
+     "agg": 15.348950769665981,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": false
+    },
+    {
+     "dropped": "3",
+     "agg": 15.178895642232359,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": false
+    },
+    {
+     "dropped": "4",
+     "agg": 15.348950769665981,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": false
+    },
+    {
+     "dropped": "5",
+     "agg": 15.178895642232359,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": false
+    },
+    {
+     "dropped": "6",
+     "agg": 15.348950769665981,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": false
+    },
+    {
+     "dropped": "7",
+     "agg": 15.178895642232359,
+     "R1": false,
+     "R2": false,
+     "verdict": "미재현",
+     "changed": false
+    }
+   ],
+   "loo_changed": "0/10"
+  },
+  "MARS N (병기)": {
+   "orig": {
+    "agg": 26.408405923152536,
+    "agg_sr": 2.332964629437346,
+    "R1": true,
+    "R2": true,
+    "verdict": "재현"
+   },
+   "gate_pass": true,
+   "expect": {
+    "R1": true,
+    "R2": true,
+    "verdict": "재현"
+   },
+   "boot": {
+    "R1_same": 0.8521,
+    "R2_same": 0.9853,
+    "joint_same": 0.8491,
+    "dist": {
+     "미재현": 0.0117,
+     "부분 재현": 0.1392,
+     "재현": 0.8491
+    },
+    "agg_p2.5_p97.5": [
+     19.188623215762934,
+     30.658875591579715
+    ],
+    "n_agg_none": 0,
+    "label": "중간"
+   },
+   "loo": [
+    {
+     "dropped": "42",
+     "agg": 27.187481762430377,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현",
+     "changed": false
+    },
+    {
+     "dropped": "123",
+     "agg": 27.187481762430377,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현",
+     "changed": false
+    },
+    {
+     "dropped": "0",
+     "agg": 25.62933008387469,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현",
+     "changed": false
+    },
+    {
+     "dropped": "1",
+     "agg": 25.62933008387469,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현",
+     "changed": false
+    },
+    {
+     "dropped": "2",
+     "agg": 25.62933008387469,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현",
+     "changed": false
+    },
+    {
+     "dropped": "3",
+     "agg": 27.187481762430377,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현",
+     "changed": false
+    },
+    {
+     "dropped": "4",
+     "agg": 25.62933008387469,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현",
+     "changed": false
+    },
+    {
+     "dropped": "5",
+     "agg": 25.62933008387469,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현",
+     "changed": false
+    },
+    {
+     "dropped": "6",
+     "agg": 27.187481762430377,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현",
+     "changed": false
+    },
+    {
+     "dropped": "7",
+     "agg": 27.187481762430377,
+     "R1": true,
+     "R2": true,
+     "verdict": "재현",
+     "changed": false
+    }
+   ],
+   "loo_changed": "0/10"
+  },
+  "Ensemble": {
+   "orig": {
+    "agg": 1.0083513839810432,
+    "R1": true,
+    "R2": false,
+    "verdict": "부분 재현"
+   },
+   "gate_pass": true,
+   "expect": {
+    "R1": true,
+    "R2": false,
+    "verdict": "부분 재현"
+   },
+   "boot": {
+    "R1_same": 0.9954,
+    "R2_same": 0.9933,
+    "joint_same": 0.9887,
+    "dist": {
+     "미재현": 0.0046,
+     "부분 재현": 0.9887,
+     "재현": 0.0067
+    },
+    "agg_p2.5_p97.5": [
+     0.9120331929314721,
+     1.1071285391689485
+    ],
+    "n_agg_none": 0,
+    "label": "안정"
+   },
+   "loo": [
+    {
+     "dropped": "E1",
+     "agg": 0.966531922239951,
+     "R1": true,
+     "R2": false,
+     "verdict": "부분 재현",
+     "changed": false
+    },
+    {
+     "dropped": "E2",
+     "agg": 1.0062422303525256,
+     "R1": true,
+     "R2": false,
+     "verdict": "부분 재현",
+     "changed": false
+    },
+    {
+     "dropped": "E3",
+     "agg": 1.0074512066771728,
+     "R1": true,
+     "R2": false,
+     "verdict": "부분 재현",
+     "changed": false
+    },
+    {
+     "dropped": "E4",
+     "agg": 1.0124474788479547,
+     "R1": true,
+     "R2": false,
+     "verdict": "부분 재현",
+     "changed": false
+    },
+    {
+     "dropped": "E5",
+     "agg": 1.049084081787611,
+     "R1": true,
+     "R2": false,
+     "verdict": "부분 재현",
+     "changed": false
+    }
+   ],
+   "loo_changed": "0/5"
+  },
+  "RAT": {
+   "orig": {
+    "agg": 378.34955444335935,
+    "R1": false,
+    "R1_dir": "fail_high",
+    "R2": true,
+    "verdict": "부분 재현"
+   },
+   "gate_pass": true,
+   "expect": {
+    "R1": false,
+    "R1_dir": "fail_high",
+    "R2": true,
+    "verdict": "부분 재현"
+   },
+   "boot": {
+    "R1_same": 1.0,
+    "R2_same": 1.0,
+    "joint_same": 1.0,
+    "dist": {
+     "부분 재현": 1.0
+    },
+    "agg_p2.5_p97.5": [
+     303.13057510376,
+     464.0616455078125
+    ],
+    "n_agg_none": 0,
+    "label": "안정",
+    "R1_fail_high_share": 1.0,
+    "R1_pass_share": 0.0
+   },
+   "loo": [
+    {
+     "dropped": "1",
+     "agg": 411.43489837646484,
+     "R1": false,
+     "R2": true,
+     "verdict": "부분 재현",
+     "changed": false
+    },
+    {
+     "dropped": "2",
+     "agg": 373.67747497558594,
+     "R1": false,
+     "R2": true,
+     "verdict": "부분 재현",
+     "changed": false
+    },
+    {
+     "dropped": "3",
+     "agg": 391.7946472167969,
+     "R1": false,
+     "R2": true,
+     "verdict": "부분 재현",
+     "changed": false
+    },
+    {
+     "dropped": "4",
+     "agg": 375.12890625,
+     "R1": false,
+     "R2": true,
+     "verdict": "부분 재현",
+     "changed": false
+    },
+    {
+     "dropped": "5",
+     "agg": 339.7118453979492,
+     "R1": false,
+     "R2": true,
+     "verdict": "부분 재현",
+     "changed": false
+    }
+   ],
+   "loo_changed": "0/5"
+  },
+  "(표3) FRONTIER": {
+   "orig": {
+    "agg": 11.712614888721479,
+    "R1": true,
+    "R2": true,
+    "pair": [
+     true,
+     true
+    ]
+   },
+   "gate_pass": true,
+   "expect": {
+    "R1": true,
+    "R2": true
+   },
+   "boot": {
+    "R1_same": 0.9885,
+    "R2_same": 0.9986,
+    "joint_same": 0.9871,
+    "dist": {
+     "(False, True)": 0.0115,
+     "(True, False)": 0.0014,
+     "(True, True)": 0.9871
+    },
+    "agg_p2.5_p97.5": [
+     10.81730560745543,
+     12.223639115172652
+    ],
+    "n_agg_none": 4,
+    "label": "안정"
+   },
+   "loo": [
+    {
+     "dropped": "0",
+     "agg": 11.457403919645861,
+     "R1": true,
+     "R2": true,
+     "pair": [
+      true,
+      true
+     ],
+     "changed": false
+    },
+    {
+     "dropped": "1111",
+     "agg": 11.389487665233151,
+     "R1": true,
+     "R2": true,
+     "pair": [
+      true,
+      true
+     ],
+     "changed": false
+    },
+    {
+     "dropped": "2222",
+     "agg": 11.310407543443114,
+     "R1": true,
+     "R2": true,
+     "pair": [
+      true,
+      true
+     ],
+     "changed": false
+    },
+    {
+     "dropped": "3333",
+     "agg": 11.925754688245163,
+     "R1": true,
+     "R2": true,
+     "pair": [
+      true,
+      true
+     ],
+     "changed": false
+    },
+    {
+     "dropped": "4444",
+     "agg": 11.696263497418906,
+     "R1": true,
+     "R2": true,
+     "pair": [
+      true,
+      true
+     ],
+     "changed": false
+    }
+   ],
+   "loo_changed": "0/5"
+  },
+  "(표3) MMB 5종목": {
+   "orig": {
+    "agg": 1.8071498874784124,
+    "R1": true,
+    "R2": false,
+    "pair": [
+     true,
+     false
+    ]
+   },
+   "gate_pass": true,
+   "expect": {
+    "R1": true,
+    "R2": false
+   },
+   "boot": {
+    "R1_same": 0.9893,
+    "R2_same": 1.0,
+    "joint_same": 0.9893,
+    "dist": {
+     "(False, False)": 0.0107,
+     "(True, False)": 0.9893
+    },
+    "agg_p2.5_p97.5": [
+     1.505960177620861,
+     1.937321185054906
+    ],
+    "n_agg_none": 0,
+    "label": "안정"
+   },
+   "loo": [
+    {
+     "dropped": "0",
+     "agg": 1.8249154711333686,
+     "R1": true,
+     "R2": false,
+     "pair": [
+      true,
+      false
+     ],
+     "changed": false
+    },
+    {
+     "dropped": "1",
+     "agg": 1.873511173376929,
+     "R1": true,
+     "R2": false,
+     "pair": [
+      true,
+      false
+     ],
+     "changed": false
+    },
+    {
+     "dropped": "2",
+     "agg": 1.6247403900284694,
+     "R1": true,
+     "R2": false,
+     "pair": [
+      true,
+      false
+     ],
+     "changed": false
+    },
+    {
+     "dropped": "3",
+     "agg": 1.8249154711333682,
+     "R1": true,
+     "R2": false,
+     "pair": [
+      true,
+      false
+     ],
+     "changed": false
+    },
+    {
+     "dropped": "4",
+     "agg": 1.8298226486502873,
+     "R1": true,
+     "R2": false,
+     "pair": [
+      true,
+      false
+     ],
+     "changed": false
+    }
+   ],
+   "loo_changed": "0/5"
+  },
+  "(표3) WaveCorr": {
+   "orig": {
+    "agg": 1.7538560211622964,
+    "R1": true,
+    "R2": true,
+    "pair": [
+     true,
+     true
+    ]
+   },
+   "gate_pass": true,
+   "expect": {
+    "R1": true,
+    "R2": true
+   },
+   "boot": {
+    "R1_same": 0.9998,
+    "R2_same": 1.0,
+    "joint_same": 0.9998,
+    "dist": {
+     "(False, True)": 0.0002,
+     "(True, True)": 0.9998
+    },
+    "agg_p2.5_p97.5": [
+     1.5611626962741372,
+     1.9041001848623953
+    ],
+    "n_agg_none": 0,
+    "label": "안정"
+   },
+   "loo": [
+    {
+     "dropped": "1112",
+     "agg": 1.7237239294625428,
+     "R1": true,
+     "R2": true,
+     "pair": [
+      true,
+      true
+     ],
+     "changed": false
+    },
+    {
+     "dropped": "1113",
+     "agg": 1.7242198036279672,
+     "R1": true,
+     "R2": true,
+     "pair": [
+      true,
+      true
+     ],
+     "changed": false
+    },
+    {
+     "dropped": "1114",
+     "agg": 1.8444051946003548,
+     "R1": true,
+     "R2": true,
+     "pair": [
+      true,
+      true
+     ],
+     "changed": false
+    },
+    {
+     "dropped": "1115",
+     "agg": 1.7720275588039651,
+     "R1": true,
+     "R2": true,
+     "pair": [
+      true,
+      true
+     ],
+     "changed": false
+    },
+    {
+     "dropped": "1116",
+     "agg": 1.7049036193166534,
+     "R1": true,
+     "R2": true,
+     "pair": [
+      true,
+      true
+     ],
+     "changed": false
+    }
+   ],
+   "loo_changed": "0/5"
+  },
+  "(표3) Margin Trader": {
+   "orig": {
+    "agg": 0.2601112525811754,
+    "R1": false,
+    "R2": false,
+    "pair": [
+     false,
+     false
+    ]
+   },
+   "gate_pass": true,
+   "expect": {
+    "R1": false,
+    "R2": false
+   },
+   "boot": {
+    "R1_same": 1.0,
+    "R2_same": 1.0,
+    "joint_same": 1.0,
+    "dist": {
+     "(False, False)": 1.0
+    },
+    "agg_p2.5_p97.5": [
+     0.16515578282526183,
+     0.36668650779148915
+    ],
+    "n_agg_none": 0,
+    "label": "안정"
+   },
+   "loo": [
+    {
+     "dropped": "0",
+     "agg": 0.26905180918150606,
+     "R1": false,
+     "R2": false,
+     "pair": [
+      false,
+      false
+     ],
+     "changed": false
+    },
+    {
+     "dropped": "1",
+     "agg": 0.27181798744660346,
+     "R1": false,
+     "R2": false,
+     "pair": [
+      false,
+      false
+     ],
+     "changed": false
+    },
+    {
+     "dropped": "2",
+     "agg": 0.2103814871912299,
+     "R1": false,
+     "R2": false,
+     "pair": [
+      false,
+      false
+     ],
+     "changed": false
+    },
+    {
+     "dropped": "3",
+     "agg": 0.30044690591636264,
+     "R1": false,
+     "R2": false,
+     "pair": [
+      false,
+      false
+     ],
+     "changed": false
+    },
+    {
+     "dropped": "4",
+     "agg": 0.24885807317017503,
+     "R1": false,
+     "R2": false,
+     "pair": [
+      false,
+      false
+     ],
+     "changed": false
+    }
+   ],
+   "loo_changed": "0/5"
+  }
+ },
+ "frontier_fastpath_check": {
+  "n_checked": 51,
+  "mismatch": 0
+ }
+}
