@@ -1,0 +1,431 @@
+{
+ "units": [
+  {
+   "paper": "DeepAries",
+   "unit": "",
+   "reported": 7.9,
+   "R2": false,
+   "A": false,
+   "B": false,
+   "C": true,
+   "D": false,
+   "ci": [
+    4.647630758918249,
+    6.745169241081751
+   ],
+   "min": 3.979,
+   "max": 8.382,
+   "n": 10,
+   "agg": 5.041,
+   "A_recomputed": false
+  },
+  {
+   "paper": "AlphaMix+",
+   "unit": "S2021",
+   "reported": 20.7,
+   "R2": false,
+   "A": false,
+   "B": true,
+   "C": true,
+   "D": false,
+   "ci": [
+    15.691779418344584,
+    21.2422849959428
+   ],
+   "min": 15.912684312511399,
+   "max": 22.01230908219427,
+   "n": 5,
+   "agg": 18.467032207143696,
+   "A_recomputed": false
+  },
+  {
+   "paper": "AlphaMix+",
+   "unit": "S2020",
+   "reported": 12.7,
+   "R2": false,
+   "A": false,
+   "B": false,
+   "C": false,
+   "D": false,
+   "ci": [
+    6.48949285171409,
+    12.3486992723682
+   ],
+   "min": 5.91944448197825,
+   "max": 12.26553221601902,
+   "n": 5,
+   "agg": 9.419096062041145,
+   "A_recomputed": false
+  },
+  {
+   "paper": "AlphaMix+",
+   "unit": "S2019",
+   "reported": 25.1,
+   "R2": false,
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "ci": [
+    24.069877120492567,
+    28.107294371276236
+   ],
+   "min": 23.88052887621523,
+   "max": 28.103623969704376,
+   "n": 5,
+   "agg": 26.088585745884405,
+   "A_recomputed": true
+  },
+  {
+   "paper": "FinRL",
+   "unit": "a2c",
+   "reported": 42.57,
+   "R2": true,
+   "A": false,
+   "B": false,
+   "C": false,
+   "D": false,
+   "ci": [
+    33.80049984613141,
+    37.075500153868596
+   ],
+   "min": 33.68,
+   "max": 37.36,
+   "n": 5,
+   "agg": 35.36,
+   "A_recomputed": false
+  },
+  {
+   "paper": "FinRL",
+   "unit": "ppo",
+   "reported": 36.17,
+   "R2": true,
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "ci": [
+    34.482504119797696,
+    38.5734958802023
+   ],
+   "min": 34.36,
+   "max": 38.92,
+   "n": 5,
+   "agg": 36.41,
+   "A_recomputed": true
+  },
+  {
+   "paper": "FinRL",
+   "unit": "ddpg",
+   "reported": 36.01,
+   "R2": true,
+   "A": false,
+   "B": true,
+   "C": true,
+   "D": true,
+   "ci": [
+    34.658020818019274,
+    41.31397918198072
+   ],
+   "min": 34.76,
+   "max": 41.94,
+   "n": 5,
+   "agg": 37.6,
+   "A_recomputed": true
+  },
+  {
+   "paper": "FinRL",
+   "unit": "td3",
+   "reported": 39.38,
+   "R2": true,
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "ci": [
+    35.017788212929055,
+    41.15421178707094
+   ],
+   "min": 35.75,
+   "max": 41.63,
+   "n": 5,
+   "agg": 37.99,
+   "A_recomputed": true
+  },
+  {
+   "paper": "MARS",
+   "unit": "L",
+   "reported": 29.5,
+   "R2": false,
+   "A": false,
+   "B": false,
+   "C": false,
+   "D": false,
+   "ci": [
+    14.353898733399024,
+    19.053290677315207
+   ],
+   "min": 13.001992035027655,
+   "max": 23.45261043017055,
+   "n": 10,
+   "agg": 15.263923205949169,
+   "A_recomputed": false
+  },
+  {
+   "paper": "Ensemble",
+   "unit": "",
+   "reported": 1.3,
+   "R2": false,
+   "A": true,
+   "B": false,
+   "C": false,
+   "D": false,
+   "ci": [
+    0.8629110890951841,
+    1.1537916788669018
+   ],
+   "min": 0.845420592754771,
+   "max": 1.175629230945411,
+   "n": 5,
+   "agg": 1.0083513839810432,
+   "A_recomputed": true
+  },
+  {
+   "paper": "RAT",
+   "unit": "",
+   "reported": 156.53,
+   "R2": true,
+   "A": false,
+   "B": false,
+   "C": false,
+   "D": false,
+   "ci": [
+    246.93283254361208,
+    509.7662763431066
+   ],
+   "min": 246.0081787109375,
+   "max": 532.900390625,
+   "n": 5,
+   "agg": 378.34955444335935,
+   "A_recomputed": false
+  },
+  {
+   "paper": "WaveCorr",
+   "unit": "",
+   "reported": 1.73,
+   "R2": true,
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "ci": [
+    1.4738676055654465,
+    2.033844436759147
+   ],
+   "min": 1.3916593274100646,
+   "max": 1.9496656285448697,
+   "n": 5,
+   "agg": 1.7538560211622967,
+   "A_recomputed": true
+  },
+  {
+   "paper": "Adaptive DDPG",
+   "unit": "",
+   "reported": 1.63,
+   "R2": true,
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "ci": [
+    1.338449394491295,
+    1.6465339689001
+   ],
+   "min": 1.3435050123652246,
+   "max": 1.6393854728841615,
+   "n": 5,
+   "agg": 1.4924916816956975,
+   "A_recomputed": true
+  },
+  {
+   "paper": "Practical DRL",
+   "unit": "",
+   "reported": 1.77,
+   "R2": true,
+   "A": false,
+   "B": false,
+   "C": false,
+   "D": false,
+   "ci": [
+    1.3223839025806137,
+    1.6472208663700636
+   ],
+   "min": 1.3008071239792856,
+   "max": 1.6245710071906025,
+   "n": 5,
+   "agg": 1.4848023844753386,
+   "A_recomputed": false
+  },
+  {
+   "paper": "Markowitz Meets Bellman",
+   "unit": "",
+   "reported": 2.03,
+   "R2": false,
+   "A": true,
+   "B": false,
+   "C": false,
+   "D": false,
+   "ci": [
+    1.4230321064266198,
+    1.8481883147543108
+   ],
+   "min": 1.382864505835229,
+   "max": 1.8058212528556967,
+   "n": 5,
+   "agg": 1.8071498874784124,
+   "A_recomputed": true
+  },
+  {
+   "paper": "HARLF",
+   "unit": "",
+   "reported": 0.8,
+   "R2": true,
+   "A": false,
+   "B": false,
+   "C": false,
+   "D": false,
+   "ci": [
+    0.6023898921111402,
+    0.6740272493077709
+   ],
+   "min": 0.6015070930609084,
+   "max": 0.6780311449845382,
+   "n": 5,
+   "agg": 0.6015070930609084,
+   "A_recomputed": false
+  },
+  {
+   "paper": "Margin Trader",
+   "unit": "",
+   "reported": 0.793,
+   "R2": false,
+   "A": false,
+   "B": false,
+   "C": false,
+   "D": false,
+   "ci": [
+    0.09457122742633384,
+    0.42565127773601696
+   ],
+   "min": 0.09876863924042645,
+   "max": 0.45903031414095746,
+   "n": 5,
+   "agg": 0.2601112525811754,
+   "A_recomputed": false
+  }
+ ],
+ "papers": {
+  "DeepAries": {
+   "A": "not reproduced",
+   "B": "not reproduced",
+   "C": "partially reproduced",
+   "D": "not reproduced"
+  },
+  "AlphaMix+": {
+   "A": "not reproduced",
+   "B": "partially reproduced",
+   "C": "partially reproduced",
+   "D": "not reproduced"
+  },
+  "FinRL": {
+   "A": "partially reproduced",
+   "B": "reproduced",
+   "C": "reproduced",
+   "D": "reproduced"
+  },
+  "MARS": {
+   "A": "not reproduced",
+   "B": "not reproduced",
+   "C": "not reproduced",
+   "D": "not reproduced"
+  },
+  "Ensemble": {
+   "A": "partially reproduced",
+   "B": "not reproduced",
+   "C": "not reproduced",
+   "D": "not reproduced"
+  },
+  "RAT": {
+   "A": "partially reproduced",
+   "B": "partially reproduced",
+   "C": "partially reproduced",
+   "D": "partially reproduced"
+  },
+  "WaveCorr": {
+   "A": "reproduced",
+   "B": "reproduced",
+   "C": "reproduced",
+   "D": "reproduced"
+  },
+  "Adaptive DDPG": {
+   "A": "reproduced",
+   "B": "reproduced",
+   "C": "reproduced",
+   "D": "reproduced"
+  },
+  "Practical DRL": {
+   "A": "partially reproduced",
+   "B": "partially reproduced",
+   "C": "partially reproduced",
+   "D": "partially reproduced"
+  },
+  "Markowitz Meets Bellman": {
+   "A": "partially reproduced",
+   "B": "not reproduced",
+   "C": "not reproduced",
+   "D": "not reproduced"
+  },
+  "HARLF": {
+   "A": "partially reproduced",
+   "B": "partially reproduced",
+   "C": "partially reproduced",
+   "D": "partially reproduced"
+  },
+  "Margin Trader": {
+   "A": "not reproduced",
+   "B": "not reproduced",
+   "C": "not reproduced",
+   "D": "not reproduced"
+  }
+ },
+ "counts": {
+  "A": {
+   "reproduced": 2,
+   "partially reproduced": 6,
+   "not reproduced": 4,
+   "S1_no_preselected_fully_reproduced": true,
+   "S2_reproduced_at_most_3": true
+  },
+  "B": {
+   "reproduced": 3,
+   "partially reproduced": 4,
+   "not reproduced": 5,
+   "S1_no_preselected_fully_reproduced": false,
+   "S2_reproduced_at_most_3": true
+  },
+  "C": {
+   "reproduced": 3,
+   "partially reproduced": 5,
+   "not reproduced": 4,
+   "S1_no_preselected_fully_reproduced": false,
+   "S2_reproduced_at_most_3": true
+  },
+  "D": {
+   "reproduced": 3,
+   "partially reproduced": 3,
+   "not reproduced": 6,
+   "S1_no_preselected_fully_reproduced": false,
+   "S2_reproduced_at_most_3": true
+  }
+ }
+}
