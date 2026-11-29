@@ -55,6 +55,8 @@ Of the 52 S56 papers, 4 were not eligible (F0). Thirty-one exited at F1 — 25 w
 
 In S-Q, 9 of 12 papers exited at F1 with no official code found; of the remaining three, one was not executable, one was not tested because its inputs would have to be constructed from sources the code does not collect, and one passed F4. Among the five supplementary papers, which were included because code was known to exist, one was not eligible (F0), one had a dead official link with a copy elsewhere, two exited at F2 (incomplete code) and one was not executable.
 
+Side by side, 31 of 52 S56 papers (60%; 95% Wilson interval 46–72%) and 9 of 12 S-Q papers (75%; 47–91%) exited at F1. We report this as an observation only. Twelve papers are too few for the comparison to bear on whether S56 is representative of the literature, and the reasons for exit differ between the samples: in S-Q all nine had no official code found, whereas in S56 that reason accounts for 25 of the 31.
+
 Two S56 papers reached F7 under the fixed order — the ensemble strategy (ICAIF 2020) and the Relation-Aware Transformer (IJCAI 2020) — and both were partially reproduced (Table 2).
 
 ## X.5 Limitations specific to the funnel
