@@ -1,0 +1,13 @@
+{
+ "key": "L_s4",
+ "attempt": 1,
+ "rc": 0,
+ "capped": false,
+ "seconds": 3753.6,
+ "marker_lines": {
+  "asset_test.txt": 686
+ },
+ "progress_rows": 500,
+ "expect_epochs": 500,
+ "status": "ok"
+}

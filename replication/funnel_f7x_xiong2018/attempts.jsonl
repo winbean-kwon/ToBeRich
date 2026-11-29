@@ -1,0 +1,20 @@
+{"key": "P_s0", "attempt": 1, "start": 1795912209.1678386, "args": ["--alg=ddpg", "--env=RLStock-v0", "--network=mlp", "--num_timesteps=2e4", "--seed=0", "--play"]}
+{"key": "P_s0", "attempt": 1, "rc": 0, "capped": false, "seconds": 73.1, "marker_lines": {"asset_test.txt": 686}, "progress_rows": 10, "expect_epochs": 10, "status": "ok"}
+{"key": "P_s1", "attempt": 1, "start": 1795912282.269151, "args": ["--alg=ddpg", "--env=RLStock-v0", "--network=mlp", "--num_timesteps=2e4", "--seed=1", "--play"]}
+{"key": "P_s1", "attempt": 1, "rc": 0, "capped": false, "seconds": 68.1, "marker_lines": {"asset_test.txt": 686}, "progress_rows": 10, "expect_epochs": 10, "status": "ok"}
+{"key": "P_s2", "attempt": 1, "start": 1795912350.4167585, "args": ["--alg=ddpg", "--env=RLStock-v0", "--network=mlp", "--num_timesteps=2e4", "--seed=2", "--play"]}
+{"key": "P_s2", "attempt": 1, "rc": 0, "capped": false, "seconds": 64.7, "marker_lines": {"asset_test.txt": 686}, "progress_rows": 10, "expect_epochs": 10, "status": "ok"}
+{"key": "P_s3", "attempt": 1, "start": 1795912415.0926895, "args": ["--alg=ddpg", "--env=RLStock-v0", "--network=mlp", "--num_timesteps=2e4", "--seed=3", "--play"]}
+{"key": "P_s3", "attempt": 1, "rc": 0, "capped": false, "seconds": 66.1, "marker_lines": {"asset_test.txt": 686}, "progress_rows": 10, "expect_epochs": 10, "status": "ok"}
+{"key": "P_s4", "attempt": 1, "start": 1795912481.1966887, "args": ["--alg=ddpg", "--env=RLStock-v0", "--network=mlp", "--num_timesteps=2e4", "--seed=4", "--play"]}
+{"key": "P_s4", "attempt": 1, "rc": 0, "capped": false, "seconds": 67.7, "marker_lines": {"asset_test.txt": 686}, "progress_rows": 10, "expect_epochs": 10, "status": "ok"}
+{"key": "L_s0", "attempt": 1, "start": 1795912548.8822334, "args": ["--alg=ddpg", "--env=RLStock-v0", "--network=mlp", "--num_timesteps=1e6", "--seed=0", "--play"]}
+{"key": "L_s0", "attempt": 1, "rc": 0, "capped": false, "seconds": 3559.5, "marker_lines": {"asset_test.txt": 686}, "progress_rows": 500, "expect_epochs": 500, "status": "ok"}
+{"key": "L_s1", "attempt": 1, "start": 1795916108.484398, "args": ["--alg=ddpg", "--env=RLStock-v0", "--network=mlp", "--num_timesteps=1e6", "--seed=1", "--play"]}
+{"key": "L_s1", "attempt": 1, "rc": 0, "capped": false, "seconds": 3537.4, "marker_lines": {"asset_test.txt": 686}, "progress_rows": 500, "expect_epochs": 500, "status": "ok"}
+{"key": "L_s2", "attempt": 1, "start": 1795919645.9464273, "args": ["--alg=ddpg", "--env=RLStock-v0", "--network=mlp", "--num_timesteps=1e6", "--seed=2", "--play"]}
+{"key": "L_s2", "attempt": 1, "rc": 0, "capped": false, "seconds": 3563.5, "marker_lines": {"asset_test.txt": 686}, "progress_rows": 500, "expect_epochs": 500, "status": "ok"}
+{"key": "L_s3", "attempt": 1, "start": 1795923209.5450706, "args": ["--alg=ddpg", "--env=RLStock-v0", "--network=mlp", "--num_timesteps=1e6", "--seed=3", "--play"]}
+{"key": "L_s3", "attempt": 1, "rc": 0, "capped": false, "seconds": 3824.1, "marker_lines": {"asset_test.txt": 686}, "progress_rows": 500, "expect_epochs": 500, "status": "ok"}
+{"key": "L_s4", "attempt": 1, "start": 1795927033.7680717, "args": ["--alg=ddpg", "--env=RLStock-v0", "--network=mlp", "--num_timesteps=1e6", "--seed=4", "--play"]}
+{"key": "L_s4", "attempt": 1, "rc": 0, "capped": false, "seconds": 3753.6, "marker_lines": {"asset_test.txt": 686}, "progress_rows": 500, "expect_epochs": 500, "status": "ok"}

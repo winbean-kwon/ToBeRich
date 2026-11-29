@@ -1,0 +1,30 @@
+{"key": "P_s0", "attempt": 1, "start": 1795912209.1669204, "args": ["--alg=ddpg", "--env=Portfolio-v0", "--network=mlp", "--num_timesteps=25000", "--seed=0", "--play"]}
+{"key": "P_s0", "attempt": 1, "rc": 0, "capped": false, "seconds": 105.8, "marker_lines": {"Adaptive DDPG.txt": 1190, "asset_N.txt": 1190}, "progress_rows": 1, "expect_epochs": 1, "status": "ok"}
+{"key": "P_s1", "attempt": 1, "start": 1795912315.0090592, "args": ["--alg=ddpg", "--env=Portfolio-v0", "--network=mlp", "--num_timesteps=25000", "--seed=1", "--play"]}
+{"key": "P_s1", "attempt": 1, "rc": 0, "capped": false, "seconds": 95.4, "marker_lines": {"Adaptive DDPG.txt": 1190, "asset_N.txt": 1190}, "progress_rows": 1, "expect_epochs": 1, "status": "ok"}
+{"key": "P_s2", "attempt": 1, "start": 1795912410.3637419, "args": ["--alg=ddpg", "--env=Portfolio-v0", "--network=mlp", "--num_timesteps=25000", "--seed=2", "--play"]}
+{"key": "P_s2", "attempt": 1, "rc": 0, "capped": false, "seconds": 100.2, "marker_lines": {"Adaptive DDPG.txt": 1190, "asset_N.txt": 1190}, "progress_rows": 1, "expect_epochs": 1, "status": "ok"}
+{"key": "P_s3", "attempt": 1, "start": 1795912510.5366473, "args": ["--alg=ddpg", "--env=Portfolio-v0", "--network=mlp", "--num_timesteps=25000", "--seed=3", "--play"]}
+{"key": "P_s3", "attempt": 1, "rc": 0, "capped": false, "seconds": 99.9, "marker_lines": {"Adaptive DDPG.txt": 1190, "asset_N.txt": 1190}, "progress_rows": 1, "expect_epochs": 1, "status": "ok"}
+{"key": "P_s4", "attempt": 1, "start": 1795912610.3950784, "args": ["--alg=ddpg", "--env=Portfolio-v0", "--network=mlp", "--num_timesteps=25000", "--seed=4", "--play"]}
+{"key": "P_s4", "attempt": 1, "rc": 0, "capped": false, "seconds": 106.6, "marker_lines": {"Adaptive DDPG.txt": 1190, "asset_N.txt": 1190}, "progress_rows": 1, "expect_epochs": 1, "status": "ok"}
+{"key": "U_s0", "attempt": 1, "start": 1795912717.0064452, "args": ["--alg=ddpg", "--env=Portfolio-v0", "--network=mlp", "--num_timesteps=1e4", "--seed=0", "--play"]}
+{"key": "U_s0", "attempt": 1, "rc": 0, "capped": false, "seconds": 20.0, "marker_lines": {"Adaptive DDPG.txt": 1190, "asset_N.txt": 1190}, "progress_rows": 0, "expect_epochs": 0, "status": "ok"}
+{"key": "U_s1", "attempt": 1, "start": 1795912736.9957182, "args": ["--alg=ddpg", "--env=Portfolio-v0", "--network=mlp", "--num_timesteps=1e4", "--seed=1", "--play"]}
+{"key": "U_s1", "attempt": 1, "rc": 0, "capped": false, "seconds": 19.8, "marker_lines": {"Adaptive DDPG.txt": 1190, "asset_N.txt": 1190}, "progress_rows": 0, "expect_epochs": 0, "status": "ok"}
+{"key": "U_s2", "attempt": 1, "start": 1795912756.7863746, "args": ["--alg=ddpg", "--env=Portfolio-v0", "--network=mlp", "--num_timesteps=1e4", "--seed=2", "--play"]}
+{"key": "U_s2", "attempt": 1, "rc": 0, "capped": false, "seconds": 19.2, "marker_lines": {"Adaptive DDPG.txt": 1190, "asset_N.txt": 1190}, "progress_rows": 0, "expect_epochs": 0, "status": "ok"}
+{"key": "U_s3", "attempt": 1, "start": 1795912775.9693222, "args": ["--alg=ddpg", "--env=Portfolio-v0", "--network=mlp", "--num_timesteps=1e4", "--seed=3", "--play"]}
+{"key": "U_s3", "attempt": 1, "rc": 0, "capped": false, "seconds": 19.3, "marker_lines": {"Adaptive DDPG.txt": 1190, "asset_N.txt": 1190}, "progress_rows": 0, "expect_epochs": 0, "status": "ok"}
+{"key": "U_s4", "attempt": 1, "start": 1795912795.255064, "args": ["--alg=ddpg", "--env=Portfolio-v0", "--network=mlp", "--num_timesteps=1e4", "--seed=4", "--play"]}
+{"key": "U_s4", "attempt": 1, "rc": 0, "capped": false, "seconds": 20.1, "marker_lines": {"Adaptive DDPG.txt": 1190, "asset_N.txt": 1190}, "progress_rows": 0, "expect_epochs": 0, "status": "ok"}
+{"key": "L_s0", "attempt": 1, "start": 1795912815.34653, "args": ["--alg=ddpg", "--env=Portfolio-v0", "--network=mlp", "--num_timesteps=1e6", "--seed=0", "--play"]}
+{"key": "L_s0", "attempt": 1, "rc": 0, "capped": false, "seconds": 3466.0, "marker_lines": {"Adaptive DDPG.txt": 1190, "asset_N.txt": 1190}, "progress_rows": 40, "expect_epochs": 40, "status": "ok"}
+{"key": "L_s1", "attempt": 1, "start": 1795916281.4276724, "args": ["--alg=ddpg", "--env=Portfolio-v0", "--network=mlp", "--num_timesteps=1e6", "--seed=1", "--play"]}
+{"key": "L_s1", "attempt": 1, "rc": 0, "capped": false, "seconds": 3443.1, "marker_lines": {"Adaptive DDPG.txt": 1190, "asset_N.txt": 1190}, "progress_rows": 40, "expect_epochs": 40, "status": "ok"}
+{"key": "L_s2", "attempt": 1, "start": 1795919724.543817, "args": ["--alg=ddpg", "--env=Portfolio-v0", "--network=mlp", "--num_timesteps=1e6", "--seed=2", "--play"]}
+{"key": "L_s2", "attempt": 1, "rc": 0, "capped": false, "seconds": 3506.9, "marker_lines": {"Adaptive DDPG.txt": 1190, "asset_N.txt": 1190}, "progress_rows": 40, "expect_epochs": 40, "status": "ok"}
+{"key": "L_s3", "attempt": 1, "start": 1795923231.492872, "args": ["--alg=ddpg", "--env=Portfolio-v0", "--network=mlp", "--num_timesteps=1e6", "--seed=3", "--play"]}
+{"key": "L_s3", "attempt": 1, "rc": 0, "capped": false, "seconds": 3692.3, "marker_lines": {"Adaptive DDPG.txt": 1190, "asset_N.txt": 1190}, "progress_rows": 40, "expect_epochs": 40, "status": "ok"}
+{"key": "L_s4", "attempt": 1, "start": 1795926923.9373724, "args": ["--alg=ddpg", "--env=Portfolio-v0", "--network=mlp", "--num_timesteps=1e6", "--seed=4", "--play"]}
+{"key": "L_s4", "attempt": 1, "rc": 0, "capped": false, "seconds": 3734.7, "marker_lines": {"Adaptive DDPG.txt": 1190, "asset_N.txt": 1190}, "progress_rows": 40, "expect_epochs": 40, "status": "ok"}

@@ -1,0 +1,14 @@
+{
+ "key": "U_s4",
+ "attempt": 1,
+ "rc": 0,
+ "capped": false,
+ "seconds": 20.1,
+ "marker_lines": {
+  "Adaptive DDPG.txt": 1190,
+  "asset_N.txt": 1190
+ },
+ "progress_rows": 0,
+ "expect_epochs": 0,
+ "status": "ok"
+}

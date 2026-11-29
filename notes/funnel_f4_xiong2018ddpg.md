@@ -48,3 +48,5 @@
 
 ## 3. 결과(2026-11-12)
 - **F4 통과(1에폭 기준, 논문 학습 길이 미지정).** 시도 1(서버 WSL CPU, li2019 다음): rc 0, 69.2초, 표지 `result_test.png` 존재(열지 않음). baselines는 README대로 master `ea25b9e`(설치 정정 2). 설치 실패 기록은 `done.install_fail_1112.json`으로 보존.
+
+**정정(2026-11-29, F7x 사전 등록 중 확인):** 1절의 "README 1e4 = 0에폭"은 틀렸다. 이 대상이 쓰는 baselines master `ea25b9e`의 DDPG 기본값은 `nb_epoch_cycles=20 × nb_rollout_steps=100`(1에폭 = 2,000스텝)이고, 50×500은 li2019 저자가 고친 값이다. README 1e4는 5에폭, 2e4는 10에폭, F4 시도 1(25,000)은 12에폭이었다. F4 통과 판정은 그대로다(`notes/funnel_f7x_xiong2018_prereg.md` 2절).

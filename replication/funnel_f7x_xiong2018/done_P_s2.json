@@ -1,0 +1,13 @@
+{
+ "key": "P_s2",
+ "attempt": 1,
+ "rc": 0,
+ "capped": false,
+ "seconds": 64.7,
+ "marker_lines": {
+  "asset_test.txt": 686
+ },
+ "progress_rows": 10,
+ "expect_epochs": 10,
+ "status": "ok"
+}
