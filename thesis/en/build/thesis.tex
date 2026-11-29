@@ -2547,10 +2547,12 @@ are labelled exploratory.
 \tightlist
 \item
   \textbf{Reproductions outside the fixed order}, of Margin Trader,
-  FRONTIER, Markowitz Meets Bellman (Hu and Gu, 2024) and WaveCorr,
-  follow the same R1/R2 structure, with reported values, bands and
-  aggregation fixed before the runs. Their outcomes are not counted
-  among the verdicts in Table 6.2.
+  FRONTIER, Markowitz Meets Bellman (Hu and Gu, 2024), WaveCorr,
+  Practical DRL (Xiong et al., 2018), Adaptive DDPG (Li et al., 2019)
+  and HARLF (Coriat and Benhamou, 2025), follow the same R1/R2
+  structure, with reported values, bands and aggregation fixed before
+  the runs. Their outcomes are not counted among the verdicts in Table
+  6.2.
 \item
   \textbf{Policy diagnostics} describe what trained policies do: the
   share of actions on the boundary of the action space, day-to-day
@@ -2885,16 +2887,15 @@ version used in the paper, none of which we could isolate.
 \section{Exploratory verdicts outside the fixed
 order}\label{exploratory-verdicts-outside-the-fixed-order}
 
-Four further papers were run outside the fixed order, under the same
-kind of pre-registered criteria. Margin Trader and WaveCorr passed the
-execution stages within the fixed order but did not receive one of the
-two verdict places; FRONTIER and Markowitz Meets Bellman are among the
-papers whose code was located only at the check of the code-availability
-judgments (Section 6.11). They are reported separately and are not
-counted with the verdicts above.
+Seven further papers were run outside the fixed order, under the same
+kind of pre-registered criteria. Margin Trader, WaveCorr, Practical DRL,
+Adaptive DDPG and HARLF passed the execution stages within the fixed
+order but did not receive one of the two verdict places; FRONTIER and
+Markowitz Meets Bellman are among the papers whose code was located only
+at the check of the code-availability judgments (Section 6.11). They are
+reported separately and are not counted with the verdicts above.
 
 \begin{itemize}
-\tightlist
 \item
   \textbf{Margin Trader (Gu et al., 2023).} The authors' script runs
   only A2C, so we compared against the paper's A2C long--short row
@@ -2963,6 +2964,53 @@ counted with the verdicts above.
   the authors' (our equal-weight Sharpe ratio was 0.24 against a
   reported 0.31, with similar return, volatility and drawdown). The
   baselines were not rerun on the same stocks.
+\item
+  \textbf{Practical DRL (Xiong et al., 2018).} With the trading command
+  documented in the repository, the mean Sharpe ratio of DDPG over five
+  seeds was 1.49 (SD 0.13) against 1.77 reported in the first arXiv
+  version (band {[}1.52, 2.02{]}; later versions report 1.79, which
+  gives the same outcome); a configuration trained fifty times longer
+  gave 1.47. Every seed exceeded the reported Dow Jones Industrial
+  Average value (1.27), so R2 holds, but this criterion does not test
+  the paper's comparison with its strongest baseline: three of five
+  seeds exceeded the reported minimum-variance portfolio (1.45). An
+  equal-weight portfolio of the same 28 stocks had a Sharpe ratio of
+  1.30. The code charges no transaction cost. Reading: below the
+  reported value, with the claim against the index holding.
+\item
+  \textbf{Adaptive DDPG (Li et al., 2019).} The public code reached the
+  reported Sharpe level (mean 1.49 over five seeds; reported 1.63; band
+  {[}1.27, 1.99{]}), and every seed exceeded the index (0.91), so both
+  criteria hold. However, the test environment replaces all actions with
+  sales during two hard-coded windows inside the test period (2015-03-13
+  to 2016-01-26 and 2017-11-21 to 2018-04-17); the paper does not state
+  that this rule applies at test time, and how the windows were chosen
+  is not documented. Disabling that rule for the same trained models
+  lowered the mean Sharpe ratio to 0.82, below an equal-weight portfolio
+  of the same stocks (1.02) in every seed, and untrained networks
+  evaluated with the rule also fell within the band (mean 1.50). The
+  reported Sharpe level is therefore not distinguishable in our runs
+  from the effect of the hard-coded sales; it reflects lower volatility
+  rather than higher return (annual return 13.7\% against 18.84\%
+  reported). The paper's main claim, an advantage over standard DDPG,
+  was not tested.
+\item
+  \textbf{HARLF (Coriat and Benhamou, 2025).} The public notebook
+  simulates the sentiment scores with random numbers, so only the
+  sentiment-independent meta-agent row could be compared. Running the
+  notebook as published gave a test-period Sharpe ratio of 0.60 against
+  0.8 reported (band {[}0.715, 0.885{]}; five meta-agent seeds
+  0.60--0.68), with Sharpe ratios computed from monthly returns,
+  annualized by √12, at a zero risk-free rate. It exceeded the S\&P 500
+  under the same accounting only narrowly (0.59), and an equal-weight
+  portfolio clearly (0.42); with the reported index value or month-end
+  index returns as the threshold, this comparison fails. The paper
+  presents the notebook as a fast test run, and in the public code the
+  meta-agent is trained on data that include the test period, so the
+  comparison with the index is in-sample. Reading: below the reported
+  value; the paper's claims about sentiment were not tested.
+  \textbf{{[}check: reported values of Practical DRL, Adaptive DDPG and
+  HARLF against the PDFs{]}}
 \end{itemize}
 
 \textbf{Table 6.3. Exploratory reproduction comparisons outside the
@@ -3027,6 +3075,17 @@ definitionsᵇ \\
 Margin Trader (Gu et al., 2023), A2C long--short & Mean Sharpe over five
 seeds & 0.793 & ±0.0545 & 0.26 & ✗ & Per-seed Sharpe above the index
 (0.790) in ≥ 4/5 seeds & ✗ (0/5) & Not reproducedᶜ \\
+Practical DRL (Xiong et al., 2018), DDPG & Mean Sharpe over five seeds &
+1.77ᵈ & ±0.25 & 1.49 & ✗ & Per-seed Sharpe above the index (1.27) in ≥
+4/5 seeds & ✓ (5/5) & Below the reported value \\
+Adaptive DDPG (Li et al., 2019) & Mean Sharpe over five seeds & 1.63 &
+±0.36 & 1.49 & ✓ & Per-seed Sharpe above the index (0.91) in ≥ 4/5 seeds
+& ✓ (5/5) & Reported level reached; not distinguishable from hard-coded
+sales in the test environmentᵉ \\
+HARLF (Coriat and Benhamou, 2025), meta-agent (metrics) & Sharpe of the
+notebook run & 0.80 & ±0.085 & 0.60 & ✗ & Above the strongest
+same-accounting benchmark (S\&P 500, 0.59) & ✓ & Below the reported
+value; meta-agent trained on data including the test periodᶠ \\
 \end{longtable}
 }
 
@@ -3034,11 +3093,18 @@ seeds & 0.793 & ±0.0545 & 0.26 & ✗ & Per-seed Sharpe above the index
 validation years and records the test-period value at every epoch; the
 released hyperparameters differ from those listed in the paper. ᶜ A
 daily-rebalanced, long-only equal-weight portfolio of the same 28 stocks
-at the environment's cost rate had a Sharpe ratio of 0.92.
+at the environment's cost rate had a Sharpe ratio of 0.92. ᵈ First arXiv
+version; later versions report 1.79, with the same outcome. An
+equal-weight portfolio of the same 28 stocks had 1.30; no transaction
+cost is charged. ᵉ With the hard-coded sales disabled, the same models
+averaged 0.82, below equal weight (1.02); untrained networks with the
+rule averaged 1.50. ᶠ Only the sentiment-independent row is comparable
+because the public notebook simulates sentiment. Equal weight: 0.42.
 
 Origin of rows: FRONTIER and Markowitz Meets Bellman had official code
-located at the F1 check; WaveCorr and Margin Trader passed the
-fixed-order stages but had no place in the judged set.
+located at the F1 check; WaveCorr, Margin Trader, Practical DRL,
+Adaptive DDPG and HARLF passed the fixed-order stages but had no place
+in the judged set.
 
 \section{What the verdicts do and do not
 show}\label{what-the-verdicts-do-and-do-not-show}
@@ -3063,8 +3129,9 @@ show}\label{what-the-verdicts-do-and-do-not-show}
 \section{Static reading for leakage (pre-registered,
 descriptive)}\label{static-reading-for-leakage-pre-registered-descriptive}
 
-We read the public code of the six judged targets and the four
-exploratory reproductions against eight pre-specified leakage items:
+We read the public code of the six judged targets and four of the
+exploratory reproductions (Margin Trader, FRONTIER, Markowitz Meets
+Bellman and WaveCorr) against eight pre-specified leakage items:
 normalization statistics computed over a span that includes test data,
 features computed with data after the decision time, overlap of
 training, validation and test periods, model or epoch selection on
@@ -3951,14 +4018,17 @@ statement about these algorithms.
 
 The methods studied in depth are those with official code that we could
 run. This is a selected group with shared code lineages: the AlphaMix+
-environment derives from the FinRL portfolio environment, and the
-ensemble strategy, Margin Trader and Markowitz Meets Bellman build on
-FinRL environments. The funnel samples were not drawn by a systematic
-search (Section 8.8), and the exploratory reproductions were chosen
-after earlier results were known; in particular, of the five papers that
-passed the execution stages without receiving a verdict, two (Margin
-Trader and WaveCorr) were run further. No rate of reproduction is
-computed from these papers.
+environment derives from the FinRL portfolio environment, the ensemble
+strategy, Margin Trader and Markowitz Meets Bellman build on FinRL
+environments, and the Adaptive DDPG environment extends that of
+Practical DRL, whose repository is now hosted by the FinRL developers.
+The funnel samples were not drawn by a systematic search (Section 8.8),
+and the exploratory reproductions were chosen after earlier results were
+known; in particular, the five papers that passed the execution stages
+without receiving a verdict (Margin Trader, WaveCorr, Practical DRL,
+Adaptive DDPG and HARLF) were run further only after the verdicts of the
+fixed order were known. No rate of reproduction is computed from these
+papers.
 
 \section{Limitations specific to the
 funnel}\label{limitations-specific-to-the-funnel}
@@ -4027,7 +4097,20 @@ one run is removed from either condition in most cases, and was below
 the design's minimum detectable effect. The reference and counterfactual
 runs of the ensemble strategy were not run concurrently; additional runs
 of the reference condition fell within the range of the original five
-runs.
+runs. Resampling the runs behind each verdict with replacement (10,000
+draws) left the verdicts of MARS (code at publication), the ensemble
+strategy and the Relation-Aware Transformer unchanged in at least 94\%
+of resamples. The FinRL family verdict was unchanged in 79\% of
+resamples and changed when a single DDPG run was omitted; the
+algorithm-level FinRL verdicts and the AlphaMix+ verdict were unchanged
+in 68--87\% of resamples, because aggregates lie close to the tolerance
+boundaries or because a run-count criterion is met exactly at its
+threshold. Criteria met by all runs or by none are invariant under this
+resampling by construction, and the DeepAries verdict rests on a
+selection rule for which resampling is not informative. With five to ten
+runs per configuration, these figures describe the fragility of the
+verdicts within our runs; they are not probabilities that the papers are
+reproducible.
 
 \section{Protocol choices}\label{protocol-choices}
 
@@ -4391,6 +4474,9 @@ title against the source.{]}}
 \item
   Ledoit \& Wolf 2008. Robust performance hypothesis testing with the
   Sharpe ratio. JEF 15(5):850--859. 10.1016/j.jempfin.2008.03.002
+\item
+  Li 2019. Li, Li, Zhan et al.~Optimistic bull or pessimistic bear.
+  arXiv 1907.01503
 \item
   Li 2023. Jiahao Li, Yong Zhang, Xingyu Yang, Liangwei Chen. Online
   portfolio management via deep reinforcement learning with

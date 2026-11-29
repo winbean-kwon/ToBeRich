@@ -80,12 +80,18 @@ These comparisons lie outside the fixed execution order. For each paper the comp
 | Markowitz Meets Bellman (Hu and Gu, 2024; method "KDD"), five-ticker run | Sharpe of the date-wise mean of run curves | 2.03 | ±0.525 | 1.81 | ✓ | Per-seed Sharpe above equal weight of the same five stocks (2.00, 0.1% cost) in ≥ 4/5 seeds | ✗ (0/5) | Reported value indistinguishable from holding the same five stocks |
 | WaveCorr (Marzban et al., 2021), Canadian dataset | Mean test Sharpe over five seeds | 1.73 | ±0.295 | 1.75 | ✓ | Per-seed Sharpe above the strongest reported benchmark (CS-PPN, 1.14) in ≥ 4/5 seeds | ✓ (5/5) | Public code yields the reported figure under its own metric definitionsᵇ |
 | Margin Trader (Gu et al., 2023), A2C long–short | Mean Sharpe over five seeds | 0.793 | ±0.0545 | 0.26 | ✗ | Per-seed Sharpe above the index (0.790) in ≥ 4/5 seeds | ✗ (0/5) | Not reproducedᶜ |
+| Practical DRL (Xiong et al., 2018), DDPG | Mean Sharpe over five seeds | 1.77ᵈ | ±0.25 | 1.49 | ✗ | Per-seed Sharpe above the index (1.27) in ≥ 4/5 seeds | ✓ (5/5) | Below the reported value |
+| Adaptive DDPG (Li et al., 2019) | Mean Sharpe over five seeds | 1.63 | ±0.36 | 1.49 | ✓ | Per-seed Sharpe above the index (0.91) in ≥ 4/5 seeds | ✓ (5/5) | Reported level reached; not distinguishable from hard-coded sales in the test environmentᵉ |
+| HARLF (Coriat and Benhamou, 2025), meta-agent (metrics) | Sharpe of the notebook run | 0.80 | ±0.085 | 0.60 | ✗ | Above the strongest same-accounting benchmark (S&P 500, 0.59) | ✓ | Below the reported value; meta-agent trained on data including the test periodᶠ |
 
 ᵃ Read from the published figure.
 ᵇ The code trains on the paper's validation years and records the test-period value at every epoch; the released hyperparameters differ from those listed in the paper.
 ᶜ A daily-rebalanced, long-only equal-weight portfolio of the same 28 stocks at the environment's cost rate had a Sharpe ratio of 0.92.
+ᵈ First arXiv version; later versions report 1.79, with the same outcome. An equal-weight portfolio of the same 28 stocks had 1.30; no transaction cost is charged.
+ᵉ With the hard-coded sales disabled, the same models averaged 0.82, below equal weight (1.02); untrained networks with the rule averaged 1.50.
+ᶠ Only the sentiment-independent row is comparable because the public notebook simulates sentiment. Equal weight: 0.42.
 
-Origin of rows: FRONTIER and Markowitz Meets Bellman had official code located at the F1 check; WaveCorr and Margin Trader passed the fixed-order stages but had no place in the judged set.
+Origin of rows: FRONTIER and Markowitz Meets Bellman had official code located at the F1 check; WaveCorr, Margin Trader, Practical DRL, Adaptive DDPG and HARLF passed the fixed-order stages but had no place in the judged set.
 
 Notes for the text (not table content):
 - FRONTIER: the frontier is formed from 504 parameter pairs evaluated on the test period, as in the paper; the match is faithful to the published procedure but is not out-of-sample evidence of superiority over equal weight. Equal weight is a weak benchmark (long-only minimum variance has a higher Sharpe ratio). Our curve lies 0.1–0.5 percentage points below the figure at most risk levels.
