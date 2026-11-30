@@ -127,6 +127,7 @@ for i, t in enumerate(["Do the implementations charge the configured transaction
                        "Sensitivity of the ensemble strategy to its turbulence threshold (exploratory)",
                        "Equal weight for the other judged methods (exploratory)",
                        "The source of WaveCorr's advantage (exploratory)",
+                       "Untrained policies for three further code bases (pre-registered)",
                        "Summary of the re-evaluation"], 1):
     repro += [f"## 5.{i} {t}", sec(ree, f"Z.{i}")]
 repro += [
@@ -143,7 +144,7 @@ repro += [
 
 SEC_MAP = {**{f"3.{i}": f"6.{i}" for i in range(1, 10)},
            **{f"4.{i}": f"6.{i + 9}" for i in range(1, 7)},
-           **{f"5.{i}": f"7.{i}" for i in range(1, 10)},
+           **{f"5.{i}": f"7.{i}" for i in range(1, 11)},
            "6.1": "8.2", "6.2": "8.3", "6.3": "8.4",
            **{f"6.{i}": f"8.{i + 2}" for i in range(4, 12)}}
 CH_MAP = {"3": "6", "4": "6", "5": "7", "6": "8", "7": "9"}
