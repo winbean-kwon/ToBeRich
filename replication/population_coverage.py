@@ -74,9 +74,16 @@ def sample():
     idx = np.random.RandomState(20261130).choice(len(pool), 40, replace=False)
     R = [pool[i] for i in idx]
     ids = [p['paperId'] for p in R]
-    meta = json.loads(urllib.request.urlopen(urllib.request.Request(
-        'https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,abstract,externalIds,venue,year,publicationTypes',
-        data=json.dumps({'ids': ids}).encode(), headers=dict(UA, **{'Content-Type': 'application/json'})), timeout=60).read())
+    for k in range(8):  # retry on rate limit (operational only)
+        try:
+            meta = json.loads(urllib.request.urlopen(urllib.request.Request(
+                'https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,abstract,externalIds,venue,year,publicationTypes',
+                data=json.dumps({'ids': ids}).encode(), headers=dict(UA, **{'Content-Type': 'application/json'})), timeout=60).read())
+            break
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or k == 7:
+                raise
+            time.sleep(20 * (k + 1))
     rows = []
     for p, m in zip(R, meta):
         m = m or {}

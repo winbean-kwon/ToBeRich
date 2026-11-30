@@ -1,0 +1,322 @@
+[
+ {
+  "paperId": "280ae0473578e4b1d8c6e2fee4338478015e3648",
+  "title": "Continuous-Time Mean-Variance Portfolio Selection Reinforcement Learning Problems for a Markov Regime-Switching System with No-Shorting Constraints",
+  "year": 2026,
+  "venue": "",
+  "arxiv": "2610.32301",
+  "abstract": "This paper is the first to study the continuous-time mean-variance portfolio selection problem with no-shorting constraints in a Markov regime-switching market using reinforcement learning (RL). The main challenge stems from the interaction between random regime shifts and portfolio non-negativity constraints, which typically causes the coupled Hamilton-Jacobi-Bellman (HJB) equations to lose smoothness across different state regions. Additionally, directly imposing no-shorting constraints on randomized policies disrupts their analytically tractable Gaussian structure, complicating both exploratory modeling and reinforcement learning. To address these challenges, we propose an auxiliary exploratory approach that limits the policy to a Gaussian distribution and applies the no-shorting constraint solely to its mean. We explicitly characterize the optimal policy for this auxiliary problem and demonstrate that, by appropriately selecting the exploration variance, its optimal mean policy exactly matches the optimal policy of the original constrained mean-variance problem. Building upon this analytical framework, we develop a model-free reinforcement learning algorithm that learns the optimal portfolio policy directly from trajectory data. Numerical experiments support the theoretical results and show that the proposed method can effectively recover the optimal no-shorting portfolio in a regime-switching market."
+ },
+ {
+  "paperId": "61e839e5d309afb429fc627b2f5986211916a216",
+  "title": "Adversarial Attacks Against Reinforcement Learning-Based Portfolio Management Strategy",
+  "year": 2021,
+  "venue": "IEEE Access",
+  "arxiv": null,
+  "abstract": "Many researchers have incorporated deep neural networks (DNNs) with reinforcement learning (RL) in automatic trading systems. However, such methods result in complicated algorithmic trading models with several defects, especially when a DNN model is vulnerable to malicious adversarial samples. Researches have rarely focused on planning for long-term attacks against RL-based trading systems. To neutralize these attacks, researchers must consider generating imperceptible perturbations while simultaneously reducing the number of modified steps. In this research, an adversary is used to attack an RL-based trading agent. First, we propose an extension of the ensemble of the identical independent evaluators (EIIE) method, called enhanced EIIE, in which information on the best bids and asks is incorporated. Enhanced EIIE was demonstrated to produce an authoritative trading agent that yields better portfolio performance relative to that of an EIIE agent. Enhanced EIIE was then applied to the adversarial agent for the agent to learn when and how much to attack (in the form of introducing perturbations).In our experiments, our proposed adversarial attack mechanisms were > 30% more effective at reducing accumulated portfolio value relative to the conventional attack mechanisms of the fast gradient sign method (FSGM) and iterative FSGM, which are currently more commonly researched and adapted to compare and improve."
+ },
+ {
+  "paperId": "41a6cd2fe3026c334102199a64038bf903634451",
+  "title": "Deep reinforcement learning for stock portfolio optimization by connecting with modern portfolio theory",
+  "year": 2023,
+  "venue": "Expert systems with applications",
+  "arxiv": null,
+  "abstract": null
+ },
+ {
+  "paperId": "92a903d18b601ec5d37ef1afadf2d579e4166272",
+  "title": "Risk-Aware Portfolio Optimization Using Deep Reinforcement Learning with Sharpe Ratio–Driven Reward Modeling",
+  "year": 2026,
+  "venue": "2026 2nd International Conference on Information, Implementation and Innovation in Technology (I2ITCON)",
+  "arxiv": null,
+  "abstract": "The trading of financial markets can be described as highly volatile, non-stationary, and characterized by complex risk–return interrelations, where conventional rule-based and supervised learning strategies are inadequate for adaptive portfolio decision-making. Reinforcement Learning (RL) has become a promising paradigm for automated trading, as it can acquire sequential strategies through continuous interaction with market environments. Nonetheless, the vast majority of current RL-based trading systems tend to prioritize profit maximization rather than risk-adjusted performance, which often leads to erratic portfolio growth and significant drawdowns. This paper introduces a risk-sensitive intelligent trading framework that combines deep reinforcement learning with a Portfolio Sharpe Ratio (PSR)–driven reward optimization mechanism. Historical daily financial market data are utilized and processed through a structured preprocessing pipeline consisting of missing-value treatment, normalization, and technical indicator engineering, including momentum, volatility, Relative Strength Index (RSI), and Moving Average Convergence Divergence (MACD). The proposed risk-shaped reward formulation is used to train three advanced RL algorithms, namely Proximal Policy Optimization (PPO), Twin Delayed Deep Deterministic Policy Gradient (TD3), and Soft Actor–Critic (SAC). Experimental analysis shows that PSR-guided agents outperform traditional Buy-and-Hold and profit-focused RL baselines, achieving a maximum cumulative return improvement of 44.18%. The Sharpe ratio improved from 0.94 to 1.92 (~ 104% relative improvement) along with lower maximum drawdown. In general, the suggested framework offers an equilibrium between profitability and risk management, providing a scalable foundation for smart portfolio optimization and empirical financial decision-support systems."
+ },
+ {
+  "paperId": "e29df27fe88331cbfa185223bf0e37e44a9be11e",
+  "title": "Reinforcement Learning for Optimizing Investment Portfolios in Robo-Advisory Platforms",
+  "year": 2023,
+  "venue": "American International Journal of Computer Science and Technology",
+  "arxiv": null,
+  "abstract": "Artificial Intelligence has quickly revolutionized fintech, but perhaps most notably in automated investment management. Automated advisory services that use algorithms for financial planning while reducing or eliminating human intervention have gained popularity over the years amongst both retail and institutional investors. But conventional approaches to portfolio construction like Modern Portfolio Theory MPT fail to adjust for a rapidly changing world with a flux of constantly changing investor needs. To resolve the aforementioned limitations, this paper studies machine learning, specifically reinforcement learning, which are “teach” the agent to find the best possible actions by utilizing the environment the agent interacts with in order to improve portfolio optimization on robo-advisors. We consider the investment process as a problem of sequential decisions, in which an RL agent allocates the assets at different points in time in order to improve returns and control the risk. Utilizing cutting edge RL algorithms like DQN and PPO, we show in simulations that RL models can achieve superior risk adjusted returns compared to traditional models while also being more adept at handling periods of market volatility. The results point to the applicability of reinforcement learning in developing intelligent, adaptive and personalized robo-advisors as a new paradigm of AI in finance."
+ },
+ {
+  "paperId": "0a9feed27ec4509f1642eef9822159b91790bb75",
+  "title": "Portfolio Optimization with Rebalancing: A Hybrid Approach with Genetic Algorithms and Reinforcement Learning",
+  "year": 2025,
+  "venue": "Anais do Simpósio Brasileiro de Pesquisa Operacional",
+  "arxiv": null,
+  "abstract": null
+ },
+ {
+  "paperId": "b56e21b31f16f4cb1a8d14fc4c5384e2f4f8d0c8",
+  "title": "The Exploratory Multi-Asset Mean-Variance Portfolio Selection using Reinforcement Learning",
+  "year": 2025,
+  "venue": "",
+  "arxiv": "2505.07537",
+  "abstract": "In this paper, we study the continuous-time multi-asset mean-variance (MV) portfolio selection using a reinforcement learning (RL) algorithm, specifically the soft actor-critic (SAC) algorithm, in the time-varying financial market. A family of Gaussian portfolio selections is derived, and a policy iteration process is crafted to learn the optimal exploratory portfolio selection. We prove the convergence of the policy iteration process theoretically, based on which the SAC algorithm is developed. To improve the algorithm's stability and the learning accuracy in the multi-asset scenario, we divide the model parameters that influence the optimal portfolio selection into three parts, and learn each part progressively. Numerical studies in the simulated and real financial markets confirm the superior performance of the proposed SAC algorithm under various criteria."
+ },
+ {
+  "paperId": "7784fb5d40b0f2fd6cb0d6ac7bbc3f2fa77a429d",
+  "title": "Memory Instance Gated Transformer Reinforcement Learning for Portfolio Management",
+  "year": 2025,
+  "venue": "BigData Congress [Services Society]",
+  "arxiv": "2502.07280",
+  "abstract": "Deep reinforcement learning (DRL) has been applied in financial portfolio management to improve returns in changing market conditions. However, unlike most fields where DRL is widely used, the stock market is more volatile and dynamic as it is affected by several factors such as global events and investor sentiment. Therefore, it remains a challenge to construct a DRL-based portfolio management framework with strong return capability, stable training, and generalization ability. This study introduces a new framework utilizing the Memory Instance Gated Transformer (MIGT) for effective portfolio management. By incorporating a novel Gated Instance Attention module, which combines a transformer variant, instance normalization, and a Lite Gate Unit, our approach aims to maximize investment returns while ensuring the learning process's stability and reducing outlier impacts. Tested on the Dow Jones Industrial Average 30, our framework's performance is evaluated against fifteen other strategies using key financial metrics like the cumulative return and risk-return ratios (Sharpe, Sortino, and Omega ratios). The results highlight MIGT's advantage, showcasing at least a $\\mathbf{9. 7 5} \\%$ improvement in cumulative returns and a minimum $\\mathbf{2. 3 6} \\%$ increase in risk-return ratios over competing strategies, marking a significant advancement in DRL for portfolio management."
+ },
+ {
+  "paperId": "7e757b2d87a2bd9bba3a3c2b59c7ada90ec0e4a9",
+  "title": "A Deep Reinforcement Learning Agent Using Multiple Assets Financial Signals for Portfolio Management",
+  "year": 2019,
+  "venue": "",
+  "arxiv": null,
+  "abstract": null
+ },
+ {
+  "paperId": "db1498027294bcc4da370fc9a19f905f2a1a92c1",
+  "title": "Optimal Portfolio Construction -- A Reinforcement Learning Embedded Bayesian Hierarchical Risk Parity (RL-BHRP) Approach",
+  "year": 2025,
+  "venue": "",
+  "arxiv": "2508.11856",
+  "abstract": "We propose a two-level, learning-based portfolio method (RL-BHRP) that spreads risk across sectors and stocks, and adjusts exposures as market conditions change. Using U.S. Equities from 2012 to mid-2025, we design the model using 2012 to 2019 data, and evaluate it out-of-sample from 2020 to 2025 against a sector index built from exchange-traded funds and a static risk-balanced portfolio. Over the test window, the adaptive portfolio compounds wealth by approximately 120 percent, compared with 101 percent for the static comparator and 91 percent for the sector benchmark. The average annual growth is roughly 15 percent, compared to 13 percent and 12 percent, respectively. Gains are achieved without significant deviations from the benchmark and with peak-to-trough losses comparable to those of the alternatives, indicating that the method adds value while remaining diversified and investable. Weight charts show gradual shifts rather than abrupt swings, reflecting disciplined rebalancing and the cost-aware design. Overall, the results support risk-balanced, adaptive allocation as a practical approach to achieving stronger and more stable long-term performance."
+ },
+ {
+  "paperId": "c93af593c4a53cf16d2e8faf26ad68eceaf92b94",
+  "title": "A Scalable Reinforcement Learning-based System Using On-Chain Data for Cryptocurrency Portfolio Management",
+  "year": 2023,
+  "venue": "arXiv.org",
+  "arxiv": "2307.01599",
+  "abstract": "On-chain data (metrics) of blockchain networks, akin to company fundamentals, provide crucial and comprehensive insights into the networks. Despite their informative nature, on-chain data have not been utilized in reinforcement learning (RL)-based systems for cryptocurrency (crypto) portfolio management (PM). An intriguing subject is the extent to which the utilization of on-chain data can enhance an RL-based system's return performance compared to baselines. Therefore, in this study, we propose CryptoRLPM, a novel RL-based system incorporating on-chain data for end-to-end crypto PM. CryptoRLPM consists of five units, spanning from information comprehension to trading order execution. In CryptoRLPM, the on-chain data are tested and specified for each crypto to solve the issue of ineffectiveness of metrics. Moreover, the scalable nature of CryptoRLPM allows changes in the portfolios' cryptos at any time. Backtesting results on three portfolios indicate that CryptoRLPM outperforms all the baselines in terms of accumulated rate of return (ARR), daily rate of return (DRR), and Sortino ratio (SR). Particularly, when compared to Bitcoin, CryptoRLPM enhances the ARR, DRR, and SR by at least 83.14%, 0.5603%, and 2.1767 respectively."
+ },
+ {
+  "paperId": "de6f1a8d315783ddbe8a0c8a5a4fe373693a8fb3",
+  "title": "Applying Supervised and Reinforcement Learning to Design Product Portfolios in Accordance with Corporate Goals",
+  "year": 2020,
+  "venue": "Procedia CIRP",
+  "arxiv": null,
+  "abstract": "Abstract Faced with rapidly changing technologies, diminishing product life cycles and heightened global competition, product portfolio managers across all industries encounter increasing challenges within portfolio design processes. Aligning the product portfolio with corporate strategies is central to sustain long-term company success. However, regarding volatile environments, this is becoming increasingly challenging. In the last decades, product portfolio decisions were based on subjective experience, but this is no longer sufficient. Nowadays, as portfolio complexity grows constantly, data-based decision support procedures are needed to enable effective decisions in product portfolio management. Regarding the field of portfolio management, only little research has been conducted on the usage of data-based analytical methods. Additionally, the alignment of product portfolios with corporate strategies is still largely unexplored and, in this context, the application of analytical methods has been largely omitted until now. This paper proposes a methodology that uses neural networks with supervised learning to model correlations among product portfolio control parameters and corporate goal indicators. Based on this, reinforcement learning is applied to derive goal-conform recommendations for product portfolio managers. For both supervised and reinforcement learning, the presented methodology includes generic steps for implementation. Moreover, for both machine learning methods, requirements regarding necessary product portfolio data are elaborated. The methodology is validated using a case study."
+ },
+ {
+  "paperId": "1913dc48e7fca061be696535e6e839562d8ed6e0",
+  "title": "Shrinkage estimation with reinforcement learning of large variance matrices for portfolio selection",
+  "year": 2023,
+  "venue": "Intelligent Systems with Applications",
+  "arxiv": null,
+  "abstract": null
+ },
+ {
+  "paperId": "388b735b1089d5c9877107c70f6e939986eee9e6",
+  "title": "Feature Transformation and Simulation of Short Term Price Variability in Reinforcement Learning for Portfolio Management",
+  "year": 2020,
+  "venue": "Spring Simulation Multiconference",
+  "arxiv": null,
+  "abstract": "Reinforcement learning has been shown capable of learning optimal strategies from imperfect information environments in order to create robust decision support systems. This paper shows that two automatic feature transformation techniques - Bayesian recurrent neural network (BRNN) for modelling future price trends and Generative Adversarial Networks (GANs) for modelling short-term realistic price variability - are able to improve the performance of reinforcement learning agents in solving portfolio management problem effectively, when measured in terms of increasing profitability and reducing risks."
+ },
+ {
+  "paperId": "b15eafaed105f1d4831fd89831eda48ef029cc1c",
+  "title": "Continuous‐time mean–variance portfolio selection: A reinforcement learning framework",
+  "year": 2019,
+  "venue": "Mathematical Finance",
+  "arxiv": null,
+  "abstract": "We approach the continuous‐time mean–variance portfolio selection with reinforcement learning (RL). The problem is to achieve the best trade‐off between exploration and exploitation, and is formulated as an entropy‐regularized, relaxed stochastic control problem. We prove that the optimal feedback policy for this problem must be Gaussian, with time‐decaying variance. We then prove a policy improvement theorem, based on which we devise an implementable RL algorithm. We find that our algorithm and its variant outperform both traditional and deep neural network based algorithms in our simulation and empirical studies."
+ },
+ {
+  "paperId": "02b5be92a6b30fea011bd709dfc54cf92f085bf1",
+  "title": "Hidden-layer configurations in reinforcement learning models for stock portfolio optimization",
+  "year": 2024,
+  "venue": "Intelligent Systems with Applications",
+  "arxiv": null,
+  "abstract": null
+ },
+ {
+  "paperId": "33dd61518973f76669062106fd799a8263279f45",
+  "title": "A reinforcement learning approach to dynamic portfolio optimization",
+  "year": 2025,
+  "venue": "Annals of Operations Research",
+  "arxiv": null,
+  "abstract": "\n This paper intends to bridge the gap between traditional and machine learning (ML) methods for dynamic portfolio optimization. We consider an investor who maximizes his utility from terminal wealth by dynamically allocating between risky and risk-free assets over time. Departing from the Deep Deterministic Policy Gradient (DDPG) algorithm by Lillicrap et al. (2016), we build a model-free reinforcement learning (RL) approach that is capable of deriving approximately optimal investment policies without any knowledge about the underlying market dynamics. It is agnostic to rebalancing frequency, allows for easy implementation of allocation constraints and requires low computational effort. For testing our algorithm we benchmark it against the theoretically optimal solution. Considering a realistic market model that is still theoretically feasible, enables us to show in detail the inherent connections between RL and dynamic portfolio optimization. Based on that we discuss the economic interpretability of this ML approach and the real-world applicability of such ML methods in general."
+ },
+ {
+  "paperId": "e26dfbd75dc97f1128c4dd09e6441b5e09521133",
+  "title": "Memory-augmented deep reinforcement learning framework for portfolio optimization with path-dependent transaction costs",
+  "year": 2026,
+  "venue": "Array",
+  "arxiv": null,
+  "abstract": null
+ },
+ {
+  "paperId": "ef7840de84148cd6f9478f211d70bb9f1c36483d",
+  "title": "Adaptive Dynamic Portfolio Optimization via a PPO-DQN Hierarchical Reinforcement Learning Framework",
+  "year": 2025,
+  "venue": "Informatica",
+  "arxiv": null,
+  "abstract": null
+ },
+ {
+  "paperId": "638e9881d5ddbc9db19c253a64ef031e263f18d7",
+  "title": "Mixture-of-Experts Liquid Financial Mamba Framework for Portfolio Management Based on Deep Reinforcement Learning",
+  "year": 2025,
+  "venue": "BigData Congress [Services Society]",
+  "arxiv": null,
+  "abstract": "Applying Deep Reinforcement Learning (DRL) to portfolio management is hampered by the non-stationarity of financial time series and complex risks like stochastic volatility. Existing monolithic models struggle to adapt to different market regimes, which can lead to suboptimal decision-making and significant capital losses. This paper proposes a novel architecture, the Mixture-of-Experts Liquid Financial Mamba (MoE-LFM) block, to address these limitations. This hierarchical design first employs a top-level Mixture-of-Experts (MoE) based framework with a gating network to adapt to different market regimes dynamically. Second, each expert imposes Stochastic Differential Equation (SDE) principles to decompose the signal into predictable drift and stochastic diffusion components, separating trends from market noise. Finally, a novel Liquid Time-Constants mechanism allows the model's internal timestep to adapt to market volatility, refining its temporal focus. Back-tests conducted on 30 Dow Jones Industrial Average stocks for 2023 and 2024 show that the MoE-LFM model consistently outperforms many traditional and DRL strategies by at least 9.36% in terms of cumulative returns. These results validate the effectiveness of the model's design in creating robust trading strategies that are regime-aware, volatility-sensitive, and resilient to noise."
+ },
+ {
+  "paperId": "b87ed7773fc57428937a830217916a6298f872ec",
+  "title": "Contrastive Hypergraph Attention Reinforcement Learning for Asset Portfolio Management in Digital Auditing",
+  "year": 2024,
+  "venue": "International Journal of Bio-Inspired Computation (IJBIC)",
+  "arxiv": null,
+  "abstract": null
+ },
+ {
+  "paperId": "531d6ce67629fd144c5c1acead6937c07d2705bf",
+  "title": "Portfolio Management System with Reinforcement Learning",
+  "year": 2020,
+  "venue": "IEEE International Conference on Systems, Man and Cybernetics",
+  "arxiv": null,
+  "abstract": "Portfolio management is a critical issue which should be skilled by position sizing and resource allocation. Traditional and generic portfolio strategies require to forecast the future stocks prices as the model inputs, which is not a trivial task in the real-world applications. To solve the above limitations and provide a better solution for the portfolio management to the inventors, we then develop a portfolio management system (PMS) with equity market neutral strategy in reinforcement learning. A novel reward function involving Sharpe ratio is also designed to evaluate the performance of the developed systems. Experimental results indicate that the PMS with Sharpe ratio reward function has the outstanding performance, and increase the return 39.0% and decrease the drawdown of 13.7% on average than that with reward function of trading return. In addition, the developed PMS_CNN model is more suitable and profitable to construct RL portfolio, but has a 1.98 times more drawdown risk than the PMS_RNN. Overall, the proposed PMS outperforms the benchmark strategies in the measurements of total return and Sharpe ratio. The PMS is profitable and effective with lower investment risk, and the novel reward function by involving Sharpe ratio really enhances the performance, and well support the resource-allocation in the empirical stock trading."
+ },
+ {
+  "paperId": "a3f5aa15742025c9a7e281ec1729823b70f6eef8",
+  "title": "A taxonomy of literature reviews and experimental study of deepreinforcement learning in portfolio management",
+  "year": 2025,
+  "venue": "Artificial Intelligence Review",
+  "arxiv": null,
+  "abstract": "Portfolio management involves choosing and actively overseeing various investment assets to meet an investor’s long-term financial goals, considering their risk tolerance and desired return potential. Traditional methods, like mean–variance analysis, often lack the flexibility needed to navigate the complexities of today’s financial markets. Recently, Deep Reinforcement Learning (DRL) has emerged as a promising approach, enabling continuous adjustments to investment strategies based on market feedback without explicit price predictions. This paper presents a comprehensive literature review of DRL applications in portfolio management, aimed at finance researchers, data scientists, AI experts, FinTech engineers, and students seeking advanced portfolio optimization methodologies. We also conducted an experimental study to evaluate five DRL algorithms—Advantage Actor-Critic (A2C), Deep Deterministic Policy Gradient (DDPG), Proximal Policy Optimization (PPO), Soft Actor-Critic (SAC), and Twin Delayed DDPG (TD3)—in managing a portfolio of 30 Dow Jones Industrial Average (DJIA) stocks. Their performance is compared with the DJIA index and traditional strategies, demonstrating DRL’s potential to improve portfolio outcomes while effectively managing risk."
+ },
+ {
+  "paperId": "aa62d81460789f22f46ba645dc359fd2c4d96530",
+  "title": "Multi-period portfolio optimization using a deep reinforcement learning hyper-heuristic approach",
+  "year": 2024,
+  "venue": "Technological forecasting & social change",
+  "arxiv": null,
+  "abstract": null
+ },
+ {
+  "paperId": "2072bf78fe2829c508c87703d4a74afd978d34ce",
+  "title": "A Comparative Analysis of Portfolio Optimization Using Mean-Variance, Hierarchical Risk Parity, and Reinforcement Learning Approaches on the Indian Stock Market",
+  "year": 2023,
+  "venue": "arXiv.org",
+  "arxiv": "2305.17523",
+  "abstract": "This paper presents a comparative analysis of the performances of three portfolio optimization approaches. Three approaches of portfolio optimization that are considered in this work are the mean-variance portfolio (MVP), hierarchical risk parity (HRP) portfolio, and reinforcement learning-based portfolio. The portfolios are trained and tested over several stock data and their performances are compared on their annual returns, annual risks, and Sharpe ratios. In the reinforcement learning-based portfolio design approach, the deep Q learning technique has been utilized. Due to the large number of possible states, the construction of the Q-table is done using a deep neural network. The historical prices of the 50 premier stocks from the Indian stock market, known as the NIFTY50 stocks, and several stocks from 10 important sectors of the Indian stock market are used to create the environment for training the agent."
+ },
+ {
+  "paperId": "dcc749616a29062ae81e1ed06497cf54a8fcb649",
+  "title": "Reinforcement learning for deep portfolio optimization",
+  "year": 2024,
+  "venue": "Electronic Research Archive",
+  "arxiv": null,
+  "abstract": "Portfolio optimization is an important financial task that has received widespread attention in the field of artificial intelligence. In this paper, a novel deep portfolio optimization (DPO) framework was proposed, combining deep learning and reinforcement learning with modern portfolio theory. DPO not only has the advantages of machine learning methods in investment decision-making, but also retains the essence of modern portfolio theory in portfolio optimization. Additionaly, it was crucial to simultaneously consider the time series and complex asset correlations of financial market information. Therefore, in order to improve DPO performance, features of assets information were extracted and fused. In addition, a novel risk-cost reward function was proposed, which realized optimal portfolio decision-making considering transaction cost and risk factors through reinforcement learning. Our results showed the superiority and generalization of the DPO framework for portfolio optimization tasks. Experiments conducted on two real-world datasets validated that DPO achieved the highest accumulative portfolio value compared to other strategies, demonstrating strong profitability. Its Sharpe ratio and maximum drawdown also performed excellently, indicating good economic benefits and achieving a trade-off between portfolio returns and risk. Additionally, the extraction and fusion of financial information features can significantly improve the applicability and effectiveness of DPO."
+ },
+ {
+  "paperId": "2f6aec9e60deb2ba293af7996491f20d5d07bbcd",
+  "title": "A Deep Reinforcement Learning Algorithm to Project Portfolio Selection Problem",
+  "year": 2023,
+  "venue": "2023 5th International Communication Engineering and Cloud Computing Conference (CECCC)",
+  "arxiv": null,
+  "abstract": "Project construction and development are an important part of the development of any large organization. The most critical issue for decision-makers is how to select the right projects from the large number of candidate projects for construction and rational arrangement, that is, project portfolio selection and scheduling problem (PPSS). PPSP is a typical NP-hard problem. As the size of the problem grows, the effectiveness and practicality of traditional exact mathematical programming methods is greatly reduced due to the high time cost. Therefore, in this paper, we design a deep reinforcement learning method to solve this problem. We validate the algorithm on several datasets and compare it with metaheuristics for combinatorial optimization problems to verify the effectiveness of our algorithm."
+ },
+ {
+  "paperId": "ed03043fd9f101711280d8319d51295c52d85ed7",
+  "title": "Multi-dimensional Attribution Analysis of Deep Reinforcement Learning in Dynamic Portfolio Optimization",
+  "year": 2026,
+  "venue": "Proceedings of the 2026 5th International Conference on Big Data, Information and Computer Network",
+  "arxiv": null,
+  "abstract": "In the context of structural non-stationarity and high volatility in financial markets, deep reinforcement learning (DRL) provides an end-to-end decision-making framework for dynamic asset allocation. However, existing research often focuses on performance improvements of single models, while systematic attribution analysis of key algorithmic components remains relatively limited. This study establishes a multi-dimensional experimental framework incorporating different policy networks, feature engineering, reward function design, and portfolio rotation frequency to explore the contributions of each element to practical performance. Experiments evaluate multiple algorithm configurations, including PPO and SAC, across U.S. tech sector and safe-haven asset portfolios. Empirical results demonstrate: (1) Feature enhancement incorporating macroeconomic and technical factors significantly improves the Sharpe ratio; (2) LSTM architectures demonstrate advantages over fully connected networks in processing partially observable market states, though they are more sensitive to hyperparameters; (3) A composite reward function incorporating \"long-term holding incentives\" and \"transaction cost penalties\" effectively suppresses overtrading, serving as a key mechanism identified in this study for transitioning from back testing to real-world application. Through ablation experiments, the optimal configuration is identified, providing empirical evidence for building robust AI investment strategies. Subsequent hyperparameter tuning yields a final strategy that outperforms benchmarks significantly on out-of-sample test sets."
+ },
+ {
+  "paperId": "27bf6bbdb8e05c3a9b9f688844d5a8a7dfb2a3ce",
+  "title": "Dynamic Portfolio Management Based on Pair Trading and Deep Reinforcement Learning",
+  "year": 2020,
+  "venue": "International Conference on Computational Intelligence and Intelligent Systems",
+  "arxiv": null,
+  "abstract": "Existing portfolio management methods have made great progress in diversifying non-systematic risks, but they have ignored systemic risks. In response to this issue, we proposed a dynamic, market-neutral, risk-diversified portfolio management model by combining the ideas of pair trading strategy, deep reinforcement learning with traditional portfolio management model. We conduct an experiment on the Chinese A-share market by selecting 32 pairs of stocks. The experiment results showed that the proposed pair-based deep portfolio model has superiority for dynamic portfolio management problem in trade-off investment returns and risks."
+ },
+ {
+  "paperId": "fd794ff9769d211207756b4259c7e5b0de2c757c",
+  "title": "A Deep Reinforcement Learning Framework for Dynamic Portfolio Optimization: Evidence from China's Stock Market",
+  "year": 2024,
+  "venue": "",
+  "arxiv": "2412.18563",
+  "abstract": "Artificial intelligence is transforming financial investment decision-making frameworks, with deep reinforcement learning demonstrating substantial potential in robo-advisory applications. This paper addresses the limitations of traditional portfolio optimization methods in dynamic asset weight adjustment through the development of a deep reinforcement learning-based dynamic optimization model grounded in practical trading processes. The research advances two key innovations: first, the introduction of a novel Sharpe ratio reward function engineered for Actor-Critic deep reinforcement learning algorithms, which ensures stable convergence during training while consistently achieving positive average Sharpe ratios; second, the development of an innovative comprehensive approach to portfolio optimization utilizing deep reinforcement learning, which significantly enhances model optimization capability through the integration of random sampling strategies during training with image-based deep neural network architectures for multi-dimensional financial time series data processing, average Sharpe ratio reward functions, and deep reinforcement learning algorithms. The empirical analysis validates the model using randomly selected constituent stocks from the CSI 300 Index, benchmarking against established financial econometric optimization models. Backtesting results demonstrate the model's efficacy in optimizing portfolio allocation and mitigating investment risk, yielding superior comprehensive performance metrics."
+ },
+ {
+  "paperId": "a6c9b3fbbb36e4b2a98f887c63ea50cc922688c7",
+  "title": "Can Deep Reinforcement Learning Solve the Portfolio Allocation Problem? (PhD Manuscript)",
+  "year": 2023,
+  "venue": "Social Science Research Network",
+  "arxiv": null,
+  "abstract": "\n Les modèles développés en théorie du portefeuille reposent principalement sur des principes statistiques et économiques. A la base, il y a un modèle. De celui-ci, en supposant les marchés financiers rationnels et sans arbitrage, on en déduit des relations. Ainsi si on part du principe de représentation du risque par ratio de Sharpe, on aboutit au portefeuille de Markowitz. Ces principes reposent sur des biais cognitifs en termes de risque (risque réduit à la variance) et sur des limitations en termes d'optimisation (optimisation quadratique). Si on souhaite s'en affranchir et appliquer des principes d'apprentissage automatique aux marchés financiers, on n'a plus besoin de faire de choix de modèle. On cherche simplement à trouver des relations entre les données sans à priori. Dans cette thèse, nous examinons la question centrale de savoir si l'apprentissage par renforcement profond (DRL) peut fournir de nouvelles méthodes d'allocation de portefeuille. Nous soutenons que le DRL offre de nouvelles méthodes reliant directement états et action et sont donc capables de s'adapter dynamiquement à un environnement changeant plus rapidement. Nous commençons par rappeler les fondements du DRL avant de revoir la question de l'allocation de portefeuille. Ceci nous permet de formuler les questions posées et adressées par cette thèse, à savoir comment utiliser des informations supplémentaires par rapport aux deux premiers moments des actifs du portefeuille et comment valider que cette approche se généralise en dehors de la période d'apprentissage. Ces travaux adressent la question de l’utilisation pratique du DRL sur données non stationnaires et fortement bruitées. Nous appliquons le DRL au cas d'allocation multi-actifs afin de cerner les points clefs de l'approche. Nous montrons empiriquement que le DRL permet de dépasser l'état de l'art des méthodes d’allocation de portefeuille et de mieux s'adapter aux conditions de marché. Le choix de l'architecture par réseaux de convolutions capture mieux la dépendance entre les données de marché et s'adapte à des changements de situation comme la crise du Covid. Nous étendons l'usage du DRL à un problème de sélection de modèles quantitatifs de ciblage de volatilité, développant ainsi une approche dite à base de modèles. Nous expliquons ensuite pourquoi l'approche DRL généralise les approches quantitatives classiques de théorie du portefeuille en étendant le problème d'optimisation à un problème de contrôle optimal multi périodes. Nous montrons que les méthodes DRL réalisent des réductions de variance et analysons le cas particulier de la méthode acteur critique en l'interprétant comme la résolution d'un problème de simulation de Monte Carlo par variable de contrôle optimal. Nous étudions aussi les similitudes entre l'apprentissage par renforcement et l'apprentissage supervisé. Nous exhibons notamment que l'apprentissage par renforcement par descente de gradient est en fait un apprentissage supervisé avec une fonction de perte d'entropie croisée et des labels égaux aux récompenses optimales. Ce résultat bien que théorique en raison de l'impossibilité de connaitre à l'avance les récompenses optimales établit un lien profond entre les deux méthodes d'apprentissage. Nous terminons cette thèse sur l'analyse de la méthode d'apprentissage des hyperparamètres par adaptation de la matrice de covariance et stratégie évolutionnaire. Grace aux lois de Wishart et Wishart inverse, conjuguées au sens Bayesien de la normale multivariée, nous établissons des formules similaires à celles trouvées empiriquement dans l'algorithme CMAES. Ceci démontre que CMAES est de façon cachée une optimisation Bayesienne par loi normale multivariée et loi conjuguée dont l'objectif de modélisation est la distribution de l'optimum. Nous concluons cette thèse en résumant nos contributions et présentons des développements futurs, que ce soit par des prolongements naturels ou des questions nouvelles que cette thèse suscite."
+ },
+ {
+  "paperId": "c395cfd6976e7329b28c9197d4471cfe2830c7e3",
+  "title": "A Comprehensive Review of Reinforcement Learning Augmented by Large Language Models for Portfolio Management",
+  "year": 2025,
+  "venue": "International Journal for Research in Applied Science and Engineering Technology",
+  "arxiv": null,
+  "abstract": "This paper presents a comprehensive review of reinforcement learning (RL) frameworks augmented by large\nlanguage models (LLMs) for portfolio management. By examining existing literature and state-of-the-art methodologies,\nthe review identifies the challenges faced in financial decision-making and explores solutions provided by the integration of\nLLMs with RL systems. Key areas of focus include real-time sentiment analysis, transaction cost optimization, and\nstrategic portfolio allocation. This re- view highlights comparative performance metrics, challenges, and opportunities for\nimprovement in leveraging LLMs for RL-based financial strategies. Furthermore, future directions are proposed to refine\nthese hybrid systems for broader market applications."
+ },
+ {
+  "paperId": "ce8dd18803ad6c53939f67327df5684b3c9fd496",
+  "title": "Application Scenarios of Perception Reinforcement Learning in Portfolio Business Analysis in the Fintech Era",
+  "year": 2026,
+  "venue": "Journal of Mathematical Finance and Risk Management",
+  "arxiv": null,
+  "abstract": " In the context of the emerging trend of the development of fintech, this paper investigates the use of perceptual reinforcement learning in portfolio business analysis as a practical application value. It focuses on the shortcomings of conventional portfolio analysis systems, which are structural inflexibility and inability to respond to the market nonlinear characteristics. Combining literature review with industry practice, the present paper is an overview of the current accomplishments regarding financial engineering and intellectual finance, as well as the technical principles and market adaptation laws of the perceptual reinforcement learning. The paper categorizes five large application scenarios. It confirms that this technology based on market perception, interactive decision-making and dynamic iteration can address the shortcomings of conventional methods in market cycle switching, cross-asset allocation, and personalized wealth management which covers critical businesses such as asset allocation, robo-advisory, quantitative trading, and cross-border risk control. It will also consider practical limitations such as computing cost, defect in data governance, lack of interpretable algorithms and regulation by the industry. The results of the research can be used as references in the process of digitization of securities research and asset management industries, and can serve as practical recommendations on how to apply this technology properly."
+ },
+ {
+  "paperId": "0469abfb8bb00cc69605ca89bba6cf1c19421858",
+  "title": "Mean–Variance-Liquidity Portfolio Optimization with Reinforcement Learning",
+  "year": 2025,
+  "venue": "The Journal of Financial Data Science",
+  "arxiv": null,
+  "abstract": "This article proposes a multiobjective reinforcement learning approach for portfolio optimization based on the concave-augmented Pareto Q-learning algorithm. The model is designed to optimize portfolios across three key criteria: return, volatility, and liquidity. It effectively learns the trade-offs between these objectives and generates a diverse Pareto frontier. Empirical testing on weekly stock data from the Oslo Stock Exchange shows that the model outperforms traditional benchmark portfolios, achieving superior returns at comparable risk levels. These findings suggest that incorporating liquidity into portfolio management enhances the agent’s risk management capabilities, positioning this approach as a promising tool for investment strategies."
+ },
+ {
+  "paperId": "e9ad9a3fc7c4401d538dbaf19769420fe877059c",
+  "title": "Deep Reinforcement Learning for Quantitative Portfolio Management",
+  "year": 2023,
+  "venue": "ICRSA",
+  "arxiv": null,
+  "abstract": "Quantitative Portfolio Management (QPM) is a method of efficiently modeling financial data to improve portfolio returns. Modeling financial data in portfolio management tasks is challenging due to non-stationary price series and complex asset correlations, which make it difficult to learn effective feature representations. To address the above challenges, this paper proposes a QPM approach based on Deep Reinforcement Learning (DRL), and we design a Temporal Attention, Temporal Convolutional, and Graph-based Network (TTG), which includes temporal branch, correlation branch and decision-making module. Temporal branch uses temporal attention and Temporal Convolutional Network (TCN) to extract temporal features of asset price series. Correlation branch uses graph convolutional layer to extract correlations among multiple assets. Finally, we utilize softmax to determine the portfolio weights in decision-making module. Experiments on stock datasets demonstrate that the effectiveness of the proposed method in terms of profitability and representation abilities."
+ },
+ {
+  "paperId": "e1b01ca3f1c4fbc21aa176c897ac30e4a453953e",
+  "title": "Multimodal Approach for Portfolio Optimization Using Deep Reinforcement Learning",
+  "year": 2024,
+  "venue": "International Conference on Smart Computing and Communication",
+  "arxiv": null,
+  "abstract": "Portfolio optimization stands as a fundamental pillar in financial management, aimed at maximizing returns while concurrently minimizing risks. This paper presents an innovative approach to portfolio optimization by leveraging a blend of historical stock data and fundamental financial indicators, utilizing the deep reinforcement learning (DRL) framework of the Advantage Actor-Critic (A2C) model. The objective of this research is to demonstrate the superiority of the A2C model in enhancing profit returns and risk-adjusted performance compared to traditional strategies. Our methodology involves the following steps: collecting historical stock data and fundamental financial indicators for the Dow Jones Industrial Average (DJIA) stocks from 2009 to 2022, framing the stock trading challenge as a Markov Decision Process (MDP), training the A2C model within a bespoke stock trading environment crafted using the OpenAI Gym toolkit, and conducting rigorous backtesting to evaluate the model's performance. The outcomes of our rigorous backtesting reveal that the A2C model significantly improves profit returns and risk-adjusted performance over traditional methods. These results underscore the pivotal role of integrating fundamental data within the DRL framework, showcasing the potential of combining fundamental analysis with state-of-the-art machine learning techniques for informed trading decisions."
+ },
+ {
+  "paperId": "74d176113845510b3624105c46cf72b1265f91e7",
+  "title": "Collaborative Multi-Agent Reinforcement Learning Model for Portfolio Management",
+  "year": 2025,
+  "venue": "Proceedings of the 2025 6th International Conference on Computer Information and Big Data Applications",
+  "arxiv": null,
+  "abstract": "The portfolio management problem refers to dynamically making investment decisions and allocating funds across multiple assets with a fixed principal, in order to maximize investment returns while effectively controlling risk. In recent years, deep learning and reinforcement learning have been introduced to better predict price trends and manage risks due to their powerful learning and generalization capabilities. However, how to solve the problem of cooperation and information sharing between assets to obtain good investment decisions and fund allocation at the same time, remains a challenging issue. In this paper, we propose a cooperative multi-agent reinforcement learning model for portfolio management, where each agent is responsible for making investment decisions for an asset, and funds are allocated based on the decisions of all agents. By designing a reward function that considers both individual agent's profit and global profit, we aim to optimize investment strategies and fund allocation, pursuing the maximum overall return on the system. The experimental results on futures indicate that the proposed model demonstrates superior performance. The study also analyzes the impact of the ratio between individual agent's profit and other agents' profits in the reward function, and proposes a dynamic adjustment strategy to optimize model performance. Additionally, the impact of the discreteness of the action space is studied in the paper."
+ },
+ {
+  "paperId": "336d7fde1b9e3153ffc5c35c0ce52f761195d33d",
+  "title": "Deep reinforcement learning-driven intelligent portfolio management with green computing: Sustainable portfolio optimization and management",
+  "year": 2025,
+  "venue": "Sustainable Computing: Informatics and Systems",
+  "arxiv": null,
+  "abstract": null
+ },
+ {
+  "paperId": "0b886f56c1e1c58b74fe24af1b66d6a049ce5d94",
+  "title": "Reinforcement Learning Approaches for Automated Portfolio Management in Volatile Markets",
+  "year": 2025,
+  "venue": "2025 3rd International Conference on Business Analytics for Technology and Security (ICBATS)",
+  "arxiv": null,
+  "abstract": "Today financial conditions are increasingly volatile; our research intends to address portfolio difficulties with the use of artificial intelligence, developing a more versatile and data-driven trading system. To do this, we applied deep learning algorithms such as DQNs, policy gradient methods, and actor-critic methods with new features such as live data, more thorough feature engineering, and well- designed simulation settings to imitate market situations. In the experiment, we found out that Deep Q-Network produced a total return of 18.5% with a Sharpe Ratio of 1.42 and a maximum drawdown of -12.4%. Thus, outperforming traditional portfolio optimization methods, it is demonstrated to be better for dynamic market adjustments. In conclusion, our results reveal that these systems exhibit significant improvement in risk-adjusted returns and overall performance. Hence, they offer a practical and game-changing alternative for conventional trading techniques and offer space for additional innovation in fintech."
+ },
+ {
+  "paperId": "a2618e0375181974ab7283a0be47635f2e83bc6e",
+  "title": "Adaptive Portfolio Optimization using Deep Reinforcement Learning and Generative Models",
+  "year": 2026,
+  "venue": "Journal of Science Research and Reviews",
+  "arxiv": null,
+  "abstract": "Cryptocurrency financial markets are characterized by high volatility and non-stationary price dynamics, posing significant challenges to traditional portfolio optimization techniques that rely on static risk–return assumptions. In such environments, existing methods often struggle to generalize and adapt effectively, leading to suboptimal performance and increased downside risk. To address these limitations, this paper proposes a novel adaptive portfolio optimization framework that integrates Generative Adversarial Networks (GANs) for synthetic data augmentation with a state-of-the-art Soft Actor-Critic (SAC) deep reinforcement learning (DRL) agent. By augmenting real historical OHLC data with realistic TimeGAN-generated price sequences, the proposed approach exposes the DRL agent to a broader range of market scenarios, thereby improving generalization and mitigating overfitting. A convolutional neural network (CNN) feature extractor captures deep temporal dependencies, while causal and dilated convolutions model complex inter-asset correlations. Empirical results demonstrate that the proposed GAN–SAC hybrid consistently outperforms conventional strategies and the baseline Deep Portfolio Optimization (DPO) model, achieving a higher Accumulative Portfolio Value (APV) of 53.72, an improved Sharpe Ratio of 0.0980, and a reduced Maximum Drawdown (MDD) of 28.5%. These findings confirm the effectiveness of combining generative models and DRL to develop robust, adaptive portfolio strategies capable of navigating highly volatile cryptocurrency markets, with practical implications for next-generation algorithmic trading systems requiring enhanced resilience and dynamic risk control."
+ }
+]

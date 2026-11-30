@@ -1,0 +1,41 @@
+i,paperId,title,F0,reason
+0,280ae0473578e4b1d8c6e2fee4338478015e3648,Continuous-Time Mean-Variance Portfolio Selection Reinforcement Learning Problems for a Markov Regime-Switching System with No-Shorting Constraints,fail,시뮬레이션 시장에서만 수치 실험(실제 시장 표본 외 수치 없음)
+1,61e839e5d309afb429fc627b2f5986211916a216,Adversarial Attacks Against Reinforcement Learning-Based Portfolio Management Strategy,fail,"적대적 공격 연구, 포트폴리오 방법 제안 아님"
+2,41a6cd2fe3026c334102199a64038bf903634451,Deep reinforcement learning for stock portfolio optimization by connecting with modern portfolio theory,undetermined,초록 없음
+3,92a903d18b601ec5d37ef1afadf2d579e4166272,Risk-Aware Portfolio Optimization Using Deep Reinforcement Learning with Sharpe Ratio–Driven Reward Modeling,pass,
+4,e29df27fe88331cbfa185223bf0e37e44a9be11e,Reinforcement Learning for Optimizing Investment Portfolios in Robo-Advisory Platforms,pass,"경계: ""simulations""로 성과 보고, 다자산 배분 RL"
+5,0a9feed27ec4509f1642eef9822159b91790bb75,Portfolio Optimization with Rebalancing: A Hybrid Approach with Genetic Algorithms and Reinforcement Learning,undetermined,초록 없음
+6,b56e21b31f16f4cb1a8d14fc4c5384e2f4f8d0c8,The Exploratory Multi-Asset Mean-Variance Portfolio Selection using Reinforcement Learning,pass,
+7,7784fb5d40b0f2fd6cb0d6ac7bbc3f2fa77a429d,Memory Instance Gated Transformer Reinforcement Learning for Portfolio Management,pass,
+8,7e757b2d87a2bd9bba3a3c2b59c7ada90ec0e4a9,A Deep Reinforcement Learning Agent Using Multiple Assets Financial Signals for Portfolio Management,undetermined,초록 없음
+9,db1498027294bcc4da370fc9a19f905f2a1a92c1,Optimal Portfolio Construction -- A Reinforcement Learning Embedded Bayesian Hierarchical Risk Parity (RL-BHRP) Approach,pass,
+10,c93af593c4a53cf16d2e8faf26ad68eceaf92b94,A Scalable Reinforcement Learning-based System Using On-Chain Data for Cryptocurrency Portfolio Management,pass,
+11,de6f1a8d315783ddbe8a0c8a5a4fe373693a8fb3,Applying Supervised and Reinforcement Learning to Design Product Portfolios in Accordance with Corporate Goals,fail,제품 포트폴리오(금융 아님)
+12,1913dc48e7fca061be696535e6e839562d8ed6e0,Shrinkage estimation with reinforcement learning of large variance matrices for portfolio selection,undetermined,초록 없음
+13,388b735b1089d5c9877107c70f6e939986eee9e6,Feature Transformation and Simulation of Short Term Price Variability in Reinforcement Learning for Portfolio Management,pass,
+14,b15eafaed105f1d4831fd89831eda48ef029cc1c,Continuous‐time mean–variance portfolio selection: A reinforcement learning framework,fail,"경계: 연속시간 평균-분산, 위험자산 1개로 판단(다자산 아님)"
+15,02b5be92a6b30fea011bd709dfc54cf92f085bf1,Hidden-layer configurations in reinforcement learning models for stock portfolio optimization,undetermined,초록 없음
+16,33dd61518973f76669062106fd799a8263279f45,A reinforcement learning approach to dynamic portfolio optimization,fail,이론 최적해 대비 모형 시장 벤치마크(실제 표본 외 수치 없음)
+17,e26dfbd75dc97f1128c4dd09e6441b5e09521133,Memory-augmented deep reinforcement learning framework for portfolio optimization with path-dependent transaction costs,undetermined,초록 없음
+18,ef7840de84148cd6f9478f211d70bb9f1c36483d,Adaptive Dynamic Portfolio Optimization via a PPO-DQN Hierarchical Reinforcement Learning Framework,undetermined,초록 없음
+19,638e9881d5ddbc9db19c253a64ef031e263f18d7,Mixture-of-Experts Liquid Financial Mamba Framework for Portfolio Management Based on Deep Reinforcement Learning,pass,
+20,b87ed7773fc57428937a830217916a6298f872ec,Contrastive Hypergraph Attention Reinforcement Learning for Asset Portfolio Management in Digital Auditing,undetermined,초록 없음
+21,531d6ce67629fd144c5c1acead6937c07d2705bf,Portfolio Management System with Reinforcement Learning,pass,
+22,a3f5aa15742025c9a7e281ec1729823b70f6eef8,A taxonomy of literature reviews and experimental study of deepreinforcement learning in portfolio management,fail,"문헌 리뷰·비교 실험, 방법 제안 아님"
+23,aa62d81460789f22f46ba645dc359fd2c4d96530,Multi-period portfolio optimization using a deep reinforcement learning hyper-heuristic approach,undetermined,초록 없음
+24,2072bf78fe2829c508c87703d4a74afd978d34ce,"A Comparative Analysis of Portfolio Optimization Using Mean-Variance, Hierarchical Risk Parity, and Reinforcement Learning Approaches on the Indian Stock Market",pass,경계: 비교 연구지만 DQN 포트폴리오 설계·수치 보고
+25,dcc749616a29062ae81e1ed06497cf54a8fcb649,Reinforcement learning for deep portfolio optimization,pass,
+26,2f6aec9e60deb2ba293af7996491f20d5d07bbcd,A Deep Reinforcement Learning Algorithm to Project Portfolio Selection Problem,fail,프로젝트 포트폴리오(금융 아님)
+27,ed03043fd9f101711280d8319d51295c52d85ed7,Multi-dimensional Attribution Analysis of Deep Reinforcement Learning in Dynamic Portfolio Optimization,fail,"경계: 구성 요소 기여 분석(어블레이션), 새 방법 제안 아님"
+28,27bf6bbdb8e05c3a9b9f688844d5a8a7dfb2a3ce,Dynamic Portfolio Management Based on Pair Trading and Deep Reinforcement Learning,pass,
+29,fd794ff9769d211207756b4259c7e5b0de2c757c,A Deep Reinforcement Learning Framework for Dynamic Portfolio Optimization: Evidence from China's Stock Market,pass,
+30,a6c9b3fbbb36e4b2a98f887c63ea50cc922688c7,Can Deep Reinforcement Learning Solve the Portfolio Allocation Problem? (PhD Manuscript),pass,"경계: 박사논문, DRL 배분 방법·검증"
+31,c395cfd6976e7329b28c9197d4471cfe2830c7e3,A Comprehensive Review of Reinforcement Learning Augmented by Large Language Models for Portfolio Management,fail,리뷰
+32,ce8dd18803ad6c53939f67327df5684b3c9fd496,Application Scenarios of Perception Reinforcement Learning in Portfolio Business Analysis in the Fintech Era,fail,개관
+33,0469abfb8bb00cc69605ca89bba6cf1c19421858,Mean–Variance-Liquidity Portfolio Optimization with Reinforcement Learning,pass,
+34,e9ad9a3fc7c4401d538dbaf19769420fe877059c,Deep Reinforcement Learning for Quantitative Portfolio Management,pass,
+35,e1b01ca3f1c4fbc21aa176c897ac30e4a453953e,Multimodal Approach for Portfolio Optimization Using Deep Reinforcement Learning,pass,
+36,74d176113845510b3624105c46cf72b1265f91e7,Collaborative Multi-Agent Reinforcement Learning Model for Portfolio Management,pass,
+37,336d7fde1b9e3153ffc5c35c0ce52f761195d33d,Deep reinforcement learning-driven intelligent portfolio management with green computing: Sustainable portfolio optimization and management,undetermined,초록 없음
+38,0b886f56c1e1c58b74fe24af1b66d6a049ce5d94,Reinforcement Learning Approaches for Automated Portfolio Management in Volatile Markets,pass,
+39,a2618e0375181974ab7283a0be47635f2e83bc6e,Adaptive Portfolio Optimization using Deep Reinforcement Learning and Generative Models,pass,
