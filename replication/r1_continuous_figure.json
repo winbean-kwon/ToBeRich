@@ -1,0 +1,308 @@
+[
+ {
+  "label": "DeepAries",
+  "paper": "DeepAries",
+  "verdict_A": "not reproduced",
+  "reported": 7.9,
+  "agg": 5.041,
+  "rel_agg_pct": -36.18987341772152,
+  "rel_ci_pct": [
+   -41.169230899769005,
+   -14.618110872382905
+  ],
+  "rel_range_pct": [
+   -49.63291139240506,
+   6.101265822784802
+  ],
+  "standardized_mean_diff": -1.5030575042513377,
+  "n": 10
+ },
+ {
+  "label": "AlphaMix+ S2021",
+  "paper": "AlphaMix+",
+  "verdict_A": "not reproduced",
+  "reported": 20.7,
+  "agg": 18.467032207143696,
+  "rel_agg_pct": -10.787284023460405,
+  "rel_ci_pct": [
+   -24.194302326837754,
+   2.6197342799169117
+  ],
+  "rel_range_pct": [
+   -23.127128925065705,
+   6.339657401904694
+  ],
+  "standardized_mean_diff": -0.9990425840587821,
+  "n": 5
+ },
+ {
+  "label": "AlphaMix+ S2020",
+  "paper": "AlphaMix+",
+  "verdict_A": "not reproduced",
+  "reported": 12.7,
+  "agg": 9.419096062041145,
+  "rel_agg_pct": -25.833889275266568,
+  "rel_ci_pct": [
+   -48.901631088865436,
+   -2.766147461667705
+  ],
+  "rel_range_pct": [
+   -53.390200929305124,
+   -3.421006173078578
+  ],
+  "standardized_mean_diff": -1.390557017062281,
+  "n": 5
+ },
+ {
+  "label": "AlphaMix+ S2019",
+  "paper": "AlphaMix+",
+  "verdict_A": "not reproduced",
+  "reported": 25.1,
+  "agg": 26.088585745884405,
+  "rel_agg_pct": 3.9385886290215284,
+  "rel_ci_pct": [
+   -4.1040752171610935,
+   11.981252475204121
+  ],
+  "rel_range_pct": [
+   -4.8584506923696065,
+   11.966629361372009
+  ],
+  "standardized_mean_diff": 0.6080577030099225,
+  "n": 5
+ },
+ {
+  "label": "FinRL A2C",
+  "paper": "FinRL",
+  "verdict_A": "partially reproduced",
+  "reported": 42.57,
+  "agg": 35.36,
+  "rel_agg_pct": -16.936809960065776,
+  "rel_ci_pct": [
+   -20.600188287217737,
+   -12.90697638273762
+  ],
+  "rel_range_pct": [
+   -20.883251115809255,
+   -12.238665727037821
+  ],
+  "standardized_mean_diff": -5.407967513326965,
+  "n": 5
+ },
+ {
+  "label": "FinRL PPO",
+  "paper": "FinRL",
+  "verdict_A": "partially reproduced",
+  "reported": 36.17,
+  "agg": 36.41,
+  "rel_agg_pct": 0.6635333149018382,
+  "rel_ci_pct": [
+   -4.66545723030773,
+   6.644998286431572
+  ],
+  "rel_range_pct": [
+   -5.004147083218142,
+   7.6029858999170585
+  ],
+  "standardized_mean_diff": 0.21731440070804803,
+  "n": 5
+ },
+ {
+  "label": "FinRL DDPG",
+  "paper": "FinRL",
+  "verdict_A": "partially reproduced",
+  "reported": 36.01,
+  "agg": 37.6,
+  "rel_agg_pct": 4.415440155512367,
+  "rel_ci_pct": [
+   -3.754454823606565,
+   14.729184065483816
+  ],
+  "rel_range_pct": [
+   -3.4712579838933633,
+   16.467647875590114
+  ],
+  "standardized_mean_diff": 0.7372426106915634,
+  "n": 5
+ },
+ {
+  "label": "FinRL TD3",
+  "paper": "FinRL",
+  "verdict_A": "partially reproduced",
+  "reported": 39.38,
+  "agg": 37.99,
+  "rel_agg_pct": -3.529710512950738,
+  "rel_ci_pct": [
+   -11.077226478087727,
+   4.5053625877880625
+  ],
+  "rel_range_pct": [
+   -9.217877094972073,
+   5.713560182833925
+  ],
+  "standardized_mean_diff": -0.5236643769006316,
+  "n": 5
+ },
+ {
+  "label": "MARS L",
+  "paper": "MARS",
+  "verdict_A": "not reproduced",
+  "reported": 29.5,
+  "agg": 15.263923205949169,
+  "rel_agg_pct": -48.25788743746045,
+  "rel_ci_pct": [
+   -51.34271615796941,
+   -35.41257397520269
+  ],
+  "rel_range_pct": [
+   -55.92545072871982,
+   -20.49962566043881
+  ],
+  "standardized_mean_diff": -3.8958218461430008,
+  "n": 10
+ },
+ {
+  "label": "Ensemble",
+  "paper": "Ensemble",
+  "verdict_A": "partially reproduced",
+  "reported": 1.3,
+  "agg": 1.0083513839810432,
+  "rel_agg_pct": -22.434508924535145,
+  "rel_ci_pct": [
+   -33.62222391575507,
+   -11.246793933315248
+  ],
+  "rel_range_pct": [
+   -34.96764671117146,
+   -9.566982234968384
+  ],
+  "standardized_mean_diff": -2.489884848768298,
+  "n": 5
+ },
+ {
+  "label": "RAT",
+  "paper": "RAT",
+  "verdict_A": "partially reproduced",
+  "reported": 156.53,
+  "agg": 378.34955444335935,
+  "rel_agg_pct": 141.71056950320025,
+  "rel_ci_pct": [
+   57.75431709168344,
+   225.66682191471705
+  ],
+  "rel_range_pct": [
+   57.16359720880183,
+   240.44617046253114
+  ],
+  "standardized_mean_diff": 2.0958166576398933,
+  "n": 5
+ },
+ {
+  "label": "WaveCorr",
+  "paper": "WaveCorr",
+  "verdict_A": "reproduced",
+  "reported": 1.73,
+  "agg": 1.7538560211622967,
+  "rel_agg_pct": 1.3789607608263978,
+  "rel_ci_pct": [
+   -14.805340718760318,
+   17.563262240413113
+  ],
+  "rel_range_pct": [
+   -19.55726431155696,
+   12.69743517600403
+  ],
+  "standardized_mean_diff": 0.10579424350278081,
+  "n": 5
+ },
+ {
+  "label": "Adaptive DDPG",
+  "paper": "Adaptive DDPG",
+  "verdict_A": "reproduced",
+  "reported": 1.63,
+  "agg": 1.4924916816956975,
+  "rel_agg_pct": -8.436093147503218,
+  "rel_ci_pct": [
+   -17.886540215257973,
+   1.0143539202515375
+  ],
+  "rel_range_pct": [
+   -17.57637960949542,
+   0.5757958824639009
+  ],
+  "standardized_mean_diff": -1.1083912826186382,
+  "n": 5
+ },
+ {
+  "label": "Practical DRL",
+  "paper": "Practical DRL",
+  "verdict_A": "partially reproduced",
+  "reported": 1.77,
+  "agg": 1.4848023844753386,
+  "rel_agg_pct": -16.112859634161662,
+  "rel_ci_pct": [
+   -25.289045051942733,
+   -6.936674216380588
+  ],
+  "rel_range_pct": [
+   -26.508072091565786,
+   -8.216327277367089
+  ],
+  "standardized_mean_diff": -2.180291352557167,
+  "n": 5
+ },
+ {
+  "label": "Markowitz Meets Bellman",
+  "paper": "Markowitz Meets Bellman",
+  "verdict_A": "partially reproduced",
+  "reported": 2.03,
+  "agg": 1.8071498874784124,
+  "rel_agg_pct": -10.977838055250611,
+  "rel_ci_pct": [
+   -29.899896235141878,
+   -8.956240652496996
+  ],
+  "rel_range_pct": [
+   -31.878595771663594,
+   -11.043288036665178
+  ],
+  "standardized_mean_diff": -2.3036220249266406,
+  "n": 5
+ },
+ {
+  "label": "HARLF",
+  "paper": "HARLF",
+  "verdict_A": "partially reproduced",
+  "reported": 0.8,
+  "agg": 0.6015070930609084,
+  "rel_agg_pct": -24.81161336738645,
+  "rel_ci_pct": [
+   -24.701263486107475,
+   -15.74659383652864
+  ],
+  "rel_range_pct": [
+   -24.81161336738645,
+   -15.24610687693273
+  ],
+  "standardized_mean_diff": -5.608542828194894,
+  "n": 5
+ },
+ {
+  "label": "Margin Trader",
+  "paper": "Margin Trader",
+  "verdict_A": "not reproduced",
+  "reported": 0.793,
+  "agg": 0.2601112525811754,
+  "rel_agg_pct": -67.19908542482025,
+  "rel_ci_pct": [
+   -88.07424622618741,
+   -46.323924623453095
+  ],
+  "rel_range_pct": [
+   -87.54493830511646,
+   -42.11471448411634
+  ],
+  "standardized_mean_diff": -3.9970319691503495,
+  "n": 5
+ }
+]

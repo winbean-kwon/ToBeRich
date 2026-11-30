@@ -148,7 +148,7 @@ SEC_MAP = {**{f"3.{i}": f"6.{i}" for i in range(1, 10)},
            **{f"6.{i}": f"8.{i + 2}" for i in range(4, 12)}}
 CH_MAP = {"3": "6", "4": "6", "5": "7", "6": "8", "7": "9"}
 TAB_MAP = {"1": "6.1", "2": "6.2", "3": "6.3", "4": "7.1", "5": "7.2", "6": "7.3", "7": "7.4"}
-FIG_MAP = {"1": "6.1", "2": "7.1"}
+FIG_MAP = {"1": "6.1", "2": "7.1", "3": "6.2"}
 
 
 def to_new(s):
@@ -231,6 +231,7 @@ def references(body):
              "- Abbade & Costa 2026. Abbade, Costa. Realistic market impact modeling for reinforcement learning trading environments. arXiv 2603.29086",
              "- Brinson et al. 1986. Brinson, Hood, Beebower. Determinants of portfolio performance. FAJ 42(4):39–44. 10.2469/faj.v42.n4.39 [check]",
              "- Cover 1991. Universal portfolios. Mathematical Finance 1(1):1–29. 10.1111/j.1467-9965.1991.tb00002.x [check]",
+             "- Pérignon et al. 2024. Pérignon, Akmansoy, Hurlin, Dreber, Holzmeister, Huber, Johannesson, Kirchler, Menkveld, Razen, Weitzel. Computational reproducibility in finance: Evidence from 1,000 tests. Review of Financial Studies 37(11):3558–3593. 10.1093/rfs/hhae029",
              "- Lo 2008. Where do alphas come from? A measure of the value of active investment management. Journal of Investment Management 6(2):1–29 [check]"
 ]
     rows = [re.sub(r"(\d{4}\. )([a-z])", lambda m: m.group(1) + m.group(2).upper(), r, count=1).replace("artificial intelligence Review", "Artificial Intelligence Review").replace("et al..", "et al.").replace("..", ".")
