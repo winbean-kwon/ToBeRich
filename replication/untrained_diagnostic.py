@@ -46,7 +46,9 @@ tail = '\n' * (head.count('\n') + 1) + CUTLINE.lstrip('\n') + rest
 g = sys.modules['__main__'].__dict__
 g['__file__'] = os.path.abspath('main.py')
 exec(compile(head, 'main.py', 'exec'), g)
+os.environ['CUDA_VISIBLE_DEVICES'] = '0'   # main.py sets '1'; the F7 wrapper overrides it the same way
 import torch
+assert torch.cuda.is_available()
 FLAGS = g['FLAGS']
 calls = []
 def tn(*a, **k):   # untrained: save the initialized model where main() loads it, no training step
