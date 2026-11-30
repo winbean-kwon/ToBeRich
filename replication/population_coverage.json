@@ -1,0 +1,779 @@
+{
+ "calibration_on_S56": {
+  "tp": 20,
+  "fn": 1,
+  "fp": 21,
+  "tn": 10,
+  "sensitivity": 0.9523809523809523,
+  "specificity": 0.3225806451612903,
+  "agreement": 0.5769230769230769
+ },
+ "R_f0_counts": {
+  "pass": 20,
+  "fail": 10,
+  "undetermined": 10
+ },
+ "R_found": [
+  3,
+  20
+ ],
+ "S56_found": [
+  41,
+  52
+ ],
+ "diff_R_minus_S56": -0.6384615384615384,
+ "ci95": [
+  -0.7706362175997022,
+  -0.39175606918882816
+ ],
+ "class": "R_lower",
+ "weak_tool": true,
+ "detail": {
+  "S56": [
+   {
+    "id": "jiang2017eiie",
+    "title": "A Deep Reinforcement Learning Framework for the Financial Portfolio Management Problem",
+    "year": "2017",
+    "arxiv": "1706.10059",
+    "human_official": true,
+    "F1": "pass",
+    "tool": [
+     "b_arxiv_readme",
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "jiang2017crypto",
+    "title": "Cryptocurrency Portfolio Management with Deep Reinforcement Learning",
+    "year": "2017",
+    "arxiv": "2017.83242",
+    "human_official": true,
+    "F1": "pass",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "liang2018adversarial",
+    "title": "Adversarial Deep Reinforcement Learning in Portfolio Management",
+    "year": "2018",
+    "arxiv": "1808.09940",
+    "human_official": false,
+    "F1": "link_dead",
+    "tool": [
+     "b_arxiv_readme",
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "wang2019alphastock",
+    "title": "AlphaStock: A Buying-Winners-and-Selling-Losers Investment Strategy using Interpretable Deep Reinforcement Attention Networks",
+    "year": "2019",
+    "arxiv": "2500.33306",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "ye2020sarl",
+    "title": "Reinforcement-Learning Based Portfolio Management with Augmented Asset Movement Prediction States",
+    "year": "2020",
+    "arxiv": "2002.05780",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [
+     "b_arxiv_readme",
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "xiong2018ddpg",
+    "title": "Practical Deep Reinforcement Learning Approach for Stock Trading",
+    "year": "2018",
+    "arxiv": "1811.07522",
+    "human_official": true,
+    "F1": "pass",
+    "tool": [
+     "b_arxiv_readme",
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "yu2019modelbased",
+    "title": "Model-based Deep Reinforcement Learning for Dynamic Portfolio Optimization",
+    "year": "2019",
+    "arxiv": "1901.08740",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [
+     "b_arxiv_readme",
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "park2020dqn",
+    "title": "An intelligent financial portfolio trading strategy using deep Q-learning",
+    "year": "2020",
+    "arxiv": "2020.11357",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "liu2020finrl",
+    "title": "FinRL: A Deep Reinforcement Learning Library for Automated Stock Trading in Quantitative Finance",
+    "year": "2020",
+    "arxiv": "2011.09607",
+    "human_official": true,
+    "F1": "pass",
+    "tool": [
+     "a_link",
+     "b_arxiv_readme",
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "benhamou2020bridging",
+    "title": "Bridging the gap between Markowitz planning and deep reinforcement learning",
+    "year": "2020",
+    "arxiv": "2010.09108",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [
+     "b_arxiv_readme",
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "xu2020rat",
+    "title": "Relation-Aware Transformer for Portfolio Policy Learning",
+    "year": "2020",
+    "arxiv": null,
+    "human_official": true,
+    "F1": "pass",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "yang2020ensemble",
+    "title": "Deep Reinforcement Learning for Automated Stock Trading: An Ensemble Strategy",
+    "year": "2020",
+    "arxiv": "3455.34225",
+    "human_official": true,
+    "F1": "pass",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "li2019adaptive",
+    "title": "Optimistic Bull or Pessimistic Bear: Adaptive Deep Reinforcement Learning for Stock Portfolio Allocation",
+    "year": "2019",
+    "arxiv": "1907.01503",
+    "human_official": true,
+    "F1": "pass",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "shi2019ei3",
+    "title": "A Multi-Scale Temporal Feature Aggregation Convolutional Neural Network for Portfolio Management",
+    "year": "2019",
+    "arxiv": "7384.33579",
+    "human_official": false,
+    "F1": "original_missing",
+    "tool": [],
+    "found": false
+   },
+   {
+    "id": "W21_DeepTrader",
+    "title": "DeepTrader: A Deep Reinforcement Learning Approach for Risk-Return Balanced Portfolio Management with Market Conditions Embedding",
+    "year": "2021",
+    "arxiv": null,
+    "human_official": true,
+    "F1": "pass",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "W21_HRPM",
+    "title": "Commission Fee is not Enough: A Hierarchical Reinforced Framework for Portfolio Management",
+    "year": "2021",
+    "arxiv": "2012.12620",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "W22_PPN",
+    "title": "Cost-Sensitive Portfolio Selection via Deep Reinforcement Learning",
+    "year": "2022",
+    "arxiv": "2020.29797",
+    "human_official": true,
+    "F1": "pass",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "W21_DeepPocket",
+    "title": "Deep Graph Convolutional Reinforcement Learning for Financial Portfolio Management - DeepPocket",
+    "year": "2021",
+    "arxiv": "2021.11512",
+    "human_official": false,
+    "F1": "third_party_only",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "W21_GuanLiu_XDRL",
+    "title": "Explainable Deep Reinforcement Learning for Portfolio Management: An Empirical Approach",
+    "year": "2021",
+    "arxiv": "2111.03995",
+    "human_official": true,
+    "F1": "pass_tutorial",
+    "tool": [
+     "b_arxiv_readme",
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "W22_MetaTrader",
+    "title": "MetaTrader: An Reinforcement Learning Approach Integrating Diverse Policies for Portfolio Optimization",
+    "year": "2022",
+    "arxiv": "1808.35573",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "W22_MSPM",
+    "title": "MSPM: A modularized and scalable multi-agent reinforcement learning-based system for financial portfolio management",
+    "year": "2022",
+    "arxiv": "2102.03502",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [
+     "b_arxiv_readme",
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "W21_WaveCorr",
+    "title": "WaveCorr: Correlation-savvy Deep Reinforcement Learning for Portfolio Management",
+    "year": "2021",
+    "arxiv": "2109.07005",
+    "human_official": true,
+    "F1": "pass",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "W21_PigorschSchafer",
+    "title": "High-Dimensional Stock Portfolio Trading with Deep Reinforcement Learning",
+    "year": "2021",
+    "arxiv": "2112.04755",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "W21_LFSS",
+    "title": "Deep Reinforcement Learning for Portfolio Optimization using Latent Feature State Space (LFSS) Module",
+    "year": "2021",
+    "arxiv": "2102.06233",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [
+     "b_arxiv_readme"
+    ],
+    "found": true
+   },
+   {
+    "id": "W22_PretoriusVanZyl",
+    "title": "Deep Reinforcement Learning and Convex Mean-Variance Optimisation for Portfolio Management",
+    "year": "2022",
+    "arxiv": "2203.11318",
+    "human_official": true,
+    "F1": "pass",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "W21_Benhamou_crisis",
+    "title": "Detecting and adapting to crisis pattern with context based Deep Reinforcement Learning",
+    "year": "2021",
+    "arxiv": "8806.2021",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "P23-01",
+    "title": "TradeMaster: A Holistic Quantitative Trading Platform Empowered by Reinforcement Learning",
+    "year": "2023",
+    "arxiv": null,
+    "human_official": true,
+    "F1": "pass",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "P23-03",
+    "title": "Deep Reinforcement Learning for Optimal Portfolio Allocation: A Comparative Study with Mean-Variance Optimization",
+    "year": "2023",
+    "arxiv": "2602.17098",
+    "human_official": false,
+    "F1": "third_party_only",
+    "tool": [
+     "b_arxiv_readme",
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "P23-04",
+    "title": "Simplex Decomposition for Portfolio Allocation Constraints in Reinforcement Learning (CAOSD)",
+    "year": "2023",
+    "arxiv": "2404.10683",
+    "human_official": false,
+    "F1": "link_dead",
+    "tool": [
+     "b_arxiv_readme"
+    ],
+    "found": true
+   },
+   {
+    "id": "P24-01",
+    "title": "Reinforcement Learning with Maskable Stock Representation for Portfolio Management in Customizable Stock Pools (EarnMore)",
+    "year": "2024",
+    "arxiv": "2311.10801",
+    "human_official": true,
+    "F1": "pass",
+    "tool": [],
+    "found": false
+   },
+   {
+    "id": "P24-02",
+    "title": "Developing A Multi-Agent and Self-Adaptive Framework with Deep Reinforcement Learning for Dynamic Portfolio Risk Management (MASA)",
+    "year": "2024",
+    "arxiv": "2402.00515",
+    "human_official": true,
+    "F1": "pass",
+    "tool": [
+     "b_arxiv_readme"
+    ],
+    "found": true
+   },
+   {
+    "id": "P24-03",
+    "title": "FreQuant: A Reinforcement-Learning based Adaptive Portfolio Optimization with Multi-frequency Decomposition",
+    "year": "2024",
+    "arxiv": "7528.36716",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "P24-04",
+    "title": "Combining Transformer based Deep Reinforcement Learning with Black-Litterman Model for Portfolio Optimization (BDA)",
+    "year": "2024",
+    "arxiv": "2402.16609",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [],
+    "found": false
+   },
+   {
+    "id": "P24-05",
+    "title": "Hierarchical Reinforced Trader (HRT): A Bi-Level Approach for Optimizing Stock Selection and Execution",
+    "year": "2024",
+    "arxiv": "2410.14927",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "P24-06",
+    "title": "Deep Reinforcement Learning and Mean-Variance Strategies for Responsible Portfolio Optimization",
+    "year": "2024",
+    "arxiv": "2403.16667",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [],
+    "found": false
+   },
+   {
+    "id": "P24-07",
+    "title": "Markowitz Meets Bellman: Knowledge-distilled Reinforcement Learning for Portfolio Management",
+    "year": "2024",
+    "arxiv": "2405.05449",
+    "human_official": true,
+    "F1": "pass",
+    "tool": [
+     "b_arxiv_readme"
+    ],
+    "found": true
+   },
+   {
+    "id": "P24-08",
+    "title": "A Deep Reinforcement Learning Framework For Financial Portfolio Management",
+    "year": "2024",
+    "arxiv": "2409.08426",
+    "human_official": true,
+    "F1": "pass",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "P24-09",
+    "title": "Portfolio Management using Deep Reinforcement Learning",
+    "year": "2024",
+    "arxiv": "2405.01604",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "P24-10",
+    "title": "DeepClair: Utilizing Market Forecasts for Effective Portfolio Selection",
+    "year": "2024",
+    "arxiv": "2407.13427",
+    "human_official": true,
+    "F1": "pass",
+    "tool": [
+     "b_arxiv_readme",
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "Y25-02",
+    "title": "HARLF: Hierarchical Reinforcement Learning and Lightweight LLM-Driven Sentiment Integration for Financial Portfolio Optimization",
+    "year": "2025",
+    "arxiv": "2507.18560",
+    "human_official": true,
+    "F1": "pass",
+    "tool": [
+     "b_arxiv_readme",
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "Y25-04",
+    "title": "Reinforcement Learning-Based Cryptocurrency Portfolio Management Using Soft Actor–Critic and Deep Deterministic Policy Gradient Algorithms",
+    "year": "2025",
+    "arxiv": "2511.20678",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [],
+    "found": false
+   },
+   {
+    "id": "Y26-01",
+    "title": "Regime-Aware Portfolio Management via Retrieval-Augmented LLM-Guided Expert Switching",
+    "year": "2026",
+    "arxiv": "2608.28252",
+    "human_official": true,
+    "F1": "pass",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "Y25-05",
+    "title": "MTS: A Deep Reinforcement Learning Portfolio Management Framework with Time-Awareness and Short-Selling",
+    "year": "2025",
+    "arxiv": "2503.04143",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [],
+    "found": false
+   },
+   {
+    "id": "Y25-06",
+    "title": "MIGT: Memory Instance Gated Transformer Framework for Financial Portfolio Management",
+    "year": "2025",
+    "arxiv": "2502.07280",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [],
+    "found": false
+   },
+   {
+    "id": "Y25-07",
+    "title": "Hybrid LSTM and PPO Networks for Dynamic Portfolio Optimization",
+    "year": "2025",
+    "arxiv": "2511.17963",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [
+     "b_arxiv_readme"
+    ],
+    "found": true
+   },
+   {
+    "id": "Y25-08",
+    "title": "SAMP-HDRL: Segmented Allocation with Momentum-Adjusted Utility for Multi-agent Portfolio Management via Hierarchical Deep Reinforcement Learning",
+    "year": "2025",
+    "arxiv": "2512.22895",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "Y25-09",
+    "title": "FR-LUX: Friction-Aware, Regime-Conditioned Policy Optimization for Implementable Portfolio Management",
+    "year": "2025",
+    "arxiv": "2510.02986",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [],
+    "found": false
+   },
+   {
+    "id": "Y25-10",
+    "title": "Reinforcement-Learning Portfolio Allocation with Dynamic Embedding of Market Information",
+    "year": "2025",
+    "arxiv": "2501.17992",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [],
+    "found": false
+   },
+   {
+    "id": "Y26-02",
+    "title": "Deep Reinforcement Learning Framework for Diversified Portfolio Management Across Global Equity Markets",
+    "year": "2026",
+    "arxiv": "2605.17307",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [
+     "b_arxiv_readme"
+    ],
+    "found": true
+   },
+   {
+    "id": "Y26-03",
+    "title": "SBCA: Cross-Modal BERT-driven Actor-Critic for Multi-Asset Portfolio Optimization",
+    "year": "2026",
+    "arxiv": "2605.01384",
+    "human_official": true,
+    "F1": "pass",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "id": "Y26-04",
+    "title": "When News Gets Old: Portfolio Allocation with Reinforcement Learning and Large Language Models",
+    "year": "2026",
+    "arxiv": "2610.30564",
+    "human_official": false,
+    "F1": "not_found",
+    "tool": [],
+    "found": false
+   },
+   {
+    "id": "Y25-11",
+    "title": "Deep reinforcement learning portfolio model based on mixture of experts (MoEDRLPM)",
+    "year": "2025",
+    "arxiv": null,
+    "human_official": false,
+    "F1": "original_missing",
+    "tool": [],
+    "found": false
+   }
+  ],
+  "R": [
+   {
+    "paperId": "92a903d18b601ec5d37ef1afadf2d579e4166272",
+    "title": "Risk-Aware Portfolio Optimization Using Deep Reinforcement Learning with Sharpe Ratio–Driven Reward Modeling",
+    "tool": [],
+    "found": false
+   },
+   {
+    "paperId": "e29df27fe88331cbfa185223bf0e37e44a9be11e",
+    "title": "Reinforcement Learning for Optimizing Investment Portfolios in Robo-Advisory Platforms",
+    "tool": [],
+    "found": false
+   },
+   {
+    "paperId": "b56e21b31f16f4cb1a8d14fc4c5384e2f4f8d0c8",
+    "title": "The Exploratory Multi-Asset Mean-Variance Portfolio Selection using Reinforcement Learning",
+    "tool": [],
+    "found": false
+   },
+   {
+    "paperId": "7784fb5d40b0f2fd6cb0d6ac7bbc3f2fa77a429d",
+    "title": "Memory Instance Gated Transformer Reinforcement Learning for Portfolio Management",
+    "tool": [],
+    "found": false
+   },
+   {
+    "paperId": "db1498027294bcc4da370fc9a19f905f2a1a92c1",
+    "title": "Optimal Portfolio Construction -- A Reinforcement Learning Embedded Bayesian Hierarchical Risk Parity (RL-BHRP) Approach",
+    "tool": [
+     "b_arxiv_readme",
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "paperId": "c93af593c4a53cf16d2e8faf26ad68eceaf92b94",
+    "title": "A Scalable Reinforcement Learning-based System Using On-Chain Data for Cryptocurrency Portfolio Management",
+    "tool": [],
+    "found": false
+   },
+   {
+    "paperId": "388b735b1089d5c9877107c70f6e939986eee9e6",
+    "title": "Feature Transformation and Simulation of Short Term Price Variability in Reinforcement Learning for Portfolio Management",
+    "tool": [],
+    "found": false
+   },
+   {
+    "paperId": "638e9881d5ddbc9db19c253a64ef031e263f18d7",
+    "title": "Mixture-of-Experts Liquid Financial Mamba Framework for Portfolio Management Based on Deep Reinforcement Learning",
+    "tool": [],
+    "found": false
+   },
+   {
+    "paperId": "531d6ce67629fd144c5c1acead6937c07d2705bf",
+    "title": "Portfolio Management System with Reinforcement Learning",
+    "tool": [],
+    "found": false
+   },
+   {
+    "paperId": "2072bf78fe2829c508c87703d4a74afd978d34ce",
+    "title": "A Comparative Analysis of Portfolio Optimization Using Mean-Variance, Hierarchical Risk Parity, and Reinforcement Learning Approaches on the Indian Stock Market",
+    "tool": [],
+    "found": false
+   },
+   {
+    "paperId": "dcc749616a29062ae81e1ed06497cf54a8fcb649",
+    "title": "Reinforcement learning for deep portfolio optimization",
+    "tool": [],
+    "found": false
+   },
+   {
+    "paperId": "27bf6bbdb8e05c3a9b9f688844d5a8a7dfb2a3ce",
+    "title": "Dynamic Portfolio Management Based on Pair Trading and Deep Reinforcement Learning",
+    "tool": [],
+    "found": false
+   },
+   {
+    "paperId": "fd794ff9769d211207756b4259c7e5b0de2c757c",
+    "title": "A Deep Reinforcement Learning Framework for Dynamic Portfolio Optimization: Evidence from China's Stock Market",
+    "tool": [
+     "b_arxiv_readme"
+    ],
+    "found": true
+   },
+   {
+    "paperId": "a6c9b3fbbb36e4b2a98f887c63ea50cc922688c7",
+    "title": "Can Deep Reinforcement Learning Solve the Portfolio Allocation Problem? (PhD Manuscript)",
+    "tool": [],
+    "found": false
+   },
+   {
+    "paperId": "0469abfb8bb00cc69605ca89bba6cf1c19421858",
+    "title": "Mean–Variance-Liquidity Portfolio Optimization with Reinforcement Learning",
+    "tool": [],
+    "found": false
+   },
+   {
+    "paperId": "e9ad9a3fc7c4401d538dbaf19769420fe877059c",
+    "title": "Deep Reinforcement Learning for Quantitative Portfolio Management",
+    "tool": [
+     "c_title"
+    ],
+    "found": true
+   },
+   {
+    "paperId": "e1b01ca3f1c4fbc21aa176c897ac30e4a453953e",
+    "title": "Multimodal Approach for Portfolio Optimization Using Deep Reinforcement Learning",
+    "tool": [],
+    "found": false
+   },
+   {
+    "paperId": "74d176113845510b3624105c46cf72b1265f91e7",
+    "title": "Collaborative Multi-Agent Reinforcement Learning Model for Portfolio Management",
+    "tool": [],
+    "found": false
+   },
+   {
+    "paperId": "0b886f56c1e1c58b74fe24af1b66d6a049ce5d94",
+    "title": "Reinforcement Learning Approaches for Automated Portfolio Management in Volatile Markets",
+    "tool": [],
+    "found": false
+   },
+   {
+    "paperId": "a2618e0375181974ab7283a0be47635f2e83bc6e",
+    "title": "Adaptive Portfolio Optimization using Deep Reinforcement Learning and Generative Models",
+    "tool": [],
+    "found": false
+   }
+  ]
+ }
+}
