@@ -3118,7 +3118,6 @@ weight.
 show}\label{what-the-verdicts-do-and-do-not-show}
 
 \begin{itemize}
-\tightlist
 \item
   At the paper level, with the code at publication and the definitions
   fixed in advance, two of the twelve papers were reproduced (WaveCorr
@@ -3170,6 +3169,26 @@ show}\label{what-the-verdicts-do-and-do-not-show}
   criteria. With five runs the t-interval is wide, so B favours targets
   with large variation between runs, and D scales with the size of the
   metric.
+\item
+  \textbf{Sensitivity to the number of runs required by R2
+  (exploratory).} With the comparators of Table 6.2 unchanged, we also
+  required that more than half of the runs, all runs, or the aggregate
+  beat the comparator, in place of the per-target thresholds (for
+  example, four of five runs); for AlphaMix+ the rules were applied
+  within each of the three stages, and for HARLF, whose main criterion
+  uses one run, to five further meta-agent seeds. No paper-level verdict
+  changed under any of the three rules. This is largely expected,
+  because most run counts lie far from every threshold (none or one, or
+  all five); the cases near a threshold were FinRL's A2C (four of five
+  runs) and MARS (four of ten). Only A2C would fail R2 when all runs are
+  required, and the FinRL family verdict is unchanged. For Markowitz
+  Meets Bellman the aggregate is the Sharpe ratio of the averaged curve,
+  which exceeds that of every run, and it still fell below the
+  comparator. Against a different comparator the run rule can matter:
+  three of five runs of Practical DRL exceed the paper's
+  minimum-variance portfolio (1.45), and three of five HARLF meta-agent
+  seeds exceed the reported index value (0.63), so both would fail R2
+  under the main threshold but meet a majority rule.
 \end{itemize}
 
 \textbf{Table 6.3. Verdicts under alternative value criteria
