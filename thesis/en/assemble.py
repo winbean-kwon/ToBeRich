@@ -63,7 +63,7 @@ def table(n):
 
 def renumber(s):
     s = s.replace("Table Z0", "Table 4").replace("Table Z1", "Table 5").replace("Table Z2", "Table 6").replace("Table Z3", "Table 7")
-    s = s.replace("Sections Z.3, Z.5, Z.6 and Z.7", "Sections 5.3, 5.5, 5.6 and 5.7")
+    s = s.replace("Sections Z.3 and Z.5–Z.8", "Sections 5.3 and 5.5–5.8")
     s = re.sub(r"\bZ\.(\d)", r"5.\1", s)
     for a, b in {"Y.1": "3.4", "Y.2": "4.3", "Y.3": "4.4", "Y.4": "4.5",
                  "X.1": "3.2.1", "X.2": "3.2.2", "X.3": "3.2.3", "X.4": "4.1", "X.5": "6.6"}.items():
@@ -126,6 +126,7 @@ for i, t in enumerate(["Do the implementations charge the configured transaction
                        "A policy that holds what it buys on the first day (exploratory)",
                        "Sensitivity of the ensemble strategy to its turbulence threshold (exploratory)",
                        "Equal weight for the other judged methods (exploratory)",
+                       "The source of WaveCorr's advantage (exploratory)",
                        "Summary of the re-evaluation"], 1):
     repro += [f"## 5.{i} {t}", sec(ree, f"Z.{i}")]
 repro += [
@@ -142,7 +143,7 @@ repro += [
 
 SEC_MAP = {**{f"3.{i}": f"6.{i}" for i in range(1, 10)},
            **{f"4.{i}": f"6.{i + 9}" for i in range(1, 7)},
-           **{f"5.{i}": f"7.{i}" for i in range(1, 9)},
+           **{f"5.{i}": f"7.{i}" for i in range(1, 10)},
            "6.1": "8.2", "6.2": "8.3", "6.3": "8.4",
            **{f"6.{i}": f"8.{i + 2}" for i in range(4, 12)}}
 CH_MAP = {"3": "6", "4": "6", "5": "7", "6": "8", "7": "9"}
@@ -227,7 +228,10 @@ def references(body):
             key = RENAME.get(c[0], key)
             rows.append(f"- {key}. {bib}. {re.sub(r'[(（].*[가-힣].*[)）]', '', c[2]).strip()}")
     extra = ["- André & Coqueret 2020. André, Coqueret. Dirichlet policies for reinforced factor portfolios. arXiv 2011.05381",
-             "- Abbade & Costa 2026. Abbade, Costa. Realistic market impact modeling for reinforcement learning trading environments. arXiv 2603.29086"
+             "- Abbade & Costa 2026. Abbade, Costa. Realistic market impact modeling for reinforcement learning trading environments. arXiv 2603.29086",
+             "- Brinson et al. 1986. Brinson, Hood, Beebower. Determinants of portfolio performance. FAJ 42(4):39–44. 10.2469/faj.v42.n4.39 [check]",
+             "- Cover 1991. Universal portfolios. Mathematical Finance 1(1):1–29. 10.1111/j.1467-9965.1991.tb00002.x [check]",
+             "- Lo 2008. Where do alphas come from? A measure of the value of active investment management. Journal of Investment Management 6(2):1–29 [check]"
 ]
     rows = [re.sub(r"(\d{4}\. )([a-z])", lambda m: m.group(1) + m.group(2).upper(), r, count=1).replace("artificial intelligence Review", "Artificial Intelligence Review").replace("et al..", "et al.").replace("..", ".")
             for r in rows]
