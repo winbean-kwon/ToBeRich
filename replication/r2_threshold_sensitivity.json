@@ -1,0 +1,264 @@
+{
+ "inputs": {
+  "DeepAries": {
+   "R2-maj": false,
+   "R2-all": false,
+   "R2-agg": false,
+   "wins": 2,
+   "n": 10,
+   "R2-0": false
+  },
+  "AlphaMix+": {
+   "S2021": {
+    "R2-maj": false,
+    "R2-all": false,
+    "R2-agg": false,
+    "wins": 1,
+    "n": 5,
+    "R2-0": false
+   },
+   "S2020": {
+    "R2-maj": false,
+    "R2-all": false,
+    "R2-agg": false,
+    "wins": 1,
+    "n": 5,
+    "R2-0": false
+   },
+   "S2019": {
+    "R2-maj": true,
+    "R2-all": false,
+    "R2-agg": false,
+    "wins": 3,
+    "n": 5,
+    "R2-0": false
+   }
+  },
+  "FinRL": {
+   "a2c": {
+    "R2-maj": true,
+    "R2-all": false,
+    "R2-agg": true,
+    "wins": 4,
+    "n": 5,
+    "R2-0": true
+   },
+   "ppo": {
+    "R2-maj": true,
+    "R2-all": true,
+    "R2-agg": true,
+    "wins": 5,
+    "n": 5,
+    "R2-0": true
+   },
+   "ddpg": {
+    "R2-maj": true,
+    "R2-all": true,
+    "R2-agg": true,
+    "wins": 5,
+    "n": 5,
+    "R2-0": true
+   },
+   "td3": {
+    "R2-maj": true,
+    "R2-all": true,
+    "R2-agg": true,
+    "wins": 5,
+    "n": 5,
+    "R2-0": true
+   }
+  },
+  "MARS": {
+   "R2-maj": false,
+   "R2-all": false,
+   "R2-agg": false,
+   "wins": 4,
+   "n": 10,
+   "R2-0": false
+  },
+  "Ensemble": {
+   "R2-maj": false,
+   "R2-all": false,
+   "R2-agg": false,
+   "wins": 1,
+   "n": 5,
+   "R2-0": false
+  },
+  "RAT": {
+   "R2-maj": true,
+   "R2-all": true,
+   "R2-agg": true,
+   "wins": 5,
+   "n": 5,
+   "R2-0": true
+  },
+  "WaveCorr": {
+   "R2-maj": true,
+   "R2-all": true,
+   "R2-agg": true,
+   "wins": 5,
+   "n": 5,
+   "R2-0": true
+  },
+  "Adaptive DDPG": {
+   "R2-maj": true,
+   "R2-all": true,
+   "R2-agg": true,
+   "wins": 5,
+   "n": 5,
+   "R2-0": true
+  },
+  "Practical DRL": {
+   "R2-maj": true,
+   "R2-all": true,
+   "R2-agg": true,
+   "wins": 5,
+   "n": 5,
+   "R2-0": true
+  },
+  "Markowitz Meets Bellman": {
+   "R2-maj": false,
+   "R2-all": false,
+   "R2-agg": false,
+   "wins": 0,
+   "n": 5,
+   "R2-0": false
+  },
+  "HARLF": {
+   "R2-maj": true,
+   "R2-all": true,
+   "R2-agg": true,
+   "wins": 5,
+   "n": 5,
+   "R2-0": true
+  },
+  "Margin Trader": {
+   "R2-maj": false,
+   "R2-all": false,
+   "R2-agg": false,
+   "wins": 0,
+   "n": 5,
+   "R2-0": false
+  }
+ },
+ "papers": {
+  "DeepAries": {
+   "R2-0": "not reproduced",
+   "R2-maj": "not reproduced",
+   "R2-all": "not reproduced",
+   "R2-agg": "not reproduced"
+  },
+  "AlphaMix+": {
+   "R2-0": "not reproduced",
+   "R2-maj": "not reproduced",
+   "R2-all": "not reproduced",
+   "R2-agg": "not reproduced"
+  },
+  "FinRL": {
+   "R2-0": "partially reproduced",
+   "R2-0_algos": {
+    "a2c": "partially reproduced",
+    "ppo": "reproduced",
+    "ddpg": "partially reproduced",
+    "td3": "reproduced"
+   },
+   "R2-maj": "partially reproduced",
+   "R2-maj_algos": {
+    "a2c": "partially reproduced",
+    "ppo": "reproduced",
+    "ddpg": "partially reproduced",
+    "td3": "reproduced"
+   },
+   "R2-all": "partially reproduced",
+   "R2-all_algos": {
+    "a2c": "not reproduced",
+    "ppo": "reproduced",
+    "ddpg": "partially reproduced",
+    "td3": "reproduced"
+   },
+   "R2-agg": "partially reproduced",
+   "R2-agg_algos": {
+    "a2c": "partially reproduced",
+    "ppo": "reproduced",
+    "ddpg": "partially reproduced",
+    "td3": "reproduced"
+   }
+  },
+  "MARS": {
+   "R2-0": "not reproduced",
+   "R2-maj": "not reproduced",
+   "R2-all": "not reproduced",
+   "R2-agg": "not reproduced"
+  },
+  "Ensemble": {
+   "R2-0": "partially reproduced",
+   "R2-maj": "partially reproduced",
+   "R2-all": "partially reproduced",
+   "R2-agg": "partially reproduced"
+  },
+  "RAT": {
+   "R2-0": "partially reproduced",
+   "R2-maj": "partially reproduced",
+   "R2-all": "partially reproduced",
+   "R2-agg": "partially reproduced"
+  },
+  "WaveCorr": {
+   "R2-0": "reproduced",
+   "R2-maj": "reproduced",
+   "R2-all": "reproduced",
+   "R2-agg": "reproduced"
+  },
+  "Adaptive DDPG": {
+   "R2-0": "reproduced",
+   "R2-maj": "reproduced",
+   "R2-all": "reproduced",
+   "R2-agg": "reproduced"
+  },
+  "Practical DRL": {
+   "R2-0": "partially reproduced",
+   "R2-maj": "partially reproduced",
+   "R2-all": "partially reproduced",
+   "R2-agg": "partially reproduced"
+  },
+  "Markowitz Meets Bellman": {
+   "R2-0": "partially reproduced",
+   "R2-maj": "partially reproduced",
+   "R2-all": "partially reproduced",
+   "R2-agg": "partially reproduced"
+  },
+  "HARLF": {
+   "R2-0": "partially reproduced",
+   "R2-maj": "partially reproduced",
+   "R2-all": "partially reproduced",
+   "R2-agg": "partially reproduced"
+  },
+  "Margin Trader": {
+   "R2-0": "not reproduced",
+   "R2-maj": "not reproduced",
+   "R2-all": "not reproduced",
+   "R2-agg": "not reproduced"
+  }
+ },
+ "counts": {
+  "R2-0": {
+   "reproduced": 2,
+   "partially reproduced": 6,
+   "not reproduced": 4
+  },
+  "R2-maj": {
+   "reproduced": 2,
+   "partially reproduced": 6,
+   "not reproduced": 4
+  },
+  "R2-all": {
+   "reproduced": 2,
+   "partially reproduced": 6,
+   "not reproduced": 4
+  },
+  "R2-agg": {
+   "reproduced": 2,
+   "partially reproduced": 6,
+   "not reproduced": 4
+  }
+ }
+}
