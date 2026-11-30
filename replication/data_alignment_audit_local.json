@@ -1,0 +1,146 @@
+{
+ "FinRL": {
+  "n_dates": 3144,
+  "range": [
+   "2009-01-05",
+   "2021-06-30"
+  ],
+  "distinct_ticker_sets": 1,
+  "tickers_per_date": [
+   28
+  ],
+  "distinct_row_orders_in_file": 1,
+  "duplicate_date_tic_rows": 0,
+  "nan_cells": 0
+ },
+ "DeepAries": {
+  "n_dates": 6314,
+  "range": [
+   "2000-01-03",
+   "2025-02-07"
+  ],
+  "distinct_ticker_sets": 1,
+  "tickers_per_date": [
+   26
+  ],
+  "distinct_row_orders_in_file": 1,
+  "duplicate_date_tic_rows": 0,
+  "nan_cells": 0
+ },
+ "DeepAries_from_2000": {
+  "n_dates": 6314,
+  "range": [
+   "2000-01-03",
+   "2025-02-07"
+  ],
+  "distinct_ticker_sets": 1,
+  "tickers_per_date": [
+   26
+  ],
+  "distinct_row_orders_in_file": 1,
+  "duplicate_date_tic_rows": 0,
+  "nan_cells": 0
+ },
+ "MARS_training": {
+  "n_rows": 1259,
+  "dates_unique": true,
+  "dates_monotonic": true,
+  "range": [
+   "2018-01-02",
+   "2022-12-30"
+  ],
+  "nan_cells": 0
+ },
+ "MARS_validation": {
+  "n_rows": 250,
+  "dates_unique": true,
+  "dates_monotonic": true,
+  "range": [
+   "2023-01-03",
+   "2023-12-29"
+  ],
+  "nan_cells": 0
+ },
+ "MARS_test": {
+  "n_rows": 251,
+  "dates_unique": true,
+  "dates_monotonic": true,
+  "range": [
+   "2024-01-02",
+   "2024-12-30"
+  ],
+  "nan_cells": 0
+ },
+ "MMB_raw30": {
+  "n_dates": 2433,
+  "range": [
+   "2009-01-02",
+   "2018-08-30"
+  ],
+  "distinct_ticker_sets": 1,
+  "tickers_per_date": [
+   29
+  ],
+  "distinct_row_orders_in_file": 1,
+  "duplicate_date_tic_rows": 0,
+  "nan_cells": 0
+ },
+ "MMB_author_train_data.csv": {
+  "n_dates": 1510,
+  "range": [
+   "2009-01-02",
+   "2014-12-31"
+  ],
+  "distinct_ticker_sets": 1,
+  "tickers_per_date": [
+   5
+  ],
+  "distinct_row_orders_in_file": 1,
+  "duplicate_date_tic_rows": 0,
+  "nan_cells": 0
+ },
+ "MMB_author_trade_data.csv": {
+  "n_dates": 671,
+  "range": [
+   "2016-01-04",
+   "2018-08-30"
+  ],
+  "distinct_ticker_sets": 1,
+  "tickers_per_date": [
+   5
+  ],
+  "distinct_row_orders_in_file": 1,
+  "duplicate_date_tic_rows": 0,
+  "nan_cells": 0
+ },
+ "FRONTIER_returns.csv.gz": {
+  "n_rows": 2578,
+  "dates_unique": true,
+  "dates_monotonic": true,
+  "range": [
+   "2009-11-03",
+   "2020-01-31"
+  ],
+  "nan_cells": 0
+ },
+ "FRONTIER_log_returns.csv.gz": {
+  "n_rows": 2578,
+  "dates_unique": true,
+  "dates_monotonic": true,
+  "range": [
+   "2009-11-03",
+   "2020-01-31"
+  ],
+  "nan_cells": 0
+ },
+ "FRONTIER_prices.csv.gz": {
+  "n_rows": 2578,
+  "dates_unique": true,
+  "dates_monotonic": true,
+  "range": [
+   "2009-11-03",
+   "2020-01-31"
+  ],
+  "nan_cells": 0
+ }
+}
