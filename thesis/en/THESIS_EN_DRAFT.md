@@ -1034,13 +1034,13 @@ In parallel with the work of Chapter 3, the author took part, as a member of a t
 - Bailey & López de Prado 2014. The deflated Sharpe ratio: Correcting for selection bias, backtest overfitting, and non-normality. JPM 40(5):94–107. 10.3905/jpm.2014.40.5.094
 - Bailey et al. 2017. Bailey, Borwein, López de Prado, Zhu. The probability of backtest overfitting. Journal of Computational Finance 20(4). 10.21314/JCF.2016.322
 - Black & Litterman 1992. Global portfolio optimization. FAJ 48(5):28–43. 10.2469/faj.v48.n5.28
-- Brinson et al. 1986. Brinson, Hood, Beebower. Determinants of portfolio performance. FAJ 42(4):39–44. 10.2469/faj.v42.n4.39 [check]
+- Brinson et al. 1986. Brinson, Hood, Beebower. Determinants of portfolio performance. FAJ 42(4):39–44. 10.2469/faj.v42.n4.39
 - Chen 2026. Chen, Li, Wang. MARS: A meta-adaptive reinforcement learning framework for risk-aware multi-agent portfolio management. AAAI 2026, 40(24):20092–20099. ArXiv 2508.01173
 - Choi 2024. Choi, Kim, Gim, Lee, Kang. DeepClair: Utilizing market forecasts for effective portfolio selection. CIKM 2024, 4414–4422. 10.1145/3627673.3680008; arXiv 2407.13427
 - Cohen 1960. A coefficient of agreement for nominal scales. EPM 20(1):37–46. 10.1177/001316446002000104
 - Collberg & Proebsting 2016. Repeatability in computer systems research. CACM 59(3):62–69. 10.1145/2812803
 - Coriat & Benhamou 2025. HARLF: Hierarchical reinforcement learning and lightweight LLM-driven sentiment integration for financial portfolio optimization. arXiv 2507.18560
-- Cover 1991. Universal portfolios. Mathematical Finance 1(1):1–29. 10.1111/j.1467-9965.1991.tb00002.x [check]
+- Cover 1991. Universal portfolios. Mathematical Finance 1(1):1–29. 10.1111/j.1467-9965.1991.tb00002.x
 - Cuturi & Blondel 2017. Soft-DTW: A differentiable loss function for time-series. ICML 2017, PMLR 70:894–903. arXiv 1703.01541
 - DeMiguel, Garlappi, Uppal 2009. Optimal versus naive diversification: How inefficient is the 1/N portfolio strategy? RFS 22(5):1915–1953. 10.1093/rfs/hhm075
 - Fan & Shen 2024. Jinyong Fan, Yanyan Shen. StockMixer: A simple yet strong MLP-based architecture for stock price forecasting. AAAI 2024, 38(8):8389–8397. 10.1609/aaai.v38i8.28681
