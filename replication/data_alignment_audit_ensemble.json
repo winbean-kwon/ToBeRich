@@ -1,0 +1,41 @@
+{
+ "rows": 87780,
+ "nan_by_col": {
+  "rsi": 30,
+  "cci": 30,
+  "adx": 38
+ },
+ "nan_positions": {
+  "rsi": {
+   "leading_same_ticker": 30,
+   "trailing_filled_from_next_ticker": 0,
+   "interior_filled_from_later_date": 0
+  },
+  "cci": {
+   "leading_same_ticker": 30,
+   "trailing_filled_from_next_ticker": 0,
+   "interior_filled_from_later_date": 0
+  },
+  "adx": {
+   "leading_same_ticker": 38,
+   "trailing_filled_from_next_ticker": 0,
+   "interior_filled_from_later_date": 0
+  }
+ },
+ "trade_period_per_date": {
+  "n_dates": 1198,
+  "tickers_per_date_counts": {
+   "30": 1198
+  },
+  "distinct_ticker_sets": 1,
+  "distinct_row_orders": 1
+ },
+ "all_per_date": {
+  "n_dates": 2926,
+  "tickers_per_date_counts": {
+   "30": 2926
+  },
+  "distinct_ticker_sets": 1,
+  "distinct_row_orders": 1
+ }
+}

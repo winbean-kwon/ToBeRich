@@ -1,0 +1,30 @@
+{
+ "n_tickers_with_4711_rows": 26,
+ "NKE_rows": 4712,
+ "KO_rows": 4712,
+ "NKE_KO_in_4711_list": [],
+ "train_2009_2016": {
+  "n_dates": 1762,
+  "tickers_per_date_counts": {
+   "28": 1762
+  },
+  "distinct_ticker_sets": 1,
+  "distinct_row_orders": 1
+ },
+ "test_gt2014": {
+  "n_dates": 1190,
+  "tickers_per_date_counts": {
+   "28": 1190
+  },
+  "distinct_ticker_sets": 1,
+  "distinct_row_orders": 1
+ },
+ "test_gt2016": {
+  "n_dates": 686,
+  "tickers_per_date_counts": {
+   "28": 686
+  },
+  "distinct_ticker_sets": 1,
+  "distinct_row_orders": 1
+ }
+}

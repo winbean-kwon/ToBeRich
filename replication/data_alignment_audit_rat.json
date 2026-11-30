@@ -1,0 +1,83 @@
+{
+ "coins": [
+  "ETH",
+  "reversed_USDT",
+  "STR",
+  "XRP",
+  "LTC",
+  "XMR",
+  "DASH",
+  "VTC",
+  "ZEC",
+  "BTS",
+  "STRAT"
+ ],
+ "features": [
+  "close",
+  "high",
+  "low",
+  "open"
+ ],
+ "n_periods": 35089,
+ "test_from_index": 32281,
+ "nan_total": 126021,
+ "nan_test": 0,
+ "cells_test": 123552,
+ "per_coin": {
+  "ETH": {
+   "nan_total": 12,
+   "nan_test": 0,
+   "first_valid_close_index": 3
+  },
+  "reversed_USDT": {
+   "nan_total": 13,
+   "nan_test": 0,
+   "first_valid_close_index": 3
+  },
+  "STR": {
+   "nan_total": 14,
+   "nan_test": 0,
+   "first_valid_close_index": 3
+  },
+  "XRP": {
+   "nan_total": 13,
+   "nan_test": 0,
+   "first_valid_close_index": 3
+  },
+  "LTC": {
+   "nan_total": 12,
+   "nan_test": 0,
+   "first_valid_close_index": 3
+  },
+  "XMR": {
+   "nan_total": 12,
+   "nan_test": 0,
+   "first_valid_close_index": 3
+  },
+  "DASH": {
+   "nan_total": 12,
+   "nan_test": 0,
+   "first_valid_close_index": 3
+  },
+  "VTC": {
+   "nan_total": 15,
+   "nan_test": 0,
+   "first_valid_close_index": 3
+  },
+  "ZEC": {
+   "nan_total": 58013,
+   "nan_test": 0,
+   "first_valid_close_index": 14503
+  },
+  "BTS": {
+   "nan_total": 13,
+   "nan_test": 0,
+   "first_valid_close_index": 3
+  },
+  "STRAT": {
+   "nan_total": 67892,
+   "nan_test": 0,
+   "first_valid_close_index": 16973
+  }
+ }
+}
