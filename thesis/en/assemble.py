@@ -231,6 +231,7 @@ def references(body):
             rows.append(f"- {key}. {bib}. {re.sub(r'[(（].*[가-힣].*[)）]', '', c[2]).strip()}")
     extra = ["- André & Coqueret 2020. André, Coqueret. Dirichlet policies for reinforced factor portfolios. arXiv 2011.05381",
              "- Abbade & Costa 2026. Abbade, Costa. Realistic market impact modeling for reinforcement learning trading environments. arXiv 2603.29086",
+             "- Kapoor and Narayanan 2023. Kapoor, Narayanan. Leakage and the reproducibility crisis in machine-learning-based science. Patterns 4(9):100804. 10.1016/j.patter.2023.100804",
              "- Brinson et al. 1986. Brinson, Hood, Beebower. Determinants of portfolio performance. FAJ 42(4):39–44. 10.2469/faj.v42.n4.39",
              "- Cover 1991. Universal portfolios. Mathematical Finance 1(1):1–29. 10.1111/j.1467-9965.1991.tb00002.x",
              "- Pérignon et al. 2024. Pérignon, Akmansoy, Hurlin, Dreber, Holzmeister, Huber, Johannesson, Kirchler, Menkveld, Razen, Weitzel. Computational reproducibility in finance: Evidence from 1,000 tests. Review of Financial Studies 37(11):3558–3593. 10.1093/rfs/hhae029",

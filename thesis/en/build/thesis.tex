@@ -113,13 +113,14 @@ papers judged with the code as of publication, two were reproduced, six
 partially reproduced and four not reproduced; none of the four
 pre-selected methods was fully reproduced under the pre-specified
 criterion (FinRL is reproduced under each of three alternative value
-criteria), and both reproductions carry a qualification (hyperparameters
-differing from the paper's, and a level matched by untrained networks
-under a sales rule hard-coded in the test environment). Two of three
-environments did not charge the configured cost, and in four of thirteen
-implementations checked the training signal did not respond to it. No
-FinRL agent retained an advantage over equal weight: two lost it and two
-were indeterminate, and exploratory diagnostics showed fixed-weight and
+criteria), and both reproductions carry a qualification (an advantage
+that, in our run, depended on two price files misaligned by three
+trading days, and a level matched by untrained networks under a sales
+rule hard-coded in the test environment). Two of three environments did
+not charge the configured cost, and in four of thirteen implementations
+checked the training signal did not respond to it. No FinRL agent
+retained an advantage over equal weight: two lost it and two were
+indeterminate, and exploratory diagnostics showed fixed-weight and
 effectively untrained policies whose summary metrics did not reveal
 this. Where the source of an apparent advantage could be traced, in the
 author's system, the FinRL agents and one further reproduction built on
@@ -127,9 +128,15 @@ FinRL, it lay mainly in fixed allocations, exposure and the evaluation's
 initial holding rather than in period-by-period decisions (largely from
 exploratory diagnostics); the ensemble strategy's advantage over equal
 weight was matched by equal weight under the same turbulence rule
-(exploratory). Outside FinRL and its developers' code, for example, one
-reproduction matched its reported figures without an examination of the
-source of its advantage, and two pre-selected methods were not
+(exploratory). Outside FinRL and its developers' code, the advantage of
+the one reproduced method (WaveCorr), examined after its verdict, was
+not reproduced by the policy's mean allocation; in our run it depended
+on the inputs of two price files that the loader misaligns by three
+trading days, which carry same-day information from the test period, and
+it disappeared when only these inputs were date-aligned, both at
+evaluation without retraining and after retraining with the released
+hyperparameters (mean Sharpe ratio 0.24 against 1.73 reported and 0.23
+for equal weight; exploratory); two pre-selected methods were not
 reproduced. These results do not show that reported numbers are wrong or
 that RL cannot outperform equal weight; the system is one development
 line and the published methods a selected group.
@@ -350,15 +357,18 @@ revision of the MARS repository by its authors met both criteria under
 one of two plausible evaluation windows; this is reported alongside, not
 as the MARS verdict). Of the eight funnel papers, two were reproduced,
 each with a qualification: WaveCorr with released hyperparameters that
-differ from the paper's, and Adaptive DDPG only in a test environment
-that replaces all actions with sales during two hard-coded windows,
-under which untrained networks reached the same level. The ensemble
-strategy and the Relation-Aware Transformer were partially reproduced,
-as were Markowitz Meets Bellman (value criterion only, in its
-five-ticker version) and Practical DRL and HARLF (below their reported
-values, with their comparisons with an index holding, for HARLF narrowly
-and in sample); Margin Trader met neither criterion. A reduced-scope run
-of FRONTIER, which exceeded the compute budget, matched values read from
+differ from the paper's and, in our run, an advantage that depended on
+two price files misaligned by three trading days (retrained on
+date-aligned data with the released hyperparameters, it did not reach
+the reported level), and Adaptive DDPG only in a test environment that
+replaces all actions with sales during two hard-coded windows, under
+which untrained networks reached the same level. The ensemble strategy
+and the Relation-Aware Transformer were partially reproduced, as were
+Markowitz Meets Bellman (value criterion only, in its five-ticker
+version) and Practical DRL and HARLF (below their reported values, with
+their comparisons with an index holding, for HARLF narrowly and in
+sample); Margin Trader met neither criterion. A reduced-scope run of
+FRONTIER, which exceeded the compute budget, matched values read from
 its published figure.
 
 \textbf{Costs.} Of three official environments checked, two did not
@@ -416,11 +426,14 @@ applied to equal weight (exploratory); for the Relation-Aware
 Transformer the source was not identified. These traced cases were in
 the author's system and in the FinRL library or code of its developers,
 the code to which the diagnostics were mainly applied; outside this
-group, for example, WaveCorr matched its reported figures without an
-examination of the source, and DeepAries and MARS were not reproduced
-(Section 8.7). The two parts differ in kind: the first is one
-developer's system, the second a selected group of published methods,
-and neither supports a claim about RL portfolio methods in general.
+group, WaveCorr's advantage, examined after its verdict, was not
+explained by its mean allocation and depended on inputs from two
+misaligned price files, without which retrained policies did not reach
+the reported level (exploratory; Section 7.8), and DeepAries and MARS
+were not reproduced (Section 8.7). The two parts differ in kind: the
+first is one developer's system, the second a selected group of
+published methods, and neither supports a claim about RL portfolio
+methods in general.
 
 \section{Contributions}\label{contributions}
 
@@ -531,7 +544,12 @@ whether the results were reproduced \textbf{{[}check: figures confirmed
 in the technical-report version only{]}}. Raff (2019) reimplemented 255
 machine-learning papers without using the authors' code and succeeded
 for 162 (63.5\%); whether code was released was not a significant
-predictor of success.
+predictor of success. In finance, Pérignon et al.~(2024) ran the code of
+168 research teams on the same raw data and regenerated exactly the same
+results in only about half of more than 1,000 tests (52\%)
+\textbf{{[}check: figure against the abstract{]}}; their study concerns
+econometric analyses rather than RL methods, and uses the teams' own
+code and data as we use the authors' released code.
 
 For deep RL specifically, Henderson et al.~(2018) showed that reported
 performance depends on hyperparameters, network architecture, reward
@@ -2612,7 +2630,11 @@ labelled exploratory.
 \item
   \textbf{Counterfactual code changes} alter one documented element of
   the released code (for example, a hard-coded threshold) and compare
-  against the unchanged code with the same number of runs.
+  against the unchanged code with the same number of runs. For WaveCorr,
+  trained networks were also evaluated, without retraining, with the
+  inputs of selected stocks shifted by a fixed number of rows, and
+  compared with a constant-rebalanced portfolio holding the policy's
+  mean weights.
 \end{enumerate}
 
 \section{Computing environment}\label{computing-environment}
@@ -3037,7 +3059,7 @@ at the check of the code-availability judgments (Section 6.11).
   strongest reported benchmark (CS-PPN, 1.14), a criterion we had noted
   in advance to be lenient. Both criteria hold; verdict: reproduced,
   limited to the statement that the public code yields the reported
-  figures under its own metric definitions. Four caveats bound this
+  figures under its own metric definitions. Five caveats bound this
   statement. The released hyperparameters differ from those listed in
   the paper, and no public commit matches both. The code trains on the
   paper's validation years, has no validation-based model selection, and
@@ -3046,7 +3068,15 @@ at the check of the code-availability judgments (Section 6.11).
   The 50-stock subset depends on file-system order and cannot be
   verified to match the authors' (our equal-weight Sharpe ratio was 0.24
   against a reported 0.31, with similar return, volatility and
-  drawdown). The baselines were not rerun on the same stocks.
+  drawdown). The baselines were not rerun on the same stocks. Finally,
+  the loader joins the price files by row position rather than by date,
+  and two of the fifty files used in our run are offset by three trading
+  days over the whole test period, so the inputs at each decision date
+  contain these two stocks' returns on the other stocks' reward date;
+  with only these inputs date-aligned at evaluation, the trained
+  policies' advantage over equal weight disappeared, and retraining on
+  date-aligned data with the released hyperparameters gave a mean Sharpe
+  ratio of 0.24 (exploratory; Section 7.8).
 \item
   \textbf{Practical DRL (Xiong et al., 2018).} With the trading command
   documented in the repository, the mean Sharpe ratio of DDPG over five
@@ -3130,10 +3160,13 @@ show}\label{what-the-verdicts-do-and-do-not-show}
   both criteria under one of two evaluation windows.
 \item
   Both reproductions are qualified: WaveCorr's released hyperparameters
-  differ from the paper's, and the reported level of Adaptive DDPG was
-  reached equally by untrained networks under a sales rule hard-coded in
-  the test environment. A reproduction shows that the public code yields
-  the reported figure, not that the method has the advantage the paper
+  differ from the paper's, and in our run its advantage depended on the
+  inputs of two price files misaligned by three trading days, without
+  which the reported level was not reached even after retraining
+  (Section 7.8); the reported level of Adaptive DDPG was reached equally
+  by untrained networks under a sales rule hard-coded in the test
+  environment. A reproduction shows that the public code yields the
+  reported figure, not that the method has the advantage the paper
   attributes to it.
 \item
   We do not aggregate these into a reproduction rate for the literature:
@@ -3169,6 +3202,36 @@ show}\label{what-the-verdicts-do-and-do-not-show}
   criteria. With five runs the t-interval is wide, so B favours targets
   with large variation between runs, and D scales with the size of the
   metric.
+\item
+  \textbf{Continuous view (descriptive).} Figure 6.2 shows, for each
+  judged unit, our aggregate relative to the reported value, with the
+  95\% t-interval of the mean of our runs and the range of the runs. The
+  verdict boundaries cut through a continuum: several partial or
+  negative verdicts lie 10--25\% below the reported value (for example
+  FinRL's A2C, the ensemble strategy, Practical DRL and HARLF), while
+  the two reproductions are within 10\% of it (+1\% and −8\%), with
+  intervals of roughly 15--20 percentage points on either side or one
+  side. The largest deviations are MARS and Margin Trader below the
+  reported value (−48\% and −67\%) and the Relation-Aware Transformer
+  far above it (+142\%). The figure was defined after the verdicts were
+  known and does not enter them; for Markowitz Meets Bellman, whose
+  aggregate is the Sharpe ratio of the averaged curve, the point lies
+  outside the interval of the per-seed values.
+\end{itemize}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{../figures/fig_r1_continuous.pdf}}
+\caption{Our aggregate relative to the reported value for each judged
+unit (dot), with the 95\% t-interval of the mean of our runs (solid
+line) and the range of the runs (dotted line), expressed as a percentage
+of the reported value; colour gives the paper-level verdict under the
+main criterion. The shaded band marks ±10\% (criterion D, for
+reference). The Relation-Aware Transformer (+142\%) lies off the scale.}
+\end{figure}
+
+\begin{itemize}
+\tightlist
 \item
   \textbf{Sensitivity to the number of runs required by R2
   (exploratory).} With the comparators of Table 6.2 unchanged, we also
@@ -3271,10 +3334,25 @@ day's open-to-close range in the state used to choose that day's weights
 (AlphaMix+); for the DJ30 data we evaluated, no rule for choosing the
 epoch is given. Several paths are confined to the first rows of
 training, such as a missing-value fill in the AlphaMix+ environment that
-is not grouped by asset, or are not triggered in the configuration we
+is not grouped by asset (and, in the same way, the FinRL preprocessing
+used by Margin Trader), or are not triggered in the configuration we
 ran. Universes were fixed with later information in most targets. The
-table is descriptive: it implies no verdict on any paper and no estimate
-of prevalence.
+reading covered code only and did not verify the temporal alignment of
+the data that the code loads; it did not detect the row-position join in
+WaveCorr (Section 7.8). A separate, exploratory check found that the
+other eleven judged code bases and FRONTIER join assets by date in code.
+For nine of them the data used in our runs were available, and on every
+date they contained the same assets in the same order where this
+applies; for AlphaMix+ only test-period price snapshots were examined,
+and for Margin Trader and HARLF the run data were not retained. Fills
+with later values occurred only in training data in the ensemble
+strategy (indicator warm-up) and the Relation-Aware Transformer (before
+late listings), with none in their test periods; the cross-asset fills
+in AlphaMix+ and Margin Trader are confined to the first rows of
+training. In HARLF every missing price, including a holiday in one
+market, is filled with the next available price, an effect we could not
+quantify. The table is descriptive: it implies no verdict on any paper
+and no estimate of prevalence.
 
 \chapter{Re-evaluation of official
 code}\label{chapter-7.-re-evaluation-of-official-code}
@@ -3763,6 +3841,164 @@ depended on both the price-level index and the thresholds set for that
 period (exploratory; the two are not separated), in proportions that the
 choice of quantile changes.
 
+\section{The source of WaveCorr's advantage
+(exploratory)}\label{the-source-of-wavecorrs-advantage-exploratory}
+
+WaveCorr was the one reproduced method outside the FinRL library and its
+developers' code, and the diagnostics of the source of an advantage
+above had not been applied to it. After its verdict, we examined the
+stored test outputs of the five reproduced runs. The mean-allocation
+comparison and the two evaluations with modified inputs were each
+specified before they were computed; the description of the misalignment
+was made after the first comparison, and the sequence of analyses was
+chosen as earlier results became known, so the whole analysis is
+exploratory and does not change the verdict.
+
+\textbf{Mean allocation.} Following the decomposition of performance
+into a static and a dynamic part (Lo, 2008; cf.~Brinson et al., 1986),
+we compared each run with a constant-rebalanced portfolio (Cover, 1991)
+that holds the policy's mean weights from the training period, under the
+code's own cost formula. This portfolio reproduced 13--14\% of the
+policy's advantage over equal weight in annual log growth (policy
+0.21--0.27, equal weight 0.034, constant portfolio 0.056--0.066), and
+holding the mean weights of the first half of the test period over the
+second half also reproduced little of it (0.03--0.12). The policies were
+far from fixed: their daily weights deviated from their own mean by 0.42
+in half the L1 norm (median over seeds), and about 80\% of the mean
+daily gross return came from the covariance between weights and returns.
+Unlike the FinRL agents and Markowitz Meets Bellman, then, WaveCorr's
+advantage was not reproduced by its mean allocation, and this comparison
+does not identify where the remainder came from.
+
+\textbf{A data misalignment.} The released loader joins the fifty price
+files by row position, not by date. Two of the files used in our run
+(MRU and SJR.B) lack three trading days in May 2006, so from that point
+every row of these two files carries the values of a date three trading
+days later than the other 48 files; this covers the whole test period
+and most of the training period, so the policies were also trained on
+these inputs. Because the input at each decision date ends two rows
+before the reward row, the inputs for these two stocks contain their
+returns on the reward date of the other 48 stocks. In the test period,
+these same-day returns had correlations of 0.47 and 0.55 with the mean
+return of the other 48 stocks on that date, against 0.01--0.03 for the
+values that would be visible with correct alignment. Information from
+after the decision time entering the inputs is a form of the data
+leakage that Kapoor and Narayanan (2023) identify as a common source of
+irreproducible results in machine-learning-based science. SJR.B carried
+the largest mean weight in every run and MRU the second or third largest
+(together 0.27--0.40) but accounted for only 10--15\% of the dynamic
+part; information leaking through their inputs would, however, appear in
+the other stocks' contributions.
+
+\textbf{Evaluation with aligned inputs.} We restored the trained
+networks and evaluated them once more without further training, changing
+only the inputs of the two misaligned stocks so that they carried the
+same dates as the other 48; rewards, costs and equal weight were
+unchanged. The policies' advantage over equal weight disappeared at
+evaluation, without retraining (median retained fraction −0.02 over five
+seeds; Sharpe ratios 0.12--0.23 against 1.39--1.95 with the original
+inputs and 0.24 for equal weight). Applying the same three-row shift to
+two pairs of correctly aligned stocks left the advantage almost
+unchanged (0.95--0.98), but the policies gave those stocks almost no
+weight; for the two most heavily weighted aligned stocks, the retained
+fraction was 0.63--0.76. Shifting the two misaligned stocks by one or
+two rows instead of three retained 0.60 and 0.20 of the advantage.
+Because a one-row shift moves the same-day information to a different
+position in the input window rather than removing it, these results do
+not separate dependence on the leaked information from sensitivity to a
+change in the input relationships the policies were trained on.
+
+\textbf{Retraining on aligned data.} Finally, under a protocol fixed in
+advance, we retrained the policies from scratch with the released code
+and hyperparameters on data in which only the two misaligned files were
+re-joined to the other files by date (prices carried forward over the
+six dates they lack, none of which is in the test period; after
+alignment, the correlations above fell to between −0.06 and 0.00), with
+the same five seeds and the unchanged verdict criteria. The mean test
+Sharpe ratio was 0.24 (seeds 0.12--0.32), outside the tolerance band
+{[}1.435, 2.025{]}, and no seed exceeded 1.14; equal weight on the same
+data had 0.23, almost unchanged from the original data (0.24). Three of
+five seeds had a higher Sharpe ratio than equal weight, with annual
+returns between 0.3 percentage points below and 3.3 points above it and
+volatility 6--10 points higher. With date-aligned data, the reported
+figures were therefore not reproduced, and the reproduction we obtained
+depended on the data defect. Retuning the hyperparameters on aligned
+data, which we did not attempt, might recover part of the gap.
+
+In our run, therefore, the reproduced advantage depended on the inputs
+of two price files misaligned by three trading days. Whether the
+authors' runs included these two files is unknown: the subset of fifty
+files depends on file-system order, and our equal-weight Sharpe ratio
+(0.24) differs from the reported 0.31. The result concerns the public
+code and data as we ran them, not the figures reported in the paper.
+
+\section{Untrained policies for three further code bases
+(pre-registered)}\label{untrained-policies-for-three-further-code-bases-pre-registered}
+
+For three code bases to which no untrained-policy comparison had been
+applied, we fixed in advance a diagnostic in which each policy is
+evaluated at initialization, with no parameter updates, on the same data
+and test path as the trained runs, and the share of the trained
+advantage over equal weight that it attains is computed. Each target
+first had to show such an advantage in a majority of its trained runs,
+and all three did (against UCRP for the Relation-Aware Transformer,
+daily-rebalanced equal weight for Practical DRL and the code's equal
+weight for WaveCorr).
+
+For the Relation-Aware Transformer and WaveCorr, the untrained policies
+attained almost none of the advantage (median share 0.01 and −0.01), so
+under the pre-specified rule the advantage came from the trained
+policies. Their daily returns, however, had a correlation of 1.00 with
+those of equal weight: both models output softmax weights that are
+uniform at initialization, so for these two code bases the diagnostic
+adds little to the comparison with equal weight and shows only that the
+advantage appeared after training. It does not show that what was
+learned would hold out of sample, because the Relation-Aware Transformer
+selects checkpoints on test-period value and WaveCorr's inputs are
+misaligned (Section 7.8); the conclusion for the Relation-Aware
+Transformer does not change if the checkpoint selection is removed
+(exploratory check). For Practical DRL, the advantage over equal weight
+was small (about 0.02 in annual log growth), and the untrained share
+varied widely across seeds (−1.6 to 1.3; median 0.35, classified as
+partial), so the contribution of training could not be resolved. In the
+two code bases outside the FinRL group where it could be resolved, the
+advantage appeared only after training, but this diagnostic does not
+identify its source.
+
+\section{The unified protocol for two further
+methods}\label{the-unified-protocol-for-two-further-methods}
+
+The unified protocol had been applied only to FinRL. We extended it,
+under rules fixed in advance and identical to those for FinRL, to two
+further methods that were reproduced or partially reproduced and whose
+code could be re-run within the time available: Practical DRL and
+WaveCorr (the latter on date-aligned data, Section 7.8).
+
+\textbf{Practical DRL.} A proportional transaction cost of 0.1\% was
+added to the original environment, which models no costs. Both the
+policy and the benchmark start from cash, and the benchmark is a
+daily-rebalanced equal-weight portfolio of the same 28 stocks under the
+same cost. Three test windows of 686 trading days were used: the
+original test period and the two preceding periods, each preceded by
+1,762 training days, with five seeds per window. Under the primary
+condition (trained and evaluated with costs), no window met the 4-of-5
+seed criterion in either direction, so the method is classified as
+indeterminate, and the median difference in annualized log growth was
+below 2 percentage points in every window (+0.7, +0.4 and −1.3). When
+trained without costs, as in the original code, and evaluated with
+costs, the policy exceeded the benchmark in all five seeds in the
+original test period but not in the earlier periods (indeterminate, and
+below the benchmark in all five seeds); this secondary condition is also
+classified as indeterminate. An indeterminate classification is not
+evidence of no advantage, and the 4-of-5 criterion is loose with five
+seeds. With three windows, untuned hyperparameters, a short training
+budget and a cost model absent from the original environment, these
+results cannot establish whether the original-period advantage
+generalizes.
+
+\textbf{WaveCorr.} {[}pending: windows W1 and W2 on date-aligned data;
+W0 is the aligned retraining of Section 7.8.{]}
+
 \section{Summary of the
 re-evaluation}\label{summary-of-the-re-evaluation}
 
@@ -3797,6 +4033,26 @@ re-evaluation}\label{summary-of-the-re-evaluation}
   sensitive to its hard-coded turbulence threshold; in this code,
   disabling the turbulence rule lowered it by 0.74. No variant came
   close to the reported value.
+\item
+  WaveCorr's advantage over equal weight was not reproduced by its mean
+  allocation, and in our run it depended on the inputs of two price
+  files that the loader misaligns by three trading days; with these
+  inputs date-aligned at evaluation, without retraining, the trained
+  policies' advantage disappeared, and policies retrained on
+  date-aligned data with the released hyperparameters did not reach the
+  reported level (mean Sharpe ratio 0.24 against 1.73 reported and 0.23
+  for equal weight; exploratory).
+\item
+  Under the unified protocol extended to Practical DRL, no test window
+  showed a consistent advantage or deficit relative to equal weight with
+  the same cost (indeterminate, differences below 2 percentage points
+  per year); trained without costs, it exceeded equal weight only in the
+  original test period. The extension to WaveCorr is pending.
+\item
+  In a pre-registered untrained-policy diagnostic, the advantages of the
+  Relation-Aware Transformer and WaveCorr appeared only after training,
+  whereas the untrained policies reproduced equal weight; for Practical
+  DRL the contribution of training could not be resolved.
 \item
   In an exploratory comparison with equal weight, DeepAries was mixed,
   MARS as published mostly did not exceed it, and the ensemble strategy
@@ -3858,21 +4114,29 @@ and Adaptive DDPG); for the last two the link rests on the hosting
 repository and the research group rather than on recorded code
 derivation (Table 8.1). The diagnostics that revealed these properties
 were also applied mainly to that code, so the concentration reflects in
-part where we looked. Outside this lineage, WaveCorr, and FRONTIER in a
-reduced-scope run, matched their reported figures and were not examined
-for the source of an advantage over equal weight; DeepAries and MARS
-were not reproduced, and their runs were mixed against equal weight or
-mostly did not exceed it; the source of the Relation-Aware Transformer's
-deviation was not identified; and HARLF fell below its reported value.
-Near-equal-weight behaviour was not confined to the FinRL group:
-DeepAries' daily returns were highly correlated with equal weight, and
-HARLF's mean weights were close to 1/N (post hoc, one seed), although
-neither had a reproduced advantage to trace. The initial holding was
-material in the author's system; in the three published code bases
-tested, it had no material effect in the settings used, and the others
-were not tested. The pattern is therefore documented for the author's
-system and for one family of public code, not for RL portfolio code in
-general.
+part where we looked. Outside this lineage, FRONTIER in a reduced-scope
+run matched its reported figures and was not examined for the source of
+an advantage over equal weight, while WaveCorr matched its reported
+figures, but its advantage was not explained by the policy's mean
+allocation and, in our run, depended on the inputs of two price files
+misaligned by three trading days and disappeared when these inputs were
+date-aligned, at evaluation and after retraining with the released
+hyperparameters (exploratory; a different kind of problem from those
+traced in the FinRL group); DeepAries and MARS were not reproduced, and
+their runs were mixed against equal weight or mostly did not exceed it;
+the source of the Relation-Aware Transformer's deviation was not
+identified; and HARLF fell below its reported value. Near-equal-weight
+behaviour was not confined to the FinRL group: DeepAries' daily returns
+were highly correlated with equal weight, and HARLF's mean weights were
+close to 1/N (post hoc, one seed), although neither had a reproduced
+advantage to trace. The initial holding was material in the author's
+system; in the three published code bases tested, it had no material
+effect in the settings used, and the others were not tested. The pattern
+of fixed allocations, exposure and hard-coded rules is therefore
+documented for the author's system and for one family of public code,
+not for RL portfolio code in general; the one independent code base
+examined in the same way showed a different problem, an input
+misalignment in the data as we ran them.
 
 \textbf{Summary metrics did not reveal these properties.} In the cases
 above, the cumulative return and Sharpe ratio that a paper or a
@@ -4185,6 +4449,26 @@ whose compute demands exceeded the budget were not run, so the judged
 funnel papers favour code that is light to run. No rate of reproduction
 is computed from these papers.
 
+As a check on sample composition, we defined a reference population of
+494 records whose titles contain both ``portfolio'' and ``reinforcement
+learning'' (Semantic Scholar, 2017--2026) and drew a random sample of 40
+records that were neither in our main sample nor in the venue-filtered
+search. Inclusion screening from abstracts, performed by a language
+model, admitted 20. An automated code-discovery procedure found
+candidate repositories for 3 of these 20 (15\%) and for 41 of the 52
+papers of the main sample (79\%; difference −0.64, 95\% interval −0.77
+to −0.39). Against our manual labels the procedure was sensitive (0.95)
+but had low specificity (0.32), its matches are likely to track how
+widely a paper is known and how long it has been available as well as
+whether code was released, it relied partly on arXiv identifiers that
+were less often available for the random sample, and the random sample
+excluded the more visible papers by construction. The comparison
+therefore suggests, but does not establish, that the main sample
+over-represents visible papers with released code; if so, the share of
+papers without official code in the wider literature is higher, not
+lower, than reported here. The check does not address concentration
+within particular code lineages.
+
 The claims of the reproduction study are therefore claims about these
 code bases: that the failure modes we describe occur in released code of
 published methods, and that the summary metrics reported for them did
@@ -4254,9 +4538,13 @@ environment) & Partially reproduced (value criterion only, five
 tickers); neither criterion with 29 (exploratory) & Applied. The runs
 behind the reported curve were first-day buy-and-hold positions; no seed
 exceeded equal weight of the same stocks \\
-WaveCorr (funnel) & Independent & Reproduced & Start-state test only: no
+WaveCorr (funnel) & Independent & Reproduced & Start-state test: no
 learned inertia, and the initial holding did not change the result.
-Source of the advantage over equal weight not examined \\
+Applied after the verdict (Section 7.8): the policy's mean allocation
+reproduced 13--14\% of the advantage; with the inputs of two price files
+misaligned by three trading days date-aligned at evaluation, the
+advantage disappeared; retrained on date-aligned data, mean Sharpe ratio
+0.24 (reported 1.73, equal weight 0.23) \\
 Practical DRL (funnel) & Own environment with OpenAI Baselines DDPG;
 repository now hosted by the FinRL developers; relation to the FinRL
 library code not determined & Partially reproduced (below the reported
@@ -4308,23 +4596,25 @@ later moved to the FinRL developers). For the last two, the link to
 FinRL rests on the hosting repository and the research group, not on
 recorded code derivation. The diagnostics that revealed them were also
 applied mainly to that code, so this concentration reflects in part
-where we looked. Outside this lineage, WaveCorr, and FRONTIER in a
-reduced-scope run, matched their reported figures and were not examined
-for the source of an advantage over equal weight, DeepAries and MARS
-were not reproduced, the source of the Relation-Aware Transformer's
-deviation was not identified, and HARLF fell below its reported value.
-Outside this group, too, some behaviour was close to equal weight:
-DeepAries' daily returns were highly correlated with equal weight, and
-HARLF's mean weights were close to 1/N (post hoc, one seed), although
-neither had a reproduced advantage to trace. The initial holding was
-material in the author's system; in the three published code bases
-tested (four implementations: FinRL's EIIE and EI3, WaveCorr and the
-original EIIE code), it had no material effect in the settings used, and
-the other code bases were not tested. The failures to charge or learn
-from the configured cost were also concentrated in one lineage: both
-environments that did not charge it, and three of the four
-implementations whose training signal did not respond to it, derive from
-the FinRL stock-portfolio environment; EarnMore is the exception.
+where we looked. Outside this lineage, FRONTIER in a reduced-scope run
+matched its reported figures and was not examined for the source of an
+advantage over equal weight; WaveCorr's advantage, examined after its
+verdict, was not explained by its mean allocation and depended on two
+misaligned input files (Section 7.8); DeepAries and MARS were not
+reproduced, the source of the Relation-Aware Transformer's deviation was
+not identified, and HARLF fell below its reported value. Outside this
+group, too, some behaviour was close to equal weight: DeepAries' daily
+returns were highly correlated with equal weight, and HARLF's mean
+weights were close to 1/N (post hoc, one seed), although neither had a
+reproduced advantage to trace. The initial holding was material in the
+author's system; in the three published code bases tested (four
+implementations: FinRL's EIIE and EI3, WaveCorr and the original EIIE
+code), it had no material effect in the settings used, and the other
+code bases were not tested. The failures to charge or learn from the
+configured cost were also concentrated in one lineage: both environments
+that did not charge it, and three of the four implementations whose
+training signal did not respond to it, derive from the FinRL
+stock-portfolio environment; EarnMore is the exception.
 
 \section{Limitations specific to the
 funnel}\label{limitations-specific-to-the-funnel}
@@ -4376,7 +4666,10 @@ authors' snapshot. For WaveCorr, the released code reads the first 50
 files in directory order, which need not match the paper's random
 selection, and two of the selected input files are shifted by three
 trading days after dates missing from them; we kept the code's
-behaviour.
+behaviour. Because the loader joins files by row position, this places
+these two stocks' returns on the other stocks' reward date in the inputs
+at each decision date, and the reproduced advantage depended on it
+(Section 7.8).
 
 \section{Runs, seeds and power}\label{runs-seeds-and-power}
 
@@ -4443,9 +4736,9 @@ reproducible.
 
 \section{Exploratory findings}\label{exploratory-findings}
 
-The diagnostics in Sections 7.3, 7.5, 7.6 and 7.7 were motivated by
-earlier results and should be read as descriptions of particular code
-under particular settings. The buy-and-hold behaviour of Markowitz Meets
+The diagnostics in Sections 7.3 and 7.5--7.8 were motivated by earlier
+results and should be read as descriptions of particular code under
+particular settings. The buy-and-hold behaviour of Markowitz Meets
 Bellman was not observed in the ensemble strategy, another share-based
 environment, and we did not examine its cause or generality. The
 authors' later turbulence rule for the ensemble strategy was published
@@ -4519,20 +4812,22 @@ untrained policy, and first-day buy-and-hold positions --- in ways that
 their summary metrics did not reveal. Among the eight funnel papers
 judged, WaveCorr met both criteria: its public code reproduced its
 reported Sharpe ratio, although with released hyperparameters that
-differ from the paper's and without a held-out validation stage.
-Adaptive DDPG also met both, but only in a test environment that
-replaces all actions with sales during two hard-coded windows, under
-which untrained networks reached the same level. Markowitz Meets Bellman
-(Hu and Gu, 2024) met the value criterion only in its five-ticker
-version, and neither criterion with all 29 constituents in an
-exploratory run; Practical DRL and HARLF fell below their reported
-values; and Margin Trader met neither criterion. In an exploratory
-comparison with equal weight, the ensemble strategy exceeded it in all
-runs, but the difference was concentrated in the period when its
-turbulence rule moved it to cash, equal weight with the same rule and no
-RL policy did at least as well as every run, and in an exploratory
-extension to the five years after the paper's data no run exceeded equal
-weight or equal weight with the same rule.
+differ from the paper's and without a held-out validation stage, and in
+our run the advantage depended on the inputs of two price files
+misaligned by three trading days; retrained on date-aligned data, it did
+not reach the reported level. Adaptive DDPG also met both, but only in a
+test environment that replaces all actions with sales during two
+hard-coded windows, under which untrained networks reached the same
+level. Markowitz Meets Bellman (Hu and Gu, 2024) met the value criterion
+only in its five-ticker version, and neither criterion with all 29
+constituents in an exploratory run; Practical DRL and HARLF fell below
+their reported values; and Margin Trader met neither criterion. In an
+exploratory comparison with equal weight, the ensemble strategy exceeded
+it in all runs, but the difference was concentrated in the period when
+its turbulence rule moved it to cash, equal weight with the same rule
+and no RL policy did at least as well as every run, and in an
+exploratory extension to the five years after the paper's data no run
+exceeded equal weight or equal weight with the same rule.
 
 Across both parts, the advantages whose source could be traced lay
 mainly in fixed or near-fixed allocations, exposure and the evaluation's
@@ -4541,16 +4836,18 @@ under the unified protocol most of the A2C and PPO deficit corresponded
 to the turnover cost of stochastic prediction (exploratory). Apart from
 the author's system, these cases were in the FinRL library or in code of
 its developers, to which the diagnostics were mainly applied; outside
-that group, for example, one reproduction matched its reported figures
-without an examination of the source, and two pre-selected methods were
-not reproduced. Simple checks, mostly comparisons with portfolios that
-need no learning, were what revealed this. These results do not show
-that any paper's numbers are wrong or that RL cannot outperform equal
-weight. They show that these failure modes occur in released code and
-that summary metrics did not reveal them, not how often they occur. The
-author's system is one development line; the published methods studied
-are a selected group, several sharing a code lineage; and all
-exploratory findings are specific to the code and settings examined.
+that group, the advantage of the one reproduced method, WaveCorr, was
+not reproduced by its mean allocation and, in our run, depended on the
+inputs of two misaligned price files (exploratory), and two pre-selected
+methods were not reproduced. Simple checks, mostly comparisons with
+portfolios that need no learning, were what revealed this. These results
+do not show that any paper's numbers are wrong or that RL cannot
+outperform equal weight. They show that these failure modes occur in
+released code and that summary metrics did not reveal them, not how
+often they occur. The author's system is one development line; the
+published methods studied are a selected group, several sharing a code
+lineage; and all exploratory findings are specific to the code and
+settings examined.
 
 Further work could add a second independent rater for the
 code-availability stage, obtain the authors' account of the unspecified
@@ -4672,6 +4969,9 @@ title against the source.{]}}
   Black \& Litterman 1992. Global portfolio optimization. FAJ
   48(5):28--43. 10.2469/faj.v48.n5.28
 \item
+  Brinson et al.~1986. Brinson, Hood, Beebower. Determinants of
+  portfolio performance. FAJ 42(4):39--44. 10.2469/faj.v42.n4.39
+\item
   Chen 2026. Chen, Li, Wang. MARS: A meta-adaptive reinforcement
   learning framework for risk-aware multi-agent portfolio management.
   AAAI 2026, 40(24):20092--20099. ArXiv 2508.01173
@@ -4689,6 +4989,9 @@ title against the source.{]}}
   Coriat \& Benhamou 2025. HARLF: Hierarchical reinforcement learning
   and lightweight LLM-driven sentiment integration for financial
   portfolio optimization. arXiv 2507.18560
+\item
+  Cover 1991. Universal portfolios. Mathematical Finance 1(1):1--29.
+  10.1111/j.1467-9965.1991.tb00002.x
 \item
   Cuturi \& Blondel 2017. Soft-DTW: A differentiable loss function for
   time-series. ICML 2017, PMLR 70:894--903. arXiv 1703.01541
@@ -4755,6 +5058,10 @@ title against the source.{]}}
   Jiang 2017. Jiang, Xu, Liang. A deep reinforcement learning framework
   for the financial portfolio management problem. arXiv 1706.10059
 \item
+  Kapoor and Narayanan 2023. Kapoor, Narayanan. Leakage and the
+  reproducibility crisis in machine-learning-based science. Patterns
+  4(9):100804. 10.1016/j.patter.2023.100804
+\item
   Ke 2017. Ke, Meng, Finley, Wang, Chen, Ma, Ye, Liu. LightGBM: A highly
   efficient gradient boosting decision tree. NeurIPS 30, 2017. NeurIPS
   proceedings 6449f44a\ldots{}
@@ -4818,6 +5125,10 @@ title against the source.{]}}
   data-driven financial reinforcement learning. NeurIPS 2022 D\&B. arXiv
   2211.03107
 \item
+  Lo 2008. Where do alphas come from? A measure of the value of active
+  investment management. Journal of Investment Management 6(2):1--29
+  {[}check{]}
+\item
   Marzban 2021. Marzban, Delage, Li et al.~WaveCorr: Correlation-savvy
   deep reinforcement learning for portfolio management. arXiv 2109.07005
 \item
@@ -4846,6 +5157,11 @@ title against the source.{]}}
 \item
   Pretorius \& van Zyl 2022. Deep reinforcement learning and convex
   mean-variance optimisation for portfolio management. arXiv 2203.11318
+\item
+  Pérignon et al.~2024. Pérignon, Akmansoy, Hurlin, Dreber, Holzmeister,
+  Huber, Johannesson, Kirchler, Menkveld, Razen, Weitzel. Computational
+  reproducibility in finance: Evidence from 1,000 tests. Review of
+  Financial Studies 37(11):3558--3593. 10.1093/rfs/hhae029
 \item
   Qin 2024. Qin, Sun, Zhang, Xia, Wang, An. EarnHFT: Efficient
   hierarchical reinforcement learning for high frequency trading. AAAI
