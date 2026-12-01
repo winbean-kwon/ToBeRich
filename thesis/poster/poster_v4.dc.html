@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>재현 연구 포스터 v4</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&amp;family=Noto+Sans+KR:wght@400;500;700;900&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F5E63}a:hover{color:#0A4245}
+</style>
+</helmet>
+<div style="width: 1414px; height: 2000px; box-sizing: border-box; background: #F6F5F0; color: #16181D; font-family: 'Noto Sans KR', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<header style="background: #16181D; color: #F6F5F0; padding: 38px 64px 34px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; letter-spacing: 0.12em; color: #8FD0CF">2026 졸업 프로젝트 · 재현 연구</div>
+<h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 48px; line-height: 1.2; letter-spacing: -0.01em">강화학습 포트폴리오 논문은 공식 코드로 재현되는가?</h1>
+<div style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 600; font-size: 30px; line-height: 1.3; color: #DDE0E4">12편 재현 판정과 우위 출처 점검</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #C9CCD1">미리 정한 기준으로 12편 판정 · 수수료·학습·데이터 날짜 점검 · 같은 조건에서 1/N과 비교</p>
+<p style="margin: 0; font-size: 21px; font-weight: 500">권승빈 · [학과] · 지도교수 [이름]</p>
+<div style="margin-top: 8px; background: {{accent}}; color: #FFFFFF; padding: 18px 26px; border-radius: 10px; font-size: 21px; font-weight: 500; line-height: 1.55">
+<div>공식 코드로 다시 돌린 논문 12편 중 <b>2편은 논문 수치가 다시 나왔다.</b> 그런데 두 편 모두 모델이 배워서 잘한 것이 아니었다. 한 편은 코드에 날짜로 박힌 강제 매도 규칙, 다른 한 편은 날짜가 어긋난 데이터 덕분이었다.</div>
+<div style="margin-top: 6px; font-weight: 700">수수료·시험 기간·학습 횟수를 똑같이 맞추면, 모든 종목에 똑같이 나눠 담는 1/N보다 낫다고 확인된 방법은 없었다.</div>
+</div>
+</header>
+
+<main style="flex: 1; padding: 28px 56px 26px; display: flex; flex-direction: column; gap: 22px; min-height: 0">
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px">
+
+<section style="background: #FFFFFF; border-radius: 14px; padding: 22px 26px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 25px; font-weight: 700; color: #0F5E63">⓪ 동기 — 우리 모델도 그랬다</h2><span style="font-size: 13px; color: #5A5F66; white-space: nowrap">탐색적</span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B3F46">직접 만든 계층형 RL 모델(암호화폐 44종)의 시험 기간 샤프</p>
+<div style="display: flex; flex-direction: column; gap: 9px">
+<div style="display: grid; grid-template-columns: 112px 1fr 44px; gap: 10px; align-items: center; font-size: 15px"><span style="font-weight: 700">우리 모델</span><div style="height: 22px; width: 100%; background: #16181D; border-radius: 3px"></div><b style="font-family: 'IBM Plex Mono', monospace">2.60</b></div>
+<div style="display: grid; grid-template-columns: 112px 1fr 44px; gap: 10px; align-items: center; font-size: 15px"><span style="line-height: 1.25">투자 비율만 따라 한 1/N</span><div style="height: 22px; width: 76.9%; background: #0F5E63; border-radius: 3px"></div><b style="font-family: 'IBM Plex Mono', monospace">2.00</b></div>
+<div style="display: grid; grid-template-columns: 112px 1fr 44px; gap: 10px; align-items: center; font-size: 15px"><span>1/N</span><div style="height: 22px; width: 10%; background: #9AA0A8; border-radius: 3px"></div><b style="font-family: 'IBM Plex Mono', monospace">0.26</b></div>
+</div>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.55; display: flex; flex-direction: column; gap: 3px">
+<li>매일 "얼마나 투자할지"만 따라 하고 코인은 똑같이 나눠 담아도 샤프 2.00이 나왔다.</li>
+<li>수익의 약 2/3는 평가 시작 때 이미 들고 있던 종목에서 나왔다.</li>
+<li>처음 보는 기간에서는 이 단순 전략보다 나은 성과가 유지되지 않았다 <span style="color: #5A5F66">(사전 등록)</span>.</li>
+<li style="font-weight: 700">→ 같은 질문을 출판된 논문들에 던졌다.</li>
+</ul>
+</section>
+
+<section style="background: #FFFFFF; border-radius: 14px; padding: 22px 26px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 25px; font-weight: 700; color: #0F5E63">① 연구 질문</h2>
+<div style="display: flex; flex-direction: column; gap: 9px">
+<div style="display: flex; gap: 12px; align-items: baseline"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 600; color: #0F5E63">Q1</span><span style="font-size: 17px; line-height: 1.45; font-weight: 500">저자가 공개한 코드를 돌리면 논문의 수치와 주장이 다시 나오는가?</span></div>
+<div style="display: flex; gap: 12px; align-items: baseline"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 600; color: #0F5E63">Q2</span><span style="font-size: 17px; line-height: 1.45; font-weight: 500">수수료·시험 기간·학습 횟수를 똑같이 맞추면 1/N보다 나은가?</span></div>
+<div style="display: flex; gap: 12px; align-items: baseline"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 600; color: #0F5E63">Q3</span><span style="font-size: 17px; line-height: 1.45; font-weight: 500">낫다면 그 성과는 어디서 오는가? 요약 숫자만 보면 무엇을 놓치는가?</span></div>
+</div>
+<div style="background: #F6F5F0; border-radius: 10px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.5; color: #2E3238">
+<div style="font-weight: 700; font-size: 14px; color: #16181D">용어</div>
+<div><b>샤프</b> 흔들림(위험) 한 단위당 수익. 높을수록 좋다.</div>
+<div><b>1/N</b> 모든 종목에 돈을 똑같이 나눠 담는 가장 단순한 전략.</div>
+<div><b>시드</b> 같은 설정으로 여러 번 학습할 때 각 회차의 번호.</div>
+<div><b>사전 등록</b> 판정 기준을 결과를 보기 전에 정해 기록함. <b>탐색적</b>은 결과를 본 뒤 추가로 따져 본 참고용 분석.</div>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border-radius: 14px; padding: 22px 26px; display: flex; flex-direction: column; gap: 11px">
+<h2 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 25px; font-weight: 700; color: #0F5E63">② 방법</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #F6F5F0; border-radius: 10px; padding: 10px 13px"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; font-weight: 600; color: #0F5E63">기준 1 수치</div><div style="font-size: 14px; line-height: 1.45; margin-top: 3px">우리 수치가 논문 수치와 미리 정한 범위 안에서 가까운가</div></div>
+<div style="background: #F6F5F0; border-radius: 10px; padding: 10px 13px"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; font-weight: 600; color: #0F5E63">기준 2 주장</div><div style="font-size: 14px; line-height: 1.45; margin-top: 3px">"비교 대상보다 낫다"가 우리 실행에서도 성립하는가</div></div>
+</div>
+<div style="font-size: 14px; font-weight: 700">둘 다 → 재현 · 하나 → 부분 재현 · 없음 → 미재현 <span style="font-weight: 500; color: #5A5F66">(사전 등록)</span></div>
+<div style="font-size: 14px; font-weight: 700; margin-top: 2px">논문 52편이 어디서 멈췄나</div>
+<div style="display: flex; height: 20px; border-radius: 4px; overflow: hidden" aria-hidden="true">
+<div style="width: 7.7%; background: #C4C8CD"></div>
+<div style="width: 59.6%; background: #0F5E63"></div>
+<div style="width: 1.9%; background: #9AA0A8"></div>
+<div style="width: 7.7%; background: #C4C8CD"></div>
+<div style="width: 3.8%; background: #9AA0A8"></div>
+<div style="width: 5.8%; background: #C4C8CD"></div>
+<div style="width: 13.5%; background: #16181D"></div>
+</div>
+<div style="font-size: 13px; line-height: 1.5; color: #2E3238"><b style="color: #0F5E63">코드를 못 구함 31</b> · 대상 아님 4 · 데이터 4 · 계산량 초과 3 · 실행 불가 2 · 비교값 없음 1 · <b>판정 7</b> <span style="color: #5A5F66">(+ 검색 표본 1, 미리 고른 4 = 12편 판정)</span></div>
+<div style="font-size: 14px; font-weight: 700; margin-top: 2px">추가 점검</div>
+<ul style="margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.5; color: #2E3238">
+<li>설정한 수수료가 실제로 빠지는가, 학습할 때 모델이 느끼는가</li>
+<li>종목별 데이터가 같은 날짜끼리 붙어 있는가</li>
+<li>학습을 전혀 안 한 모델도 같은 성과를 내는가 (사전 등록)</li>
+<li>같은 조건 재비교: 수수료, 시험 기간 3개, 학습 5번, 1/N에도 같은 수수료</li>
+</ul>
+</section>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px">
+
+<section style="background: #FFFFFF; border-radius: 14px; padding: 22px 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 25px; font-weight: 700; color: #0F5E63">③ 결과 1 — 논문 수치가 다시 나왔는가</h2><span style="font-size: 13px; color: #5A5F66; white-space: nowrap">사전 등록</span></div>
+<table style="width: 100%; border-collapse: collapse; font-size: 15px">
+<tbody>
+<tr><td style="padding: 9px 6px; border-bottom: 1px solid #DDDCD5; width: 128px; vertical-align: top"><span style="background: #D5EBD6; color: #1B5E20; padding: 4px 10px; border-radius: 999px; font-weight: 700; white-space: nowrap">재현 2</span></td><td style="padding: 9px 6px; border-bottom: 1px solid #DDDCD5; line-height: 1.5"><b>WaveCorr</b> ⚠ 우리 실행에서는 어긋난 데이터 날짜 덕분 (⑤)<br><b>Adaptive DDPG</b> ⚠ 코드에 날짜로 박힌 강제 매도 덕분 (⑤)</td></tr>
+<tr><td style="padding: 9px 6px; border-bottom: 1px solid #DDDCD5; vertical-align: top"><span style="background: #F8E6B0; color: #5E4100; padding: 4px 10px; border-radius: 999px; font-weight: 700; white-space: nowrap">부분 재현 6</span></td><td style="padding: 9px 6px; border-bottom: 1px solid #DDDCD5; line-height: 1.5">FinRL · Ensemble · RAT · Markowitz Meets Bellman · Practical DRL · HARLF</td></tr>
+<tr><td style="padding: 9px 6px; vertical-align: top"><span style="background: #F3D0CC; color: #8E1B12; padding: 4px 10px; border-radius: 999px; font-weight: 700; white-space: nowrap">미재현 4</span></td><td style="padding: 9px 6px; line-height: 1.5">DeepAries · AlphaMix+ · MARS · Margin Trader</td></tr>
+</tbody>
+</table>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B3F46">"52편 중 2편만 재현"이 아니다. 31편은 코드가 없어 시도 자체를 못 했다.</p>
+<div style="font-size: 14px; font-weight: 700; margin-top: 2px">우리 수치는 논문 수치에서 몇 % 떨어졌나 <span style="font-weight: 500; color: #5A5F66">(점 하나 = 판정 단위 하나)</span></div>
+<div style="display: grid; grid-template-columns: 76px 1fr; gap: 8px 10px; align-items: center; font-size: 13px">
+<span style="font-weight: 700; color: #1B5E20">재현</span>
+<div style="position: relative; height: 26px"><div style="position: absolute; left: 46.15%; width: 15.38%; top: 0; bottom: 0; background: #ECEBE5"></div><div style="position: absolute; left: 53.85%; top: 0; bottom: 0; width: 2px; background: #16181D"></div><div style="position: absolute; left: 0; right: 0; top: 12px; height: 1px; background: #C4C8CD"></div><div style="position: absolute; left: calc(54.9% - 7px); top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #2E7D32"></div><div style="position: absolute; left: calc(47.4% - 7px); top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #2E7D32"></div></div>
+<span style="font-weight: 700; color: #5E4100">부분 재현</span>
+<div style="position: relative; height: 26px"><div style="position: absolute; left: 46.15%; width: 15.38%; top: 0; bottom: 0; background: #ECEBE5"></div><div style="position: absolute; left: 53.85%; top: 0; bottom: 0; width: 2px; background: #16181D"></div><div style="position: absolute; left: 0; right: 0; top: 12px; height: 1px; background: #C4C8CD"></div><div style="position: absolute; left: calc(41.0% - 7px); top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #B07D00; opacity: 0.85"></div><div style="position: absolute; left: calc(54.4% - 7px); top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #B07D00; opacity: 0.85"></div><div style="position: absolute; left: calc(57.2% - 7px); top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #B07D00; opacity: 0.85"></div><div style="position: absolute; left: calc(51.2% - 7px); top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #B07D00; opacity: 0.85"></div><div style="position: absolute; left: calc(36.6% - 7px); top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #B07D00; opacity: 0.85"></div><div style="position: absolute; left: calc(41.5% - 7px); top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #B07D00; opacity: 0.85"></div><div style="position: absolute; left: calc(45.4% - 7px); top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #B07D00; opacity: 0.85"></div><div style="position: absolute; left: calc(34.8% - 7px); top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #B07D00; opacity: 0.85"></div><div style="position: absolute; right: 0; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #B07D00"></div><span style="position: absolute; right: 18px; top: -12px; font-size: 12px; color: #5E4100; white-space: nowrap">RAT +142% →</span></div>
+<span style="font-weight: 700; color: #8E1B12">미재현</span>
+<div style="position: relative; height: 26px"><div style="position: absolute; left: 46.15%; width: 15.38%; top: 0; bottom: 0; background: #ECEBE5"></div><div style="position: absolute; left: 53.85%; top: 0; bottom: 0; width: 2px; background: #16181D"></div><div style="position: absolute; left: 0; right: 0; top: 12px; height: 1px; background: #C4C8CD"></div><div style="position: absolute; left: calc(26.0% - 7px); top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #C62828; opacity: 0.85"></div><div style="position: absolute; left: calc(45.5% - 7px); top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #C62828; opacity: 0.85"></div><div style="position: absolute; left: calc(34.0% - 7px); top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #C62828; opacity: 0.85"></div><div style="position: absolute; left: calc(56.8% - 7px); top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #C62828; opacity: 0.85"></div><div style="position: absolute; left: calc(16.7% - 7px); top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #C62828; opacity: 0.85"></div><div style="position: absolute; left: calc(2.2% - 7px); top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #C62828; opacity: 0.85"></div></div>
+<span></span>
+<div style="position: relative; height: 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4A4F57"><span style="position: absolute; left: 7.69%; transform: translateX(-50%)">−60%</span><span style="position: absolute; left: 23.08%; transform: translateX(-50%)">−40%</span><span style="position: absolute; left: 38.46%; transform: translateX(-50%)">−20%</span><span style="position: absolute; left: 53.85%; transform: translateX(-50%); font-weight: 600; color: #16181D">0</span><span style="position: absolute; left: 69.23%; transform: translateX(-50%)">+20%</span><span style="position: absolute; left: 84.62%; transform: translateX(-50%)">+40%</span></div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B3F46">재현·부분·미재현은 미리 정한 선으로 나눈 것일 뿐, 실제 차이는 연속적이다. 부분·미재현 여러 편은 논문 수치보다 10~25% 낮았고, 재현 2편은 10% 안이었다 <span style="color: #5A5F66">(회색 띠 = ±10%)</span>.</p>
+</section>
+
+<section style="background: #FFFFFF; border-radius: 14px; padding: 22px 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 25px; font-weight: 700; color: #0F5E63">④ 결과 2 — 조건을 맞추면 1/N보다 나은가</h2><span style="font-size: 13px; color: #5A5F66; white-space: nowrap">사전 등록</span></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B3F46">수수료 포함 · 시험 기간 3개 · 기간마다 학습 5번 · 1/N에도 같은 수수료. 5번 중 4번 이상 이겨야 "우위".</p>
+<table style="width: 100%; border-collapse: collapse; font-size: 14.5px">
+<thead><tr style="text-align: left; color: #4A4F57; font-size: 13px"><th style="padding: 6px 6px; border-bottom: 2px solid #16181D; font-weight: 700">방법</th><th style="padding: 6px 6px; border-bottom: 2px solid #16181D; font-weight: 700">판정</th><th style="padding: 6px 6px; border-bottom: 2px solid #16181D; font-weight: 700">내용</th></tr></thead>
+<tbody>
+<tr><td style="padding: 8px 6px; border-bottom: 1px solid #DDDCD5; font-weight: 700; vertical-align: top; white-space: nowrap">FinRL <span style="font-weight: 400; color: #4A4F57">(4개)</span></td><td style="padding: 8px 6px; border-bottom: 1px solid #DDDCD5; vertical-align: top; line-height: 1.45">우위 사라짐 2<br>판단 불가 2</td><td style="padding: 8px 6px; border-bottom: 1px solid #DDDCD5; line-height: 1.45">모든 실행이 매일 1/N과 거의 똑같이 움직였다 (일별 수익 상관 0.98 이상)</td></tr>
+<tr><td style="padding: 8px 6px; border-bottom: 1px solid #DDDCD5; font-weight: 700; vertical-align: top; white-space: nowrap">Practical DRL</td><td style="padding: 8px 6px; border-bottom: 1px solid #DDDCD5; vertical-align: top; line-height: 1.45">판단 불가<br>차이 작음</td><td style="padding: 8px 6px; border-bottom: 1px solid #DDDCD5; line-height: 1.45">세 기간 모두 1/N과 연 2%p 안쪽 차이</td></tr>
+<tr><td style="padding: 8px 6px; font-weight: 700; vertical-align: top; line-height: 1.35">WaveCorr<br><span style="font-weight: 400; font-size: 12.5px; color: #4A4F57">날짜 고친 데이터</span></td><td style="padding: 8px 6px; vertical-align: top">우위 사라짐</td><td style="padding: 8px 6px; line-height: 1.45">논문 기간(2014–19)에서만 연 +2.4%p (샤프는 1/N과 비슷). 앞 두 기간은 −8.8%p, −6.8%p. 앞 기간은 학습 데이터가 짧아 원인은 가리지 못한다</td></tr>
+</tbody>
+</table>
+<div style="font-size: 14px; font-weight: 700; margin-top: 2px">FinRL: 1/N 대비 연 성장률 차이 <span style="font-weight: 500; color: #5A5F66">(%p/년, 95% 구간 · 회색 띠 = 차이 작음 ±2.36%p)</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: center"><b style="font-size: 14px">A2C</b><div style="position: relative; height: 24px"><div style="position: absolute; left: 64.67%; width: 26.22%; top: 0; bottom: 0; background: #E9E8E2"></div><div style="position: absolute; left: 77.78%; top: 0; bottom: 0; width: 2px; background: #16181D"></div><div style="position: absolute; left: 12.22%; width: 12.22%; top: 9px; height: 6px; background: #C9671A; border-radius: 3px"></div><div style="position: absolute; left: calc(18.33% - 7px); top: 5px; width: 14px; height: 14px; border-radius: 50%; background: #C9671A"></div></div></div>
+<div style="display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: center"><b style="font-size: 14px">PPO</b><div style="position: relative; height: 24px"><div style="position: absolute; left: 64.67%; width: 26.22%; top: 0; bottom: 0; background: #E9E8E2"></div><div style="position: absolute; left: 77.78%; top: 0; bottom: 0; width: 2px; background: #16181D"></div><div style="position: absolute; left: 2.78%; width: 13.33%; top: 9px; height: 6px; background: #C9671A; border-radius: 3px"></div><div style="position: absolute; left: calc(9.44% - 7px); top: 5px; width: 14px; height: 14px; border-radius: 50%; background: #C9671A"></div></div></div>
+<div style="display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: center"><b style="font-size: 14px">DDPG</b><div style="position: relative; height: 24px"><div style="position: absolute; left: 64.67%; width: 26.22%; top: 0; bottom: 0; background: #E9E8E2"></div><div style="position: absolute; left: 77.78%; top: 0; bottom: 0; width: 2px; background: #16181D"></div><div style="position: absolute; left: 72.78%; width: 10.56%; top: 9px; height: 6px; background: #1D5FA8; border-radius: 3px"></div><div style="position: absolute; left: calc(78.11% - 7px); top: 5px; width: 14px; height: 14px; border-radius: 50%; background: #1D5FA8"></div></div></div>
+<div style="display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: center"><b style="font-size: 14px">TD3</b><div style="position: relative; height: 24px"><div style="position: absolute; left: 64.67%; width: 26.22%; top: 0; bottom: 0; background: #E9E8E2"></div><div style="position: absolute; left: 77.78%; top: 0; bottom: 0; width: 2px; background: #16181D"></div><div style="position: absolute; left: 70%; width: 13.33%; top: 9px; height: 6px; background: #1D5FA8; border-radius: 3px"></div><div style="position: absolute; left: calc(76.78% - 7px); top: 5px; width: 14px; height: 14px; border-radius: 50%; background: #1D5FA8"></div></div></div>
+<div style="display: grid; grid-template-columns: 52px 1fr; gap: 10px"><span></span><div style="position: relative; height: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4A4F57"><span style="position: absolute; left: 11.11%; transform: translateX(-50%)">−12</span><span style="position: absolute; left: 33.33%; transform: translateX(-50%)">−8</span><span style="position: absolute; left: 55.56%; transform: translateX(-50%)">−4</span><span style="position: absolute; left: 77.78%; transform: translateX(-50%); font-weight: 600; color: #16181D">0</span><span style="position: absolute; left: 100%; transform: translateX(-100%)">+4</span></div></div>
+</div>
+<div style="background: #E4EFEE; border-radius: 10px; padding: 10px 14px; font-size: 15px; line-height: 1.5"><b>조건을 맞췄을 때 1/N보다 낫다고 확인된 방법은 없었다.</b> "판단 불가"는 "1/N보다 못하다"가 아니라 차이를 가릴 증거가 부족하다는 뜻이다. 세 방법은 수수료 방식·기간 길이가 달라 합쳐 비교하지 않는다.</div>
+</section>
+</div>
+
+<section style="background: #FFFFFF; border-radius: 14px; padding: 22px 28px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 25px; font-weight: 700; color: #0F5E63">⑤ 결과 3 — 요약 숫자만 봐서는 안 보였던 것</h2>
+<div style="display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 20px">
+
+<div style="background: #FBF1E6; border: 2px solid #C9671A; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><div style="font-size: 18px; font-weight: 700; color: #7A3A08">WaveCorr — 데이터 날짜가 어긋남</div><span style="font-size: 12.5px; color: #5A5F66; white-space: nowrap">탐색적 · 재현된 논문</span></div>
+<ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.5; display: flex; flex-direction: column; gap: 4px">
+<li>공개 코드는 종목별 파일을 날짜가 아니라 <b>줄 번호로 이어 붙였다.</b> 두 종목이 3거래일 밀려, 매일 입력에 <b>그날 다른 종목 수익과 관련된 정보</b>가 섞였다.</li>
+<li>학습한 모델에 두 종목 날짜만 바로 맞춰 넣자 1/N보다 나았던 성과가 사라졌다 (샤프 1.4–2.0 → 0.1–0.2, 1/N 0.24).</li>
+<li>날짜를 고친 데이터로 <b>처음부터 다시 학습해도</b> 논문 수준에 못 미쳤다 (샤프 평균 0.24, 논문 1.73, 1/N 0.23).</li>
+<li>저자 실험에 이 두 종목이 들어갔는지는 모른다. 논문 수치가 틀렸다는 주장은 아니다. 나머지 9편은 날짜 기준으로 붙였다.</li>
+</ul>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 17px; font-weight: 700">수수료</div>
+<ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.5; display: flex; flex-direction: column; gap: 3px">
+<li>코드 환경 3개 중 2개는 설정에 적힌 수수료를 <b>실제로 떼지 않았다.</b></li>
+<li>구현 13개 중 4개는 수수료가 있어도 학습 점수가 그대로였다. 모델이 수수료를 모른 채 학습했다 <span style="color: #5A5F66">(사전 등록)</span>.</li>
+</ul>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 17px; font-weight: 700">코드에 박힌 규칙 <span style="font-size: 12.5px; font-weight: 500; color: #5A5F66">탐색적</span></div>
+<ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.5; display: flex; flex-direction: column; gap: 3px">
+<li><b>Adaptive DDPG:</b> 시험 기간 중 두 구간은 무조건 팔도록 날짜가 박혀 있었다. 끄면 샤프 1.49 → 0.82로 1/N(1.02)보다 낮다. <b>학습 안 한 모델도</b> 이 규칙만 켜면 논문 수준이었다.</li>
+</ul>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 17px; font-weight: 700">코드에 박힌 규칙 (계속)</div>
+<ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.5">
+<li><b>Ensemble:</b> 시장이 크게 흔들릴 때 전부 파는 규칙을 RL 없이 1/N에만 붙여도, RL 모델의 모든 실행과 같거나 더 좋았다.</li>
+</ul>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 17px; font-weight: 700">학습 안 한 모델과 비교 <span style="font-size: 12.5px; font-weight: 500; color: #5A5F66">사전 등록</span></div>
+<ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.5; display: flex; flex-direction: column; gap: 3px">
+<li><b>FinRL PPO:</b> 학습 전 모델과 성과를 구별할 수 없었다 (탐색적).</li>
+<li><b>RAT · WaveCorr:</b> 1/N보다 나은 성과는 학습한 뒤에만 나왔다. 다만 RAT는 시험 기간 성과로 저장본을 골랐고, WaveCorr는 위의 날짜 오류가 있다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<div style="display: grid; grid-template-columns: 3fr 2fr; gap: 22px; flex: 1; min-height: 0">
+<section style="background: #16181D; color: #F6F5F0; border-radius: 14px; padding: 22px 28px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 25px; font-weight: 700; color: #8FD0CF">⑥ 결론</h2>
+<ol style="margin: 0; padding-left: 24px; font-size: 15.5px; line-height: 1.55; display: flex; flex-direction: column; gap: 4px">
+<li>12편 중 재현 2 · 부분 재현 6 · 미재현 4. <b>재현된 2편도 우리 실행에서는 모델이 배워서 잘한 게 아니었다.</b></li>
+<li>공개 코드에는 요약 숫자로 드러나지 않는 문제가 있었다: 수수료 미부과, 수수료를 모르는 학습, 학습 안 한 모델과 같은 성과, 박힌 규칙, 어긋난 날짜.</li>
+<li>조건을 똑같이 맞추면 1/N보다 낫다고 확인된 방법은 <b>없었다</b> (FinRL · Practical DRL · WaveCorr).</li>
+<li>모두 간단한 점검으로 찾았다: <b style="color: #8FD0CF">같은 수수료의 1/N · 학습 안 한 모델 · 평균 비율 고정 포트폴리오 · 수수료가 학습과 평가에 들어가는지 · 데이터 날짜 맞춤</b>과 비교·확인하기.</li>
+</ol>
+</section>
+<section style="background: #FFFFFF; border-radius: 14px; padding: 22px 28px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 22px; font-weight: 700; color: #4A4F57">⑦ 한계</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.55; color: #2E3238; display: flex; flex-direction: column; gap: 3px">
+<li>이 12편의 코드에 대한 결과다. 분야 전체가 이렇다는 뜻이 아니다.</li>
+<li>논문을 무작위로 뽑지 않았고, FinRL을 바탕으로 한 코드가 많다.</li>
+<li>"미재현"은 "논문이 틀렸다"가 아니고, "판단 불가"는 "우위가 없다"가 아니다.</li>
+<li>원인 분석은 대부분 탐색적이며, 한 사람이 결과를 아는 상태에서 점검한 부분이 있다.</li>
+</ul>
+</section>
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0F5E63","options":["#0F5E63","#1D5FA8","#A04F10"]},"$preview":{"width":1414,"height":2000}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#0F5E63' };
+}
+}
+</script>
+</body>
+</html>
