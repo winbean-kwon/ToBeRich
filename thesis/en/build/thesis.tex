@@ -3996,8 +3996,31 @@ budget and a cost model absent from the original environment, these
 results cannot establish whether the original-period advantage
 generalizes.
 
-\textbf{WaveCorr.} {[}pending: windows W1 and W2 on date-aligned data;
-W0 is the aligned retraining of Section 7.8.{]}
+\textbf{WaveCorr.} The code's own proportional cost formula (fee 0.05\%)
+was kept, and the benchmark is the code's equal-weight portfolio under
+the same formula. The code has no cash asset, so both the policy and the
+benchmark start fully invested in equal weight. The original test period
+(January 2014 to October 2019) used the five runs retrained on
+date-aligned data in Section 7.8; the two earlier windows cover
+approximately 2010--2011 and 2012--2013, each of 504 trading days and
+trained on all preceding data, with five seeds per window and the
+released hyperparameters. In the original test period, annual log growth
+exceeded that of equal weight in four of five seeds (median +2.4
+percentage points), which meets the pre-specified criterion for an
+advantage; in risk-adjusted terms the policy was comparable to equal
+weight (Sharpe ratios 0.12--0.32 against 0.23) and well below the
+reported level. In the two earlier windows the policy trailed equal
+weight in four and five of five seeds respectively (medians −8.8 and
+−6.8 percentage points per year). Under the pre-specified rule, WaveCorr
+is therefore classified as having lost its advantage; this
+classification follows from the two earlier windows and does not mean
+that the original period showed no advantage in log growth. The earlier
+windows also have shorter training sets with an unchanged number of
+gradient updates, and the hyperparameters were not retuned, so these
+results cannot separate dependence on the test period from reduced
+training data, overfitting, or settings fitted to the original period.
+With three windows, two of them two years long, and five seeds that
+share data and initial state, the 4-of-5 criterion is a loose one.
 
 \section{Summary of the
 re-evaluation}\label{summary-of-the-re-evaluation}
@@ -4047,7 +4070,11 @@ re-evaluation}\label{summary-of-the-re-evaluation}
   showed a consistent advantage or deficit relative to equal weight with
   the same cost (indeterminate, differences below 2 percentage points
   per year); trained without costs, it exceeded equal weight only in the
-  original test period. The extension to WaveCorr is pending.
+  original test period. Under the same protocol on date-aligned data,
+  WaveCorr exceeded equal weight in annual log growth only in the
+  original test period, with a Sharpe ratio comparable to equal weight
+  there, and trailed it in both earlier windows (classified as lost;
+  training length and hyperparameters not controlled).
 \item
   In a pre-registered untrained-policy diagnostic, the advantages of the
   Relation-Aware Transformer and WaveCorr appeared only after training,
@@ -4544,7 +4571,9 @@ Applied after the verdict (Section 7.8): the policy's mean allocation
 reproduced 13--14\% of the advantage; with the inputs of two price files
 misaligned by three trading days date-aligned at evaluation, the
 advantage disappeared; retrained on date-aligned data, mean Sharpe ratio
-0.24 (reported 1.73, equal weight 0.23) \\
+0.24 (reported 1.73, equal weight 0.23); under the unified protocol
+(Section 7.10), advantage in log growth over equal weight in the
+original test period only, classified as lost \\
 Practical DRL (funnel) & Own environment with OpenAI Baselines DDPG;
 repository now hosted by the FinRL developers; relation to the FinRL
 library code not determined & Partially reproduced (below the reported
@@ -4815,7 +4844,9 @@ reported Sharpe ratio, although with released hyperparameters that
 differ from the paper's and without a held-out validation stage, and in
 our run the advantage depended on the inputs of two price files
 misaligned by three trading days; retrained on date-aligned data, it did
-not reach the reported level. Adaptive DDPG also met both, but only in a
+not reach the reported level, and under the unified protocol it exceeded
+equal weight in log growth only in the original test period and trailed
+it in two earlier periods. Adaptive DDPG also met both, but only in a
 test environment that replaces all actions with sales during two
 hard-coded windows, under which untrained networks reached the same
 level. Markowitz Meets Bellman (Hu and Gu, 2024) met the value criterion
