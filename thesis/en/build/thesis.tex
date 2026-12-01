@@ -107,39 +107,43 @@ ran, under criteria fixed in advance, the official code of four
 pre-selected methods and of the eight papers that reached the last
 stage; checked whether three official environments charge their
 configured costs; and re-evaluated the one eligible method (FinRL)
-against equal weight (1/N) under a common protocol. In the main sample,
-31 of 52 papers exited at the code-availability stage. Of the twelve
-papers judged with the code as of publication, two were reproduced, six
-partially reproduced and four not reproduced; none of the four
-pre-selected methods was fully reproduced under the pre-specified
-criterion (FinRL is reproduced under each of three alternative value
-criteria), and both reproductions carry a qualification (an advantage
-that, in our run, depended on two price files misaligned by three
-trading days, and a level matched by untrained networks under a sales
-rule hard-coded in the test environment). Two of three environments did
-not charge the configured cost, and in four of thirteen implementations
-checked the training signal did not respond to it. No FinRL agent
-retained an advantage over equal weight: two lost it and two were
-indeterminate, and exploratory diagnostics showed fixed-weight and
-effectively untrained policies whose summary metrics did not reveal
-this. Where the source of an apparent advantage could be traced, in the
-author's system, the FinRL agents and one further reproduction built on
-FinRL, it lay mainly in fixed allocations, exposure and the evaluation's
-initial holding rather than in period-by-period decisions (largely from
-exploratory diagnostics); the ensemble strategy's advantage over equal
-weight was matched by equal weight under the same turbulence rule
-(exploratory). Outside FinRL and its developers' code, the advantage of
-the one reproduced method (WaveCorr), examined after its verdict, was
-not reproduced by the policy's mean allocation; in our run it depended
-on the inputs of two price files that the loader misaligns by three
-trading days, which carry same-day information from the test period, and
-it disappeared when only these inputs were date-aligned, both at
-evaluation without retraining and after retraining with the released
-hyperparameters (mean Sharpe ratio 0.24 against 1.73 reported and 0.23
-for equal weight; exploratory); two pre-selected methods were not
-reproduced. These results do not show that reported numbers are wrong or
-that RL cannot outperform equal weight; the system is one development
-line and the published methods a selected group.
+against equal weight (1/N) under a common protocol, later extended to
+two further methods. In the main sample, 31 of 52 papers exited at the
+code-availability stage. Of the twelve papers judged with the code as of
+publication, two were reproduced, six partially reproduced and four not
+reproduced; none of the four pre-selected methods was fully reproduced
+under the pre-specified criterion (FinRL is reproduced under each of
+three alternative value criteria), and both reproductions carry a
+qualification (an advantage that, in our run, depended on two price
+files misaligned by three trading days, and a level matched by untrained
+networks under a sales rule hard-coded in the test environment). Two of
+three environments did not charge the configured cost, and in four of
+thirteen implementations checked the training signal did not respond to
+it. No FinRL agent retained an advantage over equal weight: two lost it
+and two were indeterminate, and exploratory diagnostics showed
+fixed-weight and effectively untrained policies whose summary metrics
+did not reveal this. Under the same protocol, Practical DRL was
+indeterminate, and WaveCorr, on date-aligned data, exceeded equal weight
+in log growth only in its original test period and was classified as
+having lost its advantage. Where the source of an apparent advantage
+could be traced, in the author's system, the FinRL agents and one
+further reproduction built on FinRL, it lay mainly in fixed allocations,
+exposure and the evaluation's initial holding rather than in
+period-by-period decisions (largely from exploratory diagnostics); the
+ensemble strategy's advantage over equal weight was matched by equal
+weight under the same turbulence rule (exploratory). Outside FinRL and
+its developers' code, the advantage of the one reproduced method
+(WaveCorr), examined after its verdict, was not reproduced by the
+policy's mean allocation; in our run it depended on the inputs of two
+price files that the loader misaligns by three trading days, which carry
+same-day information from the test period, and it disappeared when only
+these inputs were date-aligned, both at evaluation without retraining
+and after retraining with the released hyperparameters (mean Sharpe
+ratio 0.24 against 1.73 reported and 0.23 for equal weight;
+exploratory); two pre-selected methods were not reproduced. These
+results do not show that reported numbers are wrong or that RL cannot
+outperform equal weight; the system is one development line and the
+published methods a selected group.
 
 \tableofcontents
 
@@ -410,7 +414,14 @@ strategy exceeded it in all runs, with the difference concentrated in a
 period when its turbulence rule moved it to cash; equal weight with the
 same rule and no RL policy reached a Sharpe ratio of 1.19, at least as
 high as every run, and in the five years after the paper's data no run
-exceeded equal weight or equal weight with the same rule.
+exceeded equal weight or equal weight with the same rule. Extending the
+unified protocol to two further methods, Practical DRL was indeterminate
+in each of three test windows, with differences below 2 percentage
+points per year, and WaveCorr on date-aligned data exceeded equal weight
+in annual log growth only in its original test period, with a comparable
+Sharpe ratio, and trailed it in two earlier periods (classified as
+lost); shorter training sets and untuned hyperparameters in the earlier
+windows were not controlled.
 
 \textbf{Taken together.} Where the source of an apparent advantage over
 simple allocation could be traced (the author's system, the FinRL agents
@@ -540,16 +551,14 @@ IJCAI and AAAI and analysed 325 empirical ones, finding that only
 experiments were documented. Collberg and Proebsting (2016) attempted to
 build the code of 402 computer-systems papers backed by code and
 succeeded within 30 minutes for about a third; they did not check
-whether the results were reproduced \textbf{{[}check: figures confirmed
-in the technical-report version only{]}}. Raff (2019) reimplemented 255
+whether the results were reproduced. Raff (2019) reimplemented 255
 machine-learning papers without using the authors' code and succeeded
 for 162 (63.5\%); whether code was released was not a significant
 predictor of success. In finance, Pérignon et al.~(2024) ran the code of
 168 research teams on the same raw data and regenerated exactly the same
-results in only about half of more than 1,000 tests (52\%)
-\textbf{{[}check: figure against the abstract{]}}; their study concerns
-econometric analyses rather than RL methods, and uses the teams' own
-code and data as we use the authors' released code.
+results in only about half of more than 1,000 tests (52\%); their study
+concerns econometric analyses rather than RL methods, and uses the
+teams' own code and data as we use the authors' released code.
 
 For deep RL specifically, Henderson et al.~(2018) showed that reported
 performance depends on hyperparameters, network architecture, reward
@@ -640,19 +649,16 @@ allocation and order execution (HRPM; Wang et al., 2021a) and between
 stock selection and weighting (Zha et al., 2022). More generally, a
 fixed set of sub-policies with a policy that switches among them is an
 instance of the options framework (Sutton et al., 1999).
-\textbf{{[}check: DeepTrader (Wang et al., 2021b) and MoEDRLPM (Wei et
-al., 2025) only after reading the full texts.{]}}
 
 Two recent portfolio methods inspired the action design used in Chapter
-4: FreQuant (Jeon et al., 2024), which restricts the portfolio to a
-subset of assets chosen by a learned score \textbf{{[}check: verify the
-top-\(K\) mechanism against the full text{]}}, and DeepClair (Choi et
-al., 2024), which takes long positions in the highest-scored and short
-positions in the lowest-scored assets and uses a separate market module
-to set the ratio between them. Damping weight changes, used at execution
-time in Chapter 4, relates to smoothness regularization of RL
-controllers in robotics (CAPS; Mysore et al., 2021), where the smoothing
-enters training rather than execution.
+4: FreQuant (Jeon et al., 2024), which computes a score for each asset,
+including cash, and assigns weight only to the highest-scoring assets,
+and DeepClair (Choi et al., 2024), which takes long positions in the
+highest-scored and short positions in the lowest-scored assets and uses
+a separate market module to set the ratio between them. Damping weight
+changes, used at execution time in Chapter 4, relates to smoothness
+regularization of RL controllers in robotics (CAPS; Mysore et al.,
+2021), where the smoothing enters training rather than execution.
 
 The state of the author's policies is produced by time-series encoders.
 Recent forecasting backbones include patch-based and inverted
@@ -683,8 +689,8 @@ mostly by the same group, as tutorials within the framework.
 Re-runs of published code exist outside RL. Prata et al.~(2024) re-ran
 15 deep-learning models for stock-price trend prediction from
 limit-order-book data under common conditions and found that all of them
-performed substantially worse on new data \textbf{{[}check: whether they
-also fell below the reported values on the original benchmark{]}}.
+performed substantially worse on new data; on the original benchmark
+dataset, most also fell below the performance their papers reported.
 Within RL for portfolio management, Velay et al.~(2023) evaluated
 classical deep RL algorithms under a common training and evaluation
 procedure and found that most were not robust, generalizing poorly and
@@ -710,9 +716,10 @@ market average that invests equal amounts in all assets and the
 Relation-Aware Transformer with a uniform constant-rebalanced portfolio.
 
 Comparisons of deep RL with 1/N have reached unfavourable conclusions.
-Kruthof and Müller (2025) ask whether deep RL can beat 1/N
-\textbf{{[}check: state their finding, and add Aarnio (2025) and Lavko
-et al.~(2023), only after reading the full texts{]}}.
+In a large-scale evaluation of Soft Actor-Critic on seven equity
+datasets, Kruthof and Müller (2025) found that it did not systematically
+outperform 1/N even without frictions, and that its turnover produced
+negative net returns at a transaction cost of 0.1\%.
 
 There are also reports that learned allocations degenerate. André and
 Coqueret (2020) found, across a wide range of parameter choices, that
@@ -1275,25 +1282,27 @@ a raw-price state with pretrained embeddings raised turnover roughly
 eightfold and lowered the test Sharpe ratio from 1.48 to 1.25, against
 1.46 for equal weight.)
 
-EarnHFT (Qin et al., 2024) reports that its hierarchical method
-outperforms baselines including single-policy PPO and DQN agents on four
-cryptocurrency datasets \textbf{{[}check: per-dataset results against
-its results table{]}}. Its authors attribute the failure of policy-based
-agents to convergence to a ``dummy'' policy and that of value-based
-agents to a lack of robustness across market trends. EarnHFT first uses
-a dynamic-programming teacher, which provides optimal action values
-under different risk preferences \(\beta\), to train many agents biased
-toward those preferences; a second stage selects a small pool of them by
-their profitability in each market regime; in a third stage, a router
-selects among them according to the market state. EarnHFT was designed
-for a single asset, discrete positions and second-level decisions. We
-ported its second and third stages to a continuous allocation over 44
-assets with 30-minute decisions; the router was trained on regime chunks
-and, at test time, chose an agent once per chunk-length interval. The
-first stage, which presupposes a small discrete action space, was not
-ported. The port therefore changes the number of assets, the form of the
-action, the decision frequency and the state together, and the results
-below describe the ported structure as a whole.
+EarnHFT (Qin et al., 2024) reports that its hierarchical method achieved
+the highest total return on all four of its cryptocurrency datasets and
+the highest risk-adjusted return on three, against baselines that
+include single-policy PPO and DQN agents. Its authors attribute the
+weakness of policy-based agents to convergence, under the commission
+fee, to a ``dummy'' policy that keeps its current position, and note
+that value-based agents perform well only when the validation and test
+periods share a stable market trend. EarnHFT first uses a
+dynamic-programming teacher, which provides optimal action values under
+different risk preferences \(\beta\), to train many agents biased toward
+those preferences; a second stage selects a small pool of them by their
+profitability in each market regime; in a third stage, a router selects
+among them according to the market state. EarnHFT was designed for a
+single asset, discrete positions and second-level decisions. We ported
+its second and third stages to a continuous allocation over 44 assets
+with 30-minute decisions; the router was trained on regime chunks and,
+at test time, chose an agent once per chunk-length interval. The first
+stage, which presupposes a small discrete action space, was not ported.
+The port therefore changes the number of assets, the form of the action,
+the decision frequency and the state together, and the results below
+describe the ported structure as a whole.
 
 \section{The ported hierarchy and the cost of
 trading}\label{the-ported-hierarchy-and-the-cost-of-trading}
@@ -1389,14 +1398,15 @@ collapse}\label{a-sparse-action-with-an-exposure-gate-v4-and-the-router-collapse
 \textbf{Design.} Instead of reintroducing a teacher, v4 changed the form
 of the action. The policy emits 44 asset scores and one gate value. The
 ten assets with the highest scores are kept and weighted by a softmax
-over their scores, an idea taken from FreQuant (Jeon et al., 2024)
-\textbf{{[}check: verify against the full text{]}}; the resulting
-portfolio is scaled by \(\sigma(\text{gate}) \in (0,1)\) and the
-remainder is held in cash. The gate is the author's adaptation of the
-market module of DeepClair (Choi et al., 2024), which sets the ratio
-between long and short positions rather than the share held in cash. The
-regime chunks, sampling priorities and training budgets were those of
-v1, so the form of the action was the only change.
+over their scores; restricting the portfolio to the highest-scoring
+assets follows FreQuant (Jeon et al., 2024), while the softmax weighting
+is our choice; the resulting portfolio is scaled by
+\(\sigma(\text{gate}) \in (0,1)\) and the remainder is held in cash. The
+gate is the author's adaptation of the market module of DeepClair (Choi
+et al., 2024), which sets the ratio between long and short positions
+rather than the share held in cash. The regime chunks, sampling
+priorities and training budgets were those of v1, so the form of the
+action was the only change.
 
 \textbf{Diversity.} The agents of v4 behaved differently from one
 another. Run alone over the test period, their mean exposures were 0.256
@@ -3125,8 +3135,7 @@ at the check of the code-availability judgments (Section 6.11).
   meta-agent is trained on data that include the test period, so the
   comparison with the index is in-sample. Verdict: partially reproduced
   (below the reported value); the paper's claims about sentiment were
-  not tested. \textbf{{[}check: reported values of Practical DRL,
-  Adaptive DDPG and HARLF against the PDFs{]}}
+  not tested.
 \end{itemize}
 
 \textbf{FRONTIER (Pretorius and van Zyl, 2022), reduced scope.} FRONTIER
@@ -4303,21 +4312,21 @@ in deep RL (Henderson et al., 2018).
 For the author's own work, the dependence of the chosen policy on its
 training seed is an instance of the seed sensitivity documented by
 Henderson et al.~(2018), and the correction of the best of several seeds
-for the number of trials follows Bailey and López de Prado (2014)
-{[}check{]}. The failure of the ported hierarchy to gain from its
-router, and the near-identical behaviour of the pool in one design, for
-which the missing teacher is an untested hypothesis, concern a port of
-EarnHFT (Qin et al., 2024) {[}check{]} to a setting it was not designed
-for --- many assets, continuous weights and no teacher --- and say
-nothing about EarnHFT in its own setting. The fee assumed here was also
-higher (0.1\%, against 0\%--0.02\% in EarnHFT), although the damped
-policy was insensitive to the fee, so the fee does not explain its
-failure. Sensitivity of backtests to their start date (Anderson et al.,
-2012) and to their rebalancing dates (Hoffstein et al., 2019) is known;
-what the pre-registered study adds is a test, for RL policies with
-inertia, of how the evaluation's initial holding interacts with the
-policy's damping and the market's first days. In the published EIIE and
-EI3 implementations of FinRL's portfolio-optimization environment and in
+for the number of trials follows Bailey and López de Prado (2014). The
+failure of the ported hierarchy to gain from its router, and the
+near-identical behaviour of the pool in one design, for which the
+missing teacher is an untested hypothesis, concern a port of EarnHFT
+(Qin et al., 2024) to a setting it was not designed for --- many assets,
+continuous weights and no teacher --- and say nothing about EarnHFT in
+its own setting. The fee assumed here was also higher (0.1\%, against
+0\%--0.02\% in EarnHFT), although the damped policy was insensitive to
+the fee, so the fee does not explain its failure. Sensitivity of
+backtests to their start date (Anderson et al., 2012) and to their
+rebalancing dates (Hoffstein et al., 2019) is known; what the
+pre-registered study adds is a test, for RL policies with inertia, of
+how the evaluation's initial holding interacts with the policy's damping
+and the market's first days. In the published EIIE and EI3
+implementations of FinRL's portfolio-optimization environment and in
 WaveCorr and the original EIIE code, whose training signals respond to
 the cost, the policies showed no learned inertia and the effect was not
 material (for the original EIIE code, in both market exposure and the
@@ -5111,10 +5120,6 @@ title against the source.{]}}
   Kruthof \& Müller 2025. Can deep reinforcement learning beat 1/N?
   Finance Research Letters 75:106866. 10.1016/j.frl.2025.106866
 \item
-  Lavko, Klein, Walther 2023. Reinforcement learning and portfolio
-  allocation: Challenging traditional allocation methods. SSRN WP.
-  10.2139/ssrn.4346043
-\item
   Ledoit \& Wolf 2004. A well-conditioned estimator for
   large-dimensional covariance matrices. JMVA 88(2):365--411.
   10.1016/S0047-259X(03)00096-4
@@ -5157,8 +5162,8 @@ title against the source.{]}}
   2211.03107
 \item
   Lo 2008. Where do alphas come from? A measure of the value of active
-  investment management. Journal of Investment Management 6(2):1--29
-  {[}check{]}
+  investment management. Journal of Investment Management 6(3)
+  \textbf{{[}check: page range{]}}
 \item
   Marzban 2021. Marzban, Delage, Li et al.~WaveCorr: Correlation-savvy
   deep reinforcement learning for portfolio management. arXiv 2109.07005
@@ -5212,8 +5217,9 @@ title against the source.{]}}
   2111.02552
 \item
   Srikantha et al.~2026. Artificial intelligence and machine learning
-  for stock market prediction: A systematic literature review \ldots{}
-  \textbf{{[}check: full title{]}} (2016--2026). Research Square
+  for stock market prediction: A systematic literature review of
+  methods, emerging paradigms, reproducibility, and evaluation gaps
+  \textbf{{[}check: author names{]}} (2016--2026). Research Square
   preprint. 10.21203/rs.3.rs-11084191/v1
 \item
   Sun 2023. Sun, Qin, Wang, An. PRUDEX-Compass: Towards systematic
@@ -5242,11 +5248,6 @@ title against the source.{]}}
   Lei Xu. DeepTrader: A deep reinforcement learning approach for
   risk-return balanced portfolio management with market conditions
   embedding. AAAI 2021, 35(1):643--650. 10.1609/aaai.v35i1.16144
-\item
-  Wei 2025. Ziqiang Wei, Deng Chen, Yanduo Zhang, Dawei Wen, Xin Nie,
-  Liang Xie. Deep reinforcement learning portfolio model based on
-  mixture of experts. Applied Intelligence 55(5), 2025.
-  10.1007/s10489-025-06242-6
 \item
   Welch 1947. The generalization of `Student's' problem when several
   different population variances are involved. Biometrika

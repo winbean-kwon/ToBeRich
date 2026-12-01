@@ -196,7 +196,7 @@ TITLES = {
     "The generalization of 'Student's' problem …": "The generalization of 'Student's' problem when several different population variances are involved.",
     "HAC covariance matrix estimation": "Heteroskedasticity and autocorrelation consistent covariance matrix estimation",
     "deep RL(ICLR 2016)": "deep RL. ICLR 2016",
-    "A systematic literature review …": "A systematic literature review … [check: full title]",
+    "A systematic literature review …": "A systematic literature review of methods, emerging paradigms, reproducibility, and evaluation gaps [check: author names]",
     "State of the art: Reproducibility in AI": "State of the art: Reproducibility in artificial intelligence",
 }
 
@@ -235,7 +235,7 @@ def references(body):
              "- Brinson et al. 1986. Brinson, Hood, Beebower. Determinants of portfolio performance. FAJ 42(4):39–44. 10.2469/faj.v42.n4.39",
              "- Cover 1991. Universal portfolios. Mathematical Finance 1(1):1–29. 10.1111/j.1467-9965.1991.tb00002.x",
              "- Pérignon et al. 2024. Pérignon, Akmansoy, Hurlin, Dreber, Holzmeister, Huber, Johannesson, Kirchler, Menkveld, Razen, Weitzel. Computational reproducibility in finance: Evidence from 1,000 tests. Review of Financial Studies 37(11):3558–3593. 10.1093/rfs/hhae029",
-             "- Lo 2008. Where do alphas come from? A measure of the value of active investment management. Journal of Investment Management 6(2):1–29 [check]"
+             "- Lo 2008. Where do alphas come from? A measure of the value of active investment management. Journal of Investment Management 6(3) [check: page range]"
 ]
     rows = [re.sub(r"(\d{4}\. )([a-z])", lambda m: m.group(1) + m.group(2).upper(), r, count=1).replace("artificial intelligence Review", "Artificial Intelligence Review").replace("et al..", "et al.").replace("..", ".")
             for r in rows]
