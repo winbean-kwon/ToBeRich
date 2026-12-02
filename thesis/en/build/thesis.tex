@@ -4021,14 +4021,25 @@ identify its source.
 \section{The unified protocol for two further
 methods}\label{the-unified-protocol-for-two-further-methods}
 
-The unified protocol had been applied only to FinRL. We extended it,
-under rules fixed in advance and identical to those for FinRL, to two
-further methods that were reproduced or partially reproduced and whose
-code could be moved to other test windows and re-run within the time
-available (the other eligible methods were excluded for computational
-cost or because test-period rules or data are fixed in their code):
+The unified protocol had been applied only to FinRL. As for FinRL, only
+methods whose reported figures were reproduced or partially reproduced
+were eligible, because whether a method outperforms equal weight under
+common conditions is of interest only once its reported result has been
+obtained; the four papers that were not reproduced were therefore not
+considered. Of the eight eligible papers, we extended the protocol,
+under rules fixed in advance and identical to those for FinRL, to two:
 Practical DRL and WaveCorr (the latter on date-aligned data, Section
-7.8).
+7.8). The other five were excluded before any computation, for the
+following reasons. The Relation-Aware Transformer would have required
+about 4.5 GPU hours per run for 15 runs, which did not fit the time
+available. The ensemble strategy retrains every quarter, which makes the
+computation large, and its turbulence threshold was set on the original
+period. In Adaptive DDPG, the forced-sale windows are hard-coded as row
+positions of the original test period, so the method cannot be moved to
+other windows. For HARLF, the data needed for the runs were not
+available, and its meta-agent is trained on data that include the test
+period. Markowitz Meets Bellman was to be registered separately if time
+allowed, and time did not allow.
 
 \textbf{Practical DRL.} A proportional transaction cost of 0.1\% was
 added to the original environment, which models no costs. Both the
