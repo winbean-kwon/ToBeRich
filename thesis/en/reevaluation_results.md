@@ -6,14 +6,14 @@
 
 ## Z.1 Do the implementations charge the configured transaction cost?
 
-Table Z0 summarizes the cost check (Section 3.6) for the official environments of DeepAries, AlphaMix+ and FinRL; MARS was not checked. Each runnable environment was driven with the three injected paths, after the expected outcome had been written down from reading the code; all predictions matched.
+Table Z0 summarizes the cost check (Section 3.6) for the official environments of DeepAries, AlphaMix+ and FinRL; MARS was not checked. Each environment was driven with the three injected paths, and the outcome was compared with a prediction from reading the code; all predictions matched, but the one for AlphaMix+ was recorded only after test runs of our runner.
 
 **Table Z0.** Transaction cost charged by the official environments.
 
 | Implementation | Configured cost | Is the cost charged? | Agreement with the reference model |
 |---|---|---|---|
 | FinRL portfolio environment (T3) | 0.1% | No: rewards and returns are identical to those at zero cost | — |
-| AlphaMix+ (T2) | 0.1% | No: the configured rate is read but never enters the return (static reading) | — |
+| AlphaMix+ (T2) | 0.1% | No: the configured rate is read but never enters the return; rewards and returns are identical to those at zero cost | — |
 | DeepAries (T1) | 0.01% | Yes | No: the charge is computed from the difference between the target two steps earlier and the current drifted target, and the first purchase is charged one step late |
 
 For DeepAries, the deviation charges about 2% of the reference cost on the alternating path but between 1.0 and 1.37 times the reference cost on the paths of the trained policies, so the implementation neither systematically under- nor over-charges. At the paper's fee of 0.01%, the difference in annualized log growth between the original and the reference implementation was below 0.12 percentage points per year for every seed (median −0.006), because the total cost is small at that fee. We therefore do not attribute the DeepAries reproduction gap to the cost implementation.
