@@ -136,7 +136,7 @@ def header(x, y, text, w=25.3, tag=None):
     add(textbox(x + 0.55, y + 0.1, w - 1.2, 2.45, para([(text, True, 'FFFFFF')], 36), anchor='ctr', name='Header'))
     if tag:
         add(textbox(x + w + 0.3, y + 0.9, 6.5, 1.0, para([(tag, False, MUTED)], 18), anchor='ctr', name='Tag'))
-    return y + 2.65 + 0.45
+    return y + 2.65 + 0.3
 
 def subhead(x, y, text, w, sz=24):
     add(shape(x, y + 0.08, 0.3, lh(sz) - 0.1, '588FD3', name='Bar'))
@@ -220,7 +220,7 @@ yLA = y
 y = header(R, y0, '② 방법')
 y = subhead(R, y, '판정 기준 (결과를 보기 전에 정함)', CW, 22)
 y = bullets(R, y, CW, [
-    [('수치: ', True), '우리 값이 논문 값의 허용 범위 안인가. 허용 범위 = 논문 값 ± (논문 값과 미리 정한 비교 값 차이의 절반). AlphaMix+만 논문 표준편차로 정했다. 예: 논문 샤프 1.77, 지수 1.27 → 1.52~2.02 안이면 ○'],
+    [('수치: ', True), '우리 값이 미리 정한 비교 값보다 논문 값에 더 가까운가(가운데가 경계). 예: 논문 샤프 1.77, 지수 1.27 → 경계 1.52, 위로도 같은 폭(2.02)까지만 ○. AlphaMix+만 논문 표준편차로 정했다.'],
     [('주장: ', True), '미리 정한 비교 대상(대개 논문 속 지수·기준 방법)보다 나은가'],
     [('둘 다 ○ → 재현 · 하나 → 부분 재현 · 없음 → 미재현', True, BLUE)]], 18)
 y += 0.4
@@ -269,7 +269,7 @@ for ri in range(1, 13):
     fills[(ri, 4)] = G if ri <= 2 else (Y_ if ri <= 8 else Rr)
 y = table(L, y, [6.6, 10.3, 2.4, 2.4, 3.6], rows3, sz=15, fills=fills)
 y += 0.3
-y = bullets(L, y, CW, [['우리 값은 논문별로 미리 정한 평균·중앙값 등. FinRL은 알고리즘 4개 중 3개 이상이 재현이어야 재현(1~2개면 부분), AlphaMix+는 수치·주장 각각 3년 중 2년 이상. Adaptive DDPG의 주장 ○는 지수 대비이고, 핵심 주장(일반 DDPG보다 낫다)은 시험하지 않았다. ⚠는 ⑤ 참고.']], 15, bullet=None, color=MUTED)
+y = bullets(L, y, CW, [['우리 값 = 미리 정한 평균·중앙값 등. FinRL은 알고리즘 4개 중 3개 이상이 재현이어야 재현(1~2개면 부분), AlphaMix+는 수치·주장 각각 3년 중 2년 이상. Adaptive DDPG의 주장 ○는 지수 대비이고, 핵심 주장(일반 DDPG보다 낫다)은 시험하지 않았다. ⚠는 ⑤ 참고.']], 15, bullet=None, color=MUTED)
 yLB = y
 
 # RIGHT B: ④
@@ -335,7 +335,7 @@ yC_end = max(yc1, y2, y3)
 
 # ---------------------------------------------------------------- D row: ⑥ 결론, ⑦ 한계
 yD = yC_end + 0.5
-CLW = 35.0; LMX = FX + CLW + 1.2; LMW = FW - CLW - 1.2
+CLW = 33.0; LMX = FX + CLW + 1.2; LMW = FW - CLW - 1.2
 y = header(FX, yD, '⑥ 결론', w=18.0)
 yl = header(LMX, yD, '⑦ 한계', w=14.0)
 concl = [[('재현된 2편도 실력의 증거로 보기 어려웠다. ', True), '12편 중 재현 2(부분 6, 미재현 4). 그 2편도 박힌 매도를 끄거나 날짜를 맞추면 샤프가 1/N 수준이거나 아래였다 (탐색적).'],
@@ -345,12 +345,12 @@ concl = [[('재현된 2편도 실력의 증거로 보기 어려웠다. ', True),
 hc = est([plain(r) for r in concl], 16, CLW - 1.0 - 0.8, before=3) + 0.9
 add(textbox(FX, y, CLW, hc, ''.join(para([(t, False, 'FFFFFF') if isinstance(t, str) else (t[0], t[1], 'FFFFFF') for t in r], 16, bullet='num', before=3) for r in concl),
             fill='262626', geom='roundRect', inset=0.5, name='Conclusion'))
-lim = [['점검한 코드에 대한 결과다. 분야 전체가 이렇다는 뜻은 아니다.'],
+lim = [['점검한 코드에 대한 결과이지 분야 전체가 아니다.'],
        ['논문을 무작위로 뽑지 않았고 FinRL 기반 코드가 많다.'],
        ['"미재현" ≠ "논문이 틀렸다", "판단 불가" ≠ "우위 없음".'],
-       ['원인 분석은 대부분 탐색적이다.'],
-       ['FinRL·AlphaMix+·MARS·HARLF·Markowitz 판정은 세부 기준에 따라 바뀔 수 있다.']]
-yl = bullets(LMX, yl, LMW, lim, 16)
+       ['허용 폭이 논문마다 다르다(논문 값의 ±4~44%). ±10%로 통일하면 재현 3·부분 3·미재현 6. 수치 기준 4가지에서 7편은 판정이 같고, FinRL·AlphaMix+·Ensemble·Markowitz·DeepAries는 바뀐다 (탐색적).'],
+       ['원인 분석은 대부분 탐색적이다. MARS·HARLF 판정도 다른 세부 선택에 따라 바뀔 수 있다.']]
+yl = bullets(LMX, yl, LMW, lim, 15)
 yD_end = max(y + hc, yl)
 
 add(keep_ack)
