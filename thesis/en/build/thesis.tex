@@ -367,16 +367,16 @@ each with a qualification: WaveCorr with released hyperparameters that
 differ from the paper's and, in our run, an advantage that depended on
 two price files misaligned by three trading days (retrained on
 date-aligned data with the released hyperparameters, it did not reach
-the reported level), and Adaptive DDPG only in a test environment that
-replaces all actions with sales during two hard-coded windows, under
-which untrained networks reached the same level. The ensemble strategy
-and the Relation-Aware Transformer were partially reproduced, as were
-Markowitz Meets Bellman (value criterion only, in its five-ticker
-version) and Practical DRL and HARLF (below their reported values, with
-their comparisons with an index holding, for HARLF narrowly and in
-sample); Margin Trader met neither criterion. A reduced-scope run of
-FRONTIER, which exceeded the compute budget, matched values read from
-its published figure.
+the reported level), and Adaptive DDPG, in our runs, only in a test
+environment that replaces all actions with sales during two hard-coded
+windows, under which untrained networks reached the same level. The
+ensemble strategy and the Relation-Aware Transformer were partially
+reproduced, as were Markowitz Meets Bellman (value criterion only, in
+its five-ticker version) and Practical DRL and HARLF (below their
+reported values, with their comparisons with an index holding, for HARLF
+narrowly and in sample); Margin Trader met neither criterion. A
+reduced-scope run of FRONTIER, which exceeded the compute budget,
+matched values read from its published figure.
 
 \textbf{Costs.} Of three official environments checked, two did not
 charge the transaction cost they were configured with, and the third
@@ -3149,9 +3149,13 @@ at the check of the code-availability judgments (Section 6.2.3).
   the paper's comparison with its strongest baseline: three of five
   seeds exceeded the reported minimum-variance portfolio (1.45). An
   equal-weight portfolio of the same 28 stocks had a Sharpe ratio of
-  1.30. The code charges no transaction cost. Verdict: partially
-  reproduced (below the reported value; the claim against the index
-  holds).
+  1.30. The code charges no transaction cost. The asset path stored in
+  the authors' repository, opened after the verdict in a departure from
+  our protocol (exploratory), gives the Sharpe ratio of 1.79 reported in
+  the later versions under the formula we had inferred, which confirms
+  the metric; our runs' daily returns correlate with it at 0.88--0.93
+  but end lower. Verdict: partially reproduced (below the reported
+  value; the claim against the index holds).
 \item
   \textbf{Adaptive DDPG (Li et al., 2019).} The public code reached the
   reported Sharpe level (mean 1.49 over five seeds; reported 1.63; band
@@ -3168,9 +3172,20 @@ at the check of the code-availability judgments (Section 6.2.3).
   from the effect of the hard-coded sales; it reflects lower volatility
   rather than higher return (annual return 13.7\% against 18.84\%
   reported). The paper's main claim, an advantage over standard DDPG,
-  was not tested. Verdict: reproduced under the pre-specified criteria,
-  with the reported level not distinguishable from the effect of the
-  hard-coded sales.
+  was not tested. After the verdict, we compared our runs with the asset
+  path stored in the authors' repository (exploratory; our protocol had
+  stated that the authors' result files would not be opened, and we
+  changed this in order to check our own execution). The stored path
+  reproduces every figure of the paper's table, which confirms the
+  metric. It does not, however, stay in cash throughout the two windows
+  as our runs do: within them its daily returns correlate at 0.20--0.25
+  with our runs under the rule and at 0.58--0.63 with the same runs
+  without it, and it is constant in four shorter intervals that do not
+  coincide with the windows. Our finding about the hard-coded sales
+  therefore concerns the released code as we ran it; it does not show
+  that the paper's reported value came from this rule. Verdict:
+  reproduced under the pre-specified criteria, with the level reached in
+  our runs not distinguishable from the effect of the hard-coded sales.
 \item
   \textbf{HARLF (Coriat and Benhamou, 2025).} The public notebook
   simulates the sentiment scores with random numbers, so only the
@@ -3223,11 +3238,12 @@ show}\label{what-the-verdicts-do-and-do-not-show}
   differ from the paper's, and in our run its advantage depended on the
   inputs of two price files misaligned by three trading days, without
   which the reported level was not reached even after retraining
-  (Section 7.8); the reported level of Adaptive DDPG was reached equally
-  by untrained networks under a sales rule hard-coded in the test
-  environment. A reproduction shows that the public code yields the
-  reported figure, not that the method has the advantage the paper
-  attributes to it.
+  (Section 7.8); the reported level of Adaptive DDPG was reached in our
+  runs equally by untrained networks under a sales rule hard-coded in
+  the test environment, whereas the path stored by the authors differs
+  from ours within the sale windows. A reproduction shows that the
+  public code yields the reported figure, not that the method has the
+  advantage the paper attributes to it.
 \item
   We do not aggregate these into a reproduction rate for the literature:
   the twelve papers are not a random sample, four were chosen before the
@@ -4246,9 +4262,10 @@ Transformer the source was not identified; where the reported value was
 not reproduced (DeepAries, AlphaMix+, MARS and Margin Trader), there was
 no reproduced advantage to explain. In the reproduction of Adaptive
 DDPG, whose environment extends that of Practical DRL, a repository now
-hosted by the FinRL developers, the reported Sharpe level was reached
-only in a test environment that replaces all actions with sales during
-two hard-coded windows, and untrained networks reached it as well.
+hosted by the FinRL developers, the reported Sharpe level was reached in
+our runs only in a test environment that replaces all actions with sales
+during two hard-coded windows, and untrained networks reached it as
+well.
 
 \textbf{These cases come mainly from one library and its developers'
 code.} Apart from the author's system, every case in which an advantage
@@ -4701,10 +4718,10 @@ be resolved; 4 of 5 seeds above equal weight of the same stocks; under
 the unified protocol (Section 7.10), indeterminate in all three windows,
 with small differences \\
 Adaptive DDPG (funnel) & Extends the Practical DRL environment (modified
-OpenAI Baselines) & Reproduced & Applied. The reported level was reached
-only with hard-coded sales during two test windows; without them every
-seed was below equal weight, and untrained networks with them also
-reached the band \\
+OpenAI Baselines) & Reproduced & Applied. In our runs, the reported
+level was reached only with hard-coded sales during two test windows;
+without them every seed was below equal weight, and untrained networks
+with them also reached the band \\
 HARLF (funnel) & Independent (own notebook environments,
 Stable-Baselines3; no FinRL code imported) & Partially reproduced (below
 the reported value) & Not applied. In a post-hoc description, the
@@ -4968,17 +4985,18 @@ our run the advantage depended on the inputs of two price files
 misaligned by three trading days; retrained on date-aligned data, it did
 not reach the reported level, and under the unified protocol it exceeded
 equal weight in log growth only in the original test period and trailed
-it in two earlier periods. Adaptive DDPG also met both, but only in a
-test environment that replaces all actions with sales during two
-hard-coded windows, under which untrained networks reached the same
-level. Markowitz Meets Bellman (Hu and Gu, 2024) met the value criterion
-only in its five-ticker version, and neither criterion with all 29
-constituents in an exploratory run; Practical DRL and HARLF fell below
-their reported values; and Margin Trader met neither criterion. In an
-exploratory comparison with equal weight, the ensemble strategy exceeded
-it in all runs, but the difference was concentrated in the period when
-its turbulence rule moved it to cash, equal weight with the same rule
-and no RL policy did at least as well as every run, and in an
+it in two earlier periods. Adaptive DDPG also met both, but in our runs
+only in a test environment that replaces all actions with sales during
+two hard-coded windows, under which untrained networks reached the same
+level; the path stored by the authors differs from ours within these
+windows. Markowitz Meets Bellman (Hu and Gu, 2024) met the value
+criterion only in its five-ticker version, and neither criterion with
+all 29 constituents in an exploratory run; Practical DRL and HARLF fell
+below their reported values; and Margin Trader met neither criterion. In
+an exploratory comparison with equal weight, the ensemble strategy
+exceeded it in all runs, but the difference was concentrated in the
+period when its turbulence rule moved it to cash, equal weight with the
+same rule and no RL policy did at least as well as every run, and in an
 exploratory extension to the five years after the paper's data no run
 exceeded equal weight or equal weight with the same rule.
 
