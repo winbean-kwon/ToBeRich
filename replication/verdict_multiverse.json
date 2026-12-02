@@ -1,0 +1,311 @@
+{
+ "DeepAries": {
+  "official": "not reproduced",
+  "n_cells": 48,
+  "share": {
+   "reproduced": 0.0,
+   "partially reproduced": 0.25,
+   "not reproduced": 0.75
+  },
+  "label": "다수",
+  "by_comparator": {
+   "DJI (ours)*": {
+    "not reproduced": 12,
+    "partially reproduced": 4
+   },
+   "DJI (reported)": {
+    "not reproduced": 12,
+    "partially reproduced": 4
+   },
+   "EW 26 (ours, approx.)": {
+    "not reproduced": 12,
+    "partially reproduced": 4
+   }
+  }
+ },
+ "AlphaMix+": {
+  "official": "not reproduced",
+  "n_cells": 32,
+  "share": {
+   "reproduced": 0.188,
+   "partially reproduced": 0.5,
+   "not reproduced": 0.312
+  },
+  "label": "소수",
+  "by_comparator": {
+   "EW daily*": {
+    "not reproduced": 8,
+    "partially reproduced": 8
+   },
+   "EW buy-and-hold": {
+    "partially reproduced": 8,
+    "not reproduced": 2,
+    "reproduced": 6
+   }
+  }
+ },
+ "FinRL": {
+  "official": "partially reproduced",
+  "n_cells": 64,
+  "share": {
+   "reproduced": 0.562,
+   "partially reproduced": 0.312,
+   "not reproduced": 0.125
+  },
+  "label": "소수",
+  "by_comparator": {
+   "DJIA & Min-Var (ours)*": {
+    "partially reproduced": 4,
+    "reproduced": 12
+   },
+   "DJIA (reported)": {
+    "partially reproduced": 4,
+    "reproduced": 12
+   },
+   "Min-Var (reported)": {
+    "partially reproduced": 4,
+    "reproduced": 12
+   },
+   "EW (PPO deterministic, ~1/N)": {
+    "not reproduced": 8,
+    "partially reproduced": 8
+   }
+  }
+ },
+ "MARS": {
+  "official": "not reproduced",
+  "n_cells": 48,
+  "share": {
+   "reproduced": 0.0,
+   "partially reproduced": 0.0,
+   "not reproduced": 1.0
+  },
+  "label": "고정",
+  "by_comparator": {
+   "DJI*": {
+    "not reproduced": 16
+   },
+   "EW cost 0": {
+    "not reproduced": 16
+   },
+   "EW 10bp": {
+    "not reproduced": 16
+   }
+  }
+ },
+ "Ensemble": {
+  "official": "partially reproduced",
+  "n_cells": 96,
+  "share": {
+   "reproduced": 0.156,
+   "partially reproduced": 0.562,
+   "not reproduced": 0.281
+  },
+  "label": "다수",
+  "by_comparator": {
+   "A2C (reported)*": {
+    "partially reproduced": 4,
+    "not reproduced": 12
+   },
+   "PPO (reported)": {
+    "partially reproduced": 4,
+    "not reproduced": 12
+   },
+   "DDPG (reported)": {
+    "reproduced": 3,
+    "partially reproduced": 10,
+    "not reproduced": 3
+   },
+   "Min-Var (reported)": {
+    "reproduced": 4,
+    "partially reproduced": 12
+   },
+   "DJIA (reported)": {
+    "reproduced": 4,
+    "partially reproduced": 12
+   },
+   "EW daily (ours)": {
+    "reproduced": 4,
+    "partially reproduced": 12
+   }
+  }
+ },
+ "RAT": {
+  "official": "partially reproduced",
+  "n_cells": 48,
+  "share": {
+   "reproduced": 0.0,
+   "partially reproduced": 1.0,
+   "not reproduced": 0.0
+  },
+  "label": "고정",
+  "by_comparator": {
+   "MTL*": {
+    "partially reproduced": 16
+   },
+   "EIIE": {
+    "partially reproduced": 16
+   },
+   "UCRP": {
+    "partially reproduced": 16
+   }
+  }
+ },
+ "WaveCorr": {
+  "official": "reproduced",
+  "n_cells": 64,
+  "share": {
+   "reproduced": 1.0,
+   "partially reproduced": 0.0,
+   "not reproduced": 0.0
+  },
+  "label": "고정",
+  "by_comparator": {
+   "CS-PPN*": {
+    "reproduced": 16
+   },
+   "EIIE": {
+    "reproduced": 16
+   },
+   "EW (reported)": {
+    "reproduced": 16
+   },
+   "EW (code)": {
+    "reproduced": 16
+   }
+  }
+ },
+ "Adaptive DDPG": {
+  "official": "reproduced",
+  "n_cells": 96,
+  "share": {
+   "reproduced": 1.0,
+   "partially reproduced": 0.0,
+   "not reproduced": 0.0
+  },
+  "label": "고정",
+  "by_comparator": {
+   "DJIA*": {
+    "reproduced": 16
+   },
+   "DDPG": {
+    "reproduced": 16
+   },
+   "Min-Var": {
+    "reproduced": 16
+   },
+   "Mean-Var": {
+    "reproduced": 16
+   },
+   "EW daily (ours)": {
+    "reproduced": 16
+   },
+   "EW buy-and-hold (ours)": {
+    "reproduced": 16
+   }
+  }
+ },
+ "Practical DRL": {
+  "official": "partially reproduced",
+  "n_cells": 64,
+  "share": {
+   "reproduced": 0.0,
+   "partially reproduced": 0.812,
+   "not reproduced": 0.188
+  },
+  "label": "다수",
+  "by_comparator": {
+   "DJIA*": {
+    "partially reproduced": 16
+   },
+   "Min-Var": {
+    "not reproduced": 8,
+    "partially reproduced": 8
+   },
+   "EW daily (ours)": {
+    "partially reproduced": 12,
+    "not reproduced": 4
+   },
+   "EW buy-and-hold (ours)": {
+    "partially reproduced": 16
+   }
+  }
+ },
+ "Markowitz Meets Bellman": {
+  "official": "partially reproduced",
+  "n_cells": 64,
+  "share": {
+   "reproduced": 0.125,
+   "partially reproduced": 0.5,
+   "not reproduced": 0.375
+  },
+  "label": "다수",
+  "by_comparator": {
+   "EW5 (ours)*": {
+    "partially reproduced": 4,
+    "not reproduced": 12
+   },
+   "DDPG (reported)": {
+    "reproduced": 4,
+    "partially reproduced": 12
+   },
+   "DJI (reported)": {
+    "reproduced": 4,
+    "partially reproduced": 12
+   },
+   "BH5 (ours)": {
+    "partially reproduced": 4,
+    "not reproduced": 12
+   }
+  }
+ },
+ "HARLF": {
+  "official": "partially reproduced",
+  "n_cells": 64,
+  "share": {
+   "reproduced": 0.0,
+   "partially reproduced": 0.812,
+   "not reproduced": 0.188
+  },
+  "label": "다수",
+  "by_comparator": {
+   "S&P 500 same accounting*": {
+    "partially reproduced": 16
+   },
+   "S&P 500 (reported)": {
+    "not reproduced": 12,
+    "partially reproduced": 4
+   },
+   "EW (reported)": {
+    "partially reproduced": 16
+   },
+   "EW same accounting": {
+    "partially reproduced": 16
+   }
+  }
+ },
+ "Margin Trader": {
+  "official": "not reproduced",
+  "n_cells": 64,
+  "share": {
+   "reproduced": 0.0,
+   "partially reproduced": 0.0,
+   "not reproduced": 1.0
+  },
+  "label": "고정",
+  "by_comparator": {
+   "DJI*": {
+    "not reproduced": 16
+   },
+   "FinRL A2C": {
+    "not reproduced": 16
+   },
+   "FinRL DDPG": {
+    "not reproduced": 16
+   },
+   "EW daily (ours)": {
+    "not reproduced": 16
+   }
+  }
+ }
+}

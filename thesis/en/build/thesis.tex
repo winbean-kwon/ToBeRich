@@ -3005,7 +3005,17 @@ inside the tolerance band in all three years, whereas validation-based
 rules missed 2021. Because several rules were compared, every epoch
 falls inside the 2019 band, and only one epoch falls inside the 2021
 band, this agreement is compatible with test-based selection of the
-reported epoch but does not show that such selection was used.
+reported epoch but does not show that such selection was used. One of
+the 29 stocks (WBA) could not be downloaded, so our runs used 28. The
+repository contains the authors' price files for all of them, which the
+released code does not read and which we did not use. Adding the
+authors' WBA prices moves the daily-rebalanced market average from 18.7,
+10.9 and 26.2\% to 19.1, 9.3 and 24.7\% for 2021, 2020 and 2019
+(exploratory), changes larger than the margins by which the comparative
+criterion failed (0.2, 1.5 and 0.1 percentage points) and, in 2020 and
+2019, in the direction that favours the method; the failure of that
+criterion therefore cannot be separated from the missing stock without
+retraining.
 
 \textbf{FinRL (T3).} Each of the four algorithms was judged separately
 on annualized return, using 28 of the paper's 30 stocks. PPO and TD3
@@ -3251,7 +3261,11 @@ show}\label{what-the-verdicts-do-and-do-not-show}
   under the range criterion and AlphaMix+ under the interval and range
   criteria. With five runs the t-interval is wide, so B favours targets
   with large variation between runs, and D scales with the size of the
-  metric.
+  metric. The main criterion has a weakness of its own: because the band
+  depends on the gap to the comparator (except for AlphaMix+), its
+  half-width ranges from 4\% of the reported value (FinRL DDPG) to 44\%
+  (Relation-Aware Transformer), so the verdicts are not equally strict
+  across papers.
 \item
   \textbf{Continuous view (descriptive).} Figure 6.2 shows, for each
   judged unit, our aggregate relative to the reported value, with the
@@ -3284,6 +3298,29 @@ reference). The Relation-Aware Transformer (+142\%) lies off the scale.}
 
 \begin{itemize}
 \tightlist
+\item
+  \textbf{All combinations of criteria (exploratory).} With all results
+  known, we re-scored the existing runs under every combination of the
+  four value criteria, a selected list of comparators for each paper
+  (the registered one, external baselines from its table and
+  equal-weight portfolios already computed) and four rules for the
+  number of runs. The rules were written down before the computation;
+  one comparator entered wrongly and several omitted ones were corrected
+  after a first version had been seen. The combination registered for
+  each paper returned its original verdict. Five papers received the
+  same verdict under every combination: WaveCorr and Adaptive DDPG
+  (reproduced), the Relation-Aware Transformer (partially reproduced),
+  and MARS and Margin Trader (not reproduced). For Practical DRL, HARLF,
+  the ensemble strategy, Markowitz Meets Bellman and DeepAries, the
+  registered verdict was the most frequent one (50--81\% of
+  combinations). For FinRL and AlphaMix+ it was not: FinRL was
+  reproduced in 56\% of combinations and AlphaMix+ partially reproduced
+  in 50\%. These shares are not probabilities of reproduction: the
+  combinations are not independent, and the shares depend on which
+  candidates are included. The evaluation window and code version of
+  MARS, the reported epoch of AlphaMix+ and the band of the main
+  criterion were not varied, and re-scoring cannot detect an error in
+  our execution of the code.
 \item
   \textbf{Sensitivity to the number of runs required by R2
   (exploratory).} With the comparators of Table 6.2 unchanged, we also
