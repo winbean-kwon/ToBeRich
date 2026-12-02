@@ -50,7 +50,7 @@ def para(runs, sz, bullet=None, align='l', before=0, lnspc=None):
     """runs: list of (text, bold, color) or str."""
     def one(r):
         if isinstance(r, str): return run(r, sz)
-        return run(r[0], sz, r[1] if len(r) > 1 else False, r[2] if len(r) > 2 else TXT)
+        return run(r[0], sz, r[1] if len(r) > 1 else False, r[2] if len(r) > 2 else TXT, r[3] if len(r) > 3 else None)
     rr = ''.join(one(r) for r in runs)
     ppr = '<a:pPr algn="%s"' % align
     ind = E(0.9 * sz / 22)
@@ -269,7 +269,7 @@ for ri in range(1, 13):
     fills[(ri, 4)] = G if ri <= 2 else (Y_ if ri <= 8 else Rr)
 y = table(L, y, [6.6, 10.3, 2.4, 2.4, 3.6], rows3, sz=15, fills=fills)
 y += 0.3
-y = bullets(L, y, CW, [['우리 값은 논문별로 미리 정한 평균·중앙값 등. FinRL은 알고리즘 4개 중 3개 이상이 재현이어야 재현(1~2개면 부분), AlphaMix+는 수치·주장 각각 3년 중 2년 이상. Adaptive DDPG의 주장 ○는 지수 대비이고, 핵심 주장(일반 DDPG보다 낫다)은 시험하지 않았다. ⚠는 ⑤ 참고.']], 16, bullet=None, color=MUTED)
+y = bullets(L, y, CW, [['우리 값은 논문별로 미리 정한 평균·중앙값 등. FinRL은 알고리즘 4개 중 3개 이상이 재현이어야 재현(1~2개면 부분), AlphaMix+는 수치·주장 각각 3년 중 2년 이상. Adaptive DDPG의 주장 ○는 지수 대비이고, 핵심 주장(일반 DDPG보다 낫다)은 시험하지 않았다. ⚠는 ⑤ 참고.']], 15, bullet=None, color=MUTED)
 yLB = y
 
 # RIGHT B: ④
@@ -298,40 +298,52 @@ c3w = (FW - 2 * 1.0) / 3
 x1, x2, x3 = FX, FX + c3w + 1.0, FX + 2 * (c3w + 1.0)
 wc = [[('WaveCorr — 데이터 날짜가 어긋남', True, '7A3A08'), ('  탐색적', False, MUTED)]]
 wcb = [['데이터는 종목마다 파일이 따로 있다. 공개 코드는 날짜를 맞추지 않고 ', ('"첫째 줄끼리, 둘째 줄끼리"', True), ' 붙였다.'],
-       ['두 종목 파일은 줄이 3거래일치 어긋나 있었다. 그래서 모델이 매일 보는 입력에 ', ('성적을 매기는 날의 두 종목 수익', True), '이 섞였다 (나머지 48종목 평균 수익과 상관 약 0.5).'],
+       ['두 종목 파일은 같은 줄에 3거래일 뒤 값이 있다(오른쪽 표). 그래서 모델이 보는 입력에 ', ('성적을 매기는 날의 두 종목 수익', True), '이 섞였다 (나머지 48종목 평균 수익과 상관 약 0.5).'],
        ['날짜만 맞춰 넣자 1/N보다 나았던 성과가 사라졌다 (샤프 1.4–2.0 → 0.1–0.2). 고친 데이터로 다시 학습해도 샤프 0.24로 1/N(0.23) 수준이었다 (논문 1.73).'],
        ['저자 실험에도 이 두 종목이 들어갔는지는 모른다. 논문 수치가 틀렸다는 주장은 아니다.']]
 h1 = est([plain(wc[0])], 20, c3w - 1.0) + est([plain(r) for r in wcb], 16, c3w - 1.0, bullet=True, before=3) + 1.0
 add(textbox(x1, y, c3w, h1, para(wc[0], 20) + ''.join(para([(t, False, TXT) if isinstance(t, str) else t for t in r], 16, bullet='tri', before=3) for r in wcb),
             fill='FBEFE3', geom='roundRect', line=('C9671A', 0.08), inset=0.5, name='WaveCorr'))
 yc1 = y + h1
-y2 = subhead(x2, y, '수수료', c3w, 20)
+# col 2: evidence table + fees
+y2 = subhead(x2, y, '실제 데이터 파일: 같은 줄, 다른 날짜', c3w, 20)
+tw = (c3w - 4.5) / 3
+y2 = table(x2, y2, [4.5, tw, tw, tw], [
+    [[[('파일의 줄', True)]], [[('ABX (정상)', True)]], [[('MRU', True)]], [[('SJR.B', True)]]],
+    [[['857']], [['2006-05-24']], [['2006-05-24']], [['2006-05-24']]],
+    [[['858']], [['2006-05-25']], [[('2006-05-30', True, 'B3261E')]], [[('2006-05-30', True, 'B3261E')]]],
+    [[['2768 (시험 첫날)']], [['2014-01-03']], [[('2014-01-08', True, 'B3261E')]], [[('2014-01-08', True, 'B3261E')]]],
+], sz=15)
+y2 += 0.4
+y2 = subhead(x2, y2, '수수료', c3w, 20)
 y2 = bullets(x2, y2, c3w, [['코드 환경 3개 중 2개는 설정에 적힌 수수료를 ', ('실제로 떼지 않았다.', True)],
                            ['구현 13개(12편 밖 4개 포함) 중 4개는 학습 점수가 수수료에 반응하지 않았다. 그중 3개는 평가 때도 안 뗐다 (사전 등록).']], 16)
-y2 += 0.4
-y2 = subhead(x2, y2, 'Adaptive DDPG: 코드에 박힌 매도 규칙', c3w, 20)
-y2 = bullets(x2, y2, c3w, [['시험 기간 중 두 구간은 모델이 뭘 하든 무조건 팔도록 날짜가 코드에 박혀 있었다 (탐색적).'],
-                           ['이 규칙을 끄면 샤프 1.49 → 0.82로 1/N(1.02)보다 낮다. ', ('학습 안 한 모델도', True), ' 이 규칙만 켜면 논문 수준이었다.']], 16)
-y3 = subhead(x3, y, 'Ensemble: 급변 때 현금화 규칙', c3w, 20)
-y3 = bullets(x3, y3, c3w, [['시장이 평소보다 크게 요동치면 (코드가 계산하는 "난류 지수"가 기준선을 넘으면) 전부 현금으로 바꾼다. 기준선(140→100→90)은 거래 기간별로 코드에 박혀 있고, 정한 방법은 논문에 없다.'],
-                           ['이 규칙을 RL 없이 1/N에 붙여도 RL의 모든 실행과 같거나 더 좋았다 (샤프 1.19 대 최고 1.18). 이후 기간엔 1/N보다 나빴다 (탐색적).']], 16)
+# col 3: Adaptive DDPG code + untrained
+y3 = subhead(x3, y, 'Adaptive DDPG: 코드에 박힌 매도 날짜', c3w, 20)
+code = ['141 normalized_market_diff[3268 + 300:3268 + 520] = 1 / scar', '142 normalized_market_diff[3268 + 980:3268 + 1080] = 1 / scar',
+        '225 if normalized_market_diff[self.day+3267] == 1/scar:', '226     actions = -2*np.abs(actions)']
+hk = 4 * lh(12) + 0.6
+cx_ = ''.join(para([(l, i == 3, TXT, 'Courier New')], 12) for i, l in enumerate(code))
+add(textbox(x3, y3, c3w, hk, cx_, fill='F2F2F2', inset=0.25, name='Code'))
+y3 += hk + 0.2
+y3 = bullets(x3, y3, c3w, [['2015-03-16~2016-01-27과 2017-11-22~2018-04-18은 모델이 무엇을 내든 사지 못하고 팔기만 한다. 그 안에 다우 14.4%, 11.6% 하락이 있었다(둘째 구간 전체는 약 5% 상승). 날짜를 정한 방법은 모른다.'],
+                           ['이 규칙을 끄면 샤프 1.49 → 0.82 (1/N 1.02), ', ('학습 안 한 모델도', True), ' 이 규칙만 켜면 논문 수준이었다 (탐색적).']], 15)
 y3 += 0.4
 y3 = subhead(x3, y3, '학습 안 한 모델과 비교 (사전 등록)', c3w, 20)
-y3 = bullets(x3, y3, c3w, [[('RAT·WaveCorr: ', True), '1/N보다 나은 성과는 학습한 뒤에만 나왔다. 단, 학습 전 모델은 원래 1/N과 똑같이 움직이는 구조라 알려 주는 것이 적다.'],
-                           [('Practical DRL: ', True), '학습이 기여했는지 가리지 못했다.']], 16)
+y3 = bullets(x3, y3, c3w, [[('RAT·WaveCorr: ', True), '우위는 학습 뒤에만 나왔지만, 학습 전 모델은 원래 1/N과 같아 알려 주는 것이 적다. ', ('Practical DRL: ', True), '학습이 기여했는지 가리지 못했다.']], 15)
 yC_end = max(yc1, y2, y3)
 
 # ---------------------------------------------------------------- D row: ⑥ 결론, ⑦ 한계
 yD = yC_end + 0.5
-CLW = 33.0; LMX = FX + CLW + 1.2; LMW = FW - CLW - 1.2
+CLW = 35.0; LMX = FX + CLW + 1.2; LMW = FW - CLW - 1.2
 y = header(FX, yD, '⑥ 결론', w=18.0)
 yl = header(LMX, yD, '⑦ 한계', w=14.0)
-concl = [[('12편 중 재현 2 · 부분 재현 6 · 미재현 4. ', True), '재현된 2편도 방법 자체의 실력으로 보기 어려웠다 (탐색적).'],
-         ['공개 코드에는 요약 숫자로 안 보이는 문제가 있었다: 수수료 미부과, 수수료에 반응하지 않는 학습 점수, 학습 안 한 모델과 구별되지 않는 결과, 박힌 규칙, 어긋난 날짜.'],
-         ['다시 비교한 3개 방법(FinRL · Practical DRL · WaveCorr) 중 1/N보다 낫다고 확인된 것은 ', ('없었다', True), '.'],
-         ['도움이 된 점검: ', ('같은 수수료의 1/N, 학습 안 한 모델과 비교 · 수수료가 학습과 평가에 들어가는지 · 데이터 날짜', True), ' 확인.']]
-hc = est([plain(r) for r in concl], 17, CLW - 1.0 - 0.8, before=3) + 0.9
-add(textbox(FX, y, CLW, hc, ''.join(para([(t, False, 'FFFFFF') if isinstance(t, str) else (t[0], t[1], 'FFFFFF') for t in r], 17, bullet='num', before=3) for r in concl),
+concl = [[('재현된 2편도 실력의 증거로 보기 어려웠다. ', True), '12편 중 재현 2(부분 6, 미재현 4). 그 2편도 박힌 매도를 끄거나 날짜를 맞추면 샤프가 1/N 수준이거나 아래였다 (탐색적).'],
+         [('조건을 맞추면 우위가 유지된 방법은 없었다. ', True), '다시 비교한 3개 방법 중 "유지" 판정은 0개다 (일부 기간만 "나음").'],
+         [('샤프만 보면 안 보이는 문제가 있었다. ', True), '코드와 데이터 날짜를 직접 읽고, 수수료 부과를 시험하고, 학습 안 한 모델과 비교해 드러났다.'],
+         [('우리 모델도 마찬가지였다. ', True), '시험 샤프 2.60이었지만, 처음 보는 약 3개월에는 같은 현금 비중의 균등 투자보다 낮았다 (사전 등록).']]
+hc = est([plain(r) for r in concl], 16, CLW - 1.0 - 0.8, before=3) + 0.9
+add(textbox(FX, y, CLW, hc, ''.join(para([(t, False, 'FFFFFF') if isinstance(t, str) else (t[0], t[1], 'FFFFFF') for t in r], 16, bullet='num', before=3) for r in concl),
             fill='262626', geom='roundRect', inset=0.5, name='Conclusion'))
 lim = [['점검한 코드에 대한 결과다. 분야 전체가 이렇다는 뜻은 아니다.'],
        ['논문을 무작위로 뽑지 않았고 FinRL 기반 코드가 많다.'],
