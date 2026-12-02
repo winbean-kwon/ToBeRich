@@ -138,7 +138,7 @@
 - 논문을 무작위로 뽑지 않았고 FinRL 기반 코드가 많다.
 - "미재현" ≠ "논문이 틀렸다", "판단 불가" ≠ "우위 없음".
 - 원인 분석은 대부분 탐색적이다.
-- FinRL·AlphaMix+·MARS·HARLF 판정은 세부 기준에 따라 바뀔 수 있다.
+- FinRL·AlphaMix+·MARS·HARLF·Markowitz 판정은 세부 기준에 따라 바뀔 수 있다.
 
 ---
 

@@ -54,7 +54,7 @@ ROWS = [  # (label, predicate on (stage, result))
     ("F1  Third-party code only", lambda st, r: st == "F1" and r == "제3자만"),
     ("F1  Full text unavailable", lambda st, r: st == "F1" and r == "원문 미확보"),
     ("F2  Incomplete code", lambda st, r: st == "F2"),
-    ("F6  No reported values", lambda st, r: st == "F6"),
+    ("F6  No test period stated", lambda st, r: st == "F6"),
     ("F3  Data not obtainable", lambda st, r: st == "F3"),
     ("F4  Not executable", lambda st, r: st == "F4" and r == "실행 불가"),
     ("F4  Not tested", lambda st, r: st == "F4" and r.startswith("미시험")),

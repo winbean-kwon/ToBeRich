@@ -39,7 +39,7 @@ Notes for the text (not table content):
 
 ## Table 2. Reproduction verdicts against reported values
 
-R1: our aggregate falls within the tolerance band (half the gap between the reported value and a comparator from the same table fixed in advance per target, usually the market index named in the paper's claim; for AlphaMix+, which reports no comparator, ±2σ/√n from the reported standard deviation). R2: the paper's comparative claim holds in our runs; the comparator and the required number of runs for each row are given in the text (Sections Y.2 and Y.3). Verdict: both → reproduced; one → partially reproduced; neither → not reproduced.
+R1: our aggregate falls within the tolerance band (half the gap between the reported value and a comparator from the same table fixed in advance per target, usually the market index named in the paper's claim; for AlphaMix+, which reports no comparator, ±2σ/√n from the reported standard deviation). R2: our runs exceed the pre-specified comparator; the comparator and the required number of runs for each row are given in the text (Sections Y.2 and Y.3). Verdict: both → reproduced; one → partially reproduced; neither → not reproduced.
 
 | Paper (target) | Metric | Reported | Tolerance | Ours | Runs in band | R1 | R2 | Verdict |
 |---|---|---:|---:|---:|---:|:-:|:-:|---|

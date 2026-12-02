@@ -2432,28 +2432,32 @@ be compared, the aggregation over runs, and two criteria.
   the reported value and a comparator taken from the same table and
   fixed in advance for each target: usually the market index against
   which the paper states its advantage, or the strongest reported
-  baseline where the claim is made against learned baselines; for Margin
-  Trader, the same algorithm in FinRL's long-only mode (Sharpe ratio
-  0.684), the pairing used in the paper's design; for AlphaMix+, which
-  reports no comparator, the band was ±2σ/√n from the reported standard
-  deviation. A result therefore counts as reproduced only if it is
-  closer to the reported value than to the comparator. There is no
-  field-wide definition of a reproduced result, and large replication
-  projects define their own criteria: the Open Science Collaboration
-  (2015) reported several, including whether the original effect lies
-  within the replication's 95\% confidence interval, and Raff (2019)
-  judged each paper by whether most of its claims could be reproduced.
-  We fixed this criterion in advance and report the effect of three
-  alternatives in Section 6.14.
+  baseline where the claim is made against learned baselines; for
+  Markowitz Meets Bellman, DDPG (0.98); for Margin Trader, the same
+  algorithm in FinRL's long-only mode (Sharpe ratio 0.684), the pairing
+  used in the paper's design; for AlphaMix+, which reports no
+  comparator, the band was ±2σ/√n from the reported standard deviation.
+  A result therefore counts as reproduced only if it is closer to the
+  reported value than to the comparator. There is no field-wide
+  definition of a reproduced result, and large replication projects
+  define their own criteria: the Open Science Collaboration (2015)
+  reported several, including whether the original effect lies within
+  the replication's 95\% confidence interval, and Raff (2019) judged
+  each paper by whether most of its claims could be reproduced. We fixed
+  this criterion in advance and report the effect of three alternatives
+  in Section 6.14.
 \item
-  \textbf{R2 (claim).} The paper's comparative claim --- typically that
-  the method outperforms its strongest reported baseline --- holds in
-  our runs, with a minimum number of runs specified per target. The
-  comparator was fixed in advance and is not always the one the paper
-  emphasizes: for Markowitz Meets Bellman it is an equal-weight
-  portfolio of the same five stocks, which the paper does not report,
-  and for Adaptive DDPG it is the index, so that paper's main claim, an
-  advantage over standard DDPG, was not tested.
+  \textbf{R2 (claim).} A comparative claim --- that the method
+  outperforms a pre-specified comparator, usually the index or a
+  reported baseline --- holds in our runs, with a minimum number of runs
+  specified per target. The comparator was fixed in advance and is not
+  always the one the paper emphasizes: for Markowitz Meets Bellman it is
+  an equal-weight portfolio of the same five stocks, which is not among
+  the rows of the paper's results table (all five seeds exceeded the
+  table's comparators, DDPG at 0.98 and the index at 1.21, so with those
+  comparators the paper would count as reproduced; computed after the
+  verdict), and for Adaptive DDPG it is the index, so that paper's main
+  claim, an advantage over standard DDPG, was not tested.
 \end{itemize}
 
 A target is \emph{reproduced} if both criteria hold, \emph{partially
@@ -2850,10 +2854,10 @@ R1: our aggregate falls within the tolerance band (half the gap between
 the reported value and a comparator from the same table fixed in advance
 per target, usually the market index named in the paper's claim; for
 AlphaMix+, which reports no comparator, ±2σ/√n from the reported
-standard deviation). R2: the paper's comparative claim holds in our
-runs; the comparator and the required number of runs for each row are
-given in the text (Sections 6.12 and 6.13). Verdict: both → reproduced;
-one → partially reproduced; neither → not reproduced.
+standard deviation). R2: our runs exceed the pre-specified comparator;
+the comparator and the required number of runs for each row are given in
+the text (Sections 6.12 and 6.13). Verdict: both → reproduced; one →
+partially reproduced; neither → not reproduced.
 
 {\small
 \begin{longtable}[]{@{}
@@ -3879,7 +3883,7 @@ same cost (mean −0.02 against 0.85), nor that of equal weight with the
 same turbulence rule (0.36). The code's turbulence index is computed
 from price levels and exceeded the hard-coded thresholds on about half
 of the trading days of this period, so the result mainly reflects how
-the rule behaves outside the period it was calibrated on rather than the
+the rule behaves outside the original test period rather than the
 learned policy alone. The extension required changing the number of
 assets in the code and uses a single data source; it is exploratory and
 does not estimate a decline after publication. The code computes its
@@ -3898,9 +3902,9 @@ original test period (0.88 with the 95\% quantile), between equal weight
 and the code's rule, and values well below equal weight after
 publication, when the growing price-level index kept the portfolio in
 cash on most days. The rule's advantage in the original period therefore
-depended on both the price-level index and the thresholds set for that
-period (exploratory; the two are not separated), in proportions that the
-choice of quantile changes.
+depended on both the price-level index and the code's hard-coded
+thresholds (exploratory; the two are not separated), in proportions that
+the choice of quantile changes.
 
 \section{The source of WaveCorr's advantage
 (exploratory)}\label{the-source-of-wavecorrs-advantage-exploratory}
@@ -4033,13 +4037,13 @@ The unified protocol had been applied only to FinRL. As for FinRL, only
 methods whose reported figures were reproduced or partially reproduced
 were eligible; under this rule, the four papers that were not reproduced
 were not considered. Of the eight eligible papers, we extended the
-protocol, under rules fixed in advance and identical to those for FinRL,
-to two: Practical DRL and WaveCorr (the latter on date-aligned data,
-Section 7.8). The other five were excluded before any run of the
-extension, for the following reasons. The Relation-Aware Transformer
-would have required about 4.5 GPU hours per run for 15 runs, which did
-not fit the time available. The ensemble strategy retrains every
-quarter, which makes the computation large, and its turbulence
+protocol, under classification rules fixed in advance and identical to
+those for FinRL, to two: Practical DRL and WaveCorr (the latter on
+date-aligned data, Section 7.8). The other five were excluded before any
+run of the extension, for the following reasons. The Relation-Aware
+Transformer would have required about 4.5 GPU hours per run for 15 runs,
+which did not fit the time available. The ensemble strategy retrains
+every quarter, which makes the computation large, and its turbulence
 thresholds are hard-coded for the trading periods of the original study.
 In Adaptive DDPG, the forced-sale windows are hard-coded as row
 positions of the original test period, so the method cannot be moved to
