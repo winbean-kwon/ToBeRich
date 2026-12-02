@@ -2433,21 +2433,27 @@ be compared, the aggregation over runs, and two criteria.
   fixed in advance for each target: usually the market index against
   which the paper states its advantage, or the strongest reported
   baseline where the claim is made against learned baselines; for Margin
-  Trader, the same algorithm in the paper's long-only mode; for
-  AlphaMix+, which reports no comparator, the band was ±2σ/√n from the
-  reported standard deviation. A result therefore counts as reproduced
-  only if it is closer to the reported value than to the comparator.
-  There is no field-wide definition of a reproduced result, and large
-  replication projects define their own criteria: the Open Science
-  Collaboration (2015) reported several, including whether the original
-  effect lies within the replication's 95\% confidence interval, and
-  Raff (2019) judged each paper by whether most of its claims could be
-  reproduced. We fixed this criterion in advance and report the effect
-  of three alternatives in Section 6.14.
+  Trader, the same algorithm in FinRL's long-only mode (Sharpe ratio
+  0.684), the pairing used in the paper's design; for AlphaMix+, which
+  reports no comparator, the band was ±2σ/√n from the reported standard
+  deviation. A result therefore counts as reproduced only if it is
+  closer to the reported value than to the comparator. There is no
+  field-wide definition of a reproduced result, and large replication
+  projects define their own criteria: the Open Science Collaboration
+  (2015) reported several, including whether the original effect lies
+  within the replication's 95\% confidence interval, and Raff (2019)
+  judged each paper by whether most of its claims could be reproduced.
+  We fixed this criterion in advance and report the effect of three
+  alternatives in Section 6.14.
 \item
   \textbf{R2 (claim).} The paper's comparative claim --- typically that
   the method outperforms its strongest reported baseline --- holds in
-  our runs, with a minimum number of runs specified per target.
+  our runs, with a minimum number of runs specified per target. The
+  comparator was fixed in advance and is not always the one the paper
+  emphasizes: for Markowitz Meets Bellman it is an equal-weight
+  portfolio of the same five stocks, which the paper does not report,
+  and for Adaptive DDPG it is the index, so that paper's main claim, an
+  advantage over standard DDPG, was not tested.
 \end{itemize}
 
 A target is \emph{reproduced} if both criteria hold, \emph{partially
@@ -2725,7 +2731,8 @@ F1 link dead & 2 & 0 & 1ᵃ & 0 \\
 F1 third-party code only & 2 & 0 & 0 & 0 \\
 F1 full text unavailable & 2 & 0 & 0 & 0 \\
 F2 incomplete code & 0 & 0 & 2 & 0 \\
-F6 no reported values to compare againstᶜ & 1 & 0 & 0 & 0 \\
+F6 reported values not comparable (evaluation period not stated)ᶜ & 1 &
+0 & 0 & 0 \\
 F3 data not obtainable as specifiedᶜ & 4 & 0 & 0 & 0 \\
 F4 not executableᶜ & 2 & 1 & 1 & 0 \\
 F4 not tested (input construction out of scope) & 0 & 1 & 0 & 0 \\
@@ -3853,8 +3860,9 @@ and does not enter the verdicts.
   weight. Conversely, equal weight with the same turbulence rule and
   thresholds and no RL policy reached a Sharpe ratio of 1.19 over the
   same period, at least as high as each of the five runs (1.18 at most);
-  the thresholds were set by the original authors from the same period,
-  so this comparison is not out of sample.
+  the thresholds are hard-coded by trading period and the paper does not
+  state how they were chosen, so this comparison cannot be treated as
+  out of sample.
 \end{itemize}
 
 These comparisons involve five or ten runs and a single test period
@@ -4031,13 +4039,14 @@ Section 7.8). The other five were excluded before any run of the
 extension, for the following reasons. The Relation-Aware Transformer
 would have required about 4.5 GPU hours per run for 15 runs, which did
 not fit the time available. The ensemble strategy retrains every
-quarter, which makes the computation large, and its turbulence threshold
-was set on the original period. In Adaptive DDPG, the forced-sale
-windows are hard-coded as row positions of the original test period, so
-the method cannot be moved to other windows. For HARLF, the data needed
-for the runs were not available, and its meta-agent is trained on data
-that include the test period. Markowitz Meets Bellman was to be
-registered separately if time allowed, and time did not allow.
+quarter, which makes the computation large, and its turbulence
+thresholds are hard-coded for the trading periods of the original study.
+In Adaptive DDPG, the forced-sale windows are hard-coded as row
+positions of the original test period, so the method cannot be moved to
+other windows. For HARLF, the data needed for the runs were not
+available, and its meta-agent is trained on data that include the test
+period. Markowitz Meets Bellman was to be registered separately if time
+allowed, and time did not allow.
 
 \textbf{Practical DRL.} A proportional transaction cost of 0.1\% was
 added to the original environment, which models no costs. Both the

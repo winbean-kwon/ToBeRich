@@ -17,7 +17,7 @@ Each paper is counted once, at the first stage it did not pass. Stages follow th
 | F1 third-party code only | 2 | 0 | 0 | 0 |
 | F1 full text unavailable | 2 | 0 | 0 | 0 |
 | F2 incomplete code | 0 | 0 | 2 | 0 |
-| F6 no reported values to compare againstᶜ | 1 | 0 | 0 | 0 |
+| F6 reported values not comparable (evaluation period not stated)ᶜ | 1 | 0 | 0 | 0 |
 | F3 data not obtainable as specifiedᶜ | 4 | 0 | 0 | 0 |
 | F4 not executableᶜ | 2 | 1 | 1 | 0 |
 | F4 not tested (input construction out of scope) | 0 | 1 | 0 | 0 |
