@@ -136,7 +136,7 @@ def header(x, y, text, w=25.3, tag=None):
     add(textbox(x + 0.55, y + 0.1, w - 1.2, 2.45, para([(text, True, 'FFFFFF')], 36), anchor='ctr', name='Header'))
     if tag:
         add(textbox(x + w + 0.3, y + 0.9, 6.5, 1.0, para([(tag, False, MUTED)], 18), anchor='ctr', name='Tag'))
-    return y + 2.65 + 0.55
+    return y + 2.65 + 0.45
 
 def subhead(x, y, text, w, sz=24):
     add(shape(x, y + 0.08, 0.3, lh(sz) - 0.1, '588FD3', name='Bar'))
@@ -187,33 +187,32 @@ add(textbox(4.95, 5.35, 30, 1.5, para([('12편 재현 판정과 우위 출처 �
 
 # ---------------------------------------------------------------- summary band
 y = 11.3
-band = [[('공식 코드로 다시 돌린 논문 12편 중 2편은 논문 수치가 다시 나왔다. ', True), '그런데 두 편 모두 모델이 배워서 잘한 것이 아니었다. 한 편은 코드에 날짜로 박힌 강제 매도 규칙, 다른 한 편은 날짜가 어긋난 데이터 덕분이었다.'],
-        [('수수료·시험 기간·학습 횟수를 똑같이 맞추면, 모든 종목에 똑같이 나눠 담는 1/N보다 낫다고 확인된 방법은 없었다.', True)]]
-hb = est([plain(r) for r in band], 24, FW - 1.6, before=6) + 1.0
-add(textbox(FX, y, FW, hb, ''.join(para(r, 24, before=6 if k else 0) for k, r in enumerate(band)), anchor='ctr', fill=(TEAL, 30000), geom='roundRect', inset=0.8, name='Summary'))
+band = [[('공식 코드로 다시 돌린 논문 12편 중 2편만 논문의 수치와 "비교 대상보다 낫다"는 주장이 모두 다시 나왔다. ', True), '그런데 이 2편도 방법 자체의 실력으로 보기 어려웠다. 한 편은 코드에 날짜로 박힌 강제 매도 규칙, 다른 한 편은 (우리 실행에서) 날짜가 어긋난 데이터에 기대고 있었다.'],
+        [('다시 비교한 3개 방법은 수수료·시험 기간을 맞추고 기간마다 5번씩 학습하면, 모든 종목에 똑같이 나눠 담는 1/N보다 낫다고 확인된 것이 없었다.', True)]]
+hb = est([plain(r) for r in band], 22, FW - 1.6, before=5) + 0.9
+add(textbox(FX, y, FW, hb, ''.join(para(r, 22, before=5 if k else 0) for k, r in enumerate(band)), anchor='ctr', fill=(TEAL, 30000), geom='roundRect', inset=0.8, name='Summary'))
 y0 = y + hb + 0.9
 
 # ---------------------------------------------------------------- LEFT A: ⓪ 동기, ① 질문
 y = header(L, y0, '⓪ 동기 — 우리 모델도 그랬다', tag=None)
-y = bullets(L, y, CW, [[('직접 만든 계층형 RL 모델(암호화폐 44종)의 시험 기간 샤프 ', False, MUTED), ('(탐색적)', False, MUTED)]], 20, bullet=None)
+y = bullets(L, y, CW, [[('직접 만든 계층형 RL 모델(암호화폐 44종)의 시험 기간 샤프', False, MUTED), (' (위험 한 단위당 수익, 높을수록 좋음 · 탐색적)', False, MUTED)]], 20, bullet=None)
 y += 0.2
 bars = [('우리 모델', 2.60, '262626'), ('투자 비율만 따라 한 1/N', 2.00, BLUE), ('1/N', 0.26, 'A6A6A6')]
 for lab, v, col in bars:
     add(textbox(L, y, 8.2, 1.2, para([(lab, True)], 20), anchor='ctr', name='BarLabel'))
     add(shape(L + 8.4, y + 0.25, 14.0 * v / 2.60, 0.7, col, name='Bar'))
     add(textbox(L + 8.4 + 14.0 * v / 2.60 + 0.2, y, 2.4, 1.2, para([('%.2f' % v, True)], 20), anchor='ctr', name='BarVal'))
-    y += 1.3
-y += 0.3
+    y += 1.15
+y += 0.2
 y = bullets(L, y, CW, [
-    ['매일 "얼마나 투자할지"만 따라 하고 코인은 똑같이 나눠 담아도 샤프 2.00이 나왔다.'],
-    ['수익의 약 2/3는 평가를 시작할 때 이미 들고 있던 종목에서 나왔다.'],
-    ['처음 보는 기간에서는 이보다 나은 성과가 유지되지 않았다 (사전 등록).'],
-    [('→ 같은 질문을 출판된 논문들에 던졌다.', True)]], 20)
+    ['30분마다 "얼마나 투자할지"만 따라 하고 코인은 똑같이 나눠 담아도 샤프 2.00이 나왔다.'],
+    ['수익의 약 2/3는 "평가 첫날 모든 코인에 똑같이 다 투자한 상태로 시작"하는 평가 설정에서 나왔다 (2.00 결과와 겹치는 효과).'],
+    ['처음 보는 약 3개월에서는 같은 투자 비율을 따라 한 1/N보다 나은 성과가 유지되지 않았다 (−0.32% 대 +2.03%, 사전 등록). ', ('→ 같은 질문을 출판된 논문들에 던졌다.', True)]], 20)
 y += 0.7
 y = header(L, y, '① 연구 질문')
 y = bullets(L, y, CW, [
     [('Q1  ', True, BLUE), '저자가 공개한 코드를 돌리면 논문의 수치와 주장이 다시 나오는가?'],
-    [('Q2  ', True, BLUE), '수수료·시험 기간·학습 횟수를 똑같이 맞추면 1/N보다 나은가?'],
+    [('Q2  ', True, BLUE), '수수료·시험 기간을 맞추고 여러 번 학습해 비교하면 1/N보다 나은가?'],
     [('Q3  ', True, BLUE), '낫다면 그 성과는 어디서 오는가? 요약 숫자만 보면 무엇을 놓치는가?']], 20, bullet=None, before=6)
 yLA = y
 
@@ -231,7 +230,7 @@ xx = R
 for n, col in segs:
     add(shape(xx, y, CW * n / 52, 0.9, col, name='Funnel')); xx += CW * n / 52
 y += 1.2
-y = bullets(R, y, CW, [[('코드를 못 구함 31', True, BLUE), ' · 대상 아님 4 · 데이터 4 · 계산량 초과 3 · 실행 불가 2 · 비교값 없음 1 · ', ('판정 7', True),
+y = bullets(R, y, CW, [[('공식 코드 확보 실패 31', True, BLUE), ('(본문 미확보 2 포함, 저자 미문의)', False, MUTED), ' ·', ' 대상 아님 4 · 데이터 4 · 계산량 초과 3 · 실행 불가 2 · 비교값 없음 1 · ', ('판정 7', True),
                         ('  (+ 검색 표본 1, 미리 고른 4 → 총 12편 판정)', False, MUTED)]], 18, bullet=None)
 y += 0.5
 y = subhead(R, y, '추가 점검', CW, 22)
@@ -239,19 +238,13 @@ y = bullets(R, y, CW, [
     ['설정한 수수료가 실제로 빠지는가, 학습할 때 모델이 느끼는가'],
     ['종목별 데이터가 같은 날짜끼리 붙어 있는가'],
     ['학습을 전혀 안 한 모델도 같은 성과를 내는가 (사전 등록)']], 20)
-y += 0.5
-gl = [[('용어  ', True, BLUE), ('샤프', True), ' 흔들림(위험) 한 단위당 수익. 높을수록 좋다.'],
-      [('1/N', True), ' 모든 종목에 돈을 똑같이 나눠 담는 가장 단순한 전략.'],
-      [('시드', True), ' 같은 설정으로 여러 번 학습할 때 각 회차의 번호.'],
-      [('사전 등록', True), ' 판정 기준을 결과 전에 정해 기록함. ', ('탐색적', True), ' 결과를 본 뒤 따져 본 참고용 분석.']]
-hg = est([plain(r) for r in gl], 18, CW - 1.0, before=3) + 0.8
-add(textbox(R, y, CW, hg, ''.join(para(r, 18, before=3 if k else 0) for k, r in enumerate(gl)), fill='F2F2F2', geom='roundRect', inset=0.5, name='Glossary'))
-yRA = y + hg
+yRA = y
+
 
 # ---------------------------------------------------------------- B row
-yB = max(yLA, yRA) + 0.9
+yB = max(yLA, yRA) + 0.7
 # LEFT B: ③
-y = header(L, yB, '③ 결과 1 — 논문 수치가 다시 나왔나', tag=None)
+y = header(L, yB, '③ 결과 1 — 수치·주장이 다시 나왔나', tag=None)
 y = table(L, y, [5.6, CW - 5.6], [
     [[[('판정', True)]], [[('논문', True)]]],
     [[[('재현 2', True, '1B5E20')]], [[('WaveCorr', True), ' ⚠ 우리 실행에선 어긋난 데이터 날짜 덕분 (⑤)'], [('Adaptive DDPG', True), ' ⚠ 코드에 박힌 강제 매도 덕분 (⑤)']]],
@@ -280,18 +273,18 @@ for v in (-60, -40, -20, 0, 20, 40):
     add(textbox(px(v) - 1.5, y, 3.0, 0.8, para([('%+d%%' % v if v else '0', v == 0, MUTED)], 16, align='ctr'), name='Tick'))
 y += 0.9
 y = bullets(L, y, CW, [[('점 하나 = 논문 표의 숫자 하나', True, MUTED), ' (FinRL 4개, AlphaMix+ 3개 → 17개). 점 색은 논문 전체 판정, 회색 띠 ±10%는 눈금일 뿐.'],
-                       [('예: ', True, MUTED), 'FinRL PPO·TD3는 숫자가 맞았지만 같은 논문의 A2C·DDPG가 틀려 부분 재현. AlphaMix+ 2019는 숫자는 맞았지만 시장 평균(26.2%, 논문엔 값이 없어 우리가 계산)을 0.1%p 차로 못 넘어 "시장보다 낫다"를 확인 못 했다.']], 18, bullet=None, color=MUTED, before=3)
+                       [('예: ', True, MUTED), 'FinRL은 PPO·TD3가 맞았지만 A2C(−17%)와 DDPG(범위를 0.01%p 미만 차로 벗어남)가 범위 밖이라 "4개 중 3개" 규칙에 따라 부분 재현. AlphaMix+ 2019는 숫자는 맞았지만 시장 평균(26.2%, 매일 재조정으로 우리가 계산)을 0.1%p 차로 못 넘었다 (매수 후 보유로 계산하면 통과).']], 18, bullet=None, color=MUTED, before=3)
 yLB = y
 
 # RIGHT B: ④
 y = header(R, yB, '④ 결과 2 — 조건을 맞추면 1/N보다 나은가')
-y = bullets(R, y, CW, [['수수료 포함 · 시험 기간 3개 · 기간마다 학습 5번 · 1/N에도 같은 수수료. 5번 중 4번 이상 이겨야 "우위" (사전 등록).']], 18, bullet=None, color=MUTED)
+y = bullets(R, y, CW, [['수수료 포함 · 시험 기간 3개 · 기간마다 5번 학습 · 1/N에도 같은 수수료. 5번 중 4번 이상 이기면 그 기간 "우위", 세 기간 중 둘 이상 지면 "우위 사라짐" (사전 등록).']], 18, bullet=None, color=MUTED)
 y += 0.3
 y = table(R, y, [5.2, 4.6, CW - 9.8], [
     [[[('방법', True)]], [[('판정', True)]], [[('내용', True)]]],
-    [[[('FinRL', True), ' (4개)']], [['우위 사라짐 2'], ['판단 불가 2']], [['A2C·PPO는 1/N보다 연 11~12%p 낮음(주로 무작위 예측의 매매 비용, 탐색적), DDPG·TD3는 구분 안 됨. 모두 매일 1/N과 거의 똑같이 움직였다 (일별 수익 상관 ≥0.98)']]],
-    [[[('Practical DRL', True)]], [['판단 불가'], ['차이 작음']], [['세 기간 모두 1/N과 연 2%p 안쪽 차이']]],
-    [[[('WaveCorr', True)], [('날짜 고친 데이터', False, MUTED)]], [['우위 사라짐']], [['논문 기간(2014–19)만 연 +2.4%p, 샤프는 1/N과 비슷. 앞 두 기간 −8.8, −6.8%p (학습 데이터가 짧아 원인은 못 가림)']]],
+    [[[('FinRL', True), ' (4개)']], [['우위 사라짐 2'], ['판단 불가 2']], [['A2C·PPO는 세 기간 모두 1/N보다 연 약 10~14%p 낮음 (예측 때 행동을 무작위로 뽑는 설정 탓의 잦은 매매 수수료, 탐색적). DDPG·TD3는 구분 안 됨. 일별 수익의 오르내림은 1/N과 거의 같았다 (상관 ≥0.98)']]],
+    [[[('Practical DRL', True)]], [['판단 불가'], ['차이 작음']], [['세 기간 모두 중앙값 차이가 연 2%p 안쪽']]],
+    [[[('WaveCorr', True)], [('날짜 고친 데이터', False, MUTED)]], [['우위 사라짐']], [['논문 기간(2014–19)만 연 +2.4%p, 샤프는 1/N과 비슷. 앞 두 기간 −8.8, −6.8%p (앞 기간은 학습 데이터가 짧고 설정도 다시 맞추지 않아 원인은 못 가림)']]],
 ], sz=18)
 y += 0.5
 y += 0.4
@@ -302,7 +295,7 @@ add(textbox(R, y, CW, hcb, ''.join(para(r, 20, before=4 if k else 0) for k, r in
 yRB = y + hcb
 
 # ---------------------------------------------------------------- C row: ⑤ full width
-yC = max(yLB, yRB) + 0.9
+yC = max(yLB, yRB) + 0.7
 y = header(FX, yC, '⑤ 결과 3 — 요약 숫자만 봐서는 안 보였던 것', w=32.0)
 c3w = (FW - 2 * 1.0) / 3
 x1, x2, x3 = FX, FX + c3w + 1.0, FX + 2 * (c3w + 1.0)
@@ -324,23 +317,24 @@ y2 = subhead(x2, y2, 'Adaptive DDPG: 코드에 박힌 매도 규칙', c3w, 20)
 y2 = bullets(x2, y2, c3w, [['시험 기간 중 두 구간은 무조건 팔도록 날짜가 박혀 있었다 (탐색적).'],
                            ['끄면 샤프 1.49 → 0.82, 1/N(1.02)보다 낮다. ', ('학습 안 한 모델도', True), ' 이 규칙만 켜면 논문 수준이었다.']], 18)
 # col 3
-y3 = subhead(x3, y, 'Ensemble: 급락 때 전부 파는 규칙', c3w, 20)
-y3 = bullets(x3, y3, c3w, [['이 규칙을 RL 없이 1/N에만 붙여도 RL 모델의 모든 실행과 같거나 더 좋았다 (탐색적).']], 18)
+y3 = subhead(x3, y, 'Ensemble: 흔들림 지수로 현금화', c3w, 20)
+y3 = bullets(x3, y3, c3w, [['흔들림 지수가 문턱(같은 기간에서 정함)을 넘으면 전부 현금화하는 규칙. RL 없이 1/N에만 붙여도 RL의 모든 실행과 같거나 더 좋았다 (탐색적).']], 18)
 y3 += 0.4
 y3 = subhead(x3, y3, '학습 안 한 모델과 비교 (사전 등록)', c3w, 20)
-y3 = bullets(x3, y3, c3w, [[('FinRL PPO: ', True), '학습 전 모델과 성과를 구별할 수 없었다 (탐색적).'],
-                           [('RAT·WaveCorr: ', True), '1/N보다 나은 성과는 학습한 뒤에만 나왔다. 다만 RAT는 시험 기간 성과로 저장본을 골랐고, WaveCorr는 날짜 오류가 있다.']], 18)
+y3 = bullets(x3, y3, c3w, [[('RAT·WaveCorr: ', True), '1/N보다 나은 성과는 학습한 뒤에만 나왔다. 단, 학습 전 모델은 원래 1/N과 똑같이 움직이는 구조라 이 점검이 알려 주는 것은 적다.'],
+                           [('Practical DRL: ', True), '학습이 기여했는지 판별되지 않았다.'],
+                           [('(별도, 탐색적) FinRL PPO: ', True), '학습한 모델의 행동이 학습 전 초기 상태와 구별되지 않았다.']], 18)
 yC_end = max(yc1, y2, y3)
 
 # ---------------------------------------------------------------- D row: ⑥ 결론, ⑦ 한계
-yD = yC_end + 0.9
+yD = yC_end + 0.7
 CLW = 33.0; LMX = FX + CLW + 1.2; LMW = FW - CLW - 1.2
 y = header(FX, yD, '⑥ 결론', w=18.0)
 yl = header(LMX, yD, '⑦ 한계', w=14.0)
-concl = [[('12편 중 재현 2 · 부분 재현 6 · 미재현 4. ', True), '재현된 2편도 우리 실행에서는 모델이 배워서 잘한 게 아니었다.'],
-         ['공개 코드에는 요약 숫자로 안 보이는 문제가 있었다: 수수료 미부과, 수수료를 모르는 학습, 학습 안 한 모델과 같은 성과, 박힌 규칙, 어긋난 날짜.'],
-         ['조건을 똑같이 맞추면 1/N보다 낫다고 확인된 방법은 ', ('없었다', True), ' (FinRL · Practical DRL · WaveCorr).'],
-         ['모두 간단한 점검으로 찾았다: ', ('같은 수수료의 1/N, 학습 안 한 모델, 평균 비율 고정 포트폴리오와 비교 · 수수료가 학습과 평가에 들어가는지 · 데이터 날짜', True), ' 확인.']]
+concl = [[('12편 중 재현 2 · 부분 재현 6 · 미재현 4. ', True), '재현된 2편도 방법 자체의 실력으로 보기 어려웠다 (탐색적).'],
+         ['공개 코드에는 요약 숫자로 안 보이는 문제가 있었다: 수수료 미부과, 수수료를 모르는 학습, 학습 안 한 모델과 구별되지 않는 결과, 박힌 규칙, 어긋난 날짜.'],
+         ['다시 비교한 3개 방법(FinRL · Practical DRL · WaveCorr) 중 1/N보다 낫다고 확인된 것은 ', ('없었다', True), '.'],
+         ['이런 문제는 간단한 점검으로 찾을 수 있었다: ', ('같은 수수료의 1/N, 학습 안 한 모델, 평균 비율 고정 포트폴리오와 비교 · 수수료가 학습과 평가에 들어가는지 · 데이터 날짜', True), ' 확인.']]
 hc = est([plain(r) for r in concl], 18, CLW - 1.0 - 0.8, before=3) + 0.9
 add(textbox(FX, y, CLW, hc, ''.join(para([(t, False, 'FFFFFF') if isinstance(t, str) else (t[0], t[1], 'FFFFFF') for t in r], 18, bullet='num', before=3) for r in concl),
             fill='262626', geom='roundRect', inset=0.5, name='Conclusion'))
