@@ -258,10 +258,8 @@ y = table(L, y, [5.6, CW - 5.6], [
     [[[('부분 재현 6', True, '7A5200')]], [['FinRL · Ensemble · RAT · Markowitz Meets Bellman · Practical DRL · HARLF']]],
     [[[('미재현 4', True, '8E1B12')]], [['DeepAries · AlphaMix+ · MARS · Margin Trader']]],
 ], sz=18, fills={(1, 0): 'D5EBD6', (2, 0): 'F8E6B0', (3, 0): 'F3D0CC'})
-y += 0.4
-y = bullets(L, y, CW, [['"52편 중 2편만 재현"이 아니다. 31편은 코드가 없어 시도 자체를 못 했다.']], 20, bullet=None)
-y += 0.4
-y = subhead(L, y, '우리 수치는 논문 수치와 몇 % 차이 나나', CW, 20)
+y += 0.5
+y = subhead(L, y, '우리 수치는 논문 수치와 몇 % 차이 나나 (점 17개)', CW, 20)
 # dot strip
 LBW = 4.6; AX = L + LBW; AW = CW - LBW - 0.3
 def px(v): return AX + AW * (max(-70, min(60, v)) + 70) / 130
@@ -276,12 +274,13 @@ for lab, col, vals in rowsd:
         add(shape(px(v) - 0.3, y + 0.3, 0.6, 0.6, col, geom='ellipse', alpha=85000, name='Dot'))
     if lab == '부분 재현':
         add(textbox(px(60) - 6.0, y - 0.55, 5.6, 0.8, para([('RAT +142% →', False, '7A5200')], 16, align='r'), name='RAT'))
-    y += 1.3
+    y += 1.15
 add(shape(px(0) - 0.03, top, 0.06, y - top - 0.1, '262626', name='Zero'))
 for v in (-60, -40, -20, 0, 20, 40):
     add(textbox(px(v) - 1.5, y, 3.0, 0.8, para([('%+d%%' % v if v else '0', v == 0, MUTED)], 16, align='ctr'), name='Tick'))
 y += 0.9
-y = bullets(L, y, CW, [['선은 미리 정한 기준일 뿐, 실제 차이는 연속적이다. 부분·미재현 여러 편이 논문보다 10~25% 낮았고, 재현 2편은 10% 안이었다 (회색 띠 ±10%).']], 18, bullet=None, color=MUTED)
+y = bullets(L, y, CW, [[('점 하나 = 비교한 수치 하나', True, MUTED), ' (FinRL은 알고리즘 4개, AlphaMix+는 기간 3개). 점 색은 논문 전체의 판정이다.'],
+                       [('회색 띠 ±10%는 참고선이지 판정 기준이 아니다.', True, MUTED), ' 띠 안의 부분·미재현 점: FinRL PPO·TD3는 그 알고리즘만 보면 재현, DDPG는 논문별 허용 범위 밖, AlphaMix+ 2019는 수치는 맞지만 주장이 성립하지 않았다.']], 18, bullet=None, color=MUTED, before=3)
 yLB = y
 
 # RIGHT B: ④
