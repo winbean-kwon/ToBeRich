@@ -279,8 +279,8 @@ add(shape(px(0) - 0.03, top, 0.06, y - top - 0.1, '262626', name='Zero'))
 for v in (-60, -40, -20, 0, 20, 40):
     add(textbox(px(v) - 1.5, y, 3.0, 0.8, para([('%+d%%' % v if v else '0', v == 0, MUTED)], 16, align='ctr'), name='Tick'))
 y += 0.9
-y = bullets(L, y, CW, [[('점 하나 = 비교한 수치 하나', True, MUTED), ' (FinRL은 알고리즘 4개, AlphaMix+는 기간 3개). 점 색은 논문 전체의 판정이다.'],
-                       [('회색 띠 ±10%는 참고선이지 판정 기준이 아니다.', True, MUTED), ' 띠 안의 부분·미재현 점: FinRL PPO·TD3는 그 알고리즘만 보면 재현, DDPG는 논문별 허용 범위 밖, AlphaMix+ 2019는 수치는 맞지만 주장이 성립하지 않았다.']], 18, bullet=None, color=MUTED, before=3)
+y = bullets(L, y, CW, [[('점 하나 = 논문 표의 숫자 하나', True, MUTED), ' (FinRL 알고리즘 4개, AlphaMix+ 연도 3개 → 17개). 점 색은 논문 전체 판정이고, 회색 띠 ±10%는 눈금일 뿐이다.'],
+                       [('예: ', True, MUTED), 'FinRL PPO·TD3는 숫자가 맞았지만 같은 논문의 A2C·DDPG가 틀려 부분 재현. AlphaMix+ 2019는 숫자는 맞았지만 시장 평균(26.2%)이 더 높아 "시장보다 낫다"가 틀렸다.']], 18, bullet=None, color=MUTED, before=3)
 yLB = y
 
 # RIGHT B: ④
