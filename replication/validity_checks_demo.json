@@ -1,0 +1,72 @@
+{
+ "synthetic": [
+  {
+   "name": "날짜 정렬 | 정상 파일",
+   "passed": true,
+   "expected": true,
+   "match": true
+  },
+  {
+   "name": "날짜 정렬 | 한 파일에서 3일 빠짐",
+   "passed": false,
+   "expected": false,
+   "match": true
+  },
+  {
+   "name": "미래 정보 | 날짜로 합침, 과거 수익 사용",
+   "passed": true,
+   "expected": true,
+   "match": true
+  },
+  {
+   "name": "미래 정보 | 다음 날 수익을 입력에 씀",
+   "passed": false,
+   "expected": false,
+   "match": true
+  },
+  {
+   "name": "미래 정보 | 3일 빠진 파일을 행 번호로 합침",
+   "passed": false,
+   "expected": false,
+   "match": true
+  },
+  {
+   "name": "미래 정보 | 3일 빠진 파일을 날짜로 합침",
+   "passed": true,
+   "expected": true,
+   "match": true
+  },
+  {
+   "name": "미래 정보 | 학습 단계에서만 미래를 씀(못 잡는 고장)",
+   "passed": true,
+   "expected": true,
+   "match": true
+  },
+  {
+   "name": "수수료 | 정상",
+   "passed": true,
+   "expected": true,
+   "match": true
+  },
+  {
+   "name": "수수료 | 설정만 있고 떼지 않음",
+   "passed": false,
+   "expected": false,
+   "match": true
+  },
+  {
+   "name": "수수료 | 회전율을 절반만 셈",
+   "passed": false,
+   "expected": false,
+   "match": true
+  }
+ ],
+ "wavecorr_public_files": {
+  "n_files": 69,
+  "flagged": [
+   "GIB.A",
+   "MRU",
+   "SJR.B"
+  ]
+ }
+}
