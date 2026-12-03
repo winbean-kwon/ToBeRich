@@ -19,7 +19,7 @@ grep -q '"passed": true' "$O/gate.json" 2>/dev/null || { echo "관문 실패, �
 for pass in 1 2; do
   for a in ddpg td3 ppo a2c; do for w in W3 W4; do for s in 0 1 2 3 4; do
     [ -f "$O/${a}_${w}_b_s${s}.csv" ] || echo "$a $s $w"
-  done; done; done | xargs -P 4 -n 3 sh -c '
+  done; done; done | xargs -P 2 -n 3 sh -c '
     F=$(df -k / | tail -1 | awk "{print \$4}"); D=$(df -k "'"$ROOT"'" | tail -1 | awk "{print \$4}")
     [ "$D" -lt 2097152 ] && { echo "디스크 2GB 미만, 건너뜀"; exit 0; }
     python3 "'"$PY"'" train "$0" "$1" "$2" 2>&1 | grep "분 \|오류\|한도"'
