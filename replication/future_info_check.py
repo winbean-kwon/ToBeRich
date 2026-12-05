@@ -75,11 +75,13 @@ def perturb_lines(lines, t, date_col, num_cols, rng, mode):
     return out, n
 
 
-def compare(base, other, dates, t):
-    """base/other: (rows, n) weight arrays aligned to dates (list of 'YYYY-MM-DD'). Returns the change at row t,
-    the largest change on rows dated before t, and the earliest changed row relative to t (None if no change)."""
+def compare(base, other, dates, t, lag=0):
+    """base/other: (rows, n) weight arrays aligned to dates (list of 'YYYY-MM-DD'). The compared row is the decision
+    made at the close of t: row t when the label is the decision date (lag 0, WaveCorr), the next row when the
+    label is the date the return ends (lag 1, FinRL). Returns the change at that row, the largest change on earlier
+    rows, and the earliest changed row relative to it (None if no change)."""
     d = np.abs(np.asarray(other, float) - np.asarray(base, float)).max(axis=1)
-    i = dates.index(t)
+    i = dates.index(t) + lag
     changed = np.where(d > TOL)[0]
     return {'diff_at_t': float(d[i]),
             'max_diff_before_t': float(d[:i].max()) if i > 0 else 0.0,
@@ -331,7 +333,7 @@ def finrl(out_json):
                 a, s = k.split('_'); s = int(s)
                 d, w = weights(df, a, s)
                 assert d == base[k][0]
-                prog[k]['per_date'][t] = dict(compare(base[k][1], w, d, t), rows_changed=n)
+                prog[k]['per_date'][t] = dict(compare(base[k][1], w, d, t, lag=1), rows_changed=n)
             save_prog(prog_p, prog)
             print('date', t, 'done', time.strftime('%F %T'), flush=True)
     finally:
@@ -376,6 +378,9 @@ def selftest():
     clean = w.copy(); clean[3:, 0] = 0.1          # only later days move
     r = compare(w, leak, dates, '2020-01-03'); assert r['diff_at_t'] > TOL and r['earliest_changed_offset'] == 0
     r = compare(w, clean, dates, '2020-01-03'); assert r['diff_at_t'] == 0 and r['earliest_changed_offset'] == 1
+    lagged = w.copy(); lagged[3:, 0] = 0.1         # lag-1 labels: row of day 4 is the decision at close of day 3
+    r = compare(w, lagged, dates, '2020-01-03', lag=1); assert r['diff_at_t'] > TOL      # one-day lookahead caught
+    r = compare(w, lagged, dates, '2020-01-02', lag=1); assert r['diff_at_t'] == 0
     ok = [{'diff_at_t': 0.0}] * K
     assert classify_model(0.0, ok) == 'passed'
     assert classify_model(0.0, ok[:-1] + [{'diff_at_t': 1e-3}]) == 'detected'

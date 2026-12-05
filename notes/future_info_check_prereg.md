@@ -72,3 +72,9 @@
 - 끝나면 `python3 replication/future_info_check.py judge <wc_json> <finrl_json> replication/future_info_check_judge.json`을 1회 돌린다.
 - **12-07 24:00(KST)까지 끝나지 않은 갈래는 "미완"으로 적고 판정하지 않는다.** 12-08부터 새 계산을 하지 않는다(`notes/finrl_v01_pilot_prereg.md` 7절).
 - 결과는 보고 전에 반박 심사를 받는다.
+
+## 정정 1 (2026-12-05, FinRL 실행 전·어떤 결과도 보기 전; WaveCorr 실행 중이나 출력 미열람)
+- **오류:** 1절에 "채점기는 t 라벨 비중에 t→t+1 수익을 곱한다"고 썼다. 이 서술은 WaveCorr에는 맞지만 FinRL에는 틀리다. FinRL 환경은 k−1일 상태로 정한 행동을 k일 날짜와 함께 저장한다(`env_portfolio_yahoofinance.py` `step`: `actions_memory.append` 뒤 `date_memory.append(day)`). 채점(`u1_returns`)도 행 j를 j−1→j 수익에 적용한다. 따라서 원래 규칙대로 FinRL의 t 행을 비교하면 t−1일의 결정을 보게 된다. 그러면 하루 앞을 보는 누수(t일 결정이 t+1일 값을 씀)를 잡지 못한다.
+- **정정:** 비교하는 행은 "t일 종가에 정한 결정"이다. WaveCorr는 t 행 그대로다(`pvm[r]`은 r행까지의 입력, 보상은 `rates[r]`). FinRL은 t 다음 행이다(`compare(..., lag=1)`). 날짜 후보, 허용치, 분류, 문장은 바꾸지 않는다. 5절의 "가장 먼저 변한 행의 위치"도 비교 행을 기준으로 센다.
+- 이 정정은 WaveCorr 갈래에는 영향이 없다. 서버 실행은 정정 전 스크립트로 시작했지만 WaveCorr 경로의 코드는 같다.
+- 발견 경위: 채점기를 묶으면서 날짜 라벨 규약을 대조하다 찾았다.
