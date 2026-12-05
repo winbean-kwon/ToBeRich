@@ -277,6 +277,7 @@ FR_ALGOS, FR_SEEDS, FR_WIN, FR_COND = ('a2c', 'ppo'), range(5), 'W0', 'b'
 
 
 def finrl(out_json):
+    out_json = os.path.abspath(out_json)   # setup_fm changes the working directory
     import pathlib
     import tempfile
     sys.path.insert(0, HERE)
