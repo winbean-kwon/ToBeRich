@@ -1,0 +1,90 @@
+{
+ "prereg": "notes/rank76_repro_prereg.md",
+ "overall": "N",
+ "secondary_with_cost": {
+  "qdpg60": {
+   "status": "done",
+   "mean": -0.6435753765490443,
+   "reported": 0.7281,
+   "diff": -1.3716753765490441,
+   "cls": "not_reproduced",
+   "dispersion": {
+    "sd_ddof0": 0.7618102154526468,
+    "sd_ddof1": 0.8228490779578047,
+    "iqr": 1.1224321398744477
+   },
+   "reported_paren": 0.7395
+  },
+  "qdqn60": {
+   "status": "done",
+   "mean": -0.5002321007839757,
+   "reported": 0.6537,
+   "diff": -1.1539321007839756,
+   "cls": "not_reproduced",
+   "dispersion": {
+    "sd_ddof0": 0.774920648486057,
+    "sd_ddof1": 0.8370099641133669,
+    "iqr": 1.1075097989217828
+   },
+   "reported_paren": 0.6155
+  }
+ },
+ "c1_vs_mvo_dpo_descriptive": false,
+ "data": "data_mismatch",
+ "c1_quantum_above_mvo": false,
+ "targets": {
+  "equal_weights": {
+   "status": "done",
+   "mean": 0.4570301969913224,
+   "reported": 0.4375,
+   "diff": 0.019530196991322413,
+   "cls": "match",
+   "dispersion": {
+    "sd_ddof0": 0.5328195676070575,
+    "sd_ddof1": 0.5755109094498561,
+    "iqr": 0.5759529174895203
+   },
+   "reported_paren": 0.6558
+  },
+  "mvo": {
+   "status": "done",
+   "mean": 0.5574785268847171,
+   "reported": 0.5919,
+   "diff": -0.034421473115282875,
+   "cls": "mismatch",
+   "dispersion": {
+    "sd_ddof0": 0.7696447590551813,
+    "sd_ddof1": 0.8313113522208708,
+    "iqr": 0.40741667946458704
+   },
+   "reported_paren": 0.917
+  },
+  "qdpg60": {
+   "status": "done",
+   "mean": -0.41218085673446536,
+   "reported": 0.7281,
+   "diff": -1.1402808567344653,
+   "cls": "not_reproduced",
+   "dispersion": {
+    "sd_ddof0": 0.7357881496111678,
+    "sd_ddof1": 0.7947420344318844,
+    "iqr": 1.086553568047354
+   },
+   "reported_paren": 0.7395
+  },
+  "qdqn60": {
+   "status": "done",
+   "mean": -0.26726567872200924,
+   "reported": 0.6537,
+   "diff": -0.9209656787220092,
+   "cls": "not_reproduced",
+   "dispersion": {
+    "sd_ddof0": 0.7543582827161132,
+    "sd_ddof1": 0.8148000706632296,
+    "iqr": 1.0505579602258073
+   },
+   "reported_paren": 0.6155
+  }
+ },
+ "equal_weights_paren_matches": []
+}
