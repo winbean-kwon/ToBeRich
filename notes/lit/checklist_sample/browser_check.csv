@@ -1,23 +1,23 @@
 rank,title,open_this,repo_link_in_paper(Y/N),repo_url,in_scope_S1(Y/N/?),note
-3,Dynamic Portfolio Optimization with Data-Aware Multi-Agent Reinforcement Learning and Adaptive Risk Control,https://doi.org/10.1145/3778534.3778676,,,,
-6,Synergizing Reinforcement Learning and Simulated Annealing for for Elite Financial Portfolio Optimization and Robust Risk Management,https://doi.org/10.2139/ssrn.5315370,,,,
-12,Feature Transformation and Simulation of Short Term Price Variability in Reinforcement Learning for Portfolio Management,https://doi.org/10.22360/SpringSim.2020.AIS.002,,,,
-22,Can Deep Reinforcement Learning Solve the Portfolio Allocation Problem? (PhD Manuscript),https://doi.org/10.2139/ssrn.4599800,,,,
-26,Risk-Sensitive Reinforcement Learning for Portfolio Optimization Under Stochastic Market Dynamics,https://doi.org/10.3390/math14081334,,,,
-29,Risk-Adjusted Deep Reinforcement Learning for Portfolio Optimization: A Multi-reward Approach,https://doi.org/10.1007/s44196-025-00875-8,,,,
-35,Optimizing portfolio selection through stock ranking and matching: A reinforcement learning approach,https://doi.org/10.1016/j.eswa.2025.126430,,,,
-42,A Novel Portfolio Selection Method via Deep Reinforcement Learning,https://doi.org/10.3390/systems14030292,,,,
-50,AlphaPortfolio: Goal-Oriented Investment Management Through Deep Reinforcement Learning,https://doi.org/10.2139/ssrn.6785198,,,,
-51,Deep Reinforcement Learning for Cryptocurrency Portfolio Management: A Free-Energy Framework with Geometry-Based Transaction Costs and Efficiency Bounds,https://doi.org/10.3390/risks14050103,,,,
-52,Dynamic factor-informed reinforcement learning for enhancing portfolio optimization,https://doi.org/10.1186/s40854-025-00803-x,,,,
-55,Optimizing Portfolios with Surrender Variable Annuities: A Deep Reinforcement Learning Approach,https://doi.org/10.1016/j.insmatheco.2025.103177,,,,
-56,A taxonomy of literature reviews and experimental study of deepreinforcement learning in portfolio management,https://doi.org/10.1007/s10462-024-11066-w,,,,
-63,Reinforcement Learning with Symmetry Augmentation for Portfolio Management,https://doi.org/10.2139/ssrn.3748132,,,,
-69,Integration of Investor Behavioral Perspective and Climate Change in Reinforcement Learning for Portfolio Optimization,https://doi.org/10.1016/j.ribaf.2024.102639,,,,
-71,A reinforcement learning approach to dynamic portfolio optimization,https://doi.org/10.1007/s10479-025-06649-x,,,,
-81,Deep Reinforcement Learning Model for Stock Portfolio Management Based on Data Fusion,https://doi.org/10.1007/s11063-024-11582-4,,,,
-83,A Deep Reinforcement Learning Model for Portfolio Management based on Weight Adjustment,https://doi.org/10.1016/j.procs.2024.08.174,,,,
-86,Outperforming the tutor: Expert-infused deep reinforcement learning for dynamic portfolio selection of diverse assets,https://doi.org/10.1016/j.knosys.2024.111739,,,,
-95,Reinforcement Learning for G10 Currency Portfolio Management: A Comparative Analysis with Equal-Weight Benchmark,https://doi.org/10.1145/3844275.3844284,,,,
-99,Federated Reinforcement Learning for Portfolio Management,https://doi.org/10.1007/978-3-030-96896-0_21,,,,
-113,Reinforcement Learning Applied to a Cryptocurrency Portfolio in a Complexity Environment,https://doi.org/10.14393/REE-V36N1A2021-50850,,,,
+3,Dynamic Portfolio Optimization with Data-Aware Multi-Agent Reinforcement Learning and Adaptive Risk Control,https://doi.org/10.1145/3778534.3778676,N,,,제외: 본문(출판사 HTML) 확인: 저장소 링크·코드 공개 문구 없음
+6,Synergizing Reinforcement Learning and Simulated Annealing for for Elite Financial Portfolio Optimization and Robust Risk Management,https://doi.org/10.2139/ssrn.5315370,N,,,"제외: SSRN PDF 확인: 저장소 링크 없음, 코드 공개 문구 없음(S1 미확인)"
+12,Feature Transformation and Simulation of Short Term Price Variability in Reinforcement Learning for Portfolio Management,https://doi.org/10.22360/SpringSim.2020.AIS.002,?,,,제외: ACM 페이지가 PDF를 프리미엄 접근으로만 제공(도서관 세션으로도 초록 페이지로 이동). 무료 전문 아님
+22,Can Deep Reinforcement Learning Solve the Portfolio Allocation Problem? (PhD Manuscript),https://doi.org/10.2139/ssrn.4599800,Y,github.com/AiForAlpha/pytorch_agents,,제외(경계): SSRN PDF(박사논문) 확인: 연결된 GitHub(AiForAlpha/pytorch_agents)는 일반 RL 알고리즘 라이브러리 사본이며 포트폴리오 실험의 학습·평가 코드가 아님. 실험은 데모 페이지만 연결
+26,Risk-Sensitive Reinforcement Learning for Portfolio Optimization Under Stochastic Market Dynamics,https://doi.org/10.3390/math14081334,N,,,제외: 본문 확인: 저장소 링크 없음
+29,Risk-Adjusted Deep Reinforcement Learning for Portfolio Optimization: A Multi-reward Approach,https://doi.org/10.1007/s44196-025-00875-8,N,,,"제외: 본문 확인: 코드 링크는 hyperopt 문서뿐, 저자 저장소 없음. 자료 출처만 공개"
+35,Optimizing portfolio selection through stock ranking and matching: A reinforcement learning approach,https://doi.org/10.1016/j.eswa.2025.126430,N,,,제외: 본문 확인: 저장소 링크 없음(S1 미확인)
+42,A Novel Portfolio Selection Method via Deep Reinforcement Learning,https://doi.org/10.3390/systems14030292,N,,,제외: 본문 확인: 저장소 링크 없음
+50,AlphaPortfolio: Goal-Oriented Investment Management Through Deep Reinforcement Learning,https://doi.org/10.2139/ssrn.6785198,?,,,"판단 불가(접근 실패): SSRN 판 삭제(410), NBER PDF 403. 전문 확보 실패"
+51,Deep Reinforcement Learning for Cryptocurrency Portfolio Management: A Free-Energy Framework with Geometry-Based Transaction Costs and Efficiency Bounds,https://doi.org/10.3390/risks14050103,Y,github.com/ntebo40/IST03_Quadrilogy,,"제외: 본문이 github.com/ntebo40/IST03_Quadrilogy와 Zenodo 10.5281/zenodo.19072906을 연결하나, 저장소와 Zenodo 묶음(4.9KB)에는 README만 있고 README가 적은 ppo_agent.py 등 코드 파일이 없음 → 학습·평가 코드 없음"
+52,Dynamic factor-informed reinforcement learning for enhancing portfolio optimization,https://doi.org/10.1186/s40854-025-00803-x,N,,,제외: 본문 확인: 저장소 링크 없음
+55,Optimizing Portfolios with Surrender Variable Annuities: A Deep Reinforcement Learning Approach,https://doi.org/10.1016/j.insmatheco.2025.103177,N,,,제외: 본문 확인: 저장소 링크 없음(S1 미확인)
+56,A taxonomy of literature reviews and experimental study of deepreinforcement learning in portfolio management,https://doi.org/10.1007/s10462-024-11066-w,N,,,제외: 본문 확인: 저장소 링크 없음
+63,Reinforcement Learning with Symmetry Augmentation for Portfolio Management,https://doi.org/10.2139/ssrn.3748132,N,,,제외: SSRN PDF 확인: 저장소 링크 없음(S1 미확인)
+69,Integration of Investor Behavioral Perspective and Climate Change in Reinforcement Learning for Portfolio Optimization,https://doi.org/10.1016/j.ribaf.2024.102639,N,,,제외: 본문 확인: 저장소 링크 없음(S1 미확인)
+71,A reinforcement learning approach to dynamic portfolio optimization,https://doi.org/10.1007/s10479-025-06649-x,N,,,제외: 본문 확인: 저장소 링크 없음
+81,Deep Reinforcement Learning Model for Stock Portfolio Management Based on Data Fusion,https://doi.org/10.1007/s11063-024-11582-4,N,,,제외: 본문 확인: 저장소 링크 없음
+83,A Deep Reinforcement Learning Model for Portfolio Management based on Weight Adjustment,https://doi.org/10.1016/j.procs.2024.08.174,N,,,"제외: PDF 확인: 저장소 링크 없음(S1 미확인; 5종목, 시험 2023년)"
+86,Outperforming the tutor: Expert-infused deep reinforcement learning for dynamic portfolio selection of diverse assets,https://doi.org/10.1016/j.knosys.2024.111739,N,,,제외: 본문 확인: 저장소 링크 없음(S1 미확인)
+95,Reinforcement Learning for G10 Currency Portfolio Management: A Comparative Analysis with Equal-Weight Benchmark,https://doi.org/10.1145/3844275.3844284,N,,,제외: 본문 확인: 저장소 링크 없음
+99,Federated Reinforcement Learning for Portfolio Management,https://doi.org/10.1007/978-3-030-96896-0_21,?,,,"제외: 공개 접근 표시는 SMU 기관 저장소였으나 ""문서 제공 안 됨""; DOI는 Springer 유료 장. 무료 전문 없음"
+113,Reinforcement Learning Applied to a Cryptocurrency Portfolio in a Complexity Environment,https://doi.org/10.14393/REE-V36N1A2021-50850,N,,,제외: PDF(학술지 사이트) 확인: 저장소 링크 없음
