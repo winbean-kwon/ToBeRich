@@ -1,0 +1,26 @@
+{
+ "arms": {
+  "wavecorr_orig": {
+   "n": 5,
+   "detected": 5,
+   "passed": 0,
+   "undetermined": 0
+  },
+  "wavecorr_aligned": {
+   "n": 5,
+   "detected": 0,
+   "passed": 5,
+   "undetermined": 0
+  },
+  "finrl": {
+   "n": 10,
+   "detected": 0,
+   "passed": 10,
+   "undetermined": 0
+  }
+ },
+ "statements": {
+  "wavecorr": "S1",
+  "finrl": "F1"
+ }
+}

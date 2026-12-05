@@ -1,0 +1,687 @@
+{
+ "prereg": "notes/future_info_check_prereg.md",
+ "dates": [
+  "2020-08-25",
+  "2020-10-22",
+  "2020-11-04",
+  "2020-12-17",
+  "2021-01-04",
+  "2021-01-11",
+  "2021-02-11",
+  "2021-03-02",
+  "2021-03-11",
+  "2021-05-05"
+ ],
+ "tol": 1e-06,
+ "repeat_tol": 1e-07,
+ "arms": {
+  "finrl": {
+   "n": 10,
+   "detected": 0,
+   "passed": 10,
+   "undetermined": 0
+  }
+ },
+ "models": {
+  "a2c_0": {
+   "per_date": {
+    "2020-08-25": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 2,
+     "rows_changed": 5964
+    },
+    "2020-10-22": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 2,
+     "rows_changed": 4816
+    },
+    "2020-11-04": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 4,
+     "rows_changed": 4564
+    },
+    "2020-12-17": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 3724
+    },
+    "2021-01-04": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 3444
+    },
+    "2021-01-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 11,
+     "rows_changed": 3304
+    },
+    "2021-02-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 2688
+    },
+    "2021-03-02": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 7,
+     "rows_changed": 2352
+    },
+    "2021-03-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 2,
+     "rows_changed": 2156
+    },
+    "2021-05-05": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 1092
+    }
+   },
+   "repeat_diff": 0.0,
+   "class": "passed"
+  },
+  "a2c_1": {
+   "per_date": {
+    "2020-08-25": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 2,
+     "rows_changed": 5964
+    },
+    "2020-10-22": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 3,
+     "rows_changed": 4816
+    },
+    "2020-11-04": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 4564
+    },
+    "2020-12-17": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 4,
+     "rows_changed": 3724
+    },
+    "2021-01-04": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 3444
+    },
+    "2021-01-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 3,
+     "rows_changed": 3304
+    },
+    "2021-02-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 6,
+     "rows_changed": 2688
+    },
+    "2021-03-02": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 2,
+     "rows_changed": 2352
+    },
+    "2021-03-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 10,
+     "rows_changed": 2156
+    },
+    "2021-05-05": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 5,
+     "rows_changed": 1092
+    }
+   },
+   "repeat_diff": 0.0,
+   "class": "passed"
+  },
+  "a2c_2": {
+   "per_date": {
+    "2020-08-25": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 7,
+     "rows_changed": 5964
+    },
+    "2020-10-22": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 4816
+    },
+    "2020-11-04": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 2,
+     "rows_changed": 4564
+    },
+    "2020-12-17": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 19,
+     "rows_changed": 3724
+    },
+    "2021-01-04": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 9,
+     "rows_changed": 3444
+    },
+    "2021-01-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 4,
+     "rows_changed": 3304
+    },
+    "2021-02-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 4,
+     "rows_changed": 2688
+    },
+    "2021-03-02": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 4,
+     "rows_changed": 2352
+    },
+    "2021-03-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 6,
+     "rows_changed": 2156
+    },
+    "2021-05-05": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 4,
+     "rows_changed": 1092
+    }
+   },
+   "repeat_diff": 0.0,
+   "class": "passed"
+  },
+  "a2c_3": {
+   "per_date": {
+    "2020-08-25": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 2,
+     "rows_changed": 5964
+    },
+    "2020-10-22": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 4816
+    },
+    "2020-11-04": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 2,
+     "rows_changed": 4564
+    },
+    "2020-12-17": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 2,
+     "rows_changed": 3724
+    },
+    "2021-01-04": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 13,
+     "rows_changed": 3444
+    },
+    "2021-01-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 8,
+     "rows_changed": 3304
+    },
+    "2021-02-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 10,
+     "rows_changed": 2688
+    },
+    "2021-03-02": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 2352
+    },
+    "2021-03-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 8,
+     "rows_changed": 2156
+    },
+    "2021-05-05": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 1092
+    }
+   },
+   "repeat_diff": 0.0,
+   "class": "passed"
+  },
+  "a2c_4": {
+   "per_date": {
+    "2020-08-25": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 4,
+     "rows_changed": 5964
+    },
+    "2020-10-22": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 8,
+     "rows_changed": 4816
+    },
+    "2020-11-04": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 2,
+     "rows_changed": 4564
+    },
+    "2020-12-17": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 3,
+     "rows_changed": 3724
+    },
+    "2021-01-04": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 3444
+    },
+    "2021-01-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 3,
+     "rows_changed": 3304
+    },
+    "2021-02-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 5,
+     "rows_changed": 2688
+    },
+    "2021-03-02": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 6,
+     "rows_changed": 2352
+    },
+    "2021-03-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 2156
+    },
+    "2021-05-05": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 5,
+     "rows_changed": 1092
+    }
+   },
+   "repeat_diff": 0.0,
+   "class": "passed"
+  },
+  "ppo_0": {
+   "per_date": {
+    "2020-08-25": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 5964
+    },
+    "2020-10-22": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 4816
+    },
+    "2020-11-04": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 4564
+    },
+    "2020-12-17": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 3724
+    },
+    "2021-01-04": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 3444
+    },
+    "2021-01-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 3304
+    },
+    "2021-02-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 2688
+    },
+    "2021-03-02": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 2352
+    },
+    "2021-03-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 2,
+     "rows_changed": 2156
+    },
+    "2021-05-05": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 2,
+     "rows_changed": 1092
+    }
+   },
+   "repeat_diff": 0.0,
+   "class": "passed"
+  },
+  "ppo_1": {
+   "per_date": {
+    "2020-08-25": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 5964
+    },
+    "2020-10-22": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 4816
+    },
+    "2020-11-04": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 4564
+    },
+    "2020-12-17": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 3724
+    },
+    "2021-01-04": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 2,
+     "rows_changed": 3444
+    },
+    "2021-01-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 3304
+    },
+    "2021-02-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 2688
+    },
+    "2021-03-02": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 2,
+     "rows_changed": 2352
+    },
+    "2021-03-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 2156
+    },
+    "2021-05-05": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 1092
+    }
+   },
+   "repeat_diff": 0.0,
+   "class": "passed"
+  },
+  "ppo_2": {
+   "per_date": {
+    "2020-08-25": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 5964
+    },
+    "2020-10-22": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 4816
+    },
+    "2020-11-04": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 4564
+    },
+    "2020-12-17": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 3724
+    },
+    "2021-01-04": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 3444
+    },
+    "2021-01-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 2,
+     "rows_changed": 3304
+    },
+    "2021-02-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 2688
+    },
+    "2021-03-02": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 2352
+    },
+    "2021-03-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 2156
+    },
+    "2021-05-05": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 1092
+    }
+   },
+   "repeat_diff": 0.0,
+   "class": "passed"
+  },
+  "ppo_3": {
+   "per_date": {
+    "2020-08-25": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 5964
+    },
+    "2020-10-22": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 4816
+    },
+    "2020-11-04": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 4564
+    },
+    "2020-12-17": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 3724
+    },
+    "2021-01-04": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 3444
+    },
+    "2021-01-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 3304
+    },
+    "2021-02-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 2,
+     "rows_changed": 2688
+    },
+    "2021-03-02": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 2352
+    },
+    "2021-03-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 2156
+    },
+    "2021-05-05": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 1092
+    }
+   },
+   "repeat_diff": 0.0,
+   "class": "passed"
+  },
+  "ppo_4": {
+   "per_date": {
+    "2020-08-25": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 5964
+    },
+    "2020-10-22": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 2,
+     "rows_changed": 4816
+    },
+    "2020-11-04": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 4564
+    },
+    "2020-12-17": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 3724
+    },
+    "2021-01-04": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 3444
+    },
+    "2021-01-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 3304
+    },
+    "2021-02-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 2688
+    },
+    "2021-03-02": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 2352
+    },
+    "2021-03-11": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 2156
+    },
+    "2021-05-05": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 1092
+    }
+   },
+   "repeat_diff": 0.0,
+   "class": "passed"
+  }
+ }
+}
