@@ -1,0 +1,72 @@
+{
+ "wavecorr_orig_1112": {
+  "rc": 0,
+  "model_restored_printed": true,
+  "model_missing_printed": false,
+  "max_abs_diff_vs_saved": 0.0,
+  "mean_rowmax_diff_vs_saved": 0.0
+ },
+ "wavecorr_orig_1113": {
+  "rc": 0,
+  "model_restored_printed": true,
+  "model_missing_printed": false,
+  "max_abs_diff_vs_saved": 0.0,
+  "mean_rowmax_diff_vs_saved": 0.0
+ },
+ "wavecorr_orig_1114": {
+  "rc": 0,
+  "model_restored_printed": true,
+  "model_missing_printed": false,
+  "max_abs_diff_vs_saved": 0.0,
+  "mean_rowmax_diff_vs_saved": 0.0
+ },
+ "wavecorr_orig_1115": {
+  "rc": 0,
+  "model_restored_printed": true,
+  "model_missing_printed": false,
+  "max_abs_diff_vs_saved": 0.0,
+  "mean_rowmax_diff_vs_saved": 0.0
+ },
+ "wavecorr_orig_1116": {
+  "rc": 0,
+  "model_restored_printed": true,
+  "model_missing_printed": false,
+  "max_abs_diff_vs_saved": 0.0,
+  "mean_rowmax_diff_vs_saved": 0.0
+ },
+ "wavecorr_aligned_1112": {
+  "rc": 0,
+  "model_restored_printed": true,
+  "model_missing_printed": false,
+  "max_abs_diff_vs_saved": 0.0,
+  "mean_rowmax_diff_vs_saved": 0.0
+ },
+ "wavecorr_aligned_1113": {
+  "rc": 0,
+  "model_restored_printed": true,
+  "model_missing_printed": false,
+  "max_abs_diff_vs_saved": 0.0,
+  "mean_rowmax_diff_vs_saved": 0.0
+ },
+ "wavecorr_aligned_1114": {
+  "rc": 0,
+  "model_restored_printed": true,
+  "model_missing_printed": false,
+  "max_abs_diff_vs_saved": 0.0,
+  "mean_rowmax_diff_vs_saved": 0.0
+ },
+ "wavecorr_aligned_1115": {
+  "rc": 0,
+  "model_restored_printed": true,
+  "model_missing_printed": false,
+  "max_abs_diff_vs_saved": 0.0,
+  "mean_rowmax_diff_vs_saved": 0.0
+ },
+ "wavecorr_aligned_1116": {
+  "rc": 0,
+  "model_restored_printed": true,
+  "model_missing_printed": false,
+  "max_abs_diff_vs_saved": 0.0,
+  "mean_rowmax_diff_vs_saved": 0.0
+ }
+}
