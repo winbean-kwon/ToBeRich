@@ -1,0 +1,32 @@
+8b24e2d0d8db99b91e0d8d462cb4463d
+diff --git a/data/get_data.py b/data/get_data.py
+index 6395c04..761e094 100644
+--- a/data/get_data.py
++++ b/data/get_data.py
+@@ -19,7 +19,6 @@ def main():
+         start=start_date,
+         end=end_date,
+         auto_adjust=False,
+-        session=session,
+     )
+ 
+     # Select data
+diff --git a/models.py b/models.py
+index 5d3b954..6059ad7 100644
+--- a/models.py
++++ b/models.py
+@@ -12,14 +12,12 @@ Classes:
+ '''
+ from naive_baseline import EqualWeights
+ from mvo.mvo_functions import MeanVarianceOptimization
+-from actor_critic.actor_critic_functions import DeepActorCritic
+ from ddpg.ddpg_functions import DDPG
+ from q_learning.q_learning_functions import DeepQLearning
+ 
+ __all__ = [
+     'EqualWeights',
+     'MeanVarianceOptimization',
+-    'DeepActorCritic',
+     'DDPG',
+     'DeepQLearning',
+ ]
