@@ -44,3 +44,11 @@
   - PPO는 거의 항상 바로 다음 결정이 바뀌어, 이 점에서 더 민감한 사례다.
   - 이 검사는 학습 단계의 누수와 행 안에 미리 계산된 값(기술 지표가 어떻게 계산됐는지)은 보지 못한다. DDPG·TD3는 시험하지 않았다.
   - 표 8.3은 A2C·PPO 칸만 "Passed"로 바꾸는 것이 사전 규칙이다. 논문 파일은 사용자가 고친다.
+
+### 반박 심사 (FinRL 팔·통합 판정)
+- **코드:** 사전 규칙과 맞다(K = 10, TOL 1e−6, 반복 관문 1e−7, FinRL lag 1). 섞은 값은 모델 입력에 닿는다. 근거는 PPO의 첫 변화가 50회 중 41회에서 +1이라는 점이다. 그러나 **FinRL에는 일부러 넣은 누수를 잡는 양성 대조가 없다.**
+- **A2C의 민감도가 낮다.** 첫 변화가 +1인 경우는 50회 중 12회뿐이다. 그래서 A2C의 "통과"는 누수가 없어서인지, 정책이 입력에 둔해서인지 구별되지 않는다. 다만 모델마다 +1인 날짜가 1개 이상 있어, "10개 중 하나라도" 규칙이 민감도를 일부 살린다(탐색적).
+- **WaveCorr 원본 검출은 구조상 거의 보장된 결과다.** 논문에서는 "알려진 결함에 대한 양성 대조"로 부르고, 검출력의 증거로 쓰지 않는다.
+- **선행 기법:** 퍼뜨림(교란)으로 미래 정보를 찾는 시험은 표준 기법이다. 예로 freqtrade `lookahead-analysis`, PyPI `temporal-leaks`가 있다. arXiv 2607.04958은 이 성질을 비간섭(temporal non-interference)으로 정식화하고, 시험으로 누수를 찾을 수는 있어도 없음을 증명할 수는 없다고 지적한다. 학습 단계 누수에는 정적 분석 연구가 있다(Yang et al., ASE 2022, arXiv 2209.03345). 기여는 "공개된 학습 DRL 모델에 적용했다"로만 주장한다. [check: 인용 전 원문 확인]
+- **표 8.3 권장 문구(A2C·PPO):** "Passed (inference only; W0, 10 dates; training-time leakage and precomputed indicators not tested)". 사전 규칙의 "Passed"에 범위만 붙인 것이다.
+- **부록 B.3 권장 문장:** "Perturbing all raw values dated after t left the decisions taken at the close of t unchanged for all ten saved A2C and PPO models on ten sampled dates, whereas the same test flagged the known date misalignment in the public WaveCorr data (a positive control); like other perturbation-based look-ahead tests, it can reveal but not exclude leakage, and it does not examine training-time leakage or values precomputed within a row."
