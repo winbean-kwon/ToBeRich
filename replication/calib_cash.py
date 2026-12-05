@@ -196,14 +196,21 @@ def main(mode):
         print(g.round(3).to_string()); print(fam.round(3).to_string()); print(dev)
         print([m for m in mde(df) if m["rule"] == "both"])
         return
+    if mode == "drysynth":          # same code path as run, synthetic market, small sizes, temp output
+        full(bp.synth_returns(np.random.default_rng(6)), 28, ["synthetic"], "/tmp/calib_cash_dry.json", 2, 2, 50)
+        return
     assert mode == "run" and not os.path.exists(OUT), "already run"
     R, n, span = bp.real_returns()
     assert n == 28, n
-    dfa, total, deva = run_markets(R, M_A, 0)
+    full(R, n, span, OUT, M_A, M_B, 4000)
+
+
+def full(R, n, span, out, ma, mb, path_trials):
+    dfa, total, deva = run_markets(R, ma, 0)
     ga, fama = summarise(dfa)
-    dfb, _, devb = run_markets(R, M_B, 100_000, zero_premium=True)
+    dfb, _, devb = run_markets(R, mb, 100_000, zero_premium=True)
     gb, famb = summarise(dfb)
-    path, _, devp = analyse(R[len(R) - total * B * NB:], 4000, POOL_N, 999)
+    path, _, devp = analyse(R[len(R) - total * B * NB:], path_trials, POOL_N, 999)
     gp, famp = summarise(path)
     res = dict(prereg="notes/calib_cash_prereg.md", n_assets=n, span=span, windows=total,
                verdict=verdict(ga), mde_null_a=mde(dfa), mde_null_b=mde(dfb),
@@ -212,7 +219,7 @@ def main(mode):
                null_b_zero_premium=dict(summary=gb.to_dict("records"), by_family=famb.to_dict("records"),
                                         detail=dfb.to_dict("records"), deviation=devb),
                actual_path=dict(summary=gp.to_dict("records"), detail=path.to_dict("records"), deviation=devp))
-    json.dump(res, open(OUT, "w"), indent=1)
+    json.dump(res, open(out, "w"), indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
     print(json.dumps(res["verdict"], indent=1))
     print(ga.round(3).to_string())
 
