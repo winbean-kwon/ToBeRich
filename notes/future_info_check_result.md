@@ -52,3 +52,32 @@
 - **선행 기법:** 퍼뜨림(교란)으로 미래 정보를 찾는 시험은 표준 기법이다. 예로 freqtrade `lookahead-analysis`, PyPI `temporal-leaks`가 있다. arXiv 2607.04958은 이 성질을 비간섭(temporal non-interference)으로 정식화하고, 시험으로 누수를 찾을 수는 있어도 없음을 증명할 수는 없다고 지적한다. 학습 단계 누수에는 정적 분석 연구가 있다(Yang et al., ASE 2022, arXiv 2209.03345). 기여는 "공개된 학습 DRL 모델에 적용했다"로만 주장한다. [check: 인용 전 원문 확인]
 - **표 8.3 권장 문구(A2C·PPO):** "Passed (inference only; W0, 10 dates; training-time leakage and precomputed indicators not tested)". 사전 규칙의 "Passed"에 범위만 붙인 것이다.
 - **부록 B.3 권장 문장:** "Perturbing all raw values dated after t left the decisions taken at the close of t unchanged for all ten saved A2C and PPO models on ten sampled dates, whereas the same test flagged the known date misalignment in the public WaveCorr data (a positive control); like other perturbation-based look-ahead tests, it can reveal but not exclude leakage, and it does not examine training-time leakage or values precomputed within a row."
+
+## 양성 대조 결과 (사전 등록 `notes/future_info_check_pc_prereg.md`, 1회 실행, 2026-12-05)
+- **사전 판정: P1.** 갈래 all에서 10/10을 검출했다(A2C 5/5, PPO 5/5). 판단 불가는 0이고, 반복 실행 차이는 모든 모델에서 0이다.
+  - 표 8.3 칸은 기존 권장 문구를 유지한다.
+  - B.3에 다음 고정 문장을 덧붙인다: "The same test detected an injected one-day look-ahead in the loading step for all ten saved A2C and PPO models (positive control)."
+- **서술(판정 아님):** 모델별로 날짜 10개 중 검출된 날짜 수다. 출력: `replication/future_info_check_pc.json`.
+  - A2C(시드 0–4): 4, 2, 1, 3, 2. 합하면 12/50으로, 날짜당 24%다.
+  - PPO(시드 0–4): 8, 9, 9, 9, 10. 합하면 45/50으로, 날짜당 90%다.
+  - t 시점의 최대 차이: A2C는 6.3e−6~1.8e−3이다. a2c_1은 6.3e−6으로 TOL의 약 6배에 불과하다. PPO는 1.7e−4~3.2e−4다.
+  - tech 갈래(지표 8개만 하루 당김)도 10/10이고, 날짜별 검출 수와 차이가 all 갈래와 사실상 같다.
+
+### 반박 심사 (보고 전)
+1. **새로 확인된 것은 경로뿐이다. 민감도는 새로 잰 값이 아니다.**
+   - 날짜별 검출 패턴이 원래 실행의 "t 뒤 첫 변화가 +1" 패턴과 겹친다. A2C는 12/50 대 12/50으로 날짜까지 일치하고, PPO는 45/50 대 41/50이다.
+   - 하루를 당기면 교란된 t+1 행이 t 행이 된다. 따라서 검출 여부는 "하루치 입력이 흔들릴 때 정책이 TOL보다 크게 반응하는가"로 정해진다.
+   - 즉 이번 대조가 보인 것은 불러오기 단계의 누수가 검사에 걸린다는 경로다. 정책의 민감도 자체는 원래 실행에서 이미 드러난 성질이다(탐색적).
+2. **all과 tech가 같은 것은 버그가 아니다.**
+   - FinRL 상태는 공분산 행렬과 지표 8개이고, 가격은 상태에 없다(`env_portfolio_yahoofinance.py` 240–251행).
+   - all 갈래의 공분산이 하루 당겨진 것은 자체 시험에서 확인했다. 252일 공분산은 하루치가 바뀌어도 거의 변하지 않는다.
+   - 따라서 **공분산만 통한 누수는 이 TOL에서 검출되기 어려울 가능성이 크다(탐색적).**
+3. **모델 단위 10/10은 날짜를 10개 썼기 때문이다.** A2C의 날짜당 검출률은 24%다. 날짜당 검출률을 반드시 함께 적는다.
+4. **대표성 한계:** 이번 누수는 하루치, 모든 지표를 당긴 강한 누수다. 다음 누수에 대한 민감도는 시험하지 않았다.
+   - 일부 열만 새는 누수
+   - 학습 단계 누수
+   - 공분산만 새는 누수
+5. **주장 범위:** P1은 "이 종류의 누수는 잡힌다"는 뜻이다. "누수가 없다"는 증거를 강화하지 않는다.
+
+### 논문 반영 (B.3, 영어 초안용)
+"The same test detected an injected one-day look-ahead in the loading step for all ten saved A2C and PPO models (positive control). Per model–date pair, the injected leak changed the decision at t in 12 of 50 cases for A2C and 45 of 50 for PPO, so model-level detection for A2C relies on testing several dates. Shifting only the technical indicators produced practically the same changes, which suggests that a leak confined to the covariance input would be unlikely to be detected at this tolerance."
