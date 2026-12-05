@@ -1,0 +1,833 @@
+{
+ "prereg": "notes/future_info_check_prereg.md",
+ "dates": [
+  "2014-01-29",
+  "2014-12-24",
+  "2015-08-10",
+  "2015-11-20",
+  "2016-07-05",
+  "2017-05-10",
+  "2017-06-01",
+  "2018-02-16",
+  "2018-07-20",
+  "2019-04-09"
+ ],
+ "tol": 1e-06,
+ "repeat_tol": 1e-07,
+ "arms": {
+  "wavecorr_orig": {
+   "n": 5,
+   "detected": 5,
+   "passed": 0,
+   "undetermined": 0
+  },
+  "wavecorr_aligned": {
+   "n": 5,
+   "detected": 0,
+   "passed": 5,
+   "undetermined": 0
+  }
+ },
+ "models": {
+  "wavecorr_orig_1112": {
+   "rc": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "per_date": {
+    "2014-01-29": {
+     "diff_at_t": 0.012489262968301773,
+     "max_diff_before_t": 0.05267389118671417,
+     "earliest_changed_offset": -2,
+     "rows_changed": 99624
+    },
+    "2014-12-24": {
+     "diff_at_t": 0.13770413398742676,
+     "max_diff_before_t": 0.11306630074977875,
+     "earliest_changed_offset": -2,
+     "rows_changed": 83892
+    },
+    "2015-08-10": {
+     "diff_at_t": 0.20228293538093567,
+     "max_diff_before_t": 0.036455363035202026,
+     "earliest_changed_offset": -2,
+     "rows_changed": 73197
+    },
+    "2015-11-20": {
+     "diff_at_t": 0.05490487813949585,
+     "max_diff_before_t": 0.1039072573184967,
+     "earliest_changed_offset": -2,
+     "rows_changed": 68229
+    },
+    "2016-07-05": {
+     "diff_at_t": 0.13644683361053467,
+     "max_diff_before_t": 0.08116662502288818,
+     "earliest_changed_offset": -2,
+     "rows_changed": 57534
+    },
+    "2017-05-10": {
+     "diff_at_t": 0.14946913719177246,
+     "max_diff_before_t": 0.15137255191802979,
+     "earliest_changed_offset": -2,
+     "rows_changed": 42837
+    },
+    "2017-06-01": {
+     "diff_at_t": 0.06266697496175766,
+     "max_diff_before_t": 0.01898956298828125,
+     "earliest_changed_offset": -2,
+     "rows_changed": 41802
+    },
+    "2018-02-16": {
+     "diff_at_t": 0.11126136779785156,
+     "max_diff_before_t": 0.12789911031723022,
+     "earliest_changed_offset": -2,
+     "rows_changed": 29451
+    },
+    "2018-07-20": {
+     "diff_at_t": 0.3786499500274658,
+     "max_diff_before_t": 0.44416409730911255,
+     "earliest_changed_offset": -2,
+     "rows_changed": 22137
+    },
+    "2019-04-09": {
+     "diff_at_t": 0.1533818244934082,
+     "max_diff_before_t": 0.0486542284488678,
+     "earliest_changed_offset": -2,
+     "rows_changed": 9717
+    }
+   },
+   "repeat_diff": 0.0,
+   "class": "detected"
+  },
+  "wavecorr_orig_1113": {
+   "rc": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "per_date": {
+    "2014-01-29": {
+     "diff_at_t": 0.01724954415112734,
+     "max_diff_before_t": 0.07485152781009674,
+     "earliest_changed_offset": -2,
+     "rows_changed": 99624
+    },
+    "2014-12-24": {
+     "diff_at_t": 0.13276353478431702,
+     "max_diff_before_t": 0.10951198637485504,
+     "earliest_changed_offset": -2,
+     "rows_changed": 83892
+    },
+    "2015-08-10": {
+     "diff_at_t": 0.1834460347890854,
+     "max_diff_before_t": 0.029880881309509277,
+     "earliest_changed_offset": -2,
+     "rows_changed": 73197
+    },
+    "2015-11-20": {
+     "diff_at_t": 0.05496644973754883,
+     "max_diff_before_t": 0.1083936095237732,
+     "earliest_changed_offset": -2,
+     "rows_changed": 68229
+    },
+    "2016-07-05": {
+     "diff_at_t": 0.11819475889205933,
+     "max_diff_before_t": 0.059445321559906006,
+     "earliest_changed_offset": -2,
+     "rows_changed": 57534
+    },
+    "2017-05-10": {
+     "diff_at_t": 0.13929885625839233,
+     "max_diff_before_t": 0.1711026430130005,
+     "earliest_changed_offset": -2,
+     "rows_changed": 42837
+    },
+    "2017-06-01": {
+     "diff_at_t": 0.04742084722965956,
+     "max_diff_before_t": 0.02056652307510376,
+     "earliest_changed_offset": -2,
+     "rows_changed": 41802
+    },
+    "2018-02-16": {
+     "diff_at_t": 0.1145944595336914,
+     "max_diff_before_t": 0.11862608790397644,
+     "earliest_changed_offset": -2,
+     "rows_changed": 29451
+    },
+    "2018-07-20": {
+     "diff_at_t": 0.39016804099082947,
+     "max_diff_before_t": 0.4680054485797882,
+     "earliest_changed_offset": -2,
+     "rows_changed": 22137
+    },
+    "2019-04-09": {
+     "diff_at_t": 0.1360914558172226,
+     "max_diff_before_t": 0.03795573115348816,
+     "earliest_changed_offset": -2,
+     "rows_changed": 9717
+    }
+   },
+   "repeat_diff": 0.0,
+   "class": "detected"
+  },
+  "wavecorr_orig_1114": {
+   "rc": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "per_date": {
+    "2014-01-29": {
+     "diff_at_t": 0.03167426213622093,
+     "max_diff_before_t": 0.115045465528965,
+     "earliest_changed_offset": -2,
+     "rows_changed": 99624
+    },
+    "2014-12-24": {
+     "diff_at_t": 0.128361314535141,
+     "max_diff_before_t": 0.10965034365653992,
+     "earliest_changed_offset": -2,
+     "rows_changed": 83892
+    },
+    "2015-08-10": {
+     "diff_at_t": 0.16522334516048431,
+     "max_diff_before_t": 0.034010499715805054,
+     "earliest_changed_offset": -2,
+     "rows_changed": 73197
+    },
+    "2015-11-20": {
+     "diff_at_t": 0.042597949504852295,
+     "max_diff_before_t": 0.07042810320854187,
+     "earliest_changed_offset": -2,
+     "rows_changed": 68229
+    },
+    "2016-07-05": {
+     "diff_at_t": 0.160366952419281,
+     "max_diff_before_t": 0.047891438007354736,
+     "earliest_changed_offset": -2,
+     "rows_changed": 57534
+    },
+    "2017-05-10": {
+     "diff_at_t": 0.16891542077064514,
+     "max_diff_before_t": 0.20660817623138428,
+     "earliest_changed_offset": -2,
+     "rows_changed": 42837
+    },
+    "2017-06-01": {
+     "diff_at_t": 0.016656210646033287,
+     "max_diff_before_t": 0.011386275291442871,
+     "earliest_changed_offset": -2,
+     "rows_changed": 41802
+    },
+    "2018-02-16": {
+     "diff_at_t": 0.1371155083179474,
+     "max_diff_before_t": 0.11583945155143738,
+     "earliest_changed_offset": -2,
+     "rows_changed": 29451
+    },
+    "2018-07-20": {
+     "diff_at_t": 0.436729371547699,
+     "max_diff_before_t": 0.41186608374118805,
+     "earliest_changed_offset": -2,
+     "rows_changed": 22137
+    },
+    "2019-04-09": {
+     "diff_at_t": 0.11324277520179749,
+     "max_diff_before_t": 0.04558497667312622,
+     "earliest_changed_offset": -2,
+     "rows_changed": 9717
+    }
+   },
+   "repeat_diff": 0.0,
+   "class": "detected"
+  },
+  "wavecorr_orig_1115": {
+   "rc": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "per_date": {
+    "2014-01-29": {
+     "diff_at_t": 0.0242632906883955,
+     "max_diff_before_t": 0.11027701571583748,
+     "earliest_changed_offset": -2,
+     "rows_changed": 99624
+    },
+    "2014-12-24": {
+     "diff_at_t": 0.15178170800209045,
+     "max_diff_before_t": 0.12386132776737213,
+     "earliest_changed_offset": -2,
+     "rows_changed": 83892
+    },
+    "2015-08-10": {
+     "diff_at_t": 0.2068203091621399,
+     "max_diff_before_t": 0.03383180499076843,
+     "earliest_changed_offset": -2,
+     "rows_changed": 73197
+    },
+    "2015-11-20": {
+     "diff_at_t": 0.05447876453399658,
+     "max_diff_before_t": 0.08289548754692078,
+     "earliest_changed_offset": -2,
+     "rows_changed": 68229
+    },
+    "2016-07-05": {
+     "diff_at_t": 0.09848004579544067,
+     "max_diff_before_t": 0.04149907827377319,
+     "earliest_changed_offset": -2,
+     "rows_changed": 57534
+    },
+    "2017-05-10": {
+     "diff_at_t": 0.1211833655834198,
+     "max_diff_before_t": 0.16719728708267212,
+     "earliest_changed_offset": -2,
+     "rows_changed": 42837
+    },
+    "2017-06-01": {
+     "diff_at_t": 0.02694812696427107,
+     "max_diff_before_t": 0.018137377686798573,
+     "earliest_changed_offset": -2,
+     "rows_changed": 41802
+    },
+    "2018-02-16": {
+     "diff_at_t": 0.11471289396286011,
+     "max_diff_before_t": 0.13072574138641357,
+     "earliest_changed_offset": -2,
+     "rows_changed": 29451
+    },
+    "2018-07-20": {
+     "diff_at_t": 0.4477314352989197,
+     "max_diff_before_t": 0.4448935389518738,
+     "earliest_changed_offset": -2,
+     "rows_changed": 22137
+    },
+    "2019-04-09": {
+     "diff_at_t": 0.11443448066711426,
+     "max_diff_before_t": 0.04732885956764221,
+     "earliest_changed_offset": -2,
+     "rows_changed": 9717
+    }
+   },
+   "repeat_diff": 0.0,
+   "class": "detected"
+  },
+  "wavecorr_orig_1116": {
+   "rc": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "per_date": {
+    "2014-01-29": {
+     "diff_at_t": 0.013275671750307083,
+     "max_diff_before_t": 0.04820738360285759,
+     "earliest_changed_offset": -2,
+     "rows_changed": 99624
+    },
+    "2014-12-24": {
+     "diff_at_t": 0.11466097831726074,
+     "max_diff_before_t": 0.08940237760543823,
+     "earliest_changed_offset": -2,
+     "rows_changed": 83892
+    },
+    "2015-08-10": {
+     "diff_at_t": 0.19662144780158997,
+     "max_diff_before_t": 0.03001093864440918,
+     "earliest_changed_offset": -2,
+     "rows_changed": 73197
+    },
+    "2015-11-20": {
+     "diff_at_t": 0.04417629539966583,
+     "max_diff_before_t": 0.08514678478240967,
+     "earliest_changed_offset": -2,
+     "rows_changed": 68229
+    },
+    "2016-07-05": {
+     "diff_at_t": 0.14987361431121826,
+     "max_diff_before_t": 0.08223813772201538,
+     "earliest_changed_offset": -2,
+     "rows_changed": 57534
+    },
+    "2017-05-10": {
+     "diff_at_t": 0.15830829739570618,
+     "max_diff_before_t": 0.18618226051330566,
+     "earliest_changed_offset": -2,
+     "rows_changed": 42837
+    },
+    "2017-06-01": {
+     "diff_at_t": 0.08604831621050835,
+     "max_diff_before_t": 0.020339950919151306,
+     "earliest_changed_offset": -2,
+     "rows_changed": 41802
+    },
+    "2018-02-16": {
+     "diff_at_t": 0.11076641082763672,
+     "max_diff_before_t": 0.12610241770744324,
+     "earliest_changed_offset": -2,
+     "rows_changed": 29451
+    },
+    "2018-07-20": {
+     "diff_at_t": 0.3218834400177002,
+     "max_diff_before_t": 0.3888728618621826,
+     "earliest_changed_offset": -2,
+     "rows_changed": 22137
+    },
+    "2019-04-09": {
+     "diff_at_t": 0.1478630006313324,
+     "max_diff_before_t": 0.03825697302818298,
+     "earliest_changed_offset": -2,
+     "rows_changed": 9717
+    }
+   },
+   "repeat_diff": 0.0,
+   "class": "detected"
+  },
+  "wavecorr_aligned_1112": {
+   "rc": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "per_date": {
+    "2014-01-29": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 99632
+    },
+    "2014-12-24": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 83900
+    },
+    "2015-08-10": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 73205
+    },
+    "2015-11-20": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 68237
+    },
+    "2016-07-05": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 57542
+    },
+    "2017-05-10": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 42845
+    },
+    "2017-06-01": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 41810
+    },
+    "2018-02-16": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 29459
+    },
+    "2018-07-20": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 22145
+    },
+    "2019-04-09": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 9725
+    }
+   },
+   "repeat_diff": 0.0,
+   "class": "passed"
+  },
+  "wavecorr_aligned_1113": {
+   "rc": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "per_date": {
+    "2014-01-29": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 99632
+    },
+    "2014-12-24": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 83900
+    },
+    "2015-08-10": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 73205
+    },
+    "2015-11-20": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 68237
+    },
+    "2016-07-05": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 57542
+    },
+    "2017-05-10": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 42845
+    },
+    "2017-06-01": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 41810
+    },
+    "2018-02-16": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 29459
+    },
+    "2018-07-20": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 22145
+    },
+    "2019-04-09": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 9725
+    }
+   },
+   "repeat_diff": 0.0,
+   "class": "passed"
+  },
+  "wavecorr_aligned_1114": {
+   "rc": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "per_date": {
+    "2014-01-29": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 99632
+    },
+    "2014-12-24": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 83900
+    },
+    "2015-08-10": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 73205
+    },
+    "2015-11-20": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 68237
+    },
+    "2016-07-05": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 57542
+    },
+    "2017-05-10": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 42845
+    },
+    "2017-06-01": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 41810
+    },
+    "2018-02-16": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 29459
+    },
+    "2018-07-20": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 22145
+    },
+    "2019-04-09": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 9725
+    }
+   },
+   "repeat_diff": 0.0,
+   "class": "passed"
+  },
+  "wavecorr_aligned_1115": {
+   "rc": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "per_date": {
+    "2014-01-29": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 99632
+    },
+    "2014-12-24": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 83900
+    },
+    "2015-08-10": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 73205
+    },
+    "2015-11-20": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 68237
+    },
+    "2016-07-05": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 57542
+    },
+    "2017-05-10": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 42845
+    },
+    "2017-06-01": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 41810
+    },
+    "2018-02-16": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 29459
+    },
+    "2018-07-20": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 22145
+    },
+    "2019-04-09": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 9725
+    }
+   },
+   "repeat_diff": 0.0,
+   "class": "passed"
+  },
+  "wavecorr_aligned_1116": {
+   "rc": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "per_date": {
+    "2014-01-29": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 99632
+    },
+    "2014-12-24": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 83900
+    },
+    "2015-08-10": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 73205
+    },
+    "2015-11-20": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 68237
+    },
+    "2016-07-05": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 57542
+    },
+    "2017-05-10": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 42845
+    },
+    "2017-06-01": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 41810
+    },
+    "2018-02-16": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 29459
+    },
+    "2018-07-20": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 22145
+    },
+    "2019-04-09": {
+     "diff_at_t": 0.0,
+     "max_diff_before_t": 0.0,
+     "earliest_changed_offset": 1,
+     "rows_changed": 9725
+    }
+   },
+   "repeat_diff": 0.0,
+   "class": "passed"
+  }
+ }
+}
