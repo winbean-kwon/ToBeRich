@@ -139,9 +139,11 @@ def summarise(df):
     """Per rule and W: largest acceptance and smallest power over the criterion classes, and per family."""
     df = df.assign(fam=df.cls.map(family))
     crit = df[df.fam.notnull()]
-    g = crit.groupby(["rule", "W"]).agg(fp_max=("fp", "max"), p236=("power_%s" % bp.DELTAS[0], "min"),
-                                        p5=("power_%s" % bp.DELTAS[1], "min")).reset_index()
-    fam = crit.groupby(["rule", "W", "fam"]).agg(fp_max=("fp", "max"), p5=("power_%s" % bp.DELTAS[1], "min")).reset_index()
+    p236, p5 = "power_%s" % bp.DELTAS[0], "power_%s" % bp.DELTAS[1]
+    g = crit.groupby(["rule", "W"]).agg({"fp": "max", p236: "min", p5: "min"}).reset_index()
+    g = g.rename(columns={"fp": "fp_max", p236: "p236", p5: "p5"})          # pandas 0.24 compatible
+    fam = crit.groupby(["rule", "W", "fam"]).agg({"fp": "max", p5: "min"}).reset_index()
+    fam = fam.rename(columns={"fp": "fp_max", p5: "p5"})
     return g, fam
 
 
