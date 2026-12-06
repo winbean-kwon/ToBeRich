@@ -1,0 +1,61 @@
+INFO:src.agents.memory_augmented_sac_agent:Memory-Augmented SAC Agent initialized: state_dim=114, action_dim=4, network_type=LSTM, auto_tune_alpha=True
+INFO:src.agents.memory_augmented_sac_agent:Model loaded from models/robustness/sac_LSTM_seed_42_best.pth
+INFO:src.agents.memory_augmented_sac_agent:Memory-Augmented SAC Agent initialized: state_dim=114, action_dim=4, network_type=GRU, auto_tune_alpha=True
+INFO:src.agents.memory_augmented_sac_agent:Memory-Augmented SAC Agent initialized: state_dim=114, action_dim=4, network_type=TRANSFORMER, auto_tune_alpha=True
+INFO:src.agents.sac_agent:SAC Agent initialized: state_dim=34, action_dim=4, auto_tune_alpha=True
+Loading test data...
+Test period: 2023-02-01 00:00:00 to 2024-12-27 00:00:00
+Test days: 375
+
+[1/4] Evaluating Memory-Augmented SAC (LSTM)...
+  Loading model from: models/robustness/sac_LSTM_seed_42_best.pth
+  -> Return: 35.55%, Sharpe: 0.599, Costs: $12436.63, MaxDD: 36.61%
+
+[1b/4] Evaluating Memory-Augmented SAC (GRU)...
+  Warning: GRU Model not found. Checked: ['models/sac_gru_causal_best.pth', 'models/sac_gru_causal.pth']
+
+[1c/4] Evaluating Memory-Augmented SAC (Transformer)...
+  Warning: Transformer Model not found: models/sac_transformer_causal.pth
+
+[2/4] Evaluating Standard SAC (MLP)...
+  Warning: Baseline Model not found.
+
+[3/4] Evaluating Classical Baselines...
+  -> Equal-Weight Return: 32.54%, Sharpe: 1.628
+
+[4/4] Evaluating Buy-and-Hold SPY...
+  -> Buy-Hold Return: 61.12%, Sharpe: 1.035
+
+================================================================================
+FINAL RESULTS COMPARISON
+================================================================================
+             agent   final_value  total_return  annualized_return  sharpe_ratio  volatility  max_drawdown  total_transaction_costs
+Equal-Weight (1/N) 132537.027941     32.537028          25.457072      1.628332   14.405587      8.512884                 0.000000
+  Buy-and-Hold SPY 161124.597038     61.124597          46.821092      1.035399   43.288709     36.606461               150.000000
+ Memory SAC (LSTM) 135545.789626     35.545790          27.745034      0.599457   42.947281     36.606461             12436.629694
+
+Success: Results saved to: results/paper_comparison_results.csv
+Traceback (most recent call last):
+  File "/home/ksbda/r273/repo/scripts/evaluate_for_paper.py", line 362, in <module>
+    run_experiments(data_path=args.data, model_path=args.model)
+  File "/home/ksbda/r273/repo/scripts/evaluate_for_paper.py", line 274, in run_experiments
+    generate_plots(results)
+  File "/home/ksbda/r273/repo/scripts/evaluate_for_paper.py", line 283, in generate_plots
+    fig, axes = plt.subplots(2, 3, figsize=(18, 12))
+  File "/home/ksbda/r97/env/lib/python3.10/site-packages/matplotlib/pyplot.py", line 1776, in subplots
+    fig = figure(**fig_kw)
+  File "/home/ksbda/r97/env/lib/python3.10/site-packages/matplotlib/pyplot.py", line 1041, in figure
+    manager = new_figure_manager(
+  File "/home/ksbda/r97/env/lib/python3.10/site-packages/matplotlib/pyplot.py", line 551, in new_figure_manager
+    return _get_backend_mod().new_figure_manager(*args, **kwargs)
+  File "/home/ksbda/r97/env/lib/python3.10/site-packages/matplotlib/backend_bases.py", line 3504, in new_figure_manager
+    return cls.new_figure_manager_given_figure(num, fig)
+  File "/home/ksbda/r97/env/lib/python3.10/site-packages/matplotlib/backend_bases.py", line 3509, in new_figure_manager_given_figure
+    return cls.FigureCanvas.new_manager(figure, num)
+  File "/home/ksbda/r97/env/lib/python3.10/site-packages/matplotlib/backend_bases.py", line 1785, in new_manager
+    return cls.manager_class.create_with_canvas(cls, figure, num)
+  File "/home/ksbda/r97/env/lib/python3.10/site-packages/matplotlib/backends/_backend_tk.py", line 535, in create_with_canvas
+    window = tk.Tk(className="matplotlib")
+  File "/home/ksbda/r97/env/lib/python3.10/tkinter/__init__.py", line 2299, in __init__
+    self.tk = _tkinter.create(screenName, baseName, className, interactive, wantobjects, useTk, sync, use)
+_tkinter.TclError: couldn't connect to display ":0"

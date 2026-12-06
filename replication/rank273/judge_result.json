@@ -1,0 +1,25 @@
+{
+  "reported": {
+    "memory_sac_lstm": 0.86,
+    "equal_weight": 1.54
+  },
+  "C1": "not_applicable (reported proposed < anchor)",
+  "mock_markers": [],
+  "sharpe_by_seed": {
+    "42": 0.6415584981917111,
+    "43": 0.005140568308921921,
+    "44": 0.18460714937207565
+  },
+  "mean_sharpe": 0.2771,
+  "target": {
+    "diff": -0.5829,
+    "cls": "not_reproduced"
+  },
+  "anchor": {
+    "ours": 1.628,
+    "diff": 0.088,
+    "cls": "data_mismatch"
+  },
+  "lstm_above_ew_ours": false,
+  "overall": "N"
+}

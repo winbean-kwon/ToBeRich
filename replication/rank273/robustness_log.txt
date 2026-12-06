@@ -1,0 +1,42 @@
+INFO:src.agents.memory_augmented_sac_agent:Memory-Augmented SAC Agent initialized: state_dim=114, action_dim=4, network_type=LSTM, auto_tune_alpha=True
+INFO:src.agents.memory_augmented_sac_agent:Model loaded from models/robustness/sac_LSTM_seed_42_best.pth
+INFO:src.agents.memory_augmented_sac_agent:Memory-Augmented SAC Agent initialized: state_dim=114, action_dim=4, network_type=LSTM, auto_tune_alpha=True
+INFO:src.agents.memory_augmented_sac_agent:Model loaded from models/robustness/sac_LSTM_seed_43_best.pth
+INFO:src.agents.memory_augmented_sac_agent:Memory-Augmented SAC Agent initialized: state_dim=114, action_dim=4, network_type=LSTM, auto_tune_alpha=True
+INFO:src.agents.memory_augmented_sac_agent:Model loaded from models/robustness/sac_LSTM_seed_44_best.pth
+================================================================================
+ROBUSTNESS EVALUATION (Using Existing Checkpoints)
+Architectures: ['LSTM']
+Seeds: [42, 43, 44]
+================================================================================
+
+Test Period: 2023-01-31 00:00:00 to 2024-12-27 00:00:00
+Test Days: 376
+
+
+========================================
+Evaluating Architecture: LSTM
+========================================
+[LSTM | Seed 42] Loading BEST checkpoint
+  [OK] Return: 38.01% | Sharpe: 0.642 | Costs: $11708
+[LSTM | Seed 43] Loading BEST checkpoint
+  [OK] Return: 2.58% | Sharpe: 0.005 | Costs: $13013
+[LSTM | Seed 44] Loading BEST checkpoint
+  [OK] Return: 5.69% | Sharpe: 0.185 | Costs: $19390
+
+[OK] Detailed results saved to: results/robustness/detailed_results_multi_arch.csv
+
+================================================================================
+ROBUSTNESS SUMMARY (Aggregated over seeds)
+================================================================================
+             total_return                 ... total_transaction_costs                      
+                     mean     std    min  ...                     std        min        max
+architecture                              ...                                              
+LSTM               15.425  19.621  2.577  ...                4110.733  11708.208  19390.328
+
+[1 rows x 14 columns]
+
+[OK] LaTeX robustness table saved to: results/robustness/robustness_table.tex
+[OK] LaTeX master table saved to: results/robustness/master_table.tex
+
+[OK] Robustness evaluation complete!

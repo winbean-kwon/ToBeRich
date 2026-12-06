@@ -1,0 +1,43 @@
+[                       0%                       ][**********************50%                       ]  2 of 4 completed[**********************75%***********            ]  3 of 4 completed[*********************100%***********************]  4 of 4 completed
+[*********************100%***********************]  1 of 1 completed
+================================================================================
+HEADLINE DATASET PREPARATION PIPELINE
+================================================================================
+
+1. Downloading Raw Data...
+Downloading 4 assets from 2015-02-01 to 2024-12-31...
+Saved to data/raw/asset_prices_1d.csv
+Downloading VIX data...
+Saved to data/raw/vix.csv
+Saved to data/raw/treasury_10y.csv
+
+Download complete!
+Assets: ['BTC-USD', 'GLD', 'SPY', 'TLT']
+Date range: 2015-02-01 to 2024-12-31
+Total trading days: 3621
+
+2. Preprocessing Data...
+Preparing dataset...
+Dataset shape before missing data handling: (1936, 14)
+Dataset shape after forward fill: (1936, 14)
+Dataset shape after dropping all-NaN rows: (1936, 14)
+Dataset shape: (1936, 14)
+Date range: 2015-03-10 00:00:00 to 2024-12-27 00:00:00
+
+3. Generating Technical Features...
+   OK Technical features generated. Shape: (1877, 58)
+
+4. Detecting Market Regimes (GMM)...
+Fitting GMM with 3 regimes...
+GMM fitting complete!
+   OK Final causal dataset saved to data/processed/complete_dataset_causal.csv
+
+5. Dataset Summary:
+--------------------------------------------------------------------------------
+Total features: 59
+Total observations: 1877 trading days
+Date range: 2015-06-24 to 2024-12-27
+
+================================================================================
+DATASET PIPELINE COMPLETE!
+================================================================================

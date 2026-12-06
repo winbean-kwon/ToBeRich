@@ -1,0 +1,34 @@
+2026-12-06 16:40:59 START setup
+7ec4922400debb2dc1268dfaeaafab377edd1a54
+models:
+
+results:
+ENV torch 2.6.0+cu124 gymnasium 1.4.0 yfinance 1.8.0 hmmlearn 0.3.3 pandas 2.3.3 numpy 1.26.4
+2026-12-06 16:41:36 DONE setup (no packages added)
+2026-12-06 20:48:37 START step1_prepare_headline
+2026-12-06 20:48:43 DONE step1 rc=0 secs=6
+mock_lines: 0
+DATA rows 1877 first 2015-06-24 last 2024-12-27 test_rows 376 test_start 2023-01-31
+2026-12-06 20:49:34 START pilot5000
+2026-12-06 20:51:26 DONE pilot5000 rc=1 secs=112
+PILOT273_DONE
+FIX mkdir models/robustness (missing folder)
+2026-12-06 20:54:43 START pilot5000b
+2026-12-06 20:57:41 DONE pilot5000b rc=0 secs=178
+PILOT273_DONE_B
+ESTIMATE pilot 178s/5000 steps -> 2.0 h/seed, 5.9 h for 3 seeds (<= 48 h): main run
+2026-12-06 20:58:28 START train seed 42
+2026-12-06 20:58:51 ABORT main run: C: free 20 GB < 25 GB start condition (prereg §4); stopped within 1 min, no output viewed, checkpoints and log deleted
+2026-12-06 21:02:55 DISK compacted ext4.vhdx 28.4->22.5 GB; C: free 30.6 GB (>=25) ; restarting main run from scratch
+ESTIMATE pilot 178s/5000 steps -> 2.0 h/seed, 5.9 h for 3 seeds (<= 48 h): main run
+2026-12-06 21:02:55 START train seed 42
+2026-12-06 23:01:02 DONE train seed 42 rc=0
+2026-12-06 23:01:02 START train seed 43
+2026-12-07 00:47:07 DONE train seed 43 rc=0
+2026-12-07 00:47:07 START train seed 44
+2026-12-07 02:33:04 DONE train seed 44 rc=1
+2026-12-07 02:33:04 START robustness_eval
+2026-12-07 02:33:09 DONE robustness_eval rc=0
+2026-12-07 02:33:09 START eval_for_paper
+2026-12-07 02:34:47 DONE eval_for_paper rc=1
+MAIN273_DONE
