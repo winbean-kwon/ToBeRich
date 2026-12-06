@@ -18,7 +18,8 @@ maps = {
 }
 for fn, m in maps.items():
     p = base/fn; s = p.read_text(); log=[]
-    s = s.replace('Appendix B', '\x00APPA\x00')  # old benchmark appendix -> A
+    title, rest = s.split('\n', 1)
+    s = title + '\n' + rest.replace('Appendix B', '\x00APPA\x00')  # old benchmark appendix -> A (title kept)
     def chap(mo):
         n=mo.group(1); r=m['Chapter'].get(n); log.append(('Chapter '+n, r)); return r or mo.group(0)
     s = re.sub(r'Chapter (\d)\b', chap, s)
