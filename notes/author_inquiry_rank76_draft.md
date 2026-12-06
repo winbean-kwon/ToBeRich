@@ -1,4 +1,6 @@
-# 76위 저자 문의 메일 초안 (2026-12-05, 사용자가 직접 발송)
+# 76위 저자 문의 메일 초안 (2026-12-05)
+
+> **보내지 않음(사용자 결정, 2026-12-06).** 논문에는 저자 확인 없이 공개 코드와 논문 본문이 보여 주는 것만 쓴다.
 
 - 대상: arXiv 2601.18811, "Variational Quantum Circuit-Based Reinforcement Learning for Dynamic Portfolio Optimization"(Gurgul, Chen, Lessmann). 공개 저장소는 VincentGurgul/qrl-dpo-public(평가자 A가 본 커밋 c8bd4e0).
 - 받는 사람: 논문에 적힌 교신 저자. 주소는 사용자가 논문 PDF에서 확인한다.
