@@ -71,3 +71,5 @@
 - 2026-12-06: 논문·저장소 읽기, 이 문서와 판정 스크립트 작성.
 - 2026-12-06 16:43–16:47 (서버 `~/r364`): micromamba python 3.7 환경을 만들고 requirements 고정 버전을 설치했다. TF 1.14의 pb2 파일이 protobuf 4.24에서 import에 실패했다. 그래서 protobuf==3.20.3을 고정했다(R2의 최소 고정). 세션 시험은 통과했다. 저장소는 20ff832이다.
 - 같은 날, 자료 순서를 확인했다. 자료 폴더를 `/mnt/c/Users/ksbda/r364data/{can,us,covid}`(NTFS)에 복사했다. NTFS `listdir` 순서는 세 자료셋 모두 이름 순서(대소문자 구분·무시 모두)와 같았다. WSL ext4의 순서는 달랐고, 앞 50개의 **종목 집합도 달랐다**. 그래서 §0대로 NTFS 위치를 쓴다. 고른 50개는 서버 `~/r364/logs/listdir_order.txt`에 있다(Can: ABX…PWF, US: AAP…CNA, Covid: AEM…MIC).
+- 20:57:51 첫 시험 실행 시도: 실험 수를 바꾸는 치환이 저장소 파일의 CRLF 줄바꿈 때문에 적용되지 않았다. 출력을 보지 않고 멈췄다.
+- 20:58:08 다시 시작했다. 20:58:44에 끝났다(rc=1, 36초). 결과는 `notes/rank364_repro_result.md`에 있다(U, 예산 초과).
