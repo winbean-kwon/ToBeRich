@@ -217,12 +217,12 @@ Of the 169 records that passed S1 and whose full text we could read, 7 linked an
 | Gurgul et al. (2026), quantum RL | Not reproduced | Sharpe −0.41 and −0.27 against 0.73 and 0.65 reported; equal-weight anchor matches |
 | Pavithra and Vijayashree (2026a), event-driven graph RL | Undetermined (not executable) | The training script stops before training with an error that every library version tried reproduces; passing it requires a code change outside the permitted list |
 | Espiga-Fernández et al. (2025), gymfolio (environment software) | Undetermined (no reported value) | The paper reports no out-of-sample value of its own |
-| VisionTrader | Undetermined (over budget) | Memory exceeded on the available hardware; estimated run time far beyond the budget |
+| VisionTrader | Undetermined (over budget on our hardware) | Memory exceeded on the available hardware; a rough extrapolation put one run far beyond the budget |
 | Pavithra and Vijayashree (2026b), memory-augmented SAC | [pending] | |
-| WaveCorr, journal version | Undetermined (over budget) | Estimated about 180 hours for the specified runs |
+| WaveCorr, journal version | Undetermined (over budget) | Estimated about 180 hours by the pre-specified formula (about 70–90 hours from epoch times alone); same method as WaveCorr above, not an independent case |
 | Qiu et al. (2021), quantum finance system | [pending] | |
 
-[check: human and compute time per paper; final status of the two pending rows; citations for the second Pavithra and Vijayashree paper, gymfolio, VisionTrader and Qiu et al..]
+[check: human time was not recorded per paper as specified; state this as a limitation. Compute time per paper; final status of the two pending rows; citations for the second Pavithra and Vijayashree paper, gymfolio, VisionTrader and Qiu et al..]
 
 **The first executed paper.** Gurgul et al. (2026) compare agents based on variational quantum circuits with classical agents over seven expanding-window folds. We executed the public code with its seed, the statevector simulator and data from the same source for the stated period. The quantum agents' seven-fold mean Sharpe ratios were −0.41 and −0.27, against 0.73 and 0.65 reported, and neither exceeded our mean–variance benchmark. The equal-weight anchor matched (0.457 against 0.438) but the mean–variance anchor did not (0.558 against 0.592). The paper states a cost of 0.15% per trade, which the public code does not charge. Over further seeds run after the verdict, the quantum agents' mean Sharpe ratios ranged from −0.41 to 0.75, so a single run, ours or the authors', is weak evidence in either direction. The paper also reports deploying the trained circuits on quantum hardware and does not state whether its Sharpe ratios come from that deployment or from simulation, so the difference between hardware and simulator remains the largest unresolved factor.
 
