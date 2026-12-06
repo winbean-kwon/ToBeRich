@@ -1,0 +1,51 @@
+{
+  "best_product": "NZDCHF",
+  "best_stock_sr": 0.7903316347348683,
+  "per_product": {
+    "AUDCAD": {
+      "final_value": 0.9434889791387077,
+      "sharpe": -0.26286090176928584,
+      "steps": 406
+    },
+    "AUDUSD": {
+      "final_value": 0.9459529247005094,
+      "sharpe": -0.1409392292600211,
+      "steps": 406
+    },
+    "EURAUD": {
+      "final_value": 0.9803486986619605,
+      "sharpe": -0.03734114271053957,
+      "steps": 406
+    },
+    "EURCAD": {
+      "final_value": 0.9278724768774821,
+      "sharpe": -0.4209255780898077,
+      "steps": 406
+    },
+    "EURUSD": {
+      "final_value": 0.9295928261724928,
+      "sharpe": -0.4459022093795163,
+      "steps": 406
+    },
+    "GBPUSD": {
+      "final_value": 0.9492438109618726,
+      "sharpe": -0.14280437044824806,
+      "steps": 406
+    },
+    "NZDCHF": {
+      "final_value": 1.1597210272818301,
+      "sharpe": 0.7903316347348683,
+      "steps": 406
+    },
+    "NZDUSD": {
+      "final_value": 1.0104593291492936,
+      "sharpe": 0.11726690969226673,
+      "steps": 406
+    },
+    "USDCHF": {
+      "final_value": 1.1448429753589362,
+      "sharpe": 0.9552392715322091,
+      "steps": 406
+    }
+  }
+}

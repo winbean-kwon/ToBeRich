@@ -1,0 +1,18 @@
+{
+  "reported": {
+    "qfpis1": 1.6132,
+    "best_stock": 0.2727
+  },
+  "ours": 3.9225836282184225,
+  "target": {
+    "diff": 2.3094,
+    "cls": "not_reproduced"
+  },
+  "anchor": {
+    "ours": 0.7903316347348683,
+    "diff": 0.5176,
+    "cls": "data_mismatch"
+  },
+  "C1_ours": true,
+  "overall": "N"
+}
