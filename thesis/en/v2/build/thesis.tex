@@ -134,17 +134,27 @@ the extension is complete.{]}}
 
 \section{Motivation}\label{motivation}
 
-Deep reinforcement learning (RL) has become a common approach to
-portfolio allocation. A typical paper trains a policy that maps recent
-market data to portfolio weights, evaluates it on a held-out period, and
-reports that it outperforms a market index and a set of baselines (e.g.,
-Jiang et al., 2017; Liu et al., 2021; Sun et al., 2023; Kim et al.,
-2025; Chen et al., 2026). Such reports are difficult to assess from the
-papers alone. Results may be given for a single test period and a single
-training run; transaction costs are described in the text, but whether
-the code charges them is not usually shown; and the comparison set often
-omits the equal-weight (1/N) portfolio, which is hard to beat out of
-sample (DeMiguel et al., 2009).
+A reported result may come from a single training run, with the seed and
+final settings that produced it not stated. Because
+reinforcement-learning (RL) results can change with the seed and with
+implementation and evaluation choices (Henderson et al., 2018), such a
+result shows what one run produced, not how typical that run is. For RL
+portfolio methods, this thesis asks whether the authors' released code
+yields the reported values, and whether the reported advantage remains
+when transaction costs are charged and equal weight is included as a
+baseline.
+
+Deep RL has become a common approach to portfolio allocation. A typical
+paper trains a policy that maps recent market data to portfolio weights,
+evaluates it on a held-out period, and reports that it outperforms a
+market index and a set of baselines (e.g., Jiang et al., 2017; Liu et
+al., 2021; Sun et al., 2023; Kim et al., 2025; Chen et al., 2026). Such
+reports are difficult to assess from the papers alone. Results may be
+given for a single test period and a single training run, without the
+seed or the final settings that produced them; transaction costs are
+described in the text, but whether the code charges them is not usually
+shown; and the comparison set often omits the equal-weight (1/N)
+portfolio, which is hard to beat out of sample (DeMiguel et al., 2009).
 
 The author met these difficulties first as a developer. An RL allocation
 system built for this thesis on 44 cryptocurrency pairs earned a test
