@@ -24,15 +24,15 @@ The twelve papers judged in Sections 6.12–6.13 come from a convenience sample 
 
 | Stage | Records 1–120 | Records 121–435 |
 |---|---|---|
-| Screened | 120 | [pending] |
-| Excluded at S1 (scope) | 14 (1 borderline) | [pending] |
-| Undetermined at S1 | 1 | [pending] |
-| No free full text found (S2) | 57 | [pending] |
-| Full text not accessible (S2) | 1 | [pending] |
-| No linked author repository with code (S3) | 45 (1 borderline) | [pending] |
-| **Included** | **2** | [pending] |
+| Screened | 120 | 315 |
+| Excluded at S1 (scope) | 14 (1 borderline) | 36 (1 borderline) |
+| Undetermined at S1 | 1 | 0 |
+| No free full text found (S2) | 57 | 134 |
+| Full text not accessible (S2) | 1 | 23 |
+| No linked author repository with code (S3) | 45 (1 borderline) | 117 (2 borderline) |
+| **Included** | **2** | **5 (1 borderline)** |
 
-As an exploratory description, of the 47 records that passed S1 and whose full text we could read, 2 linked an author repository with training or evaluation code (Wilson 95% interval about 1–14%). The sample favors papers with free full texts and comes from a single title search, so this is a description of the sample, not an estimate of code availability in the field.
+As an exploratory description, of the 169 records in both rounds that passed S1 and whose full text we could read, 7 linked an author repository with training or evaluation code (one of them a borderline case; Wilson 95% interval about 2–8%). The sample favors papers with free full texts and comes from a single title search, so this is a description of the sample, not an estimate of code availability in the field.
 
 **Screening and its limits.** We applied the written criteria and coding guide to every record. There was no independent second screener or rater, so the screening decisions and checklist codes were not checked for agreement. Records that could not be read automatically were opened in a browser; records that still could not be read are reported as not accessible rather than excluded. Author web pages, one of the registered routes for S2, were not searched. [check: a single declaration of AI-tool use for the whole thesis (literature screening, code analysis, drafting), worded according to the university's regulations, in the acknowledgments or a separate statement.]
 
