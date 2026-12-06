@@ -37,7 +37,7 @@
 - **고전 DDPG는 7접힘 중 4개에서 사실상 동일 비중으로 무너졌다.** 그래서 고전 대 양자 비교는 정보가 없다.
 
 ## 3. 한계
-- **QPU 대 시뮬레이터:** 표 5.1의 양자 행은 IBM QPU 추론(10,000샷) 결과다(논문 본문과 부록). 우리는 학습과 추론을 모두 상태벡터 시뮬레이터로 했다. 남아 있는 원인 가운데 가장 크다. 샷 잡음을 넣는 것은 코드 변경이라 사전 등록 범위 밖이다.
+- **QPU 대 시뮬레이터:** 논문(4.4절)은 학습을 모두 잡음 없는 상태벡터 시뮬레이터에서 했고, 학습된 회로를 IBM Eagle r3 QPU에서 추론으로 실행했다(10,000샷)고 적는다. 그 목적은 하드웨어 지연 시간 측정이라고 적는다. 표 5.1의 'IBM Eagle r3 QPU' 각주(3)는 실행 시간 열에만 붙어 있다. **샤프가 QPU 추론에서 나왔는지 시뮬레이터에서 나왔는지는 논문에 명시되어 있지 않다.** (탐색적 관찰: 양자 DDPG의 클라우드 작업 시간 23분을 호출당 약 12초로 나누면 약 115회다. 이는 30일 재조정 시점 수와 비슷한 규모라, QPU 추론으로 시험 구간을 평가했을 가능성과 맞는다. 확인된 사실은 아니다.) 우리는 학습과 추론을 모두 상태벡터 시뮬레이터로 했다. 보고 샤프가 QPU에서 나왔다면 이것이 남은 원인 가운데 가장 크다. 샷 잡음을 넣는 것은 코드 변경이라 사전 등록 범위 밖이다. 저자 문의 질문 4로 확인한다.
 - **자료:** 논문 본문은 기간을 2011년 8월~2025년 9월로 적는다. 이것은 config와 같고 약 3,540 거래일이므로, 논문의 "5049"와는 맞지 않는다. 따라서 A1의 "접힘 경계가 다를 것"이라는 예상은 근거가 약하다. 수정주가 개정이 더 그럴듯한 원인이다.
 - **동일 비중 일치의 증거력:** 0.02 일치는 약한 증거다. 시작이나 끝을 옮기면 동일 비중 평균이 0.28–0.78 범위에서 움직인다(탐색적, `b.py`).
 - **시드 하나:** 68은 코드 기본값이라 논문도 같은 시드를 썼을 수 있다. 그래도 플랫폼 차이가 x/sum(x)에서 커지므로 같은 궤적은 기대할 수 없다.
@@ -55,4 +55,8 @@
 - 무작위 대조 결과를 판정처럼 쓰는 것.
 
 ## 5. 논문 문장(영어 초안용)
-"Executing the authors' public code (seed 68; statevector simulation for training and inference; no transaction costs, as in the public code) on data retrieved from the same source for the stated period, we did not recover the reported Sharpe ratios of the 60-parameter quantum agents: the seven-fold mean Sharpe ratio under 30-day rebalancing was −0.41 (quantum DDPG) and −0.27 (quantum DQN), against 0.73 and 0.65 reported, and neither exceeded our mean–variance benchmark (0.56). The deterministic equal-weight benchmark agreed within 0.02, whereas the mean–variance benchmark differed by 0.03. Because the reported quantum results were obtained with inference on quantum hardware, whereas our run used a simulator, different library versions and a single seed, this shows that the public code does not recover the reported figures under these conditions; it does not establish that the reported figures are incorrect."
+"Executing the authors' public code (seed 68; statevector simulation for training and inference; no transaction costs, as in the public code) on data retrieved from the same source for the stated period, we did not recover the reported Sharpe ratios of the 60-parameter quantum agents: the seven-fold mean Sharpe ratio under 30-day rebalancing was −0.41 (quantum DDPG) and −0.27 (quantum DQN), against 0.73 and 0.65 reported, and neither exceeded our mean–variance benchmark (0.56). The deterministic equal-weight benchmark agreed within 0.02, whereas the mean–variance benchmark differed by 0.03. Because the paper reports deploying the trained circuits to quantum hardware for inference without stating whether the reported Sharpe ratios come from that deployment or from simulation, and because our run used a simulator, different library versions and a single seed, this shows that the public code does not recover the reported figures under these conditions; it does not establish that the reported figures are incorrect."
+
+
+## 정정 (2026-12-06)
+- 처음 쓴 판에는 "표 5.1의 양자 행은 IBM QPU 추론 결과다(논문 본문과 부록)"라고 적었다. 원문을 다시 보니 QPU 각주는 실행 시간 열에만 붙어 있고, 샤프의 출처는 명시되어 있지 않다(부록 A.1의 "Number of shots per QPU circuit evaluation: 10,000"은 설정값일 뿐이다). 사전 등록 §0의 "분명하지 않다"가 맞다. 위 한계 문장과 논문 문장을 고쳤다. 판정은 바뀌지 않는다.
