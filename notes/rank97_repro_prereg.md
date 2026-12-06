@@ -73,3 +73,13 @@
 - 2d 뉴스 처리는 15:42:15에 시작했고, 16:32 기준 43%이며 약 1시간이 남았다.
 - 시험 실행 대기 스크립트에 오류가 있었다. 대기 조건이 timeline의 아무 "FAIL"이나 잡아서, 이미 지난 2b 실패 줄 때문에 시작하자마자 끝났다. 조건을 "STEP2_OK 또는 FAIL s2c/s2d"로 고쳐 16:33에 다시 걸었다. 성과와 무관한 운영 수정이다.
 - 디스크: 16:32 기준 C: 여유 27 GB(시작 시 40.1 GB), `~/r97` 7.7 GB, HF 캐시 3.2 GB.
+- 2026-12-06 17:31 시험 실행 첫 시도는 2초 만에 끝났다(rc=1, `ModuleNotFoundError: src`). 학습 스크립트가 저장소 루트를 import 경로로 가정한다. 그래서 `PYTHONPATH=<저장소 루트>`를 준다(경로 수정, README의 평가 명령도 `PYTHONPATH=.`를 쓴다).
+- 20:40 두 번째 시도는 6초 만에 끝났다(rc=0이지만 학습 없음). 메시지는 "Error: data/28stocks_data.npy not found"이다.
+  - README 1–2단계는 이 파일을 만들지 않는다.
+  - `main.py`의 파이프라인 표는 이 파일을 6단계 `scripts/data_prep/build_graphs.py`의 출력이라고 적는다. 그러나 그 스크립트는 `top10`과 `portfolio_data_20`의 인접 행렬만 저장한다.
+  - 저장소에서 `{portfolio}_data.npy`를 저장하는 스크립트는 `scripts/data_prep/prepare_data.py` 하나다. 인자 없이 top10과 28stocks를 만들고, 기간은 2002-01-01–2022-04-01, yfinance와 FRED를 쓴다.
+- **추가 결정(실행 전, 성과 미관찰):**
+  - R5: 누락된 입력 생성 단계로 `prepare_data.py`를 인자 없이 한 번 실행한다. 저장소 파일은 고치지 않는다.
+  - `main.py` 파이프라인을 따르기 위해 `build_graphs.py`도 한 번 실행하고, rc를 기록한다.
+  - `28stocks_adj.npy`는 저장소 어느 스크립트도 만들지 않는다. 그래서 `graph_builder.py`의 코드 동작대로 단위행렬 대체가 일어난다. 이것을 한계에 적는다.
+  - 판정 실행도 같은 입력을 쓴다.
