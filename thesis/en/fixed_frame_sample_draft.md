@@ -34,7 +34,7 @@ The twelve papers judged in Sections 6.12–6.13 come from a convenience sample 
 
 As an exploratory description, of the 47 records that passed S1 and whose full text we could read, 2 linked an author repository with training or evaluation code (Wilson 95% interval about 1–14%). The sample favors papers with free full texts and comes from a single title search, so this is a description of the sample, not an estimate of code availability in the field.
 
-**Screening and its limits.** Screening decisions and checklist coding were made by a large-language-model agent following the written criteria and coding guide [check: model name, as required by the regulations]; the author opened in a browser the publisher pages that could not be read automatically and checked whether they linked a repository. There was no independent second screener or rater. Records that still could not be read are reported as not accessible rather than excluded. Author web pages, one of the registered routes for S2, were not searched.
+**Screening and its limits.** We applied the written criteria and coding guide to every record. There was no independent second screener or rater, so the screening decisions and checklist codes were not checked for agreement. Records that could not be read automatically were opened in a browser; records that still could not be read are reported as not accessible rather than excluded. Author web pages, one of the registered routes for S2, were not searched. [check: a single declaration of AI-tool use for the whole thesis (literature screening, code analysis, drafting), worded according to the university's regulations, in the acknowledgments or a separate statement.]
 
 ### 6.16.2 The checklist on the included papers
 
