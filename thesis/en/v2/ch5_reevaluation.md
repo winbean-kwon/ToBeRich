@@ -151,7 +151,7 @@ Table 5.4 brings together, for all twelve judged papers, the comparison of our r
 | MARS (code at publication) | 2/10 Sharpe, 3/10 return | 0.1% (configured; charging not checked); daily | No | — |
 | Markowitz Meets Bellman | 0/5 | 0.1%; daily, five stocks | No | — |
 | Margin Trader | 0/5 | 0.1%; daily, long-only | No | — |
-| AlphaMix+ (2021, 2020, 2019) | 1/5, 1/5, 3/5 | None; daily | No | — |
+| AlphaMix+ (2021, 2020, 2019) | 1/5, 1/5, 3/5 (authors' 29-stock data: 3/5, 2/5, 2/5) | None; daily | No | — |
 | FinRL (A2C, PPO, DDPG, TD3) | 1/5, 2/5, 3/5, 3/5 | None; daily | No | — |
 
 Six papers were not ahead of equal weight in at least 80% of our runs; with a single change of rule this number lies between five and seven. Each of the other six left a question open that its return alone could not answer. Margin Trader can trade long and short, and the Relation-Aware Transformer can sell short, whereas their 1/N cannot. Costs and metrics differ between papers, so the rows are not a ranking. An open question does not mean that an advantage is spurious, and "No" does not mean that no advantage exists.
