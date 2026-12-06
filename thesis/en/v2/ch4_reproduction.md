@@ -49,7 +49,7 @@ F6 precedes F3 because it is a static judgment. The protocol first limited the v
 
 Most papers exited at F1, and its initial judgments were made with the assistance of a large language model. We therefore re-checked them under a pre-registered procedure. Every paper that had not passed F1 was re-judged (44, excluding two whose full text could not be obtained), together with a random sample of 10 papers that had passed. For each paper, we searched the full text, the venue's supplementary material, the first and corresponding authors' GitHub accounts and home pages, and the Hugging Face paper page. The check was not blind to the original judgments.
 
-Official code was located for 4 of the 44 papers (9%; 95% Wilson interval 4–21%), in every case only through an author's personal GitHub account and never through a link in the paper. None of the 10 sampled passes was overturned. A further search of first- and last-author accounts located one more repository (5 of 44). Because the same search found only 2 of 5 repositories already known to us, "no official code found" is an upper bound on the number of papers without code. The five papers were taken through the later stages. Details are given in Appendix C.1.
+Official code was located for 4 of the 44 papers (9%; 95% Wilson (1927) interval 4–21%), in every case only through an author's personal GitHub account and never through a link in the paper. None of the 10 sampled passes was overturned. A further search of first- and last-author accounts located one more repository (5 of 44). Because the same search found only 2 of 5 repositories already known to us, "no official code found" is an upper bound on the number of papers without code. The five papers were taken through the later stages. Details are given in Appendix C.1.
 
 ## 4.3 Targets and verdict criteria
 
@@ -212,17 +212,17 @@ Of the 169 records that passed S1 and whose full text we could read, 7 linked an
 
 **Table 4.6.** Status of the included papers as of 11 December 2026. [check: final as of that date.]
 
-| Paper | Status | Note |
-|---|---|---|
-| Gurgul et al. (2026), quantum RL | Not reproduced | Sharpe −0.41 and −0.27 against 0.73 and 0.65 reported; equal-weight anchor matches |
-| Pavithra and Vijayashree (2026a), event-driven graph RL | Undetermined (not executable) | The training script stops before training with an error that every library version tried reproduces; passing it requires a code change outside the permitted list |
-| Espiga-Fernández et al. (2025), gymfolio (environment software) | Undetermined (no reported value) | The paper reports no out-of-sample value of its own |
-| VisionTrader | Undetermined (over budget on our hardware) | Memory exceeded on the available hardware; a rough extrapolation put one run far beyond the budget |
-| Pavithra and Vijayashree (2026b), memory-augmented SAC | [pending] | |
-| WaveCorr, journal version | Undetermined (over budget) | Estimated about 180 hours by the pre-specified formula (about 70–90 hours from epoch times alone); same method as WaveCorr above, not an independent case |
-| Qiu et al. (2021), quantum finance system | [pending] | |
+| Paper | Status | Note | Compute |
+|---|---|---|---|
+| Gurgul et al. (2026), quantum RL | Not reproduced | Sharpe −0.41 and −0.27 against 0.73 and 0.65 reported; equal-weight anchor matches | About 9 h (one seed, sum over models, CPU) |
+| Pavithra and Vijayashree (2026a), event-driven graph RL | Undetermined (not executable) | The training script stops before training with an error that every library version tried reproduces; passing it requires a code change outside the permitted list | About 1.5 h of data preparation; stopped before training |
+| Espiga-Fernández et al. (2025), gymfolio (environment software) | Undetermined (no reported value) | The paper reports no out-of-sample value of its own | Not run |
+| Chuang et al. (2026), VisionTrader | Undetermined (over budget on our hardware) | Memory exceeded on the available hardware; a rough extrapolation put one run far beyond the budget | Minutes (timing run stopped by memory) |
+| Pavithra and Vijayashree (2026b), memory-augmented SAC | [pending] | | [pending] |
+| Marzban et al. (2023), WaveCorr journal version | Undetermined (over budget) | Estimated about 180 hours by the pre-specified formula (about 70–90 hours from epoch times alone); same method as WaveCorr above, not an independent case | 36 s (timing run) |
+| Qiu et al. (2021), quantum finance system | Not reproduced | Sharpe 1.35 against 1.61 reported, just outside the tolerance, under the annualisation used at publication (3.92 under the public code's later definition); the buy-and-hold anchor matches exactly under the same definition | About 45 min (CPU) |
 
-[check: human time was not recorded per paper as specified; state this as a limitation. Compute time per paper; final status of the two pending rows; citations for the second Pavithra and Vijayashree paper, gymfolio, VisionTrader and Qiu et al..]
+Compute times are wall-clock times on shared hardware and partly overlap between papers.
 
 **The first executed paper.** Gurgul et al. (2026) compare agents based on variational quantum circuits with classical agents over seven expanding-window folds. We executed the public code with its seed, the statevector simulator and data from the same source for the stated period. The quantum agents' seven-fold mean Sharpe ratios were −0.41 and −0.27, against 0.73 and 0.65 reported, and neither exceeded our mean–variance benchmark. The equal-weight anchor matched (0.457 against 0.438) but the mean–variance anchor did not (0.558 against 0.592). The paper states a cost of 0.15% per trade, which the public code does not charge. Over further seeds run after the verdict, the quantum agents' mean Sharpe ratios ranged from −0.41 to 0.75, so a single run, ours or the authors', is weak evidence in either direction. The paper also reports deploying the trained circuits on quantum hardware and does not state whether its Sharpe ratios come from that deployment or from simulation, so the difference between hardware and simulator remains the largest unresolved factor.
 

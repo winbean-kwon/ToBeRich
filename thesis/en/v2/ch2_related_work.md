@@ -8,7 +8,7 @@ In finance, Pérignon et al. (2024) ran the code of 168 research teams on the sa
 
 ## 2.2 Reinforcement learning for portfolio allocation
 
-RL methods for multi-asset allocation map market observations to portfolio weights or trades and are trained to maximize a return-based reward. Early influential work includes EIIE (Jiang et al., 2017), which outputs weights directly through a softmax, and the stock-trading agents of Liu et al. (2018). Several lines followed.
+RL methods for multi-asset allocation map market observations to portfolio weights or trades and are trained to maximize a return-based reward. Early influential work includes EIIE (Jiang et al., 2017), which outputs weights directly through a softmax, and the stock-trading agents of Xiong et al. (2018). Several lines followed.
 
 - **The FinRL lineage.** The FinRL library (Liu et al., 2020, 2021) provides environments and agents built on Stable-Baselines3 (Raffin et al., 2021), including a portfolio-allocation environment whose agents (A2C, PPO, DDPG and TD3) we study in depth. FinRL-Meta (Liu et al., 2022) adds market environments and benchmarks. The ensemble strategy of Yang et al. (2020), Margin Trader (Gu et al., 2023) and Markowitz Meets Bellman (Hu and Gu, 2024) share code with these environments, and the AlphaMix+ environment of PRUDEX-Compass (Sun et al., 2023) derives from the FinRL portfolio environment.
 - **Architectures for cross-asset structure.** The Relation-Aware Transformer (Xu et al., 2020), WaveCorr (Marzban et al., 2021) and EarnMore (Zhang et al., 2024) model relations among assets or allow the asset pool to change.

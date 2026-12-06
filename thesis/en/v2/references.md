@@ -1,0 +1,84 @@
+# References
+
+[check: convert to the required citation style; verify each title against the source.]
+
+- Abbade & Costa 2026. Abbade, Costa. Realistic market impact modeling for reinforcement learning trading environments. arXiv 2603.29086
+- Anderson 2012. Anderson, Bianchi, Goldberg. Will my risk parity strategy outperform? FAJ 68(6):75–93. 10.2469/faj.v68.n6.7
+- André & Coqueret 2020. André, Coqueret. Dirichlet policies for reinforced factor portfolios. arXiv 2011.05381
+- Ansari 2024. Ansari, Stella, Turkmen et al. Chronos: Learning the language of time series. TMLR 2024. ArXiv 2403.07815; OpenReview gerNCVqqtR
+- Bailey & López de Prado 2014. The deflated Sharpe ratio: Correcting for selection bias, backtest overfitting, and non-normality. JPM 40(5):94–107. 10.3905/jpm.2014.40.5.094
+- Bailey et al. 2017. Bailey, Borwein, López de Prado, Zhu. The probability of backtest overfitting. Journal of Computational Finance 20(4). 10.21314/JCF.2016.322
+- Chen 2026. Chen, Li, Wang. MARS: A meta-adaptive reinforcement learning framework for risk-aware multi-agent portfolio management. AAAI 2026, 40(24):20092–20099. ArXiv 2508.01173
+- Choi 2024. Choi, Kim, Gim, Lee, Kang. DeepClair: Utilizing market forecasts for effective portfolio selection. CIKM 2024, 4414–4422. 10.1145/3627673.3680008; arXiv 2407.13427
+- Chuang et al. 2026. Chuang, Lin, Chen, Yeh, Huang, Jang. VisionTrader: Portfolio optimization with deep reinforcement learning and vision transformer. IEEE Access 14:175172–175205. 10.1109/ACCESS.2026.3749024
+- Cohen 1960. A coefficient of agreement for nominal scales. EPM 20(1):37–46. 10.1177/001316446002000104
+- Coriat & Benhamou 2025. HARLF: Hierarchical reinforcement learning and lightweight LLM-driven sentiment integration for financial portfolio optimization. arXiv 2507.18560
+- Cover 1991. Universal portfolios. Mathematical Finance 1(1):1–29. 10.1111/j.1467-9965.1991.tb00002.x
+- Cuturi & Blondel 2017. Soft-DTW: A differentiable loss function for time-series. ICML 2017, PMLR 70:894–903. arXiv 1703.01541
+- DeMiguel, Garlappi, Uppal 2009. Optimal versus naive diversification: How inefficient is the 1/N portfolio strategy? RFS 22(5):1915–1953. 10.1093/rfs/hhm075
+- Espiga-Fernández et al. 2025. Espiga-Fernández, García-Sánchez, Ordieres Meré. gymfolio: A reinforcement learning environment for portfolio optimization in Python. SoftwareX, 102106. 10.1016/j.softx.2025.102106
+- Fan & Shen 2024. Jinyong Fan, Yanyan Shen. StockMixer: A simple yet strong MLP-based architecture for stock price forecasting. AAAI 2024, 38(8):8389–8397. 10.1609/aaai.v38i8.28681
+- Felizardo et al. 2022. Reinforcement learning applied to trading systems: A survey. arXiv 2212.06064
+- Gort 2022. Gort, Liu, Sun, Gao, Chen, Wang. Deep reinforcement learning for cryptocurrency trading: Practical approach to address backtest overfitting. arXiv 2209.05559
+- Gu & Dao 2023. Albert Gu, Tri Dao. Mamba: Linear-time sequence modeling with selective state spaces. arXiv 2312.00752
+- Gu 2023. Gu, Du, Rahman, Wang. Margin Trader: A reinforcement learning framework for portfolio management with margin and constraints. ICAIF 2023, 610–618. 10.1145/3604237.3626906
+- Gundersen & Kjensmo 2018. State of the art: Reproducibility in artificial intelligence. AAAI 32(1). 10.1609/aaai.v32i1.11503
+- Gurgul et al. 2026. Gurgul, Chen, Lessmann. Variational quantum circuit-based reinforcement learning for dynamic portfolio optimization. arXiv 2601.18811
+- Henderson et al. 2018. Deep reinforcement learning that matters. AAAI 32(1). 10.1609/aaai.v32i1.11694
+- Hoffstein 2019. Hoffstein, Sibears, Faber. Rebalance timing luck: The difference between hired and fired. Journal of Index Investing 10(1):27–36. 10.3905/jii.2019.1.070; SSRN 10.2139/ssrn.3319045
+- Holm 1979. A simple sequentially rejective multiple test procedure. Scand. J. Stat. 6(2):65–70. JSTOR 4615733
+- Hou, Xue, Zhang 2020. Replicating anomalies. RFS 33(5):2019–2133. 10.1093/rfs/hhy131
+- Hu & Gu 2024. Markowitz Meets Bellman: Knowledge-distilled reinforcement learning for portfolio management. arXiv 2405.05449
+- Hu 2022. Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, Chen. LoRA: Low-rank adaptation of large language models. ICLR 2022. ArXiv 2106.09685; OpenReview nZeVKeeFYf9
+- Jensen, Kelly, Pedersen 2023. Is there a replication crisis in finance? JF 78(5):2465–2518. 10.1111/jofi.13249
+- Jeon 2024. Jeon, Park, Park, Kang. FreQuant: A reinforcement-learning based adaptive portfolio optimization with multi-frequency decomposition. KDD 2024, 1211–1221. 10.1145/3637528.3671668
+- Jiang 2017. Jiang, Xu, Liang. A deep reinforcement learning framework for the financial portfolio management problem. arXiv 1706.10059
+- Kapoor and Narayanan 2023. Kapoor, Narayanan. Leakage and the reproducibility crisis in machine-learning-based science. Patterns 4(9):100804. 10.1016/j.patter.2023.100804
+- Kapoor et al. 2024. Kapoor, Cantrell, Peng, Pham, Bail, Gundersen, Hofman, Hullman, Lones, Malik, Nanayakkara, Poldrack, Raji, Roberts, Salganik, Serra-Garcia, Stewart, Vandewiele, Narayanan. REFORMS: Consensus-based recommendations for machine-learning-based science. Science Advances 10(18):eadk3452. 10.1126/sciadv.adk3452
+- Ke 2017. Ke, Meng, Finley, Wang, Chen, Ma, Ye, Liu. LightGBM: A highly efficient gradient boosting decision tree. NeurIPS 30, 2017. NeurIPS proceedings 6449f44a…
+- Kim 2022. Taesung Kim, Jinhee Kim, Tae, Park, Choi, Choo. Reversible instance normalization for accurate time-series forecasting against distribution shift. ICLR 2022. OpenReview cGDAkQo1C0p
+- Kim 2025. Kim, Yi, Gim, Choi, Kang. DeepAries: Adaptive rebalancing interval selection for enhanced portfolio selection. CIKM 2025, 5780–5787. 10.1145/3746252.3761572; arXiv 2510.14985
+- Kritzman & Li 2010. Skulls, financial turbulence, and risk management. FAJ 66(5):30–41. 10.2469/faj.v66.n5.3
+- Kruthof & Müller 2025. Can deep reinforcement learning beat 1/N? Finance Research Letters 75:106866. 10.1016/j.frl.2025.106866
+- Ledoit & Wolf 2008. Robust performance hypothesis testing with the Sharpe ratio. JEF 15(5):850–859. 10.1016/j.jempfin.2008.03.002
+- Li 2019. Li, Li, Zhan et al. Optimistic bull or pessimistic bear. arXiv 1907.01503
+- Li 2023. Jiahao Li, Yong Zhang, Xingyu Yang, Liangwei Chen. Online portfolio management via deep reinforcement learning with high-frequency data. Information Processing & Management 60(3):103247, 2023. 10.1016/j.ipm.2022.103247
+- Li 2024. A deep reinforcement learning framework for financial portfolio management (master's thesis). arXiv 2409.08426
+- Liu 2020. Liu et al. FinRL: A deep reinforcement learning library for automated stock trading in quantitative finance. NeurIPS 2020 Deep reinforcement learning Workshop. arXiv 2011.09607
+- Liu 2021. Liu, Yang, Gao, Wang. FinRL: Deep reinforcement learning framework to automate trading in quantitative finance. ICAIF 2021, 1–9. 10.1145/3490354.3494366; arXiv 2111.09395
+- Liu 2024. Liu, Hu, Zhang, Wu, Wang, Ma, Long. iTransformer: Inverted transformers are effective for time series forecasting. ICLR 2024. ArXiv 2310.06625
+- Liu et al. 2022. FinRL-Meta: Market environments and benchmarks for data-driven financial reinforcement learning. NeurIPS 2022 D&B. arXiv 2211.03107
+- Lo 2008. Where do alphas come from? A measure of the value of active investment management. Journal of Investment Management 6(3) [check: page range]
+- Marzban 2021. Marzban, Delage, Li et al. WaveCorr: Correlation-savvy deep reinforcement learning for portfolio management. arXiv 2109.07005
+- Marzban et al. 2023. Marzban, Delage, Li, Desgagne-Bouchard, Dussault. WaveCorr: Deep reinforcement learning with permutation invariant convolutional policy networks for portfolio management. Operations Research Letters 51(6):680–686. 10.1016/j.orl.2023.10.011
+- Mysore 2021. Mysore, Mabsout, Mancuso, Saenko. Regularizing action policies for smooth control with reinforcement learning. ICRA 2021, 1810–1816. 10.1109/ICRA48506.2021.9561138; arXiv 2012.06644
+- Nie 2023. Nie, Nguyen, Sinthong, Kalagnanam. A time series is worth 64 words: Long-term forecasting with transformers. ICLR 2023. ArXiv 2211.14730
+- Open Science Collaboration 2015. Open Science Collaboration. Estimating the reproducibility of psychological science. Science 349(6251):aac4716, 2015. 10.1126/science.aac4716
+- Page et al. 2021. Page, McKenzie, Bossuyt et al. The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. BMJ 372:n71. 10.1136/bmj.n71
+- Pavithra & Vijayashree 2026a. Event-driven graph reinforcement learning for risk-aware portfolio optimization. Machine Learning with Applications 26, 101018. 10.1016/j.mlwa.2026.101018
+- Pavithra & Vijayashree 2026b. Memory-augmented deep reinforcement learning framework for portfolio optimization with path-dependent transaction costs. Array 31, 100991. 10.1016/j.array.2026.100991
+- Prata et al. 2024. LOB-based deep learning models for stock price trend prediction: A benchmark study. Artificial Intelligence Review 57(5). 10.1007/s10462-024-10715-4
+- Pretorius & van Zyl 2022. Deep reinforcement learning and convex mean-variance optimisation for portfolio management. arXiv 2203.11318
+- Pérignon et al. 2024. Pérignon, Akmansoy, Hurlin, Dreber, Holzmeister, Huber, Johannesson, Kirchler, Menkveld, Razen, Weitzel. Computational reproducibility in finance: Evidence from 1,000 tests. Review of Financial Studies 37(11):3558–3593. 10.1093/rfs/hhae029
+- Qin 2024. Qin, Sun, Zhang, Xia, Wang, An. EarnHFT: Efficient hierarchical reinforcement learning for high frequency trading. AAAI 2024, 38(13):14669–14676. 10.1609/aaai.v38i13.29384; arXiv 2309.12891
+- Qiu et al. 2021. Qiu, Liu, Lee. The design and implementation of quantum finance-based hybrid deep reinforcement learning portfolio investment system. Journal of Physics: Conference Series 1828, 012011. 10.1088/1742-6596/1828/1/012011
+- Raff 2019. A step toward quantifying independently reproducible machine learning research. NeurIPS 2019. ArXiv 1909.06674
+- Raffin et al. 2021. Stable-Baselines3: Reliable reinforcement learning implementations. JMLR 22(268):1–8. jmlr.org v22/20-1364
+- Schulman et al. 2017. Proximal policy optimization algorithms. arXiv 1707.06347
+- Seyde et al. 2021. Is bang-bang control all you need? Solving continuous control with Bernoulli policies. NeurIPS 34, 27209–. arXiv 2111.02552
+- Srikantha et al. 2026. Artificial intelligence and machine learning for stock market prediction: A systematic literature review of methods, emerging paradigms, reproducibility, and evaluation gaps [check: author names] (2016–2026). Research Square preprint. 10.21203/rs.3.rs-11084191/v1
+- Sun 2023. Sun, Qin, Wang, An. PRUDEX-Compass: Towards systematic evaluation of reinforcement learning in financial markets. TMLR 2023. ArXiv 2302.00586
+- Sutton 1999. Sutton, Precup, Singh. Between MDPs and semi-MDPs: A framework for temporal abstraction in reinforcement learning. Artificial Intelligence 112(1–2):181–211. 10.1016/S0004-3702(99)00052-1
+- Tavenard 2020. Tavenard, Faouzi, Vandewiele et al. Tslearn, a machine learning toolkit for time series data. JMLR 21(118):1–6, 2020. Jmlr.org/papers/v21/20-091
+- Velay et al. 2023. Benchmarking robustness of deep reinforcement learning approaches to online portfolio management. INISTA 2023, 1–6. 10.1109/INISTA59065.2023.10310402; arXiv 2306.10950
+- Wang et al. 2021. Rundong Wang, Hongxin Wei, Bo An, Zhouyan Feng, Jun Yao. Commission fee is not enough: A hierarchical reinforced framework for portfolio management. AAAI 2021, 35(1):626–633. 10.1609/aaai.v35i1.16142
+- Welch 1947. The generalization of 'Student's' problem when several different population variances are involved. Biometrika 34(1–2):28–35. 10.1093/biomet/34.1-2.28
+- Wilson 1927. Probable inference, the law of succession, and statistical inference. JASA 22(158):209–212. 10.1080/01621459.1927.10502953
+- Wu 2020. Zonghan Wu, Pan, Long, Jiang, Chang, Zhang. Connecting the dots: Multivariate time series forecasting with graph neural networks. KDD 2020, 753–763. 10.1145/3394486.3403118
+- Xiong et al. 2018. Xiong, Liu, Zhong, Yang, Walid. Practical deep reinforcement learning approach for stock trading. NeurIPS 2018 workshop. arXiv 1811.07522
+- Xu 2020. Xu, Zhang, Ye, Zhao, Tan. Relation-Aware Transformer for Portfolio Policy Learning. IJCAI 2020, 4647–4653. 10.24963/ijcai.2020/641
+- Yang 2020. Yang, Liu, Zhong, Walid. Deep reinforcement learning for automated stock trading: An ensemble strategy. ICAIF 2020, 1–8. 10.1145/3383455.3422540; SSRN 10.2139/ssrn.3690996
+- Zha 2022. Zha, Dai, Xu, Wu. A hierarchical reinforcement learning framework for stock selection and portfolio. IJCNN 2022, 1–7. 10.1109/IJCNN55064.2022.9892378
+- Zhang 2020. Zhang, Zhao, Li, Wu et al. Cost-sensitive portfolio selection via deep reinforcement learning. IEEE TKDE. 10.1109/TKDE.2020.2979700
+- Zhang 2024. Reinforcement learning with maskable stock representation for portfolio management in customizable stock pools. WWW 2024. arXiv 2311.10801
+- Zhang 2026. Short windows, unmodelled costs, unknown cutoffs: A pre-registered evidence audit of 91 LLM trading papers. arXiv 2611.18934

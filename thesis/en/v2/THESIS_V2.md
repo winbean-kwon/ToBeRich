@@ -77,7 +77,7 @@ In finance, Pérignon et al. (2024) ran the code of 168 research teams on the sa
 
 ## 2.2 Reinforcement learning for portfolio allocation
 
-RL methods for multi-asset allocation map market observations to portfolio weights or trades and are trained to maximize a return-based reward. Early influential work includes EIIE (Jiang et al., 2017), which outputs weights directly through a softmax, and the stock-trading agents of Liu et al. (2018). Several lines followed.
+RL methods for multi-asset allocation map market observations to portfolio weights or trades and are trained to maximize a return-based reward. Early influential work includes EIIE (Jiang et al., 2017), which outputs weights directly through a softmax, and the stock-trading agents of Xiong et al. (2018). Several lines followed.
 
 - **The FinRL lineage.** The FinRL library (Liu et al., 2020, 2021) provides environments and agents built on Stable-Baselines3 (Raffin et al., 2021), including a portfolio-allocation environment whose agents (A2C, PPO, DDPG and TD3) we study in depth. FinRL-Meta (Liu et al., 2022) adds market environments and benchmarks. The ensemble strategy of Yang et al. (2020), Margin Trader (Gu et al., 2023) and Markowitz Meets Bellman (Hu and Gu, 2024) share code with these environments, and the AlphaMix+ environment of PRUDEX-Compass (Sun et al., 2023) derives from the FinRL portfolio environment.
 - **Architectures for cross-asset structure.** The Relation-Aware Transformer (Xu et al., 2020), WaveCorr (Marzban et al., 2021) and EarnMore (Zhang et al., 2024) model relations among assets or allow the asset pool to change.
@@ -236,7 +236,7 @@ F6 precedes F3 because it is a static judgment. The protocol first limited the v
 
 Most papers exited at F1, and its initial judgments were made with the assistance of a large language model. We therefore re-checked them under a pre-registered procedure. Every paper that had not passed F1 was re-judged (44, excluding two whose full text could not be obtained), together with a random sample of 10 papers that had passed. For each paper, we searched the full text, the venue's supplementary material, the first and corresponding authors' GitHub accounts and home pages, and the Hugging Face paper page. The check was not blind to the original judgments.
 
-Official code was located for 4 of the 44 papers (9%; 95% Wilson interval 4–21%), in every case only through an author's personal GitHub account and never through a link in the paper. None of the 10 sampled passes was overturned. A further search of first- and last-author accounts located one more repository (5 of 44). Because the same search found only 2 of 5 repositories already known to us, "no official code found" is an upper bound on the number of papers without code. The five papers were taken through the later stages. Details are given in Appendix C.1.
+Official code was located for 4 of the 44 papers (9%; 95% Wilson (1927) interval 4–21%), in every case only through an author's personal GitHub account and never through a link in the paper. None of the 10 sampled passes was overturned. A further search of first- and last-author accounts located one more repository (5 of 44). Because the same search found only 2 of 5 repositories already known to us, "no official code found" is an upper bound on the number of papers without code. The five papers were taken through the later stages. Details are given in Appendix C.1.
 
 ## 4.3 Targets and verdict criteria
 
@@ -399,17 +399,17 @@ Of the 169 records that passed S1 and whose full text we could read, 7 linked an
 
 **Table 4.6.** Status of the included papers as of 11 December 2026. [check: final as of that date.]
 
-| Paper | Status | Note |
-|---|---|---|
-| Gurgul et al. (2026), quantum RL | Not reproduced | Sharpe −0.41 and −0.27 against 0.73 and 0.65 reported; equal-weight anchor matches |
-| Pavithra and Vijayashree (2026a), event-driven graph RL | Undetermined (not executable) | The training script stops before training with an error that every library version tried reproduces; passing it requires a code change outside the permitted list |
-| Espiga-Fernández et al. (2025), gymfolio (environment software) | Undetermined (no reported value) | The paper reports no out-of-sample value of its own |
-| VisionTrader | Undetermined (over budget on our hardware) | Memory exceeded on the available hardware; a rough extrapolation put one run far beyond the budget |
-| Pavithra and Vijayashree (2026b), memory-augmented SAC | [pending] | |
-| WaveCorr, journal version | Undetermined (over budget) | Estimated about 180 hours by the pre-specified formula (about 70–90 hours from epoch times alone); same method as WaveCorr above, not an independent case |
-| Qiu et al. (2021), quantum finance system | [pending] | |
+| Paper | Status | Note | Compute |
+|---|---|---|---|
+| Gurgul et al. (2026), quantum RL | Not reproduced | Sharpe −0.41 and −0.27 against 0.73 and 0.65 reported; equal-weight anchor matches | About 9 h (one seed, sum over models, CPU) |
+| Pavithra and Vijayashree (2026a), event-driven graph RL | Undetermined (not executable) | The training script stops before training with an error that every library version tried reproduces; passing it requires a code change outside the permitted list | About 1.5 h of data preparation; stopped before training |
+| Espiga-Fernández et al. (2025), gymfolio (environment software) | Undetermined (no reported value) | The paper reports no out-of-sample value of its own | Not run |
+| Chuang et al. (2026), VisionTrader | Undetermined (over budget on our hardware) | Memory exceeded on the available hardware; a rough extrapolation put one run far beyond the budget | Minutes (timing run stopped by memory) |
+| Pavithra and Vijayashree (2026b), memory-augmented SAC | [pending] | | [pending] |
+| Marzban et al. (2023), WaveCorr journal version | Undetermined (over budget) | Estimated about 180 hours by the pre-specified formula (about 70–90 hours from epoch times alone); same method as WaveCorr above, not an independent case | 36 s (timing run) |
+| Qiu et al. (2021), quantum finance system | Not reproduced | Sharpe 1.35 against 1.61 reported, just outside the tolerance, under the annualisation used at publication (3.92 under the public code's later definition); the buy-and-hold anchor matches exactly under the same definition | About 45 min (CPU) |
 
-[check: human time was not recorded per paper as specified; state this as a limitation. Compute time per paper; final status of the two pending rows; citations for the second Pavithra and Vijayashree paper, gymfolio, VisionTrader and Qiu et al..]
+Compute times are wall-clock times on shared hardware and partly overlap between papers.
 
 **The first executed paper.** Gurgul et al. (2026) compare agents based on variational quantum circuits with classical agents over seven expanding-window folds. We executed the public code with its seed, the statevector simulator and data from the same source for the stated period. The quantum agents' seven-fold mean Sharpe ratios were −0.41 and −0.27, against 0.73 and 0.65 reported, and neither exceeded our mean–variance benchmark. The equal-weight anchor matched (0.457 against 0.438) but the mean–variance anchor did not (0.558 against 0.592). The paper states a cost of 0.15% per trade, which the public code does not charge. Over further seeds run after the verdict, the quantum agents' mean Sharpe ratios ranged from −0.41 to 0.75, so a single run, ours or the authors', is weak evidence in either direction. The paper also reports deploying the trained circuits on quantum hardware and does not state whether its Sharpe ratios come from that deployment or from simulation, so the difference between hardware and simulator remains the largest unresolved factor.
 
@@ -712,7 +712,7 @@ The verdicts in this thesis come from a convenience sample and from a small samp
 - **A protocol registered before searching.** The protocol would be registered with a public registry such as OSF and would cover the question, the databases and full queries, the inclusion criteria, the verdict rules, a resource budget per paper and stopping rules, followed by a new search run after registration.
 - **More than one database and more than one screener.** At least a random part of the records would be screened independently by a second person, and agreement would be reported.
 - **Execution of every included paper within a fixed budget.** Papers that exceed the budget or cannot be run without changing the method would be counted as such, not dropped.
-- **Reporting.** Search and screening would follow the PRISMA 2020 flow diagram (Page et al., 2021), and execution and verdicts a standard for reproduction studies [check: citation].
+- **Reporting.** Search and screening would follow the PRISMA 2020 flow diagram (Page et al., 2021), and the execution and verdicts would be reported against a consensus checklist for machine-learning-based science such as REFORMS (Kapoor et al., 2024).
 
 The sample of Section 4.7 serves as a pilot for such a study. In it, few screened records led to linked author code, and each execution required its own environment and data sources, so the budget and stopping rules matter as much as the search. Applying the checklist, registered in advance, to code outside the FinRL lineage with a second independent rater is the first step. Developing it into a benchmark would further require a fixed public dataset with a rule against repeated tuning on the test period, a common scoring program, recalibration of the draft decision rule of Appendix A, and reference results obtained under identical conditions.
 
@@ -807,7 +807,7 @@ This appendix reports the development of the author's system (Appendix B.2) and 
 
 ## B.1 Hierarchical RL, structured actions and time-series encoders
 
-The author's own system (Appendix B.3) ports a hierarchical method from high-frequency trading. EarnHFT (Qin et al., 2024) trades a single cryptocurrency with discrete positions at second-level frequency in three stages: a dynamic-programming teacher supplies optimal action values under different risk preferences and is used to train a large pool of agents; a validation stage keeps a small, diverse subset for each market regime; and a router selects among them. Its authors report that single PPO and DQN agents underperform the hierarchy on four cryptocurrency datasets. Hierarchical RL has also been applied to multi-asset portfolios with other splits of the problem: between allocation and order execution (HRPM; Wang et al., 2021a) and between stock selection and weighting (Zha et al., 2022). More generally, a fixed set of sub-policies with a policy that switches among them is an instance of the options framework (Sutton et al., 1999).
+The author's own system (Appendix B.3) ports a hierarchical method from high-frequency trading. EarnHFT (Qin et al., 2024) trades a single cryptocurrency with discrete positions at second-level frequency in three stages: a dynamic-programming teacher supplies optimal action values under different risk preferences and is used to train a large pool of agents; a validation stage keeps a small, diverse subset for each market regime; and a router selects among them. Its authors report that single PPO and DQN agents underperform the hierarchy on four cryptocurrency datasets. Hierarchical RL has also been applied to multi-asset portfolios with other splits of the problem: between allocation and order execution (HRPM; Wang et al., 2021) and between stock selection and weighting (Zha et al., 2022). More generally, a fixed set of sub-policies with a policy that switches among them is an instance of the options framework (Sutton et al., 1999).
 
 Two recent portfolio methods inspired the action design used in Appendix B.3: FreQuant (Jeon et al., 2024), which assigns weight only to the assets with the highest learned scores, and DeepClair (Choi et al., 2024), which takes long positions in the highest-scored and short positions in the lowest-scored assets and uses a separate market module to set the ratio between them. Damping weight changes, used at execution time in Appendix B.3, relates to smoothness regularization of RL controllers in robotics (CAPS; Mysore et al., 2021), where the smoothing enters training rather than execution.
 
@@ -1100,7 +1100,7 @@ Sections of the full report that the conclusions do not depend on. Text unchange
 
 ## C.1 Check of the code-availability judgments
 
-**Results.** Among the 44 papers that had not passed F1, official code was located for 4 (9.1%; 95% Wilson interval 4–21%). If only first- or corresponding-author accounts are accepted, the count is 2 of 44. In all four cases the paper itself contained no link, and the repository could be identified only through an author's personal GitHub account. None of the 10 sampled passes was overturned (0/10; 95% interval 0–28%). Binary agreement over the 54 checked papers was 0.926 (Cohen's κ 0.787; because the sample is stratified, this is not a population agreement rate). Before disagreements were resolved, the rater's own initial labels differed more: the rater had initially labelled 2 of the 44 papers as having official code, both of which proved incorrect on inspection, had found none of the four repositories identified in the final labels, and had labelled 7 of the 10 sampled passes as having no official code; on inspection, all 7 had an open official repository, mostly on an author's GitHub account that the rater had not checked (agreement 0.833, κ 0.315). The final labels above therefore rely on the resolution step.
+**Results.** Among the 44 papers that had not passed F1, official code was located for 4 (9.1%; 95% Wilson interval 4–21%). If only first- or corresponding-author accounts are accepted, the count is 2 of 44. In all four cases the paper itself contained no link, and the repository could be identified only through an author's personal GitHub account. None of the 10 sampled passes was overturned (0/10; 95% interval 0–28%). Binary agreement over the 54 checked papers was 0.926 (Cohen's κ 0.787 (Cohen, 1960); because the sample is stratified, this is not a population agreement rate). Before disagreements were resolved, the rater's own initial labels differed more: the rater had initially labelled 2 of the 44 papers as having official code, both of which proved incorrect on inspection, had found none of the four repositories identified in the final labels, and had labelled 7 of the 10 sampled passes as having no official code; on inspection, all 7 had an open official repository, mostly on an author's GitHub account that the rater had not checked (agreement 0.833, κ 0.315). The final labels above therefore rely on the resolution step.
 
 **Author-account search.** Because every missed repository sat on an author's personal account, we additionally searched the GitHub accounts of the first and last authors of the remaining papers. The search was exploratory and its procedure was fixed before it was run. It covered 30 of the 40 remaining papers (for the others the authors could not be identified or the account search returned nothing) and located one more official repository, confirmed by the rater (5 of 44 in total; 95% interval 5–24%). Applied to papers whose author repositories were already known, the same search found 2 of 5, so its sensitivity is low and the absence of a candidate is weak evidence that no code exists. The figures above are lower bounds on official code that our F1 stage missed.
 
@@ -1173,29 +1173,26 @@ These comparisons do not show whether the thresholds used in the paper were chos
 
 - Abbade & Costa 2026. Abbade, Costa. Realistic market impact modeling for reinforcement learning trading environments. arXiv 2603.29086
 - Anderson 2012. Anderson, Bianchi, Goldberg. Will my risk parity strategy outperform? FAJ 68(6):75–93. 10.2469/faj.v68.n6.7
-- Andrews 1991. Heteroskedasticity and autocorrelation consistent covariance matrix estimation. Econometrica 59(3):817–858. 10.2307/2938229
 - André & Coqueret 2020. André, Coqueret. Dirichlet policies for reinforced factor portfolios. arXiv 2011.05381
 - Ansari 2024. Ansari, Stella, Turkmen et al. Chronos: Learning the language of time series. TMLR 2024. ArXiv 2403.07815; OpenReview gerNCVqqtR
 - Bailey & López de Prado 2014. The deflated Sharpe ratio: Correcting for selection bias, backtest overfitting, and non-normality. JPM 40(5):94–107. 10.3905/jpm.2014.40.5.094
 - Bailey et al. 2017. Bailey, Borwein, López de Prado, Zhu. The probability of backtest overfitting. Journal of Computational Finance 20(4). 10.21314/JCF.2016.322
-- Black & Litterman 1992. Global portfolio optimization. FAJ 48(5):28–43. 10.2469/faj.v48.n5.28
-- Brinson et al. 1986. Brinson, Hood, Beebower. Determinants of portfolio performance. FAJ 42(4):39–44. 10.2469/faj.v42.n4.39
 - Chen 2026. Chen, Li, Wang. MARS: A meta-adaptive reinforcement learning framework for risk-aware multi-agent portfolio management. AAAI 2026, 40(24):20092–20099. ArXiv 2508.01173
 - Choi 2024. Choi, Kim, Gim, Lee, Kang. DeepClair: Utilizing market forecasts for effective portfolio selection. CIKM 2024, 4414–4422. 10.1145/3627673.3680008; arXiv 2407.13427
+- Chuang et al. 2026. Chuang, Lin, Chen, Yeh, Huang, Jang. VisionTrader: Portfolio optimization with deep reinforcement learning and vision transformer. IEEE Access 14:175172–175205. 10.1109/ACCESS.2026.3749024
 - Cohen 1960. A coefficient of agreement for nominal scales. EPM 20(1):37–46. 10.1177/001316446002000104
-- Collberg & Proebsting 2016. Repeatability in computer systems research. CACM 59(3):62–69. 10.1145/2812803
 - Coriat & Benhamou 2025. HARLF: Hierarchical reinforcement learning and lightweight LLM-driven sentiment integration for financial portfolio optimization. arXiv 2507.18560
 - Cover 1991. Universal portfolios. Mathematical Finance 1(1):1–29. 10.1111/j.1467-9965.1991.tb00002.x
 - Cuturi & Blondel 2017. Soft-DTW: A differentiable loss function for time-series. ICML 2017, PMLR 70:894–903. arXiv 1703.01541
 - DeMiguel, Garlappi, Uppal 2009. Optimal versus naive diversification: How inefficient is the 1/N portfolio strategy? RFS 22(5):1915–1953. 10.1093/rfs/hhm075
+- Espiga-Fernández et al. 2025. Espiga-Fernández, García-Sánchez, Ordieres Meré. gymfolio: A reinforcement learning environment for portfolio optimization in Python. SoftwareX, 102106. 10.1016/j.softx.2025.102106
 - Fan & Shen 2024. Jinyong Fan, Yanyan Shen. StockMixer: A simple yet strong MLP-based architecture for stock price forecasting. AAAI 2024, 38(8):8389–8397. 10.1609/aaai.v38i8.28681
 - Felizardo et al. 2022. Reinforcement learning applied to trading systems: A survey. arXiv 2212.06064
-- Fujimoto et al. 2018. Addressing function approximation error in actor-critic methods. ICML 2018. ArXiv 1802.09477
 - Gort 2022. Gort, Liu, Sun, Gao, Chen, Wang. Deep reinforcement learning for cryptocurrency trading: Practical approach to address backtest overfitting. arXiv 2209.05559
 - Gu & Dao 2023. Albert Gu, Tri Dao. Mamba: Linear-time sequence modeling with selective state spaces. arXiv 2312.00752
 - Gu 2023. Gu, Du, Rahman, Wang. Margin Trader: A reinforcement learning framework for portfolio management with margin and constraints. ICAIF 2023, 610–618. 10.1145/3604237.3626906
 - Gundersen & Kjensmo 2018. State of the art: Reproducibility in artificial intelligence. AAAI 32(1). 10.1609/aaai.v32i1.11503
-- Götze & Künsch 1996. Second-order correctness of the blockwise bootstrap for stationary observations. Ann. Stat. 24(5):1914–1933. 10.1214/aos/1069362303
+- Gurgul et al. 2026. Gurgul, Chen, Lessmann. Variational quantum circuit-based reinforcement learning for dynamic portfolio optimization. arXiv 2601.18811
 - Henderson et al. 2018. Deep reinforcement learning that matters. AAAI 32(1). 10.1609/aaai.v32i1.11694
 - Hoffstein 2019. Hoffstein, Sibears, Faber. Rebalance timing luck: The difference between hired and fired. Journal of Index Investing 10(1):27–36. 10.3905/jii.2019.1.070; SSRN 10.2139/ssrn.3319045
 - Holm 1979. A simple sequentially rejective multiple test procedure. Scand. J. Stat. 6(2):65–70. JSTOR 4615733
@@ -1212,28 +1209,28 @@ These comparisons do not show whether the thresholds used in the paper were chos
 - Kim 2025. Kim, Yi, Gim, Choi, Kang. DeepAries: Adaptive rebalancing interval selection for enhanced portfolio selection. CIKM 2025, 5780–5787. 10.1145/3746252.3761572; arXiv 2510.14985
 - Kritzman & Li 2010. Skulls, financial turbulence, and risk management. FAJ 66(5):30–41. 10.2469/faj.v66.n5.3
 - Kruthof & Müller 2025. Can deep reinforcement learning beat 1/N? Finance Research Letters 75:106866. 10.1016/j.frl.2025.106866
-- Ledoit & Wolf 2004. A well-conditioned estimator for large-dimensional covariance matrices. JMVA 88(2):365–411. 10.1016/S0047-259X(03)00096-4
 - Ledoit & Wolf 2008. Robust performance hypothesis testing with the Sharpe ratio. JEF 15(5):850–859. 10.1016/j.jempfin.2008.03.002
 - Li 2019. Li, Li, Zhan et al. Optimistic bull or pessimistic bear. arXiv 1907.01503
 - Li 2023. Jiahao Li, Yong Zhang, Xingyu Yang, Liangwei Chen. Online portfolio management via deep reinforcement learning with high-frequency data. Information Processing & Management 60(3):103247, 2023. 10.1016/j.ipm.2022.103247
 - Li 2024. A deep reinforcement learning framework for financial portfolio management (master's thesis). arXiv 2409.08426
-- Lillicrap et al. 2016. Continuous control with deep reinforcement learning. ICLR 2016. ArXiv 1509.02971
 - Liu 2020. Liu et al. FinRL: A deep reinforcement learning library for automated stock trading in quantitative finance. NeurIPS 2020 Deep reinforcement learning Workshop. arXiv 2011.09607
 - Liu 2021. Liu, Yang, Gao, Wang. FinRL: Deep reinforcement learning framework to automate trading in quantitative finance. ICAIF 2021, 1–9. 10.1145/3490354.3494366; arXiv 2111.09395
 - Liu 2024. Liu, Hu, Zhang, Wu, Wang, Ma, Long. iTransformer: Inverted transformers are effective for time series forecasting. ICLR 2024. ArXiv 2310.06625
-- Liu et al. 2018. Liu, Xiong, Zhong et al. Practical deep reinforcement learning approach for stock trading. NeurIPS 2018 workshop. arXiv 1811.07522
 - Liu et al. 2022. FinRL-Meta: Market environments and benchmarks for data-driven financial reinforcement learning. NeurIPS 2022 D&B. arXiv 2211.03107
 - Lo 2008. Where do alphas come from? A measure of the value of active investment management. Journal of Investment Management 6(3) [check: page range]
 - Marzban 2021. Marzban, Delage, Li et al. WaveCorr: Correlation-savvy deep reinforcement learning for portfolio management. arXiv 2109.07005
-- Mnih et al. 2016. Asynchronous methods for deep reinforcement learning. ICML 2016. ArXiv 1602.01783
-- Mohammadshafie et al. 2024. Deep reinforcement learning strategies in finance: Insights into asset holding, trading behavior, and purchase diversity. arXiv 2407.09557
+- Marzban et al. 2023. Marzban, Delage, Li, Desgagne-Bouchard, Dussault. WaveCorr: Deep reinforcement learning with permutation invariant convolutional policy networks for portfolio management. Operations Research Letters 51(6):680–686. 10.1016/j.orl.2023.10.011
 - Mysore 2021. Mysore, Mabsout, Mancuso, Saenko. Regularizing action policies for smooth control with reinforcement learning. ICRA 2021, 1810–1816. 10.1109/ICRA48506.2021.9561138; arXiv 2012.06644
 - Nie 2023. Nie, Nguyen, Sinthong, Kalagnanam. A time series is worth 64 words: Long-term forecasting with transformers. ICLR 2023. ArXiv 2211.14730
 - Open Science Collaboration 2015. Open Science Collaboration. Estimating the reproducibility of psychological science. Science 349(6251):aac4716, 2015. 10.1126/science.aac4716
+- Page et al. 2021. Page, McKenzie, Bossuyt et al. The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. BMJ 372:n71. 10.1136/bmj.n71
+- Pavithra & Vijayashree 2026a. Event-driven graph reinforcement learning for risk-aware portfolio optimization. Machine Learning with Applications 26, 101018. 10.1016/j.mlwa.2026.101018
+- Pavithra & Vijayashree 2026b. Memory-augmented deep reinforcement learning framework for portfolio optimization with path-dependent transaction costs. Array 31, 100991. 10.1016/j.array.2026.100991
 - Prata et al. 2024. LOB-based deep learning models for stock price trend prediction: A benchmark study. Artificial Intelligence Review 57(5). 10.1007/s10462-024-10715-4
 - Pretorius & van Zyl 2022. Deep reinforcement learning and convex mean-variance optimisation for portfolio management. arXiv 2203.11318
 - Pérignon et al. 2024. Pérignon, Akmansoy, Hurlin, Dreber, Holzmeister, Huber, Johannesson, Kirchler, Menkveld, Razen, Weitzel. Computational reproducibility in finance: Evidence from 1,000 tests. Review of Financial Studies 37(11):3558–3593. 10.1093/rfs/hhae029
 - Qin 2024. Qin, Sun, Zhang, Xia, Wang, An. EarnHFT: Efficient hierarchical reinforcement learning for high frequency trading. AAAI 2024, 38(13):14669–14676. 10.1609/aaai.v38i13.29384; arXiv 2309.12891
+- Qiu et al. 2021. Qiu, Liu, Lee. The design and implementation of quantum finance-based hybrid deep reinforcement learning portfolio investment system. Journal of Physics: Conference Series 1828, 012011. 10.1088/1742-6596/1828/1/012011
 - Raff 2019. A step toward quantifying independently reproducible machine learning research. NeurIPS 2019. ArXiv 1909.06674
 - Raffin et al. 2021. Stable-Baselines3: Reliable reinforcement learning implementations. JMLR 22(268):1–8. jmlr.org v22/20-1364
 - Schulman et al. 2017. Proximal policy optimization algorithms. arXiv 1707.06347
@@ -1243,14 +1240,13 @@ These comparisons do not show whether the thresholds used in the paper were chos
 - Sutton 1999. Sutton, Precup, Singh. Between MDPs and semi-MDPs: A framework for temporal abstraction in reinforcement learning. Artificial Intelligence 112(1–2):181–211. 10.1016/S0004-3702(99)00052-1
 - Tavenard 2020. Tavenard, Faouzi, Vandewiele et al. Tslearn, a machine learning toolkit for time series data. JMLR 21(118):1–6, 2020. Jmlr.org/papers/v21/20-091
 - Velay et al. 2023. Benchmarking robustness of deep reinforcement learning approaches to online portfolio management. INISTA 2023, 1–6. 10.1109/INISTA59065.2023.10310402; arXiv 2306.10950
-- Wang et al. 2021a. Rundong Wang, Hongxin Wei, Bo An, Zhouyan Feng, Jun Yao. Commission fee is not enough: A hierarchical reinforced framework for portfolio management. AAAI 2021, 35(1):626–633. 10.1609/aaai.v35i1.16142
-- Wang et al. 2021b. Zhicheng Wang, Biwei Huang, Shikui Tu, Kun Zhang, Lei Xu. DeepTrader: A deep reinforcement learning approach for risk-return balanced portfolio management with market conditions embedding. AAAI 2021, 35(1):643–650. 10.1609/aaai.v35i1.16144
+- Wang et al. 2021. Rundong Wang, Hongxin Wei, Bo An, Zhouyan Feng, Jun Yao. Commission fee is not enough: A hierarchical reinforced framework for portfolio management. AAAI 2021, 35(1):626–633. 10.1609/aaai.v35i1.16142
 - Welch 1947. The generalization of 'Student's' problem when several different population variances are involved. Biometrika 34(1–2):28–35. 10.1093/biomet/34.1-2.28
 - Wilson 1927. Probable inference, the law of succession, and statistical inference. JASA 22(158):209–212. 10.1080/01621459.1927.10502953
 - Wu 2020. Zonghan Wu, Pan, Long, Jiang, Chang, Zhang. Connecting the dots: Multivariate time series forecasting with graph neural networks. KDD 2020, 753–763. 10.1145/3394486.3403118
+- Xiong et al. 2018. Xiong, Liu, Zhong, Yang, Walid. Practical deep reinforcement learning approach for stock trading. NeurIPS 2018 workshop. arXiv 1811.07522
 - Xu 2020. Xu, Zhang, Ye, Zhao, Tan. Relation-Aware Transformer for Portfolio Policy Learning. IJCAI 2020, 4647–4653. 10.24963/ijcai.2020/641
 - Yang 2020. Yang, Liu, Zhong, Walid. Deep reinforcement learning for automated stock trading: An ensemble strategy. ICAIF 2020, 1–8. 10.1145/3383455.3422540; SSRN 10.2139/ssrn.3690996
-- Ye et al. 2026. Ye, Han, Hu, Bu, Chen, Wen, Mandic, Sun, Xu, Xu. The Alpha Illusion: Reported alpha from LLM trading agents should not be treated as deployment evidence. arXiv 2605.16895 [check: author names]
 - Zha 2022. Zha, Dai, Xu, Wu. A hierarchical reinforcement learning framework for stock selection and portfolio. IJCNN 2022, 1–7. 10.1109/IJCNN55064.2022.9892378
 - Zhang 2020. Zhang, Zhao, Li, Wu et al. Cost-sensitive portfolio selection via deep reinforcement learning. IEEE TKDE. 10.1109/TKDE.2020.2979700
 - Zhang 2024. Reinforcement learning with maskable stock representation for portfolio management in customizable stock pools. WWW 2024. arXiv 2311.10801

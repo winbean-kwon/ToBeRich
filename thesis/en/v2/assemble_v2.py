@@ -4,8 +4,7 @@ import pathlib
 import re
 
 v2 = pathlib.Path(__file__).parent
-old = (v2.parent / 'THESIS_EN_DRAFT.md').read_text()
-refs = old[old.index('# References'):]
+refs = (v2 / 'references.md').read_text()
 parts = ['# [check: title]\n', (v2 / 'abstract.md').read_text()]
 for f in ['ch1_introduction', 'ch2_related_work', 'ch3_motivating_case', 'ch4_reproduction',
           'ch5_reevaluation', 'ch6_discussion', 'ch7_conclusion',
