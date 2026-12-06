@@ -5,9 +5,12 @@ Repo files are not modified; `.cuda()` calls are removed in memory (prereg R1).
     cd <repo root> && python <this file> [QFPIS-1.ipynb] [--pilot-episodes N]
 """
 import json
+import os
 import random
 import re
 import sys
+
+sys.path.insert(0, os.getcwd())          # a notebook kernel has the working directory on sys.path
 
 import numpy as np
 import torch

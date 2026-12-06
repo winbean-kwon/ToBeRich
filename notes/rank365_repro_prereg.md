@@ -67,3 +67,4 @@
 ## 운영 기록
 - 2026-12-06: 논문·저장소 읽기(노트북은 코드 셀만 읽음), 이 문서와 판정 스크립트 작성.
 - 2026-12-06 16:49–16:53 (서버 `~/r365`): micromamba python 3.7에 R2 고정 버전을 설치했다. tensorboardX 2.1의 pb2 파일이 protobuf 4.24에서 import에 실패해서 protobuf==3.20.3을 고정했다. 저장소는 b98c627이다. 저자 가중치 5개 파일은 열지 않고 `shipped_models/`로 옮겼다.
+- 21:05 시험 실행 첫 시도가 2초 만에 끝났다(`ModuleNotFoundError: utils`). 래퍼를 저장소 밖에 두어서, 노트북 커널과 달리 작업 폴더가 import 경로에 없었다. 래퍼에 `sys.path.insert(0, os.getcwd())`를 넣었다(래퍼 오류 수정, 저장소 코드 무관).
