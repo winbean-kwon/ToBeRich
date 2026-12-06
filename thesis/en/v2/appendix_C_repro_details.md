@@ -53,3 +53,20 @@ The unified protocol had been applied only to FinRL. As for FinRL, only methods 
 ## C.7 Contact with authors
 
 We contacted the authors of DeepAries and PRUDEX-Compass (AlphaMix+) by e-mail with questions about settings not stated in the papers [check: dates sent; add MASA only if that inquiry is sent]. No reply had been received at the time of writing [check: date]. The verdicts therefore do not incorporate author input.
+
+## C.8 Sensitivity of the ensemble strategy to its turbulence threshold (exploratory)
+
+The ensemble strategy moves to cash when a market turbulence index exceeds a threshold. In the released code the threshold is 140, described as based on the in-sample data, and is overwritten to 100 and then 90 in later trading periods. We compared, with five runs per condition, the released code (P) against three counterfactuals: the initial value of 140 throughout (C, pre-specified as the primary contrast), the quantile-based rule that the authors later added to the same repository (T), and no turbulence rule (O). The metric is the ensemble Sharpe ratio on the test period used for our reproduction verdict; contrasts are mean differences with Welch 95% intervals.
+
+**Table C.1.** Ensemble Sharpe ratio under alternative turbulence thresholds (five runs each).
+
+| Condition | Mean Sharpe | Difference from P | 95% interval |
+|---|---|---|---|
+| P: released code (140 → 100 → 90) | 1.01 | — | — |
+| C: 140 throughout (primary) | 0.79 | −0.22 | (−0.44, −0.003) |
+| T: authors' later quantile rule | 0.79 | −0.22 | (−0.57, +0.14) |
+| O: no turbulence rule | 0.27 | −0.74 | (−0.95, −0.52) |
+
+Using 140 throughout lowered the Sharpe ratio by 0.22. The interval barely excludes zero, and the difference is below the minimum detectable effect of the design (about 0.24), so we treat it as weak evidence of sensitivity to the threshold choice. Under the constant threshold, the number of zero-return days fell from 375 to 138 of 1,097, and annualized volatility (+3.6 percentage points) and maximum drawdown were larger in every run, whereas cumulative return did not differ distinguishably. Because the threshold also enters the validation environment used for model selection, these differences cannot be attributed to a single mechanism. The authors' later rule did not yield a distinguishable difference, although differences below roughly 0.5 cannot be excluded given its higher run-to-run variance (SD 0.29). In this code, disabling the rule (an ablation that also changes model selection) lowered the Sharpe ratio by 0.74; the test period includes the market fall of March 2020. None of the variants approached the reported Sharpe ratio of 1.30; this experiment does not account for the gap between the reported value and ours. The authors' later rule was published after the end of the test period.
+
+These comparisons do not show whether the thresholds used in the paper were chosen with knowledge of the test period. The code computes the turbulence index from price levels, whereas the paper defines it on returns; we kept the code's definition.

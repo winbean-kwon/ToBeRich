@@ -2,7 +2,7 @@
 
 ---
 
-**Summary.** Two of three official environments checked did not charge the transaction cost they were configured with, and in four of thirteen implementations the training signal did not respond to the configured cost. Under a common protocol with costs, a cash start and an equal-weight baseline, none of the four FinRL algorithms retained an advantage: two lost it and two were indeterminate. Exploratory diagnostics showed that the policies behind these results were fixed-weight portfolios or effectively untrained, and that the policies behind the reported curve of Markowitz Meets Bellman bought on the first day and held. The ensemble strategy's advantage over equal weight was matched by equal weight under the same turbulence rule, and WaveCorr's reproduced advantage depended, in our run, on two misaligned price files.
+**Summary.** Two of three official environments checked did not charge the transaction cost they were configured with, and in four of thirteen implementations the training signal did not respond to the configured cost. Under a common protocol with costs, a cash start and an equal-weight baseline, none of the four FinRL algorithms retained an advantage: two lost it and two were indeterminate. Exploratory diagnostics showed that the DDPG and TD3 policies had become fixed-weight portfolios and that PPO was effectively untrained, while most of the A2C and PPO deficit was the turnover of stochastic prediction, and that the policies behind the reported curve of Markowitz Meets Bellman bought on the first day and held. The ensemble strategy's advantage over equal weight was matched by equal weight under the same turbulence rule, and WaveCorr's reproduced advantage depended, in our run, on two misaligned price files.
 
 ---
 
@@ -39,7 +39,7 @@ Two kinds of analysis were added after the confirmatory results and are labelled
 
 ## 5.2 Do the implementations charge the configured transaction cost?
 
-Table 5.1 summarizes the injected-action check for the official environments of DeepAries, AlphaMix+ and FinRL; MARS was not checked. All outcomes matched the predictions from reading the code.
+Table 5.1 summarizes the injected-action check for the official environments of DeepAries, AlphaMix+ and FinRL; MARS was not checked. All outcomes matched the predictions from reading the code, although the prediction for AlphaMix+ was recorded only after test runs of our runner.
 
 **Table 5.1.** Transaction cost charged by the official environments.
 
@@ -109,7 +109,7 @@ Which of the policy's maximum-purchase candidates were bought, and in what quant
 
 ## 5.7 The ensemble strategy and its turbulence rule (exploratory)
 
-The ensemble strategy moves to cash when a market turbulence index exceeds a threshold. In the released code the threshold is 140 and is overwritten to 100 and then 90 in later trading periods. With five runs per condition, using 140 throughout lowered the mean Sharpe ratio from 1.01 to 0.79 (difference −0.22; Welch 95% interval −0.44 to −0.003), weak evidence of sensitivity to the threshold, and disabling the rule lowered it to 0.27. The authors' later quantile-based rule gave 0.79, not distinguishable from the released code. No variant approached the reported value of 1.30 (Appendix C.4).
+The ensemble strategy moves to cash when a market turbulence index exceeds a threshold. In the released code the threshold is 140 and is overwritten to 100 and then 90 in later trading periods. With five runs per condition, using 140 throughout lowered the mean Sharpe ratio from 1.01 to 0.79 (difference −0.22; Welch 95% interval −0.44 to −0.003), weak evidence of sensitivity to the threshold, and disabling the rule lowered it to 0.27. The authors' later quantile-based rule gave 0.79, not distinguishable from the released code. No variant approached the reported value of 1.30 (Appendix C.8).
 
 Compared with a daily-rebalanced equal-weight portfolio of the same stocks under the same cost, all five runs had a higher Sharpe ratio (mean 1.01 against 0.44). The difference was concentrated in the first months of 2020: between 19 February and 12 May 2020, equal weight lost 17.9% while each run lost less than 0.5%, consistent with the move to cash. Equal weight with the same turbulence rule and thresholds and no RL policy reached a Sharpe ratio of 1.19, at least as high as each run (1.18 at most), and paired block-bootstrap intervals for the difference contained zero for every run. Over this period, the learned policy was not distinguishable from the rule alone. The thresholds are hard-coded by trading period and the paper does not state how they were chosen, so this comparison is not out of sample. In an extension to the five years after the paper's data, no run exceeded equal weight (mean Sharpe −0.02 against 0.85) or equal weight with the same rule (0.36). The code computes the turbulence index from price levels, whereas Kritzman and Li (2010) define it on returns; with a return-based index and a threshold fixed in advance, equal weight with the rule fell below equal weight in the original period (0.40 against 0.44), so the rule's advantage depended on the code's choices.
 
@@ -131,7 +131,7 @@ Figure 5.2 sets this evaluation beside the corresponding one for Adaptive DDPG (
 
 **Figure 5.2.** Test Sharpe ratio of the two papers reproduced under the pre-specified criterion, before and after one change (five seeds, same trained models; exploratory). WaveCorr: the inputs of two files aligned by date, without retraining; policies retrained on aligned data had a mean of 0.24. Adaptive DDPG: the hard-coded sales rule switched off; untrained networks with the rule reached 1.50. Dotted: reported value. Dashed: daily-rebalanced 1/N on the same assets.
 
-A pre-registered diagnostic that evaluates each policy at initialization showed that, for the Relation-Aware Transformer and WaveCorr, untrained policies attained almost none of the advantage over equal weight, so the advantage appeared only after training; this does not identify its source (Appendix C.5).
+A pre-registered diagnostic that evaluates each policy at initialization showed that, for the Relation-Aware Transformer and WaveCorr, untrained policies attained almost none of the advantage over equal weight, so the advantage appeared only after training. Because both models output uniform softmax weights at initialization, their untrained returns correlate 1.00 with equal weight, so this diagnostic adds little to the comparison with equal weight and does not identify the source of the advantage (Appendix C.5).
 
 ## 5.9 Comparison with 1/N across the twelve papers (exploratory)
 
@@ -144,17 +144,17 @@ Table 5.4 brings together, for all twelve judged papers, the comparison of our r
 | WaveCorr | 5/5 | 0.05%; the code's equal weight | Yes | Inputs of two files misaligned by three trading days |
 | Adaptive DDPG | 5/5 | None; daily | Yes | Sales rule hard-coded in the test environment |
 | Ensemble strategy | 5/5 | 0.1%; daily | Yes | 1/N with the same cash rule did at least as well |
-| HARLF (without sentiment) | 5/5 | None; the environment's equal weight | Yes | Meta-agent trained on data that include the test period |
+| HARLF (without sentiment) | 5/5 meta-agent seeds | None; the environment's equal weight | Yes | Meta-agent trained on data that include the test period |
 | Relation-Aware Transformer | 5/5 | 0.25%; UCRP over 11 coins and cash | Yes | Checkpoint selected on the test period; source unknown |
 | Practical DRL | 4/5 | None; daily | Yes | Undetermined with costs and three test periods |
 | DeepAries | 4/10 | 0.01%; daily | No | — |
-| MARS (code at publication) | 2/10 Sharpe, 3/10 return | 0.1%; daily | No | — |
+| MARS (code at publication) | 2/10 Sharpe, 3/10 return | 0.1% (configured; charging not checked); daily | No | — |
 | Markowitz Meets Bellman | 0/5 | 0.1%; daily, five stocks | No | — |
 | Margin Trader | 0/5 | 0.1%; daily, long-only | No | — |
 | AlphaMix+ (2021, 2020, 2019) | 1/5, 1/5, 3/5 | None; daily | No | — |
 | FinRL (A2C, PPO, DDPG, TD3) | 1/5, 2/5, 3/5, 3/5 | None; daily | No | — |
 
-Six papers were not ahead of equal weight in at least 80% of our runs; with a single change of rule this number lies between five and seven. Each of the other six left a question open that its return alone could not answer. Costs and metrics differ between papers, so the rows are not a ranking. An open question does not mean that an advantage is spurious, and "No" does not mean that no advantage exists.
+Six papers were not ahead of equal weight in at least 80% of our runs; with a single change of rule this number lies between five and seven. Each of the other six left a question open that its return alone could not answer. Margin Trader can trade long and short, and the Relation-Aware Transformer can sell short, whereas their 1/N cannot. Costs and metrics differ between papers, so the rows are not a ranking. An open question does not mean that an advantage is spurious, and "No" does not mean that no advantage exists.
 
 ## 5.10 Summary
 
