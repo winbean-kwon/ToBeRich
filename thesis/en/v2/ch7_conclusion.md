@@ -2,7 +2,7 @@
 
 ## 7.1 Summary
 
-This thesis asked, for published reinforcement-learning portfolio methods, whether the authors' official code regenerates the reported result, whether the result exceeds equal weight on the same assets under the same conditions, and, in exploratory analyses, whether any remaining advantage comes from learned decisions. The question was motivated by a system the author built, which did not pass the second level.
+This thesis asked, for published reinforcement-learning portfolio methods, whether the authors' official code regenerates the reported result, whether the result exceeds equal weight on the same assets under the same conditions, and, in exploratory analyses, whether any remaining advantage comes from learned decisions. The question was motivated by a system the author built, which did not pass checks at the second and third levels.
 
 **The central result.** In our runs of the released code of twelve papers, six were not ahead of equal weight on the same assets in at least 80% of runs in the paper's test period (five to seven under single changes of rule). Each of the other six left a question open that its return alone could not answer (Table 5.4; this grouping was made after all results were known). In the RL portfolio code we ran, neither a reproduced number nor a higher return than a market index was sufficient evidence that a method had learned to allocate.
 

@@ -146,7 +146,7 @@ Table 5.4 brings together, for all twelve judged papers, the comparison of our r
 | Ensemble strategy | 5/5 | 0.1%; daily | Yes | 1/N with the same cash rule did at least as well |
 | HARLF (without sentiment) | 5/5 meta-agent seeds | None; the environment's equal weight | Yes | Meta-agent trained on data that include the test period |
 | Relation-Aware Transformer | 5/5 | 0.25%; UCRP over 11 coins and cash | Yes | Checkpoint selected on the test period; source unknown |
-| Practical DRL | 4/5 | None; daily | Yes | Undetermined with costs and three test periods |
+| Practical DRL | 4/5 | None; daily | Yes | Indeterminate with costs and three test periods |
 | DeepAries | 4/10 | 0.01%; daily | No | — |
 | MARS (code at publication) | 2/10 Sharpe, 3/10 return | 0.1% (configured; charging not checked); daily | No | — |
 | Markowitz Meets Bellman | 0/5 | 0.1%; daily, five stocks | No | — |
