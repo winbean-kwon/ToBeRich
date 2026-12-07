@@ -54,11 +54,11 @@ ROWS = [  # (label, predicate on (stage, result))
     ("F1  Third-party code only", lambda st, r: st == "F1" and r == "제3자만"),
     ("F1  Full text unavailable", lambda st, r: st == "F1" and r == "원문 미확보"),
     ("F2  Incomplete code", lambda st, r: st == "F2"),
-    ("F6  No test period stated", lambda st, r: st == "F6"),
-    ("F3  Data not obtainable", lambda st, r: st == "F3"),
-    ("F4  Not executable", lambda st, r: st == "F4" and r == "실행 불가"),
-    ("F4  Not tested", lambda st, r: st == "F4" and r.startswith("미시험")),
-    ("F5  Over compute budget", lambda st, r: st == "F5" and r == "한도 초과"),
+    ("F3  No test period stated", lambda st, r: st == "F6"),
+    ("F4  Data not obtainable", lambda st, r: st == "F3"),
+    ("F5  Not executable", lambda st, r: st == "F4" and r == "실행 불가"),
+    ("F5  Not tested", lambda st, r: st == "F4" and r.startswith("미시험")),
+    ("F6  Over compute budget", lambda st, r: st == "F5" and r == "한도 초과"),
     ("F7  Verdict reached", lambda st, r: st == "F7"),
 ]
 SAMPLES = [("S56", "S56 (n = 52)", S1), ("S-Q", "S-Q (n = 12)", S2), ("보충", "Supplementary (n = 5)", S3)]

@@ -37,13 +37,13 @@ Each paper passes through the stages of Table 4.1 in order and is counted once, 
 | F0 Eligibility | Does the paper propose a multi-asset RL method and report out-of-sample results? | Both hold; platforms and surveys are excluded |
 | F1 Official code | Is the authors' code publicly available? | The paper or an author page points to the repository, or it is on an author's or the authors' organization's account, and it opens on the check date |
 | F2 Code completeness | Are training and evaluation entry points present? | Training and evaluation scripts plus environment and reward code |
-| F6 Comparison target | Are reported values available? | An evaluation period and values in a table or the text |
-| F3 Data | Can the original data be obtained without author request or paid subscription? | Bundled, same public snapshot, or re-collectable with the asset list and inputs fixed by the paper or code |
-| F4 Execution | Does a minimal training-and-evaluation path run with permitted modifications only? | Judged by actual execution, with performance outputs left unopened |
-| F5 Compute | Does one seed fit the budget? | ≤ 10 hours per seed, extrapolated from a short run by a formula fixed in advance |
+| F3 Comparison target | Are reported values available? | An evaluation period and values in a table or the text |
+| F4 Data | Can the original data be obtained without author request or paid subscription? | Bundled, same public snapshot, or re-collectable with the asset list and inputs fixed by the paper or code |
+| F5 Execution | Does a minimal training-and-evaluation path run with permitted modifications only? | Judged by actual execution, with performance outputs left unopened |
+| F6 Compute | Does one seed fit the budget? | ≤ 10 hours per seed, extrapolated from a short run by a formula fixed in advance |
 | F7 Verdict | Are the reported values reproduced? | Per-target criteria fixed in advance (Section 4.3) |
 
-F6 precedes F3 because it is a static judgment. The protocol first limited the verdict stage to two papers; this limit was later removed, and every paper that completed the execution stages received a verdict under criteria fixed before its own run. For four of them, the compute stage was not measured separately because their full runs completed on our hardware. "Not executable" and "over budget" are outcomes under our environment and limits, not reproduction failures.
+The protocol first limited the verdict stage to two papers; this limit was later removed, and every paper that completed the execution stages received a verdict under criteria fixed before its own run. For four of them, the compute stage was not measured separately because their full runs completed on our hardware. "Not executable" and "over budget" are outcomes under our environment and limits, not reproduction failures.
 
 ### 4.2.3 Checking the code-availability judgments
 
@@ -80,11 +80,11 @@ Table 4.2 and Figure 4.1 give the first stage at which each paper exited.
 | F1 third-party code only | 2 | 0 | 0 | 0 |
 | F1 full text unavailable | 2 | 0 | 0 | 0 |
 | F2 incomplete code | 0 | 0 | 2 | 0 |
-| F6 reported values not comparable | 1 | 0 | 0 | 0 |
-| F3 data not obtainable as specified | 4 | 0 | 0 | 0 |
-| F4 not executable | 2 | 1 | 1 | 0 |
-| F4 not tested (input construction out of scope) | 0 | 1 | 0 | 0 |
-| F5 over compute budgetᵇ | 3 | 0 | 0 | 0 |
+| F3 reported values not comparable | 1 | 0 | 0 | 0 |
+| F4 data not obtainable as specified | 4 | 0 | 0 | 0 |
+| F5 not executable | 2 | 1 | 1 | 0 |
+| F5 not tested (input construction out of scope) | 0 | 1 | 0 | 0 |
+| F6 over compute budgetᵇ | 3 | 0 | 0 | 0 |
 | F7 verdict reached | 7 | 1 | 0 | 4 |
 
 ᵃ An upper bound on papers without code (Section 4.2.3).
@@ -94,7 +94,7 @@ Table 4.2 and Figure 4.1 give the first stage at which each paper exited.
 
 **Figure 4.1.** Reproduction funnel: number of papers by the first stage at which they exited, stacked by sample (the four pre-selected methods are not included).
 
-Of the 52 S56 papers, 4 were not eligible and 31 exited at F1: 25 with no official code found, 2 with a dead link, 2 with third-party code only and 2 with full text unavailable. Of the 17 that passed F1, 1 exited at F6, 4 at F3, 2 at F4 and 3 at F5, and 7 reached a verdict. In S-Q, 9 of 12 papers exited at F1 with no official code found; of the remaining three, one was not executable, one was not tested because its inputs would have to be constructed by new collection code, and one (Margin Trader) reached a verdict. Among the five supplementary papers, one was not eligible, one had a dead official link, two had incomplete code and one was not executable.
+Of the 52 S56 papers, 4 were not eligible and 31 exited at F1: 25 with no official code found, 2 with a dead link, 2 with third-party code only and 2 with full text unavailable. Of the 17 that passed F1, 1 exited at F3, 4 at F4, 2 at F5 and 3 at F6, and 7 reached a verdict. In S-Q, 9 of 12 papers exited at F1 with no official code found; of the remaining three, one was not executable, one was not tested because its inputs would have to be constructed by new collection code, and one (Margin Trader) reached a verdict. Among the five supplementary papers, one was not eligible, one had a dead official link, two had incomplete code and one was not executable.
 
 Side by side, 31 of 52 S56 papers (60%; 95% Wilson interval 46–72%) and 9 of 12 S-Q papers (75%; 47–91%) exited at F1. Twelve papers are too few for this comparison to bear on whether S56 is representative of the literature.
 

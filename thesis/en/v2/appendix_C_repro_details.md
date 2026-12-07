@@ -8,7 +8,7 @@ Further details of the reproduction study. Section C.6 gives the eligibility and
 
 **Author-account search.** Because every missed repository sat on an author's personal account, we additionally searched the GitHub accounts of the first and last authors of the remaining papers. The search was exploratory and its procedure was fixed before it was run. It covered 30 of the 40 remaining papers (for the others the authors could not be identified or the account search returned nothing) and located one more official repository, confirmed by the rater (5 of 44 in total; 95% interval 5–24%). Applied to papers whose author repositories were already known, the same search found 2 of 5, so its sensitivity is low and the absence of a candidate is weak evidence that no code exists. The figures above are lower bounds on official code that our F1 stage missed.
 
-**Consequence for Table 4.2.** The five papers whose code was located were taken through the later stages: one exited at F6 (the evaluation period is not reported), one at F3 (the dataset link given in the paper is not public and the news source is unspecified), one at F4 (the legacy exchange API used by the code no longer serves data), one (FRONTIER) at F5, and one reached F7 (Table 4.3).
+**Consequence for Table 4.2.** The five papers whose code was located were taken through the later stages: one exited at F3 (the evaluation period is not reported), one at F4 (the dataset link given in the paper is not public and the news source is unspecified), one at F5 (the legacy exchange API used by the code no longer serves data), one (FRONTIER) at F6, and one reached F7 (Table 4.3).
 
 ## C.2 Static reading for leakage (pre-registered, descriptive)
 
