@@ -150,7 +150,7 @@ Deep RL has become a common approach to portfolio allocation. A typical
 paper trains a policy that maps recent market data to portfolio weights,
 evaluates it on a held-out period, and reports that it outperforms a
 market index and a set of baselines (e.g., Jiang et al., 2017; Liu et
-al., 2021; Sun et al., 2023; Kim et al., 2025; Chen et al., 2026). Such
+al., 2021; Sun et al., 2023a; Kim et al., 2025; Chen et al., 2026). Such
 reports are difficult to assess from the papers alone. Results may be
 given for a single test period and a single training run, without the
 seed or the final settings that produced them; transaction costs are
@@ -412,7 +412,7 @@ of Xiong et al.~(2018). Several lines followed.
   2022) adds market environments and benchmarks. The ensemble strategy
   of Yang et al.~(2020), Margin Trader (Gu et al., 2023) and Markowitz
   Meets Bellman (Hu and Gu, 2024) share code with these environments,
-  and the AlphaMix+ environment of PRUDEX-Compass (Sun et al., 2023)
+  and the AlphaMix+ environment of PRUDEX-Compass (Sun et al., 2023a)
   derives from the FinRL portfolio environment.
 \item
   \textbf{Architectures for cross-asset structure.} The Relation-Aware
@@ -443,7 +443,7 @@ Felizardo et al.~(2022) surveyed 29 papers on RL for trading and found
 source code for one. Srikantha et al.~(2026), in a preprint, audited 685
 stock-prediction studies, 176 of them using deep RL, and found released
 code for 7.6\%. Neither study re-ran code. PRUDEX-Compass (Sun et al.,
-2023) proposes a multi-axis evaluation of RL methods in finance, and
+2023a) proposes a multi-axis evaluation of RL methods in finance, and
 FinRL-Meta reproduces papers, mostly from the same group, as tutorials
 within its framework.
 
@@ -971,7 +971,7 @@ snapshot was frozen.
 
 \textbf{Pre-selected targets.} Four methods were studied in depth:
 DeepAries (T1; Kim et al., 2025), AlphaMix+ from PRUDEX-Compass (T2; Sun
-et al., 2023), the FinRL portfolio-allocation agents A2C, PPO, DDPG and
+et al., 2023a), the FinRL portfolio-allocation agents A2C, PPO, DDPG and
 TD3 (T3; Liu et al., 2021), and MARS (T4; Chen et al., 2026). T1--T3
 were fixed before the funnel protocol; T4 was added later under its own
 pre-registration.
@@ -1796,12 +1796,13 @@ implementation.
 A cost that is charged in evaluation can still be absent from what a
 method learns from. Thirteen implementations from eight code lineages
 were assessed. In nine (the Relation-Aware Transformer, the ensemble
-strategy, WaveCorr, TradeMaster, the PGPortfolio fork used by Li (2024),
-DeepAries, MARS, Margin Trader and Markowitz Meets Bellman), the
-training signal responded to the cost. In four it did not: in three (the
-FinRL portfolio environment, AlphaMix+ and EarnMore) the cost is charged
-neither in training nor in evaluation, and in one (MASA) it is deducted
-from the evaluated portfolio value but not from the training reward. The
+strategy, WaveCorr, TradeMaster (Sun et al., 2023b), the PGPortfolio
+code of Jiang et al.~(2017) as forked by Li (2024), DeepAries, MARS,
+Margin Trader and Markowitz Meets Bellman), the training signal
+responded to the cost. In four it did not: in three (the FinRL portfolio
+environment, AlphaMix+ and EarnMore) the cost is charged neither in
+training nor in evaluation, and in one (MASA) it is deducted from the
+evaluated portfolio value but not from the training reward. The
 pre-specified criterion for a training--evaluation mismatch recurring
 across at least two lineages was therefore not met. In the EIIE loss of
 FinRL's portfolio-optimization environment, a reference case, the cost
@@ -2352,7 +2353,7 @@ application to two further papers is described below). Passing every
 item does not establish skill; failing one limits the claim that can be
 made. Many items are not new: REFORMS (Kapoor et al., 2024) covers
 computational reproducibility and data leakage for
-machine-learning-based science, and PRUDEX-Compass (Sun et al., 2023)
+machine-learning-based science, and PRUDEX-Compass (Sun et al., 2023a)
 evaluates financial RL with several seeds, rolling test periods and an
 equal-investment market average. Our contribution is narrower: checks
 that are mostly carried out by running code, each tied to a case
@@ -4158,60 +4159,86 @@ To test whether the missing cost gradient explains the lack of learned
 inertia, we modified only the loss so that the transaction-cost factor
 is computed inside the computational graph from the policy output, using
 the environment's own cost formula, and retrained under identical data,
-settings and seeds at the 0.25\% fee (pre-registered; a mechanism test
-of our own modification, not an evaluation of the published method).
-Across twelve paired runs, the modification did not lower α\_eff by more
-than 0.05 in any pair and reduced turnover by more than 10\% in only
-one. At this fee the cost term changes the loss gradient only slightly,
-and α\_eff measures inertia in market exposure only, so the experiment
-does not rule out an effect at higher costs, with longer training, or in
-the allocation among assets. In this implementation and setting,
-restoring the cost gradient was not sufficient to induce inertia. In
-exploratory comparisons made after the verdict, the modified policies
-had higher turnover than the originals in eleven of twelve pairs and
-were almost always fully invested (mean exposure 0.91 against 0.61),
-whereas several original policies had drifted to holding almost only
-cash; because α\_eff measures inertia in exposure, a policy that stays
-fully invested whatever its start has α\_eff close to 1, so the measure
-may have a ceiling here. With the same seeds, any change to the loss can
-make the training paths diverge. A pre-registered extension tested both
-points. At a 1\% fee, restoring the cost gradient again did not lower
-α\_eff in any of twelve pairs and reduced turnover by more than 10\% in
-only one. A placebo that changed the loss gradient by the same relative
-amount without any reference to cost also removed the drift to cash (no
-setting below 0.5 mean exposure, against five of twelve originals), so
-the change in behaviour is not specific to the cost term. Both tests
-used the demonstration hyperparameters (40 episodes, learning rate
-0.01). In a further pre-registered test at the 1\% fee, tripling
-training to 120 episodes in six paired runs on one market lowered α\_eff
-by more than 0.05 in no pair and reduced turnover by more than 10\% in
-none; the modified policies again stayed fully invested, whereas three
-of six original policies drifted mostly to cash. Because turnover is
-measured on asset weights, the lower turnover of those original policies
-partly reflects their small exposure, so the turnover comparison is
-informative mainly for the fully invested pairs, where the modification
-did not reduce turnover either. In a further pre-registered test on the
-same six pairs at the 1\% fee and 40 episodes, setting the learning rate
-to 0.001 or 0.03 instead of 0.01 lowered α\_eff by more than 0.05 in no
-pair and reduced turnover by more than 10\% in no pair at 0.001 and in
-one pair at 0.03, in which the original policy had unusually high
-turnover. Because α\_eff lay between 0.99 and 1 in every run under both
-losses, these tests can show only that no inertia emerged, not that the
-two losses yield the same α\_eff; other hyperparameters were not varied,
-and convergence was not checked. In a further pre-registered test on one
-market at the 1\% fee, the six pairs were retrained and inertia among
-assets was measured with the L1 analogue of α\_eff, comparing a start
-concentrated in one stock with an equal-weight start; no modified policy
-had a value below 0.5 (0.63--0.99, against 0.58--1.00 for the
-originals), and the modification lowered it by more than 0.05 in two
-pairs, one of them narrowly, and raised it by more than 0.05 in two
-others. Restoring the cost gradient therefore did not induce inertia in
-the allocation among assets either. Retraining with the same seeds and
-settings did not reproduce these runs exactly: α\_eff agreed to within
-0.03\%, but two of the six original-loss runs converged to policies with
-different market exposure and turnover, so counts based on exposure or
-turnover may change between training runs, whereas those based on α\_eff
-did not.
+settings and seeds (a mechanism test of our own modification, not an
+evaluation of the published method). Table B.7 lists the pre-registered
+tests; each compares paired runs with the original and the modified
+loss.
+
+\textbf{Table B.7.} Pre-registered tests of restoring the cost gradient
+in the EIIE implementation of FinRL (paired runs; α\_eff = 1 means no
+inertia).
+
+{\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Test
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fee
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Episodes; learning rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pairs
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+α\_eff lowered by more than 0.05
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Turnover reduced by more than 10\%
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Main & 0.25\% & 40; 0.01 & 12 & 0 pairs & 1 pair \\
+Higher fee & 1\% & 40; 0.01 & 12 & 0 pairs & 1 pair \\
+Longer training (one market) & 1\% & 120; 0.01 & 6 & 0 pairs & 0
+pairs \\
+Learning rate (same six pairs) & 1\% & 40; 0.001 or 0.03 & 6 & 0 pairs
+at either rate & 0 pairs at 0.001; 1 pair at 0.03ᵃ \\
+Inertia among assets (L1 α\_eff; one market) & 1\% & --- & 6 & 2 pairs
+(one narrowly); raised by more than 0.05 in 2 & --- \\
+\end{longtable}
+}
+
+ᵃ The original policy of this pair had unusually high turnover.
+
+In no test did restoring the cost gradient induce inertia, in market
+exposure or among assets: no modified policy had an L1 α\_eff below 0.5
+(0.63--0.99, against 0.58--1.00 for the originals). At the 0.25\% fee
+the cost term changes the loss gradient only slightly, and α\_eff
+measures inertia in market exposure only; the later tests address a
+higher cost, longer training, other learning rates and the allocation
+among assets, but other hyperparameters were not varied and convergence
+was not checked. Because α\_eff lay between 0.99 and 1 in every run
+under both losses, these tests show only that no inertia emerged, not
+that the two losses yield the same α\_eff.
+
+In exploratory comparisons made after the first verdict, the modified
+policies had higher turnover than the originals in eleven of twelve
+pairs and were almost always fully invested (mean exposure 0.91 against
+0.61), whereas several original policies had drifted to holding almost
+only cash; a policy that stays fully invested whatever its start has
+α\_eff close to 1, so the measure may have a ceiling here. With the same
+seeds, any change to the loss can make the training paths diverge. In
+the pre-registered extension, a placebo that changed the loss gradient
+by the same relative amount without any reference to cost also removed
+the drift to cash (no setting below 0.5 mean exposure, against five of
+twelve originals), so the change in behaviour is not specific to the
+cost term. With 120 episodes, the modified policies again stayed fully
+invested, whereas three of six original policies drifted mostly to cash;
+because turnover is measured on asset weights, the lower turnover of
+those originals partly reflects their small exposure, and among fully
+invested pairs the modification did not reduce turnover either.
+Retraining with the same seeds and settings did not reproduce these runs
+exactly: α\_eff agreed to within 0.03\%, but two of the six
+original-loss runs converged to policies with different market exposure
+and turnover, so counts based on exposure or turnover may change between
+training runs, whereas those based on α\_eff did not.
 
 The same question was asked, in a pre-registered test, of a published
 implementation whose training signal does respond to transaction costs
@@ -4464,15 +4491,13 @@ repository could be identified only through an author's personal GitHub
 account. None of the 10 sampled passes was overturned (0/10; 95\%
 interval 0--28\%). Binary agreement over the 54 checked papers was 0.926
 (Cohen's κ 0.787 (Cohen, 1960); because the sample is stratified, this
-is not a population agreement rate). Before disagreements were resolved,
-the rater's own initial labels differed more: the rater had initially
-labelled 2 of the 44 papers as having official code, both of which
-proved incorrect on inspection, had found none of the four repositories
-identified in the final labels, and had labelled 7 of the 10 sampled
-passes as having no official code; on inspection, all 7 had an open
-official repository, mostly on an author's GitHub account that the rater
-had not checked (agreement 0.833, κ 0.315). The final labels above
-therefore rely on the resolution step.
+is not a population agreement rate). The rater's initial labels agreed
+less well (0.833, κ 0.315): they marked two of the 44 papers as having
+official code, both incorrectly, included none of the four repositories
+in the final labels, and marked 7 of the 10 sampled passes as having no
+official code, although all 7 had an open official repository, mostly on
+an author's personal GitHub account. The final labels therefore depend
+on the resolution of disagreements.
 
 \textbf{Author-account search.} Because every missed repository sat on
 an author's personal account, we additionally searched the GitHub
@@ -5066,9 +5091,13 @@ returns; we kept the code's definition.
   paradigms, reproducibility, and evaluation gaps (2016--2026). Research
   Square preprint. 10.21203/rs.3.rs-11084191/v1
 \item
-  Sun 2023. Sun, Qin, Wang, An. PRUDEX-Compass: Towards systematic
+  Sun 2023a. Sun, Qin, Wang, An. PRUDEX-Compass: Towards systematic
   evaluation of reinforcement learning in financial markets. TMLR 2023.
   ArXiv 2302.00586
+\item
+  Sun 2023b. Sun, Qin, Zhang, Xia, Zong, Ying, Xie, Zhao, Wang, An.
+  TradeMaster: A holistic quantitative trading platform empowered by
+  reinforcement learning. NeurIPS 2023 (Datasets and Benchmarks Track)
 \item
   Sutton 1999. Sutton, Precup, Singh. Between MDPs and semi-MDPs: A
   framework for temporal abstraction in reinforcement learning.

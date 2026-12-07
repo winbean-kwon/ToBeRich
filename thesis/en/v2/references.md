@@ -66,7 +66,8 @@
 - Schulman et al. 2017. Proximal policy optimization algorithms. arXiv 1707.06347
 - Seyde et al. 2021. Is bang-bang control all you need? Solving continuous control with Bernoulli policies. NeurIPS 34, 27209–. arXiv 2111.02552
 - Srikantha et al. 2026. Srikantha, Singh, Joshi, Singh, Pinsky. Artificial intelligence and machine learning for stock market prediction: A systematic literature review of methods, emerging paradigms, reproducibility, and evaluation gaps (2016–2026). Research Square preprint. 10.21203/rs.3.rs-11084191/v1
-- Sun 2023. Sun, Qin, Wang, An. PRUDEX-Compass: Towards systematic evaluation of reinforcement learning in financial markets. TMLR 2023. ArXiv 2302.00586
+- Sun 2023a. Sun, Qin, Wang, An. PRUDEX-Compass: Towards systematic evaluation of reinforcement learning in financial markets. TMLR 2023. ArXiv 2302.00586
+- Sun 2023b. Sun, Qin, Zhang, Xia, Zong, Ying, Xie, Zhao, Wang, An. TradeMaster: A holistic quantitative trading platform empowered by reinforcement learning. NeurIPS 2023 (Datasets and Benchmarks Track)
 - Sutton 1999. Sutton, Precup, Singh. Between MDPs and semi-MDPs: A framework for temporal abstraction in reinforcement learning. Artificial Intelligence 112(1–2):181–211. 10.1016/S0004-3702(99)00052-1
 - Tavenard 2020. Tavenard, Faouzi, Vandewiele et al. Tslearn, a machine learning toolkit for time series data. JMLR 21(118):1–6, 2020. Jmlr.org/papers/v21/20-091
 - Velay et al. 2023. Benchmarking robustness of deep reinforcement learning approaches to online portfolio management. INISTA 2023, 1–6. 10.1109/INISTA59065.2023.10310402; arXiv 2306.10950

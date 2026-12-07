@@ -12,7 +12,7 @@
 
 여러 자산에 대한 RL 배분 방법은 시장 관측을 포트폴리오 비중이나 거래로 바꾸고, 수익 기반 보상을 최대화하도록 학습된다. 초기의 영향력 있는 연구로는 소프트맥스로 비중을 바로 출력하는 EIIE(Jiang et al., 2017)와 Xiong et al. (2018)의 주식 거래 에이전트가 있다. 그 뒤로 여러 갈래가 이어졌다.
 
-- **FinRL 계보.** FinRL 라이브러리(Liu et al., 2020, 2021)는 Stable-Baselines3(Raffin et al., 2021) 위에 만든 환경과 에이전트를 제공한다. 여기에는 우리가 깊이 살펴보는 에이전트(A2C, PPO, DDPG, TD3)를 쓰는 포트폴리오 배분 환경이 있다. FinRL-Meta(Liu et al., 2022)는 시장 환경과 벤치마크를 더한다. Yang et al. (2020)의 앙상블 전략, Margin Trader(Gu et al., 2023), Markowitz Meets Bellman(Hu and Gu, 2024)은 이 환경들과 코드를 공유하고, PRUDEX-Compass(Sun et al., 2023)의 AlphaMix+ 환경은 FinRL 포트폴리오 환경에서 나왔다.
+- **FinRL 계보.** FinRL 라이브러리(Liu et al., 2020, 2021)는 Stable-Baselines3(Raffin et al., 2021) 위에 만든 환경과 에이전트를 제공한다. 여기에는 우리가 깊이 살펴보는 에이전트(A2C, PPO, DDPG, TD3)를 쓰는 포트폴리오 배분 환경이 있다. FinRL-Meta(Liu et al., 2022)는 시장 환경과 벤치마크를 더한다. Yang et al. (2020)의 앙상블 전략, Margin Trader(Gu et al., 2023), Markowitz Meets Bellman(Hu and Gu, 2024)은 이 환경들과 코드를 공유하고, PRUDEX-Compass(Sun et al., 2023a)의 AlphaMix+ 환경은 FinRL 포트폴리오 환경에서 나왔다.
 - **자산 간 구조를 다루는 구조.** Relation-Aware Transformer(Xu et al., 2020), WaveCorr(Marzban et al., 2021), EarnMore(Zhang et al., 2024)는 자산 사이의 관계를 모델링하거나 자산 묶음이 바뀌는 것을 허용한다.
 - **비용을 고려하는 방법과 적응형 방법.** Portfolio Policy Network(Zhang et al., 2020)는 거래 비용을 목적 함수에 넣는다. DeepAries(Kim et al., 2025)는 비중과 함께 언제 재조정할지도 학습한다. MARS(Chen et al., 2026)는 메타 적응 제어기로 위험 성향이 다른 에이전트들을 조율한다.
 - **혼합 방법.** Pretorius and van Zyl (2022)는 심층 RL과 평균–분산 최적화를 결합하고, HARLF(Coriat and Benhamou, 2025)는 계층적 RL과 언어 모델 감성 지표를 결합한다.
@@ -21,7 +21,7 @@
 
 ## 2.3 금융 머신러닝의 코드 공개와 재실행
 
-Felizardo et al. (2022)는 트레이딩용 RL 논문 29편을 조사해 소스 코드를 1편에서만 찾았다. Srikantha et al. (2026)는 프리프린트에서 주가 예측 연구 685편(그중 176편이 심층 RL 사용)을 감사해, 코드가 공개된 비율이 7.6%라고 보고했다. 두 연구 모두 코드를 다시 돌리지는 않았다. PRUDEX-Compass(Sun et al., 2023)는 금융 RL 방법을 여러 축으로 평가하는 방식을 제안하고, FinRL-Meta는 주로 같은 그룹의 논문들을 자기 틀 안의 튜토리얼로 재현한다.
+Felizardo et al. (2022)는 트레이딩용 RL 논문 29편을 조사해 소스 코드를 1편에서만 찾았다. Srikantha et al. (2026)는 프리프린트에서 주가 예측 연구 685편(그중 176편이 심층 RL 사용)을 감사해, 코드가 공개된 비율이 7.6%라고 보고했다. 두 연구 모두 코드를 다시 돌리지는 않았다. PRUDEX-Compass(Sun et al., 2023a)는 금융 RL 방법을 여러 축으로 평가하는 방식을 제안하고, FinRL-Meta는 주로 같은 그룹의 논문들을 자기 틀 안의 튜토리얼로 재현한다.
 
 공개 코드를 다시 돌린 연구는 RL 밖에는 있다. Prata et al. (2024)는 호가창 자료로 가격 추세를 예측하는 딥러닝 모델 15개를 다시 돌렸고, 새 자료에서 성과가 뚜렷이 낮았으며 원래 벤치마크에서도 15개 중 11개가 보고값보다 낮았다. 포트폴리오 관리 RL 안에서는 Velay et al. (2023)가 고전적인 심층 RL 알고리즘을 공통 절차로 평가해 대부분이 강건하지 않다고 보고했지만, 특정 논문의 보고 수치와 비교하지는 않았다. Li (2024)는 EIIE 하나만 재현했다. 우리는 RL 포트폴리오 논문 표본의 공식 코드를 미리 고정한 기준으로 보고값과 비교해 다시 돌린 독립 연구를 찾지 못했다. 우리 검색은 빠짐없는 검색이 아니었다.
 
