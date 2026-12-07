@@ -3,7 +3,7 @@
 
 ## A.1 Purpose and status
 
-The protocol asks one question: **on the same assets, dates and costs, does a method exceed a daily-rebalanced equal-weight portfolio (1/N)?** It is a draft evaluation protocol, not a benchmark: it fixes the procedure, the comparators and a decision rule, but not yet a shared dataset or reference results. No method in this thesis is judged by it, and the verdicts of Chapters 4 and 5 are unchanged. A reference implementation of the scorer and of the checks in Section A.3 (version 0.1.0, with synthetic tests) accompanies this appendix [check: repository link].
+The protocol asks one question: **on the same assets, dates and costs, does a method exceed a daily-rebalanced equal-weight portfolio (1/N)?** It is a draft evaluation protocol, not a benchmark: it fixes the procedure, the comparators and a decision rule, but not yet a shared dataset or reference results. No method in this thesis is judged by it, and the verdicts of Chapters 4 and 5 are unchanged. A reference implementation of the scorer and of the checks in Section A.3 (version 0.1.0, with synthetic tests) accompanies this appendix (https://github.com/winbean-kwon/ToBeRich/tree/main/tools/rlpf_eval).
 
 ## A.2 What is submitted
 

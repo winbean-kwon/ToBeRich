@@ -52,7 +52,7 @@ The unified protocol had been applied only to FinRL. As for FinRL, only methods 
 
 ## C.7 Contact with authors
 
-We contacted the authors of DeepAries and PRUDEX-Compass (AlphaMix+) by e-mail with questions about settings not stated in the papers [check: dates sent; add MASA only if that inquiry is sent]. No reply had been received at the time of writing [check: date]. The verdicts therefore do not incorporate author input.
+We contacted the authors of DeepAries and PRUDEX-Compass (AlphaMix+) by e-mail in early November 2026 with questions about settings not stated in the papers. No reply had been received at the time of writing (December 2026). The verdicts therefore do not incorporate author input.
 
 ## C.8 Sensitivity of the ensemble strategy to its turbulence threshold (exploratory)
 

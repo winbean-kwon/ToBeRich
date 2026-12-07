@@ -48,7 +48,7 @@
 - Liu 2021. Liu, Yang, Gao, Wang. FinRL: Deep reinforcement learning framework to automate trading in quantitative finance. ICAIF 2021, 1–9. 10.1145/3490354.3494366; arXiv 2111.09395
 - Liu 2024. Liu, Hu, Zhang, Wu, Wang, Ma, Long. iTransformer: Inverted transformers are effective for time series forecasting. ICLR 2024. ArXiv 2310.06625
 - Liu et al. 2022. FinRL-Meta: Market environments and benchmarks for data-driven financial reinforcement learning. NeurIPS 2022 D&B. arXiv 2211.03107
-- Lo 2008. Where do alphas come from? A measure of the value of active investment management. Journal of Investment Management 6(3) [check: page range]
+- Lo 2008. Where do alphas come from? A measure of the value of active investment management. Journal of Investment Management 6(3):1–29
 - Marzban 2021. Marzban, Delage, Li et al. WaveCorr: Correlation-savvy deep reinforcement learning for portfolio management. arXiv 2109.07005
 - Marzban et al. 2023. Marzban, Delage, Li, Desgagne-Bouchard, Dussault. WaveCorr: Deep reinforcement learning with permutation invariant convolutional policy networks for portfolio management. Operations Research Letters 51(6):680–686. 10.1016/j.orl.2023.10.011
 - Mysore 2021. Mysore, Mabsout, Mancuso, Saenko. Regularizing action policies for smooth control with reinforcement learning. ICRA 2021, 1810–1816. 10.1109/ICRA48506.2021.9561138; arXiv 2012.06644
@@ -66,7 +66,7 @@
 - Raffin et al. 2021. Stable-Baselines3: Reliable reinforcement learning implementations. JMLR 22(268):1–8. jmlr.org v22/20-1364
 - Schulman et al. 2017. Proximal policy optimization algorithms. arXiv 1707.06347
 - Seyde et al. 2021. Is bang-bang control all you need? Solving continuous control with Bernoulli policies. NeurIPS 34, 27209–. arXiv 2111.02552
-- Srikantha et al. 2026. Artificial intelligence and machine learning for stock market prediction: A systematic literature review of methods, emerging paradigms, reproducibility, and evaluation gaps [check: author names] (2016–2026). Research Square preprint. 10.21203/rs.3.rs-11084191/v1
+- Srikantha et al. 2026. Srikantha, Singh, Joshi, Singh, Pinsky. Artificial intelligence and machine learning for stock market prediction: A systematic literature review of methods, emerging paradigms, reproducibility, and evaluation gaps (2016–2026). Research Square preprint. 10.21203/rs.3.rs-11084191/v1
 - Sun 2023. Sun, Qin, Wang, An. PRUDEX-Compass: Towards systematic evaluation of reinforcement learning in financial markets. TMLR 2023. ArXiv 2302.00586
 - Sutton 1999. Sutton, Precup, Singh. Between MDPs and semi-MDPs: A framework for temporal abstraction in reinforcement learning. Artificial Intelligence 112(1–2):181–211. 10.1016/S0004-3702(99)00052-1
 - Tavenard 2020. Tavenard, Faouzi, Vandewiele et al. Tslearn, a machine learning toolkit for time series data. JMLR 21(118):1–6, 2020. Jmlr.org/papers/v21/20-091

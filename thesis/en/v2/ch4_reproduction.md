@@ -210,7 +210,7 @@ Of the 169 records that passed S1 and whose full text we could read, 7 linked an
 
 **Execution rules.** For each included paper, the target was fixed before running: the proposed method's Sharpe ratio in the first out-of-sample performance table, and one benchmark without learning as a data anchor. A result is reproduced if the Sharpe ratio is within 0.10 of the reported value, partly reproduced if within 0.25, and not reproduced otherwise; the anchor matches if it is within 0.02. These are conventional thresholds, not derived from a noise model. Only changes needed to run the code (paths, data download, device, library versions) were allowed. Each paper had a budget of 48 hours of compute, 8 hours of human time and 20 GB of disk; a paper that exceeds it, or cannot be run without changing the method, is reported as undetermined, not as not reproduced. Papers were started strictly in their random order. These rules follow the choices made for the first executed paper, which had its own time limit, and were fixed for all later papers. Human time was to be recorded per paper but was not, so only compute time is reported.
 
-**Table 4.6.** Status of the included papers as of 11 December 2026. [check: final as of that date.]
+**Table 4.6.** Final status of the included papers (7 December 2026).
 
 | Paper | Status | Note | Compute |
 |---|---|---|---|

@@ -13,7 +13,7 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 TITLE='Beyond the Reported Sharpe Ratio: Reproducing Reinforcement-Learning Portfolio Methods from Their Official Code'
-AUTHOR='Seungbin Kwon [check]'
+AUTHOR='Seungbin Kwon'
 
 "$PANDOC" --version | head -1
 

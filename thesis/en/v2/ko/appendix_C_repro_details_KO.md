@@ -54,7 +54,7 @@ Relation-Aware Transformer와 WaveCorr에서는 학습 안 된 정책이 우위�
 
 ## C.7 저자 문의
 
-DeepAries와 PRUDEX-Compass(AlphaMix+) 저자에게 논문에 적혀 있지 않은 설정에 대해 이메일로 문의했다[check: 발송 날짜; MASA는 그 문의를 보낸 경우에만 추가]. 작성 시점까지 답장을 받지 못했다[check: 날짜]. 그러므로 판정에는 저자의 의견이 반영되어 있지 않다.
+DeepAries와 PRUDEX-Compass(AlphaMix+) 저자에게 논문에 적혀 있지 않은 설정에 대해 2026년 11월 초에 이메일로 문의했다. 작성 시점(2026년 12월)까지 답장을 받지 못했다. 그러므로 판정에는 저자의 의견이 반영되어 있지 않다.
 
 ## C.8 앙상블 전략의 난류 문턱 민감도(탐색적)
 

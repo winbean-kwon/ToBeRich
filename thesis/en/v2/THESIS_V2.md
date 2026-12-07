@@ -396,7 +396,7 @@ Of the 169 records that passed S1 and whose full text we could read, 7 linked an
 
 **Execution rules.** For each included paper, the target was fixed before running: the proposed method's Sharpe ratio in the first out-of-sample performance table, and one benchmark without learning as a data anchor. A result is reproduced if the Sharpe ratio is within 0.10 of the reported value, partly reproduced if within 0.25, and not reproduced otherwise; the anchor matches if it is within 0.02. These are conventional thresholds, not derived from a noise model. Only changes needed to run the code (paths, data download, device, library versions) were allowed. Each paper had a budget of 48 hours of compute, 8 hours of human time and 20 GB of disk; a paper that exceeds it, or cannot be run without changing the method, is reported as undetermined, not as not reproduced. Papers were started strictly in their random order. These rules follow the choices made for the first executed paper, which had its own time limit, and were fixed for all later papers. Human time was to be recorded per paper but was not, so only compute time is reported.
 
-**Table 4.6.** Status of the included papers as of 11 December 2026. [check: final as of that date.]
+**Table 4.6.** Final status of the included papers (7 December 2026).
 
 | Paper | Status | Note | Compute |
 |---|---|---|---|
@@ -684,7 +684,9 @@ Lineage is assigned from the code (imports, environment classes and stated deriv
 
 **Exploratory findings.** The diagnostics of Chapter 5 were motivated by earlier results and describe particular code under particular settings. Some released repositories omit components that the papers propose, such as knowledge distillation in Markowitz Meets Bellman, and those components were not evaluated.
 
-**The author's system.** Apart from the tests identified as pre-registered, the work of Chapter 3 was exploratory; several design choices were made after test-period results had been seen, each design was trained with one seed, and the validation and test periods were short. The universe was chosen with information from after the start of the sample, and the cost model has no slippage or market impact. The work was designed, run and interpreted by one researcher. Further limitations are given in Appendix B. [check: AI-use statement according to university policy.]
+**The author's system.** Apart from the tests identified as pre-registered, the work of Chapter 3 was exploratory; several design choices were made after test-period results had been seen, each design was trained with one seed, and the validation and test periods were short. The universe was chosen with information from after the start of the sample, and the cost model has no slippage or market impact. The work was designed, run and interpreted by one researcher. Further limitations are given in Appendix B.
+
+**Use of generative AI.** Generative AI tools, mainly Claude (Anthropic), were used to assist with writing and running analysis code, searching and screening the literature, checking drafts against the recorded outputs and editing the English text. Where a language model contributed to a judgment, as in the initial code-availability judgments, this is stated in the text. Decision rules were fixed before the corresponding results and applied by scripts; the author is responsible for all content.
 
 # Chapter 7. Conclusion
 
@@ -722,7 +724,7 @@ The sample of Section 4.7 serves as a pilot for such a study. In it, few screene
 
 ## A.1 Purpose and status
 
-The protocol asks one question: **on the same assets, dates and costs, does a method exceed a daily-rebalanced equal-weight portfolio (1/N)?** It is a draft evaluation protocol, not a benchmark: it fixes the procedure, the comparators and a decision rule, but not yet a shared dataset or reference results. No method in this thesis is judged by it, and the verdicts of Chapters 4 and 5 are unchanged. A reference implementation of the scorer and of the checks in Section A.3 (version 0.1.0, with synthetic tests) accompanies this appendix [check: repository link].
+The protocol asks one question: **on the same assets, dates and costs, does a method exceed a daily-rebalanced equal-weight portfolio (1/N)?** It is a draft evaluation protocol, not a benchmark: it fixes the procedure, the comparators and a decision rule, but not yet a shared dataset or reference results. No method in this thesis is judged by it, and the verdicts of Chapters 4 and 5 are unchanged. A reference implementation of the scorer and of the checks in Section A.3 (version 0.1.0, with synthetic tests) accompanies this appendix (https://github.com/winbean-kwon/ToBeRich/tree/main/tools/rlpf_eval).
 
 ## A.2 What is submitted
 
@@ -1147,7 +1149,7 @@ The unified protocol had been applied only to FinRL. As for FinRL, only methods 
 
 ## C.7 Contact with authors
 
-We contacted the authors of DeepAries and PRUDEX-Compass (AlphaMix+) by e-mail with questions about settings not stated in the papers [check: dates sent; add MASA only if that inquiry is sent]. No reply had been received at the time of writing [check: date]. The verdicts therefore do not incorporate author input.
+We contacted the authors of DeepAries and PRUDEX-Compass (AlphaMix+) by e-mail in early November 2026 with questions about settings not stated in the papers. No reply had been received at the time of writing (December 2026). The verdicts therefore do not incorporate author input.
 
 ## C.8 Sensitivity of the ensemble strategy to its turbulence threshold (exploratory)
 
@@ -1216,7 +1218,7 @@ These comparisons do not show whether the thresholds used in the paper were chos
 - Liu 2021. Liu, Yang, Gao, Wang. FinRL: Deep reinforcement learning framework to automate trading in quantitative finance. ICAIF 2021, 1–9. 10.1145/3490354.3494366; arXiv 2111.09395
 - Liu 2024. Liu, Hu, Zhang, Wu, Wang, Ma, Long. iTransformer: Inverted transformers are effective for time series forecasting. ICLR 2024. ArXiv 2310.06625
 - Liu et al. 2022. FinRL-Meta: Market environments and benchmarks for data-driven financial reinforcement learning. NeurIPS 2022 D&B. arXiv 2211.03107
-- Lo 2008. Where do alphas come from? A measure of the value of active investment management. Journal of Investment Management 6(3) [check: page range]
+- Lo 2008. Where do alphas come from? A measure of the value of active investment management. Journal of Investment Management 6(3):1–29
 - Marzban 2021. Marzban, Delage, Li et al. WaveCorr: Correlation-savvy deep reinforcement learning for portfolio management. arXiv 2109.07005
 - Marzban et al. 2023. Marzban, Delage, Li, Desgagne-Bouchard, Dussault. WaveCorr: Deep reinforcement learning with permutation invariant convolutional policy networks for portfolio management. Operations Research Letters 51(6):680–686. 10.1016/j.orl.2023.10.011
 - Mysore 2021. Mysore, Mabsout, Mancuso, Saenko. Regularizing action policies for smooth control with reinforcement learning. ICRA 2021, 1810–1816. 10.1109/ICRA48506.2021.9561138; arXiv 2012.06644
@@ -1234,7 +1236,7 @@ These comparisons do not show whether the thresholds used in the paper were chos
 - Raffin et al. 2021. Stable-Baselines3: Reliable reinforcement learning implementations. JMLR 22(268):1–8. jmlr.org v22/20-1364
 - Schulman et al. 2017. Proximal policy optimization algorithms. arXiv 1707.06347
 - Seyde et al. 2021. Is bang-bang control all you need? Solving continuous control with Bernoulli policies. NeurIPS 34, 27209–. arXiv 2111.02552
-- Srikantha et al. 2026. Artificial intelligence and machine learning for stock market prediction: A systematic literature review of methods, emerging paradigms, reproducibility, and evaluation gaps [check: author names] (2016–2026). Research Square preprint. 10.21203/rs.3.rs-11084191/v1
+- Srikantha et al. 2026. Srikantha, Singh, Joshi, Singh, Pinsky. Artificial intelligence and machine learning for stock market prediction: A systematic literature review of methods, emerging paradigms, reproducibility, and evaluation gaps (2016–2026). Research Square preprint. 10.21203/rs.3.rs-11084191/v1
 - Sun 2023. Sun, Qin, Wang, An. PRUDEX-Compass: Towards systematic evaluation of reinforcement learning in financial markets. TMLR 2023. ArXiv 2302.00586
 - Sutton 1999. Sutton, Precup, Singh. Between MDPs and semi-MDPs: A framework for temporal abstraction in reinforcement learning. Artificial Intelligence 112(1–2):181–211. 10.1016/S0004-3702(99)00052-1
 - Tavenard 2020. Tavenard, Faouzi, Vandewiele et al. Tslearn, a machine learning toolkit for time series data. JMLR 21(118):1–6, 2020. Jmlr.org/papers/v21/20-091
