@@ -5,7 +5,7 @@ import re
 
 v2 = pathlib.Path(__file__).parent
 refs = (v2 / 'references.md').read_text()
-parts = ['# [check: title]\n', (v2 / 'abstract.md').read_text()]
+parts = ['# Beyond the Reported Sharpe Ratio: Reproducing Reinforcement-Learning Portfolio Methods from Their Official Code\n', (v2 / 'abstract.md').read_text()]
 for f in ['ch1_introduction', 'ch2_related_work', 'ch3_motivating_case', 'ch4_reproduction',
           'ch5_reevaluation', 'ch6_discussion', 'ch7_conclusion',
           'appendix_A_benchmark', 'appendix_B_author_system', 'appendix_C_repro_details']:

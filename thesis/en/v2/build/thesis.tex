@@ -65,7 +65,8 @@
 \newunicodechar{⁴}{\textsuperscript{4}}
 \newunicodechar{⁹}{\textsuperscript{9}}
 
-\title{{[}Title to be decided{]}}
+\title{Beyond the Reported Sharpe Ratio: Reproducing
+Reinforcement-Learning Portfolio Methods from Their Official Code}
 \author{Seungbin Kwon {[}check{]}}
 \date{}
 
@@ -73,7 +74,8 @@
 \begin{titlepage}
 \centering
 \vspace*{0.25\textheight}
-{\LARGE\bfseries {[}Title to be decided{]}\par}
+{\LARGE\bfseries Beyond the Reported Sharpe Ratio: Reproducing
+Reinforcement-Learning Portfolio Methods from Their Official Code\par}
 \vspace{2cm}
 {\large Seungbin Kwon {[}check{]}\par}
 \vfill
@@ -85,17 +87,18 @@
 \addcontentsline{toc}{chapter}{Abstract}
 
 Reinforcement-learning (RL) portfolio methods are often reported to
-outperform market indices, but such reports are hard to assess from the
-papers alone. This thesis asks whether published RL portfolio methods
-that appear to outperform simple allocation still do so when their
-official code is run under criteria fixed in advance. The question was
-motivated by the author's own RL allocation system for 44 cryptocurrency
-pairs, whose test Sharpe ratio of 2.60 against 0.26 for equal weight did
-not survive further checks: thirteen of sixteen training seeds lost on a
-risk-adjusted basis in validation, about two thirds of the test log
-growth came from the portfolio held at the start of the evaluation, and
-in a held-out period evaluated once under a pre-registered rule the
-policy fell behind equal weight held along its own exposure path.
+outperform market indices. We ask whether the official code of published
+methods regenerates the reported result, whether the result exceeds an
+equal-weight (1/N) portfolio of the same assets under the same
+conditions, and, in exploratory analyses, whether any remaining
+advantage comes from learned decisions. The question was motivated by
+the author's own RL allocation system for 44 cryptocurrency pairs, whose
+test Sharpe ratio of 2.60 against 0.26 for equal weight did not survive
+further checks: thirteen of sixteen training seeds had a negative Sharpe
+ratio in validation, about two thirds of the test log growth came from
+the portfolio held at the start of the evaluation, and in a held-out
+period evaluated once under a pre-registered rule the policy fell behind
+equal weight held along its own exposure path.
 
 We followed 69 papers through fixed stages from eligibility to a
 reproduction verdict and ran the official code of four pre-selected
@@ -108,16 +111,18 @@ trading days, and the other level was also reached by untrained networks
 under a sales rule hard-coded in the test environment. Two of three
 official environments did not charge their configured transaction cost.
 Under a common protocol with costs, several test windows and seeds, none
-of the re-evaluated methods retained an advantage over an equal-weight
-portfolio of the same assets. Exploratory diagnostics showed
-fixed-weight and effectively untrained policies, and first-day
-buy-and-hold positions behind one reported result, none of which the
-reported summary metrics revealed.
+of the re-evaluated methods (for WaveCorr, on date-aligned data)
+retained an advantage over equal weight. Exploratory diagnostics showed
+fixed-weight policies, a policy indistinguishable from its
+initialization, and first-day buy-and-hold positions behind one reported
+result, none of which the reported summary metrics revealed.
 
-These findings concern the code bases examined, several of which share
-one code lineage; they show that such failure modes occur in released
-code, not how often. We propose a minimum checklist derived from these
-cases, which has not been validated on others.
+In the code we ran, neither a reproduced number nor a higher return was
+sufficient evidence of learned allocation. These findings concern the
+code bases examined, several of which share one code lineage; they show
+that such failure modes occur in released code, not how often. We
+propose a minimum checklist ordered by the three levels, derived from
+these cases, which has not been validated on others.
 
 \textbf{{[}check: update the sample counts after the extension of the
 fixed-frame sample.{]}}
@@ -160,13 +165,13 @@ The author met these difficulties first as a developer. An RL allocation
 system built for this thesis on 44 cryptocurrency pairs earned a test
 Sharpe ratio of 2.60 against 0.26 for equal weight. Further checks
 showed that the chosen seed was the second-best of sixteen, thirteen of
-which lost on a risk-adjusted basis in validation; that equal weight
-held along the policy's exposure path reproduced most of the test
-result; and that about two thirds of the test log growth came from the
-portfolio held at the start of the evaluation. In a period not used for
-any decision, evaluated once under a rule fixed beforehand, the policy
-fell behind both benchmarks with the same exposure (Chapter 3). None of
-these problems was visible in the headline comparison, which raised the
+which had a negative Sharpe ratio in validation; that equal weight held
+along the policy's exposure path reproduced most of the test result; and
+that about two thirds of the test log growth came from the portfolio
+held at the start of the evaluation. In a period not used for any
+decision, evaluated once under a rule fixed beforehand, the policy fell
+behind both benchmarks with the same exposure (Chapter 3). None of these
+problems was visible in the headline comparison, which raised the
 question of how published methods would fare under the same scrutiny.
 
 Studies of reproducibility in machine learning have shown that RL
@@ -186,7 +191,11 @@ baseline. This study addresses that gap.
 \section{Research questions}\label{research-questions}
 
 For papers that propose an RL method for multi-asset portfolio
-allocation, we ask three questions.
+allocation, we ask three questions. They follow three levels of evidence
+for a reported advantage: whether the authors' code regenerates it,
+whether it exceeds equal weight under the same conditions, and, as an
+exploratory description, whether it comes from learned decisions. Before
+these, we ask how often the first level can be attempted at all.
 
 \begin{itemize}
 \tightlist
@@ -204,6 +213,12 @@ allocation, we ask three questions.
   correctly charged transaction costs, several test windows and seeds,
   and an equal-weight baseline?
 \end{itemize}
+
+After the confirmatory results, we also describe what the policies
+behind observed results do, for example whether their weights change
+over time or differ from those of an untrained network with the same
+seed. These descriptions were designed after the first results were
+known and are exploratory.
 
 The answers to RQ2 and RQ3 are case-level. They can show that particular
 failure modes occur in released code and that the summary metrics
@@ -252,17 +267,19 @@ few papers only through authors' personal accounts, so ``no official
 code found'' is an upper bound on the number of papers without code.
 
 \textbf{Reproduction.} Of the twelve papers judged, two were reproduced,
-six partially reproduced and four not reproduced. None of the four
-pre-selected methods was fully reproduced under the pre-specified
-criterion: FinRL was partially reproduced (and reproduced under each of
-three alternative value criteria), and DeepAries, AlphaMix+ and MARS
-were not reproduced. Both full reproductions carry a qualification.
-WaveCorr's advantage, in our run, depended on two price files that the
-loader misaligns by three trading days; retrained on date-aligned data
-with the released hyperparameters, it did not reach the reported level.
-Adaptive DDPG reached its reported level only in a test environment that
-replaces all actions with sales during two hard-coded windows, under
-which untrained networks reached the same level.
+six partially reproduced and four not reproduced (two, seven and three
+if AlphaMix+ is judged on the 29-stock price files distributed by its
+authors). None of the four pre-selected methods was fully reproduced
+under the pre-specified criterion: FinRL was partially reproduced (and
+reproduced under each of three alternative value criteria), and
+DeepAries, AlphaMix+ and MARS were not reproduced. Both full
+reproductions carry a qualification. WaveCorr's advantage, in our run,
+depended on two price files that the loader misaligns by three trading
+days; retrained on date-aligned data with the released hyperparameters,
+it did not reach the reported level. Adaptive DDPG reached its reported
+level only in a test environment that replaces all actions with sales
+during two hard-coded windows, under which untrained networks reached
+the same level.
 
 \textbf{Costs.} Two of three official environments did not charge the
 transaction cost they were configured with. In four of thirteen
@@ -294,24 +311,25 @@ weight.
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  A reproduction funnel over RL portfolio papers with fixed stages and a
-  human-checked code-availability stage, which separates papers that
-  could not be attempted from those that were attempted and failed.
+  \textbf{Regeneration.} A reproduction funnel over RL portfolio papers
+  with fixed stages and a human-checked code-availability stage, which
+  separates papers that could not be attempted from those that were
+  attempted and failed; and pre-registered verdicts from the authors'
+  own code, with tolerance bands and comparative criteria fixed before
+  results were seen, and with verdicts that depend on unspecified
+  choices reported under each reading.
 \item
-  Pre-registered reproduction verdicts from the authors' own code, with
-  tolerance bands and comparative criteria fixed before results were
-  seen, and with verdicts that depend on unspecified choices reported
-  under each reading.
+  \textbf{Comparison under the same conditions.} A check of whether
+  official portfolio environments charge their configured transaction
+  costs and whether the training signals of official code bases respond
+  to them, and a re-evaluation of reproduced methods against equal
+  weight under a common protocol.
 \item
-  A check of whether official portfolio environments charge their
-  configured transaction costs, and of whether the training signals of
-  official code bases respond to them.
-\item
-  A re-evaluation of reproduced methods against equal weight under a
-  common protocol, with exploratory descriptions of how policies
-  obtained from released code degenerate (fixed weights, behaviour
-  indistinguishable from initialization, first-day buy-and-hold), and a
-  minimum checklist derived from these cases.
+  \textbf{What the policies do (exploratory).} Descriptions of how
+  policies obtained from released code degenerate (fixed weights,
+  behaviour indistinguishable from initialization, first-day
+  buy-and-hold), and a minimum checklist ordered by the three levels and
+  derived from these cases.
 \end{enumerate}
 
 The motivating case of Chapter 3 also contributes a pre-registered test
@@ -1152,7 +1170,8 @@ seeds). ᵇ Judged over three test years (R1 and R2 each need at least two
 of three). The verdict depends on two choices the paper leaves
 unspecified: under validation-based epoch selection it becomes
 \emph{reproduced}, and under a buy-and-hold market average
-\emph{partially reproduced}. ᶜ Outside the band by less than 0.01
+\emph{partially reproduced}. On the authors' 29-stock data (sensitivity
+analysis): partially reproduced. ᶜ Outside the band by less than 0.01
 percentage points. ᵈ Reported alongside, not as the MARS verdict; the
 revision also widened the range of episodes from which a checkpoint is
 selected.
@@ -1170,13 +1189,23 @@ Verdict: not reproduced.
 three test years, and the claimed advantage over the market average did
 not hold. One of 29 stocks could not be downloaded, so our runs used 28;
 adding the authors' price file for it moves the market average by more
-than the margins by which the comparative criterion failed, so that
-failure cannot be separated from the missing stock without retraining.
-In an exploratory recomputation, fixing the epoch that maximizes the
-seed-mean test return placed the result inside the band in all three
-years, which is compatible with, but does not show, test-based selection
-of the reported epoch. Verdict under the pre-specified definitions: not
-reproduced.
+than the margins by which the comparative criterion failed. In an
+exploratory recomputation, fixing the epoch that maximizes the seed-mean
+test return placed the result inside the band in all three years, which
+is compatible with, but does not show, test-based selection of the
+reported epoch. Verdict under the pre-specified definitions: not
+reproduced. As a sensitivity analysis specified after this verdict was
+known, we retrained the same code and seeds on the 29-stock price files
+distributed with the authors' repository and applied the same rule
+against 1/N over 29 stocks. Mean total returns were 19.28\%, 8.79\% and
+24.11\% for 2021, 2020 and 2019 (1/N: 19.05\%, 9.31\% and 24.70\%); the
+value criterion held in 2021 and 2019 and the comparative criterion in
+2021 only, so this run is partially reproduced. These files also differ
+from our download in adjusted closing prices, which enter the model's
+inputs, and the runs used two GPU environments with different library
+versions; the difference from the 28-stock verdict therefore combines
+these factors with run-to-run variation and is not attributed to the
+missing stock. The deciding margins were below 0.3 percentage points.
 
 \textbf{FinRL (T3).} Using 28 of the paper's 30 stocks, PPO and TD3 were
 reproduced; A2C (35.36\% against 42.57\%) and DDPG (outside the band by
@@ -1296,15 +1325,17 @@ At the paper level, two of the twelve papers were reproduced (WaveCorr
 and Adaptive DDPG), six were partially reproduced (FinRL, the ensemble
 strategy, the Relation-Aware Transformer, Markowitz Meets Bellman,
 Practical DRL and HARLF) and four were not reproduced (DeepAries,
-AlphaMix+, MARS and Margin Trader). Under the main criterion, none of
-the four pre-selected methods was fully reproduced. Both reproductions
-are qualified, and a reproduction shows that the public code yields the
-reported figure, not that the method has the advantage the paper
-attributes to it. We do not aggregate these verdicts into a rate for the
-literature: the twelve papers are not a random sample, four were chosen
-before the protocol, the funnel favours code that is light to run, and
-the verdicts for AlphaMix+ and MARS change with choices the papers leave
-unspecified or with the code version.
+AlphaMix+, MARS and Margin Trader); with AlphaMix+ judged on the
+authors' 29-stock data, the counts would be two, seven and three. Under
+the main criterion, none of the four pre-selected methods was fully
+reproduced. Both reproductions are qualified, and a reproduction shows
+that the public code yields the reported figure, not that the method has
+the advantage the paper attributes to it. We do not aggregate these
+verdicts into a rate for the literature: the twelve papers are not a
+random sample, four were chosen before the protocol, the funnel favours
+code that is light to run, and the verdicts for AlphaMix+ and MARS
+change with choices the papers leave unspecified, the data snapshot, or
+the code version.
 
 \textbf{Alternative value criteria (exploratory).} After the verdicts
 were known, we re-judged the twelve papers with three alternative value
@@ -1515,8 +1546,11 @@ Chuang et al.~(2026), VisionTrader & Undetermined (over budget on our
 hardware) & Memory exceeded on the available hardware; a rough
 extrapolation put one run far beyond the budget & Minutes (timing run
 stopped by memory) \\
-Pavithra and Vijayashree (2026b), memory-augmented SAC & {[}pending{]} &
-& {[}pending{]} \\
+Pavithra and Vijayashree (2026b), memory-augmented SAC & Not reproduced
+& Mean Sharpe over three seeds 0.28 (0.64, 0.01 and 0.18) against 0.86
+reported; the equal-weight anchor does not match (1.63 against 1.54),
+and the reported benchmark rows and the stated test period differ from
+those in the public code & About 6 h (three seeds, GPU) \\
 Marzban et al.~(2023), WaveCorr journal version & Undetermined (over
 budget) & Estimated about 180 hours by the pre-specified formula (about
 70--90 hours from epoch times alone); same method as WaveCorr above, not
@@ -1549,12 +1583,14 @@ state whether its Sharpe ratios come from that deployment or from
 simulation, so the difference between hardware and simulator remains the
 largest unresolved factor.
 
-\textbf{What this sample shows.} Of the included papers, {[}pending{]}
-reached a verdict within the budget, and the others were undetermined
-for reasons of execution, compute or the absence of a reported value.
-Each execution needed its own environment and data sources. Screening of
-further records and execution continue under the same rules beyond this
-thesis (Section 7.2).
+\textbf{What this sample shows.} Of the seven included papers, three
+reached a verdict within the budget, and none of the three was
+reproduced; the other four were undetermined for reasons of execution,
+compute or the absence of a reported value, and one of them (the
+WaveCorr journal version) is not an independent case. Three verdicts are
+too few to estimate a reproduction rate. Each execution needed its own
+environment and data sources. Screening of further records and execution
+continue under the same rules beyond this thesis (Section 7.2).
 
 \chapter{Re-evaluation of official
 code}\label{chapter-5.-re-evaluation-of-official-code}
@@ -2118,7 +2154,8 @@ MARS (code at publication) & 2/10 Sharpe, 3/10 return & 0.1\%
 (configured; charging not checked); daily & No & --- \\
 Markowitz Meets Bellman & 0/5 & 0.1\%; daily, five stocks & No & --- \\
 Margin Trader & 0/5 & 0.1\%; daily, long-only & No & --- \\
-AlphaMix+ (2021, 2020, 2019) & 1/5, 1/5, 3/5 & None; daily & No & --- \\
+AlphaMix+ (2021, 2020, 2019) & 1/5, 1/5, 3/5 (authors' 29-stock data:
+3/5, 2/5, 2/5) & None; daily & No & --- \\
 FinRL (A2C, PPO, DDPG, TD3) & 1/5, 2/5, 3/5, 3/5 & None; daily & No &
 --- \\
 \end{longtable}
@@ -2219,8 +2256,9 @@ was not exhaustive and authors were not contacted, this describes what a
 reader can find, not what exists.
 
 \textbf{Verdicts depended on procedures the papers do not specify.} The
-AlphaMix+ verdict changes with the reported epoch and the definition of
-the market average, and the MARS verdict with the code version and
+AlphaMix+ verdict changes with the reported epoch, the definition of the
+market average and the data snapshot (partially reproduced on the
+authors' 29-stock files), and the MARS verdict with the code version and
 evaluation window. The released script of Markowitz Meets Bellman uses
 five stocks where the paper describes thirty. We report both readings
 where a choice is open and do not attribute the failed verdicts to these
@@ -2496,7 +2534,8 @@ Source-of-advantage diagnostics
 DeepAries & Independent & Not reproduced & No reproduced advantage;
 returns correlated 0.98 with 1/N \\
 AlphaMix+ & Derived from the FinRL stock-portfolio environment & Not
-reproduced & Not applied \\
+reproduced (partially reproduced on the authors' 29-stock data) & Not
+applied \\
 FinRL A2C, PPO, DDPG, TD3 & FinRL library & Partially reproduced & Fixed
 weights (DDPG, TD3); untrained behaviour (PPO); turnover of stochastic
 prediction (A2C, PPO) \\
@@ -2537,9 +2576,12 @@ information from after the start of their data, and two (FinRL and
 AlphaMix+) were run with 28 of their stocks because others had no data
 or could not be downloaded. Because our primary baselines use the same
 assets, relative comparisons are not affected, but absolute performance
-may be overstated for policy and baseline alike. For WaveCorr, the
-released code reads the first 50 files in directory order, which need
-not match the paper's selection.
+may be overstated for policy and baseline alike. For AlphaMix+, a
+sensitivity run on the authors' 29-stock files was partially reproduced;
+because those files also differ in adjusted prices, it does not isolate
+the effect of the missing stock. For WaveCorr, the released code reads
+the first 50 files in directory order, which need not match the paper's
+selection.
 
 \textbf{Runs, seeds and power.} Most targets were run with five or ten
 seeds. The four-of-five rule is a consistency criterion, not a
@@ -2549,8 +2591,10 @@ in Sharpe ratio and 1.1--1.7 percentage points per year in log growth,
 so smaller differences cannot be excluded. Resampling the runs behind
 each verdict with replacement left the verdicts of MARS, the ensemble
 strategy and the Relation-Aware Transformer unchanged in at least 94\%
-of resamples, but the FinRL and AlphaMix+ verdicts in only 68--87\%,
-because their aggregates lie close to the tolerance boundaries.
+of resamples, but the FinRL and the 28-stock AlphaMix+ verdicts in only
+68--87\%, because their aggregates lie close to the tolerance
+boundaries; the 29-stock AlphaMix+ grade likewise rests on margins below
+0.3 percentage points.
 
 \textbf{Protocol choices.} Retraining with costs used the original
 hyperparameters without re-tuning. The equivalence margins were derived
@@ -2578,30 +2622,35 @@ according to university policy.{]}}
 
 \section{Summary}\label{summary-1}
 
-This thesis asked whether reinforcement-learning portfolio methods that
-appear to outperform simple allocation still do so under careful
-evaluation, first for a system the author built and then for published
-methods run from their official code.
+This thesis asked, for published reinforcement-learning portfolio
+methods, whether the authors' official code regenerates the reported
+result, whether the result exceeds equal weight on the same assets under
+the same conditions, and, in exploratory analyses, whether any remaining
+advantage comes from learned decisions. The question was motivated by a
+system the author built, which did not pass the second level.
 
 \textbf{The central result.} In our runs of the released code of twelve
 papers, six were not ahead of equal weight on the same assets in at
 least 80\% of runs in the paper's test period (five to seven under
 single changes of rule). Each of the other six left a question open that
-its return alone could not answer (Table 5.4). In the RL portfolio code
-we ran, neither a reproduced number nor a higher return was enough to
-show that a method had learned to allocate.
+its return alone could not answer (Table 5.4; this grouping was made
+after all results were known). In the RL portfolio code we ran, neither
+a reproduced number nor a higher return than a market index was
+sufficient evidence that a method had learned to allocate.
 
 \textbf{What was found.} Of the twelve papers judged under criteria
 fixed in advance, two were reproduced, six partially reproduced and four
-not reproduced; none of the four pre-selected methods was fully
-reproduced under the main criterion, although FinRL was under each of
-three alternatives. In the main sample, 31 of 52 papers exited at the
-code-availability stage. Under a common protocol with costs, several
-test windows and five seeds, none of the methods re-evaluated retained
-an advantage over equal weight; two FinRL algorithms and WaveCorr on
-date-aligned data lost it, and two FinRL algorithms and Practical DRL
-were indeterminate, which is not evidence that no advantage exists. Two
-of three official environments did not charge the configured cost.
+not reproduced (two, seven and three if AlphaMix+ is judged on the
+authors' 29-stock data, a sensitivity analysis); none of the four
+pre-selected methods was fully reproduced under the main criterion,
+although FinRL was under each of three alternatives. In the main sample,
+31 of 52 papers exited at the code-availability stage. Under a common
+protocol with costs, several test windows and five seeds, none of the
+methods re-evaluated retained an advantage over equal weight; two FinRL
+algorithms and WaveCorr on date-aligned data lost it, and two FinRL
+algorithms and Practical DRL were indeterminate, which is not evidence
+that no advantage exists. Two of three official environments did not
+charge the configured cost.
 
 The author's system had a Sharpe ratio of 2.60 in its test period,
 against 0.26 for equal weight, but in a held-out period evaluated once
@@ -2614,12 +2663,16 @@ test log growth came from the evaluation's initial holding.
 WaveCorr's advantage, in our run, depended on two price files misaligned
 by three trading days, and Adaptive DDPG's reported level was also
 reached by untrained networks under a sales rule hard-coded in the test
-environment. Where the source of an advantage could be traced, in the
-author's system and in the FinRL group, it lay mainly in fixed
-allocations, exposure, the initial holding or hard-coded rules. The
-reported return and Sharpe ratio did not reveal these properties;
-reading the code, checking the data, injecting trades and comparing with
-portfolios that need no learning did.
+environment. Where the source of an advantage could be traced, it lay
+mainly in properties that need no learning: in the author's system, the
+exposure path and the initial holding; in FinRL's agents, fixed
+allocations; behind the reported curve of Markowitz Meets Bellman,
+first-day buy-and-hold; and in the ensemble strategy and Adaptive DDPG,
+rules hard-coded in the code. Apart from the author's system, all of
+these cases come from the FinRL library or code linked to it (Section
+6.1). The reported return and Sharpe ratio did not reveal these
+properties; reading the code, checking the data, injecting trades and
+comparing with portfolios that need no learning did.
 
 \textbf{Limits.} These results do not show that any paper's numbers are
 wrong or that RL cannot outperform equal weight. They show that certain

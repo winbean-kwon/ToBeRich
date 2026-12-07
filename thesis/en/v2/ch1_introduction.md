@@ -14,11 +14,13 @@ Studies of reproducibility in machine learning have shown that RL results are se
 
 ## 1.2 Research questions
 
-For papers that propose an RL method for multi-asset portfolio allocation, we ask three questions.
+For papers that propose an RL method for multi-asset portfolio allocation, we ask three questions. They follow three levels of evidence for a reported advantage: whether the authors' code regenerates it, whether it exceeds equal weight under the same conditions, and, as an exploratory description, whether it comes from learned decisions. Before these, we ask how often the first level can be attempted at all.
 
 - **RQ1 (availability).** For how many papers can a reproduction from the authors' code be attempted at all, and at which stage do the others drop out?
 - **RQ2 (reproduction).** When the authors' code is run under its own procedure, does it yield the reported values and support the paper's comparative claim?
 - **RQ3 (robustness).** For methods whose results are reproduced at least in part, does the advantage remain under a common protocol with correctly charged transaction costs, several test windows and seeds, and an equal-weight baseline?
+
+After the confirmatory results, we also describe what the policies behind observed results do, for example whether their weights change over time or differ from those of an untrained network with the same seed. These descriptions were designed after the first results were known and are exploratory.
 
 The answers to RQ2 and RQ3 are case-level. They can show that particular failure modes occur in released code and that the summary metrics reported for those methods do not reveal them; they cannot show how often such failure modes occur in the literature, because the code bases examined are a selected group, several of which share the FinRL code lineage. Proportions for RQ1 describe our samples, not the literature.
 
@@ -44,10 +46,9 @@ For RQ3, we checked whether three official environments charge the transaction c
 
 ## 1.5 Contributions
 
-1. A reproduction funnel over RL portfolio papers with fixed stages and a human-checked code-availability stage, which separates papers that could not be attempted from those that were attempted and failed.
-2. Pre-registered reproduction verdicts from the authors' own code, with tolerance bands and comparative criteria fixed before results were seen, and with verdicts that depend on unspecified choices reported under each reading.
-3. A check of whether official portfolio environments charge their configured transaction costs, and of whether the training signals of official code bases respond to them.
-4. A re-evaluation of reproduced methods against equal weight under a common protocol, with exploratory descriptions of how policies obtained from released code degenerate (fixed weights, behaviour indistinguishable from initialization, first-day buy-and-hold), and a minimum checklist derived from these cases.
+1. **Regeneration.** A reproduction funnel over RL portfolio papers with fixed stages and a human-checked code-availability stage, which separates papers that could not be attempted from those that were attempted and failed; and pre-registered verdicts from the authors' own code, with tolerance bands and comparative criteria fixed before results were seen, and with verdicts that depend on unspecified choices reported under each reading.
+2. **Comparison under the same conditions.** A check of whether official portfolio environments charge their configured transaction costs and whether the training signals of official code bases respond to them, and a re-evaluation of reproduced methods against equal weight under a common protocol.
+3. **What the policies do (exploratory).** Descriptions of how policies obtained from released code degenerate (fixed weights, behaviour indistinguishable from initialization, first-day buy-and-hold), and a minimum checklist ordered by the three levels and derived from these cases.
 
 The motivating case of Chapter 3 also contributes a pre-registered test of how the evaluation's initial holding affects the measured performance of policies with inertia. Our literature search was not exhaustive, and we do not claim priority for these items or their combination.
 

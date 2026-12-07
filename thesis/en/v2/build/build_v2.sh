@@ -12,7 +12,7 @@ SRC="$V2/THESIS_V2.md"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-TITLE='[Title to be decided]'
+TITLE='Beyond the Reported Sharpe Ratio: Reproducing Reinforcement-Learning Portfolio Methods from Their Official Code'
 AUTHOR='Seungbin Kwon [check]'
 
 "$PANDOC" --version | head -1
@@ -54,7 +54,7 @@ end
 
 function Header(h)
   local txt = pandoc.utils.stringify(h)
-  if h.level == 1 and txt:match("^%[check: title%]") then return {} end
+  if h.level == 1 and (txt:match("^%[check: title%]") or txt:match("^Beyond the Reported Sharpe Ratio")) then return {} end
   if h.level == 2 and txt == "Abstract" then
     h.level = 1
     h.classes:insert("unnumbered")
