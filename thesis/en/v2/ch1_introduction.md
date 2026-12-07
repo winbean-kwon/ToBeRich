@@ -40,7 +40,7 @@ For RQ3, we checked whether three official environments charge the transaction c
 
 **Robustness.** Under the unified protocol, none of the four FinRL algorithms retained an advantage over equal weight: two lost it (for A2C, under the stochastic prediction of the official tutorial) and two were indeterminate, inside an equivalence margin. Exploratory diagnostics showed that the two indeterminate agents had become fixed-weight portfolios, and that PPO behaved like its untrained initialization; the summary metrics did not reveal this. Under the same protocol, Practical DRL was indeterminate in each of three test windows, and WaveCorr on date-aligned data exceeded equal weight only in its original test period and was classified as having lost its advantage.
 
-**Taken together.** Where the source of an apparent advantage could be traced, in the author's system, the FinRL agents and code of the FinRL developers or extending it, it lay mainly in fixed allocations, exposure and the evaluation's initial holding rather than in period-by-period decisions (largely exploratory). These results do not show that reported numbers are wrong or that RL cannot outperform equal weight.
+**Taken together.** Where the source of an apparent advantage could be traced, in the author's system, the FinRL agents and code of the FinRL developers or extending it, it lay mainly in fixed allocations, exposure, the evaluation's initial holding or rules hard-coded in the environment rather than in period-by-period decisions, and WaveCorr's reported advantage depended on two misaligned input files (largely exploratory). These results do not show that reported numbers are wrong or that RL cannot outperform equal weight.
 
 ## 1.5 Contributions
 
