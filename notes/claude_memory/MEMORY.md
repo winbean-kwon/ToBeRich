@@ -1,4 +1,4 @@
-- [Project state 2026-11-30](project-state-2026-10-26.md) — 판정 12편 통합(재현 2·부분 6·미재현 4), R1 민감도; read HANDOFF_2026-11-30.md first
+- [Project state 2026-12-07](project-state-2026-10-26.md) — v2 논문(thesis/en/v2, 영·한) 완성 단계, 남은 건 PDF 대조; read HANDOFF_2026-12-06.md first
 - [마감·목표](thesis-deadline-goal.md) — 12월 중순 마감, 퀄리티 되면 2027 본 트랙/TMLR까지
 - [Pre-registration rule](pre-registration-rule.md) — fix criteria before running; no cherry-picking; don't edit paper/ directly
 - [Live bot setup](live-bot-setup.md) — server/dashboard/Tailscale details, Mac IP not whitelisted
@@ -8,3 +8,5 @@
 - [논문 영어 제출](thesis-english.md) — 졸업논문은 영어로 제출, 초안도 영어로
 - [서버 C: 여유 부족](server-c-drive-tight.md) — WSL vhdx·스왑·pagefile이 C:에, 큰 WSL 작업 전 디스크·메모리 확인
 - [쉬운 말로 설명](explain-plainly-no-jargon.md) — 내부 은어 금지, 구체적 예로, 맞는 지적은 즉시 인정
+- [답변은 한국어](reply-in-korean.md) — 긴 작업 뒤에도 영어로 넘어가지 말 것
+- [논문 한글판 병행](thesis-korean-companion.md) — 영어 본문 쓰거나 고칠 때 v2/ko/ 한글판도 같이

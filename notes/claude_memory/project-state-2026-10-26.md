@@ -39,3 +39,7 @@ EarnHFT-style hierarchical RL crypto thesis; original returns claim failed (star
 - 11-26 오후: 통합본 전체 심사 반영(2df465a), 그림 1·2(40ac633, thesis/en/figures/make_figures.py). 남은 [check] 10개는 사용자 확인·제출 직전. 다음 = 사용자 결정(제출 형식·5장·제목)·통독 의견 반영.
 
 **2026-11-30 갱신:** 판정 통합(사용자 결정) — 실행 단계 통과 논문 전부를 표 6.2 한 표로: 12편 재현 2(WaveCorr, Adaptive DDPG)/부분 6/미재현 4. FRONTIER는 F5 한도 초과(128 h/시드)로 집계 제외. 2편 상한 철폐는 6.2.2에 한 줄 공개. R1 기준 민감도(탐색적): B·C·D에서 FinRL 재현 → "사전 선정 4편 완전 재현 없음"은 사전 기준 한정. 최신 상태는 HANDOFF_2026-11-30.md.
+
+2026-11-30 낮: WaveCorr의 재현 우위가 로더의 행 번호 결합(MRU·SJR.B +3행)으로 입력에 들어간 당일 정보에 의존함을 확인했다. 평가 때 입력만 정렬하면 우위가 소멸한다(탐색적). 정렬 데이터 재학습은 서버 tmux wc_aligned에서 진행 중이다. 상세는 HANDOFF_2026-11-30.md 4절. 교훈: 데이터 결함을 기록할 때는 "결정 시점에 무엇이 보이게 되는가"까지 따진다 — [[no-inflation-independent-review]].
+
+**2026-12-07 갱신:** 논문 작업은 `thesis/en/v2/`(영어)·`v2/ko/`(한글)에서 한다. 제목 "Beyond the Reported Sharpe Ratio…", 세 단계 질문 틀, 그림 7.1. 고정 틀 표본 7편 중 판정 3편 모두 미재현(76·365·273). AlphaMix+ 29종목은 민감도로 병기(2·7·3). [check] 0개, 퍼널 번호는 v2에서만 순서대로 바꿈(기록은 옛 번호, HANDOFF_2026-12-06.md 8절). 남은 것: 사용자 보고값 PDF 대조. 사용자는 선별을 "우리 팀(We)"으로 쓰기로 함 — AI 고지는 작업 종류만 적는다.
