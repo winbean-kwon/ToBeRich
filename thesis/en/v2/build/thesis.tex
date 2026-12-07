@@ -2329,7 +2329,8 @@ ordered by the claim a paper makes (Table 6.1).
 \textbf{Status of the proposal.} This is neither a validated standard
 nor a benchmark. The items were derived after the results were known,
 from the same cases that illustrate them, many from one code lineage,
-and they have not been tested on an independent sample. Passing every
+and they have not been validated on an independent sample (an
+application to two further papers is described below). Passing every
 item does not establish skill; failing one limits the claim that can be
 made. Many items are not new: REFORMS (Kapoor et al., 2024) covers
 computational reproducibility and data leakage for
@@ -2490,6 +2491,27 @@ and uses policies trained with the original code and, for A2C and PPO,
 deterministic prediction, whereas B3--B4 use policies retrained with
 costs. B5 does not apply because these policies do not observe their
 holdings. The card is not a ranking.
+
+\textbf{Applying the checklist to papers outside these cases.} Under a
+pre-registered procedure, we applied the checklist to the first two
+papers included from the fixed search frame of Section 4.7 (Gurgul et
+al., 2026; Pavithra and Vijayashree, 2026a), neither of which was among
+the cases from which it was derived. Items were coded from the paper and
+repository only, without running code. For both papers every item could
+be coded, in under an hour each (none was coded as undeterminable; two
+items were not applicable to one paper). Both papers met A2 and, for the
+parts of the code read, B1; both partly met A1, B3 and B4; neither met
+C1 or C3. For Gurgul et al., reading found, before the code was
+executed, that the public code does not charge the transaction cost
+stated in the paper (B2; Section 4.7). A reading-based B1 code is weak
+evidence, since in this study a date misalignment was found only by
+execution (WaveCorr). The pre-registered procedure planned a second
+rater; with two included papers it was not used, so a single rater,
+involved in deriving the checklist, coded both papers and agreement was
+not assessed. The sample is too small to estimate how often items are
+met. For these two papers every item could be coded by reading; this
+does not show that the items are valid or that they predict
+reproduction.
 
 \section{Limitations}\label{limitations}
 
@@ -2700,9 +2722,10 @@ and does the advantage come from learned decisions? The checklist of
 Section 6.3 turns these questions into checks that authors can apply
 before submission and reviewers can use to judge how strong a claim the
 evidence supports. It was derived from the cases studied here and has
-not been validated on others. As first reported, with one seed and one
-initial holding, the author's own system would not have passed the
-checks at the second level.
+not been validated on others; applied by reading to two papers outside
+these cases, all its items could be coded (Section 6.3). As first
+reported, with one seed and one initial holding, the author's own system
+would not have passed the checks at the second level.
 
 \section{Towards a systematic reproduction
 study}\label{towards-a-systematic-reproduction-study}
