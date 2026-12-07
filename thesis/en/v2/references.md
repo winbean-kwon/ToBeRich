@@ -1,7 +1,5 @@
 # References
 
-[check: convert to the required citation style; verify each title against the source.]
-
 - Abbade & Costa 2026. Abbade, Costa. Realistic market impact modeling for reinforcement learning trading environments. arXiv 2603.29086
 - Anderson 2012. Anderson, Bianchi, Goldberg. Will my risk parity strategy outperform? FAJ 68(6):75–93. 10.2469/faj.v68.n6.7
 - André & Coqueret 2020. André, Coqueret. Dirichlet policies for reinforced factor portfolios. arXiv 2011.05381

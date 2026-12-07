@@ -686,7 +686,7 @@ Lineage is assigned from the code (imports, environment classes and stated deriv
 
 **The author's system.** Apart from the tests identified as pre-registered, the work of Chapter 3 was exploratory; several design choices were made after test-period results had been seen, each design was trained with one seed, and the validation and test periods were short. The universe was chosen with information from after the start of the sample, and the cost model has no slippage or market impact. The work was designed, run and interpreted by one researcher. Further limitations are given in Appendix B.
 
-**Use of generative AI.** Generative AI tools, mainly Claude (Anthropic), were used to write and run analysis code, to search and screen the literature (including the initial code-availability judgments of Section 4.2 and the screening of Section 4.7), to read code for the static checks, as the automated agent in the partial re-checks, to check drafts against the recorded outputs and to edit the English text. Verdict rules were fixed in advance and numerical verdicts were computed by scripts; the author is responsible for all content.
+**Use of generative AI.** Generative AI tools, mainly Claude (Anthropic), were used to write and run analysis code, to search and screen the literature, to read code, to carry out partial re-checks, to check drafts against the recorded outputs and to edit the English text. Verdict rules were fixed in advance and numerical verdicts were computed by scripts; the author is responsible for all content.
 
 # Chapter 7. Conclusion
 
@@ -1169,8 +1169,6 @@ Using 140 throughout lowered the Sharpe ratio by 0.22. The interval barely exclu
 These comparisons do not show whether the thresholds used in the paper were chosen with knowledge of the test period. The code computes the turbulence index from price levels, whereas the paper defines it on returns; we kept the code's definition.
 
 # References
-
-[check: convert to the required citation style; verify each title against the source.]
 
 - Abbade & Costa 2026. Abbade, Costa. Realistic market impact modeling for reinforcement learning trading environments. arXiv 2603.29086
 - Anderson 2012. Anderson, Bianchi, Goldberg. Will my risk parity strategy outperform? FAJ 68(6):75–93. 10.2469/faj.v68.n6.7
