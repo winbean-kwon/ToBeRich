@@ -912,28 +912,28 @@ or an author page points to the repository, or it is on an author's or
 the authors' organization's account, and it opens on the check date \\
 F2 Code completeness & Are training and evaluation entry points present?
 & Training and evaluation scripts plus environment and reward code \\
-F6 Comparison target & Are reported values available? & An evaluation
+F3 Comparison target & Are reported values available? & An evaluation
 period and values in a table or the text \\
-F3 Data & Can the original data be obtained without author request or
+F4 Data & Can the original data be obtained without author request or
 paid subscription? & Bundled, same public snapshot, or re-collectable
 with the asset list and inputs fixed by the paper or code \\
-F4 Execution & Does a minimal training-and-evaluation path run with
+F5 Execution & Does a minimal training-and-evaluation path run with
 permitted modifications only? & Judged by actual execution, with
 performance outputs left unopened \\
-F5 Compute & Does one seed fit the budget? & ≤ 10 hours per seed,
+F6 Compute & Does one seed fit the budget? & ≤ 10 hours per seed,
 extrapolated from a short run by a formula fixed in advance \\
 F7 Verdict & Are the reported values reproduced? & Per-target criteria
 fixed in advance (Section 4.3) \\
 \end{longtable}
 }
 
-F6 precedes F3 because it is a static judgment. The protocol first
-limited the verdict stage to two papers; this limit was later removed,
-and every paper that completed the execution stages received a verdict
-under criteria fixed before its own run. For four of them, the compute
-stage was not measured separately because their full runs completed on
-our hardware. ``Not executable'' and ``over budget'' are outcomes under
-our environment and limits, not reproduction failures.
+The protocol first limited the verdict stage to two papers; this limit
+was later removed, and every paper that completed the execution stages
+received a verdict under criteria fixed before its own run. For four of
+them, the compute stage was not measured separately because their full
+runs completed on our hardware. ``Not executable'' and ``over budget''
+are outcomes under our environment and limits, not reproduction
+failures.
 
 \subsection{Checking the code-availability
 judgments}\label{checking-the-code-availability-judgments}
@@ -1059,11 +1059,11 @@ F1 link dead & 2 & 0 & 1 & 0 \\
 F1 third-party code only & 2 & 0 & 0 & 0 \\
 F1 full text unavailable & 2 & 0 & 0 & 0 \\
 F2 incomplete code & 0 & 0 & 2 & 0 \\
-F6 reported values not comparable & 1 & 0 & 0 & 0 \\
-F3 data not obtainable as specified & 4 & 0 & 0 & 0 \\
-F4 not executable & 2 & 1 & 1 & 0 \\
-F4 not tested (input construction out of scope) & 0 & 1 & 0 & 0 \\
-F5 over compute budgetᵇ & 3 & 0 & 0 & 0 \\
+F3 reported values not comparable & 1 & 0 & 0 & 0 \\
+F4 data not obtainable as specified & 4 & 0 & 0 & 0 \\
+F5 not executable & 2 & 1 & 1 & 0 \\
+F5 not tested (input construction out of scope) & 0 & 1 & 0 & 0 \\
+F6 over compute budgetᵇ & 3 & 0 & 0 & 0 \\
 F7 verdict reached & 7 & 1 & 0 & 4 \\
 \end{longtable}
 }
@@ -1083,7 +1083,7 @@ not included).}
 Of the 52 S56 papers, 4 were not eligible and 31 exited at F1: 25 with
 no official code found, 2 with a dead link, 2 with third-party code only
 and 2 with full text unavailable. Of the 17 that passed F1, 1 exited at
-F6, 4 at F3, 2 at F4 and 3 at F5, and 7 reached a verdict. In S-Q, 9 of
+F3, 4 at F4, 2 at F5 and 3 at F6, and 7 reached a verdict. In S-Q, 9 of
 12 papers exited at F1 with no official code found; of the remaining
 three, one was not executable, one was not tested because its inputs
 would have to be constructed by new collection code, and one (Margin
@@ -4488,11 +4488,11 @@ figures above are lower bounds on official code that our F1 stage
 missed.
 
 \textbf{Consequence for Table 4.2.} The five papers whose code was
-located were taken through the later stages: one exited at F6 (the
-evaluation period is not reported), one at F3 (the dataset link given in
-the paper is not public and the news source is unspecified), one at F4
+located were taken through the later stages: one exited at F3 (the
+evaluation period is not reported), one at F4 (the dataset link given in
+the paper is not public and the news source is unspecified), one at F5
 (the legacy exchange API used by the code no longer serves data), one
-(FRONTIER) at F5, and one reached F7 (Table 4.3).
+(FRONTIER) at F6, and one reached F7 (Table 4.3).
 
 \section{Static reading for leakage (pre-registered,
 descriptive)}\label{c.2-static-reading-for-leakage-pre-registered-descriptive}
@@ -4540,58 +4540,37 @@ next available price, an effect we could not quantify. The table is
 descriptive: it implies no verdict on any paper and no estimate of
 prevalence.
 
-\section{Why the outcomes look as they do
-(exploratory)}\label{c.3-why-the-outcomes-look-as-they-do-exploratory}
+\section{Further details of the FinRL diagnostics
+(exploratory)}\label{c.3-further-details-of-the-finrl-diagnostics-exploratory}
 
-The following diagnostics were carried out after the outcomes above were
-known and are reported as exploratory.
+These details supplement Section 5.4 and were obtained after the
+outcomes were known.
 
-\textbf{Fixed portfolios (DDPG, TD3).} In every stored DDPG and TD3
-evaluation run, every action lay on the boundary of the action space,
-and the target weights were identical on every day after the first. The
-policies therefore ended as fixed-weight portfolios that do not respond
-to their inputs. Which assets received the higher weight depended mainly
-on the seed and was largely unchanged across training windows and
-training conditions. Because the environment passes actions in {[}0,
-1{]} through a softmax, any weight is confined to {[}1.34\%, 9.15\%{]}
-with 28 assets, so a fixed portfolio of this kind differs only
-moderately from equal weight. Untrained DDPG and TD3 policies
-initialized with the same seeds did not show this pattern (about a
-quarter of actions on the boundary, and target weights that changed
-every day), so the fixed portfolios arise during training.
-
-\textbf{An untrained policy (PPO).} The distribution of PPO actions
-matched the distribution implied by the initial policy of the library (a
-zero-mean Gaussian with unit standard deviation, clipped to {[}0, 1{]}):
-for example, the mean action was 0.314 against a theoretical 0.316, and
-the statistics were the same in every window. Under deterministic
-prediction, PPO weights stayed within 0.001 of 1/28 on every day in all
-15 runs. Untrained policies initialized with the same seeds gave the
-same summary statistics to within 1e-6 under both stochastic and
-deterministic prediction, so training moved the PPO policy negligibly
-from its initialization.
-
-\textbf{Sampling at prediction time (A2C, PPO).} The official tutorial
-predicts with stochastic actions. This produces an average daily
-turnover of about 0.40 (A2C) and 0.46 (PPO), against about 0.01 for DDPG
-and TD3. At 0.1\% cost, turnover of this size costs about 10--11
-percentage points per year, which accounts for most of the A2C and PPO
-deficit. When the same trained models predict deterministically, the
-large deficit disappears, but no advantage appears: deterministic A2C is
-indeterminate and deterministic PPO is classified as lost, both with
-differences below 2 percentage points per year. The classification of
-A2C as lost therefore depends on the prediction setting; neither setting
-gives an advantage over equal weight.
-
-\textbf{Relation to the reproduced claim.} In the paper's window, a
-deterministic PPO policy that is in effect a daily-rebalanced
-equal-weight portfolio earns 36.78\% per year at zero cost, above the
-Dow Jones Industrial Average (34.07\% in our computation over the same
-window) and within the tolerance band of the reported PPO value. The
-paper's comparison does not include an equal-weight baseline. The
-reproduced advantage over the index is therefore consistent with an
-allocation close to equal weight having outperformed the index in that
-period. This is the same model and window, not an independent test.
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Fixed portfolios (DDPG, TD3).} Which assets received the
+  higher weight depended mainly on the seed and was largely unchanged
+  across training windows and training conditions. Untrained DDPG and
+  TD3 policies initialized with the same seeds had about a quarter of
+  their actions on the boundary, and their target weights changed every
+  day.
+\item
+  \textbf{PPO.} The initial policy of the library is a zero-mean
+  Gaussian with unit standard deviation, clipped to {[}0, 1{]}; the
+  statistics of PPO actions were the same in every window. Under
+  deterministic prediction, PPO weights stayed within 0.001 of 1/28 on
+  every day in all 15 runs, and the match with untrained policies held
+  under both stochastic and deterministic prediction.
+\item
+  \textbf{Prediction setting (A2C).} The classification of A2C as lost
+  depends on the prediction setting; neither setting gives an advantage
+  over equal weight.
+\item
+  \textbf{Index return.} The return of the Dow Jones Industrial Average
+  quoted in Section 5.4 (34.07\%) is our computation over the same
+  window.
+\end{itemize}
 
 \section{Equal weight for the other judged methods
 (exploratory)}\label{c.4-equal-weight-for-the-other-judged-methods-exploratory}
@@ -4620,19 +4599,11 @@ and does not enter the verdicts.
   reported alongside, seven and eight of ten did.
 \item
   \textbf{Ensemble strategy.} All five runs exceeded equal weight in
-  Sharpe ratio (mean 1.01 against 0.44). The difference was concentrated
-  in the first months of 2020: before 2020, equal weight had a Sharpe
-  ratio of 1.02 against a mean of about 1.07 for the runs, and between
-  19 February and 12 May 2020 equal weight lost 17.9\% while each run
-  lost less than 0.5\%, consistent with the strategy's move to cash when
-  its turbulence index exceeded the threshold. With the turbulence rule
-  disabled (Section 5.7), its Sharpe ratio was below that of equal
-  weight. Conversely, equal weight with the same turbulence rule and
-  thresholds and no RL policy reached a Sharpe ratio of 1.19 over the
-  same period, at least as high as each of the five runs (1.18 at most);
-  the thresholds are hard-coded by trading period and the paper does not
-  state how they were chosen, so this comparison cannot be treated as
-  out of sample.
+  Sharpe ratio (mean 1.01 against 0.44; Section 5.7). Before 2020, equal
+  weight had a Sharpe ratio of 1.02 against a mean of about 1.07 for the
+  runs, so the difference came from the first months of 2020. With the
+  turbulence rule disabled, the strategy's Sharpe ratio was below that
+  of equal weight.
 \end{itemize}
 
 These comparisons involve five or ten runs and a single test period
