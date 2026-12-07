@@ -863,8 +863,9 @@ multi-asset portfolio allocation and report out-of-sample performance.
   \textbf{S56.} A collection of 56 papers (2017--2026) compiled earlier
   for a different purpose. Its search strings and selection rules were
   not recorded, so we treat it as a convenience sample. Four of these
-  papers (T1--T4) had been selected for in-depth reproduction before the
-  funnel protocol was fixed and are reported separately, leaving 52.
+  papers (T1--T4) were selected for in-depth reproduction, three before
+  the funnel protocol was fixed and one later under its own
+  pre-registration, and are reported separately, leaving 52.
 \item
   \textbf{S-Q.} A documented title search (Semantic Scholar, titles
   containing both ``portfolio'' and ``reinforcement learning'',
@@ -1022,6 +1023,9 @@ received its own verdict and the paper counted as reproduced if at least
 three of four were.
 
 \section{Results of the funnel}\label{results-of-the-funnel}
+
+Table 4.2 and Figure 4.1 give the first stage at which each paper
+exited.
 
 \textbf{Table 4.2.} Reproduction funnel: first stage at which each paper
 exited, by sample.
@@ -1181,6 +1185,10 @@ percentage points. ᵈ Reported alongside, not as the MARS verdict; the
 revision also widened the range of episodes from which a checkpoint is
 selected.
 
+CAGR, compound annual growth rate; TR, total return; CR, cumulative
+return; fAPV, final accumulated portfolio value (portfolio value
+relative to its initial value).
+
 Twelve papers received a verdict: four selected in advance and eight
 that reached the last stage of the funnel.
 
@@ -1338,10 +1346,10 @@ reproduced. Both reproductions are qualified, and a reproduction shows
 that the public code yields the reported figure, not that the method has
 the advantage the paper attributes to it. We do not aggregate these
 verdicts into a rate for the literature: the twelve papers are not a
-random sample, four were chosen before the protocol, the funnel favours
-code that is light to run, and the verdicts for AlphaMix+ and MARS
-change with choices the papers leave unspecified, the data snapshot, or
-the code version.
+random sample, three were chosen before the protocol and one under its
+own pre-registration, the funnel favours code that is light to run, and
+the verdicts for AlphaMix+ and MARS change with choices the papers leave
+unspecified, the data snapshot, or the code version.
 
 \textbf{Alternative value criteria (exploratory).} After the verdicts
 were known, we re-judged the twelve papers with three alternative value
@@ -1446,13 +1454,13 @@ counts above.
 retrieved once, for publications from 2017 to 2026 whose titles contain
 both ``portfolio'' and ``reinforcement learning'' (494 records), less
 the records already in the samples above (435 remain). The records were
-put in random order with a fixed seed and screened in that order. A
-record is included if it proposes or evaluates an RL allocation over two
-or more risky assets with out-of-sample results on market data (S1), has
-a free full text (S2) and links an author repository with training or
-evaluation code that opens at the time of screening (S3). Whether the
-repository builds on the FinRL library is recorded; this was an
-exclusion criterion in the first screening round, introduced after
+put in random order with a fixed seed and screened in that order (Table
+4.5). A record is included if it proposes or evaluates an RL allocation
+over two or more risky assets with out-of-sample results on market data
+(S1), has a free full text (S2) and links an author repository with
+training or evaluation code that opens at the time of screening (S3).
+Whether the repository builds on the FinRL library is recorded; this was
+an exclusion criterion in the first screening round, introduced after
 problems had been found in FinRL-based code, and became a recorded
 variable before the second round (no record had been excluded by it).
 The frame was built after the convenience sample was known and the
@@ -1502,17 +1510,18 @@ field.
 before running: the proposed method's Sharpe ratio in the first
 out-of-sample performance table, and one benchmark without learning as a
 data anchor. A result is reproduced if the Sharpe ratio is within 0.10
-of the reported value, partly reproduced if within 0.25, and not
+of the reported value, partially reproduced if within 0.25, and not
 reproduced otherwise; the anchor matches if it is within 0.02. These are
 conventional thresholds, not derived from a noise model. Only changes
 needed to run the code (paths, data download, device, library versions)
 were allowed. Each paper had a budget of 48 hours of compute, 8 hours of
 human time and 20 GB of disk; a paper that exceeds it, or cannot be run
-without changing the method, is reported as undetermined, not as not
-reproduced. Papers were started strictly in their random order. These
-rules follow the choices made for the first executed paper, which had
-its own time limit, and were fixed for all later papers. Human time was
-to be recorded per paper but was not, so only compute time is reported.
+without changing the method, is reported as having no verdict, not as
+not reproduced. Papers were started strictly in their random order.
+These rules follow the choices made for the first executed paper, which
+had its own time limit, and were fixed for all later papers. Human time
+was to be recorded per paper but was not, so only compute time is
+reported.
 
 \textbf{Table 4.6.} Final status of the included papers (7 December
 2026).
@@ -1540,15 +1549,15 @@ Compute
 Gurgul et al.~(2026), quantum RL & Not reproduced & Sharpe −0.41 and
 −0.27 against 0.73 and 0.65 reported; equal-weight anchor matches &
 About 9 h (one seed, sum over models, CPU) \\
-Pavithra and Vijayashree (2026a), event-driven graph RL & Undetermined
+Pavithra and Vijayashree (2026a), event-driven graph RL & No verdict
 (not executable) & The training script stops before training with an
 error that every library version tried reproduces; passing it requires a
 code change outside the permitted list & About 1.5 h of data
 preparation; stopped before training \\
-Espiga-Fernández et al.~(2025), gymfolio (environment software) &
-Undetermined (no reported value) & The paper reports no out-of-sample
-value of its own & Not run \\
-Chuang et al.~(2026), VisionTrader & Undetermined (over budget on our
+Espiga-Fernández et al.~(2025), gymfolio (environment software) & No
+verdict (no reported value) & The paper reports no out-of-sample value
+of its own & Not run \\
+Chuang et al.~(2026), VisionTrader & No verdict (over budget on our
 hardware) & Memory exceeded on the available hardware; a rough
 extrapolation put one run far beyond the budget & Minutes (timing run
 stopped by memory) \\
@@ -1557,7 +1566,7 @@ Pavithra and Vijayashree (2026b), memory-augmented SAC & Not reproduced
 reported; the equal-weight anchor does not match (1.63 against 1.54),
 and the reported benchmark rows and the stated test period differ from
 those in the public code & About 6 h (three seeds, GPU) \\
-Marzban et al.~(2023), WaveCorr journal version & Undetermined (over
+Marzban et al.~(2023), WaveCorr journal version & No verdict (over
 budget) & Estimated about 180 hours by the pre-specified formula (about
 70--90 hours from epoch times alone); same method as WaveCorr above, not
 an independent case & 36 s (timing run) \\
@@ -1589,14 +1598,15 @@ state whether its Sharpe ratios come from that deployment or from
 simulation, so the difference between hardware and simulator remains the
 largest unresolved factor.
 
-\textbf{What this sample shows.} Of the seven included papers, three
-reached a verdict within the budget, and none of the three was
-reproduced; the other four were undetermined for reasons of execution,
-compute or the absence of a reported value, and one of them (the
-WaveCorr journal version) is not an independent case. Three verdicts are
-too few to estimate a reproduction rate. Each execution needed its own
-environment and data sources. Screening of further records and execution
-continue under the same rules beyond this thesis (Section 7.2).
+\textbf{What this sample shows.} Of the seven included papers (Table
+4.6), three reached a verdict within the budget, and none of the three
+was reproduced; the other four reached no verdict, for reasons of
+execution, compute or the absence of a reported value, and one of them
+(the WaveCorr journal version) is not an independent case. Three
+verdicts are too few to estimate a reproduction rate. Each execution
+needed its own environment and data sources. Screening of further
+records and execution continue under the same rules beyond this thesis
+(Section 7.2).
 
 \chapter{Re-evaluation of official
 code}\label{chapter-5.-re-evaluation-of-official-code}
@@ -2067,17 +2077,18 @@ and changing only the inputs of the two misaligned stocks so that they
 carry the same dates as the others, without retraining, removed the
 advantage over equal weight (median retained fraction −0.02; Sharpe
 ratios 0.12--0.23 against 1.39--1.95 with the original inputs and 0.24
-for equal weight). The same shift applied to the two most heavily
-weighted aligned stocks retained 0.63--0.76 of the advantage, so part of
-the fall may reflect sensitivity to changed inputs rather than to the
-leaked information alone.
+for equal weight on the original data). The same shift applied to the
+two most heavily weighted aligned stocks retained 0.63--0.76 of the
+advantage, so part of the fall may reflect sensitivity to changed inputs
+rather than to the leaked information alone.
 
-\textbf{Retraining on aligned data.} Under a protocol fixed in advance,
-we retrained from scratch with the released code and hyperparameters on
-data in which only the two misaligned files were re-joined by date, with
-the same five seeds and the unchanged verdict criteria. The mean test
-Sharpe ratio was 0.24 (seeds 0.12--0.32), outside the tolerance band,
-against 0.23 for equal weight. With date-aligned data, the reported
+\textbf{Retraining on aligned data.} Under a protocol fixed before the
+retraining, after the original verdict was known, we retrained from
+scratch with the released code and hyperparameters on data in which only
+the two misaligned files were re-joined by date, with the same five
+seeds and the unchanged verdict criteria. The mean test Sharpe ratio was
+0.24 (seeds 0.12--0.32), outside the tolerance band, against 0.23 for
+equal weight on the aligned data. With date-aligned data, the reported
 figures were not reproduced. Retuning the hyperparameters on aligned
 data, which we did not attempt, might recover part of the gap. Whether
 the authors' runs included these two files is unknown, because the
@@ -2148,11 +2159,12 @@ Adaptive DDPG & 5/5 & None; daily & Yes & Sales rule hard-coded in the
 test environment \\
 Ensemble strategy & 5/5 & 0.1\%; daily & Yes & 1/N with the same cash
 rule did at least as well \\
-HARLF (without sentiment) & 5/5 meta-agent seeds & None; the
-environment's equal weight & Yes & Meta-agent trained on data that
-include the test period \\
-Relation-Aware Transformer & 5/5 & 0.25\%; UCRP over 11 coins and cash &
-Yes & Checkpoint selected on the test period; source unknown \\
+HARLF (without sentiment) & 5/5 further meta-agent seeds (verdict: one
+run) & None; the environment's equal weight & Yes & Meta-agent trained
+on data that include the test period \\
+Relation-Aware Transformer & 5/5 & 0.25\%; uniform constant-rebalanced
+portfolio (UCRP) over 11 coins and cash & Yes & Checkpoint selected on
+the test period; source unknown \\
 Practical DRL & 4/5 & None; daily & Yes & Indeterminate with costs and
 three test periods \\
 DeepAries & 4/10 & 0.01\%; daily & No & --- \\
@@ -2168,13 +2180,17 @@ FinRL (A2C, PPO, DDPG, TD3) & 1/5, 2/5, 3/5, 3/5 & None; daily & No &
 }
 
 Six papers were not ahead of equal weight in at least 80\% of our runs;
-with a single change of rule this number lies between five and seven.
-Each of the other six left a question open that its return alone could
-not answer. Margin Trader can trade long and short, and the
-Relation-Aware Transformer can sell short, whereas their 1/N cannot.
-Costs and metrics differ between papers, so the rows are not a ranking.
-An open question does not mean that an advantage is spurious, and ``No''
-does not mean that no advantage exists.
+with a single change of rule this number lies between five and seven:
+five if Practical DRL is charged costs; seven if AlphaMix+ is compared
+with 1/N bought and held (seed means), if the authors' later revision of
+MARS is judged on return, or if FinRL counts as ahead when a majority of
+runs is ahead for two of its four algorithms. Several changes together
+could move it further. Each of the other six left a question open that
+its return alone could not answer. Margin Trader can trade long and
+short, and the Relation-Aware Transformer can sell short, whereas their
+1/N cannot. Costs and metrics differ between papers, so the rows are not
+a ranking. An open question does not mean that an advantage is spurious,
+and ``No'' does not mean that no advantage exists.
 
 \section{Summary}\label{summary}
 
@@ -2207,22 +2223,23 @@ limitations}\label{chapter-6.-discussion-and-limitations}
 
 \section{What the results show}\label{what-the-results-show}
 
-\textbf{Advantages that could be traced lay mainly in fixed allocations,
-exposure and the initial holding.} In the author's system, most of the
-test result was reproduced by equal weight held along the policy's
-exposure path, and about two thirds of its test log growth came from the
-evaluation's initial holding (Chapter 3). Under the unified protocol,
-two FinRL agents had become fixed-weight portfolios and one was
-indistinguishable from its untrained initialization; the stored runs
-behind the reported curve of Markowitz Meets Bellman were first-day
-buy-and-hold positions; the ensemble strategy's advantage over equal
-weight was matched by equal weight under the same turbulence rule; and
-Adaptive DDPG reached its reported level in our runs only with sales
-hard-coded in the test environment, as did untrained networks (Chapters
-4 and 5). For the ensemble strategy the source of its gap to the
-reported value, and for the Relation-Aware Transformer the source of its
-deviation, were not identified, and where the reported value was not
-reproduced there was no advantage to explain.
+\textbf{Advantages over an index or the reported baselines that could be
+traced lay mainly in fixed allocations, exposure and the initial holding
+(largely exploratory).} In the author's system, most of the test result
+was reproduced by equal weight held along the policy's exposure path,
+and about two thirds of its test log growth came from the evaluation's
+initial holding (Chapter 3). Under the unified protocol, two FinRL
+agents had become fixed-weight portfolios and one was indistinguishable
+from its untrained initialization; the stored runs behind the reported
+curve of Markowitz Meets Bellman were first-day buy-and-hold positions;
+the ensemble strategy's advantage over equal weight was matched by equal
+weight under the same turbulence rule; and Adaptive DDPG reached its
+reported level in our runs only with sales hard-coded in the test
+environment, as did untrained networks (Chapters 4 and 5). For the
+ensemble strategy the source of its gap to the reported value, and for
+the Relation-Aware Transformer the source of its deviation, were not
+identified, and where the reported value was not reproduced there was no
+advantage to explain.
 
 \textbf{These cases come mainly from one code lineage.} Apart from the
 author's system, every case in which an advantage was traced to fixed
@@ -2289,8 +2306,9 @@ a sentence in a paper was therefore not sufficient to establish that a
 cost was applied; injecting trades settled the question in each runnable
 case. These failures were concentrated in one lineage: both environments
 that did not charge the cost, and three of the four implementations
-whose training signal did not respond to it, derive from the FinRL
-stock-portfolio environment.
+whose training signal did not respond to it (FinRL itself, AlphaMix+ and
+MASA; Li, Tam and Yeung, 2024), derive from the FinRL stock-portfolio
+environment by our reading of their code.
 
 These results do not show that RL allocation cannot outperform simple
 allocation, and they do not show that any paper's reported numbers are
@@ -2595,9 +2613,10 @@ links a code base to the FinRL developers, the table says so.
 \textbf{The funnel.} ``No official code found'' includes the limits of
 our search. The check of the code-availability stage was carried out by
 a single rater who was not blind to the original judgments; as a partial
-substitute, an automated agent re-searched a pre-specified sample of 15
-papers and agreed with the rater on whether official code existed in all
-15. Execution outcomes depend on our hardware, software and time budget.
+substitute, a language-model agent, not an independent human rater,
+re-searched a pre-specified sample of 15 papers and agreed with the
+rater on whether official code existed in all 15. Execution outcomes
+depend on our hardware, software and time budget.
 
 \textbf{Data and universes.} Several targets use asset lists chosen with
 information from after the start of their data, and two (FinRL and
@@ -2664,22 +2683,26 @@ advantage comes from learned decisions. The question was motivated by a
 system the author built, which did not pass checks at the second and
 third levels.
 
-\textbf{The central result.} In our runs of the released code of twelve
-papers, six were not ahead of equal weight on the same assets in at
-least 80\% of runs in the paper's test period (five to seven under
-single changes of rule). Each of the other six left a question open that
-its return alone could not answer (Table 5.4; this grouping was made
-after all results were known). In the RL portfolio code we ran, neither
-a reproduced number nor a higher return than a market index was
-sufficient evidence that a method had learned to allocate.
+\textbf{Across the twelve papers (post hoc).} In our runs of the
+released code of twelve papers, six were not ahead of equal weight on
+the same assets in at least 80\% of runs in the paper's test period
+(five to seven under single changes of rule). Each of the other six left
+a question open that its return alone could not answer (Table 5.4 and
+Figure 7.1; this grouping was made after all results were known). In the
+RL portfolio code we ran, neither a reproduced number nor a higher
+return than a market index was sufficient evidence that a method had
+learned to allocate.
 
 \begin{figure}
 \centering
 \pandocbounded{\includegraphics[keepaspectratio]{../../figures/fig_three_levels.pdf}}
-\caption{The twelve judged papers at three levels of evidence,
-summarising Tables 4.3, 5.4 and 6.3. Level 1 is the pre-specified
-verdict; the grouping at levels 2 and 3 was made after all results were
-known, and level 3 is exploratory.}
+\caption{The twelve judged papers at three levels of evidence. Level 1
+is the pre-specified verdict (Table 4.3). Level 2 compares our runs of
+the released code with 1/N on the same assets in the paper's test
+period, at each code's own cost (Table 5.4), not under the common
+protocol. Level 3 gives the question left open (Tables 5.4 and 6.3). The
+grouping at levels 2 and 3 was made after all results were known, and
+level 3 is exploratory.}
 \end{figure}
 
 \textbf{What was found.} Of the twelve papers judged under criteria
@@ -2707,16 +2730,18 @@ test log growth came from the evaluation's initial holding.
 WaveCorr's advantage, in our run, depended on two price files misaligned
 by three trading days, and Adaptive DDPG's reported level was also
 reached by untrained networks under a sales rule hard-coded in the test
-environment. Where the source of an advantage could be traced, it lay
-mainly in properties that need no learning: in the author's system, the
-exposure path and the initial holding; in FinRL's agents, fixed
-allocations; behind the reported curve of Markowitz Meets Bellman,
-first-day buy-and-hold; and in the ensemble strategy and Adaptive DDPG,
-rules hard-coded in the code. Apart from the author's system, all of
-these cases come from the FinRL library or code linked to it (Section
-6.1). The reported return and Sharpe ratio did not reveal these
-properties; reading the code, checking the data, injecting trades and
-comparing with portfolios that need no learning did.
+environment. Where the source of an advantage over an index or the
+reported baselines could be traced, it lay mainly in properties that
+need no learning: in the author's system, the exposure path and the
+initial holding; in FinRL's agents, fixed allocations; behind the
+reported curve of Markowitz Meets Bellman, first-day buy-and-hold; and
+in the ensemble strategy and Adaptive DDPG, rules hard-coded in the
+code. Apart from the author's system, all of these cases come from the
+FinRL library or code linked to it, for two only through the hosting
+repository or research group (Section 6.1). The reported return and
+Sharpe ratio did not reveal these properties; reading the code, checking
+the data, injecting trades and comparing with portfolios that need no
+learning did.
 
 \textbf{Limits.} These results do not show that any paper's numbers are
 wrong or that RL cannot outperform equal weight. They show that certain
@@ -3087,9 +3112,9 @@ every day, which is easier to detect than most real advantages. The
 \chapter{Development and further checks of the author's
 system}\label{appendix-b.-development-and-further-checks-of-the-authors-system}
 
-This appendix reports the development of the author's system (Appendix
-B.2) and the checks that the conclusions do not depend on. The text is
-that of the full report; only section numbers are changed.
+This appendix reports the development of the author's system (Appendices
+B.1--B.3) and further checks of it (Appendices B.4--B.11). Chapter 3
+summarises the parts on which the main text relies.
 
 \section{Hierarchical RL, structured actions and time-series
 encoders}\label{b.1-hierarchical-rl-structured-actions-and-time-series-encoders}
@@ -3440,7 +3465,7 @@ cryptocurrency}\label{b.3-a-hierarchical-rl-allocation-system-for-cryptocurrency
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\textbf{Summary.} This chapter describes the reinforcement-learning
+\textbf{Summary.} This appendix describes the reinforcement-learning
 allocation system developed before the reproduction study, and the
 sequence of designs that led to it. A single-policy PPO agent over 44
 cryptocurrency pairs lost most of its capital in the test period.
@@ -3483,13 +3508,13 @@ less than six months of history. Five-minute bars from January 2021 to
 mid-July 2026 were collected; the portfolio is rebalanced every 30
 minutes (six bars). The pairs were chosen by their trading volume at the
 time of data collection, not at each historical date, which can
-introduce survivorship bias; Chapter 3 reports a check of this.
+introduce survivorship bias; Appendix B.8 reports a check of this.
 
 \textbf{Periods.} Unless stated otherwise, policies are trained on
 calendar year 2025 and tested on the first half of 2026 (9,319
 rebalancing steps). The fourth quarter of 2025 (4,416 steps) serves as
 the validation period. In the main pool this quarter is also part of the
-training period; Chapter 3 reports a retraining that removes this
+training period; Appendix B.6 reports a retraining that removes this
 overlap. The period from mid-July to late October 2026 was not used for
 any decision in this chapter and is used once, in Chapter 3, as an
 unseen period.
@@ -3899,8 +3924,8 @@ holding (Chapter 3), rather than from asset selection.
 On the figures of this chapter, the system appeared to beat equal weight
 by a wide margin on a risk-adjusted basis. A policy from this line of
 work was also run on a small live account; the account was too small to
-follow the policy's weights, and the live run is reported in Chapter 3
-as an operational record, not as evidence about performance. Three
+follow the policy's weights, and the live run is reported in Appendix
+B.10 as an operational record, not as evidence about performance. Three
 questions remained open: whether the result depended on the seed and on
 the overlap of validation with training, whether it depended on how the
 evaluation was set up, and whether it would hold in a period not used
@@ -4093,7 +4118,7 @@ used a warm-up before evaluation or reported sensitivity to the initial
 holding. Among the 49 papers that state the length of their test period,
 the median was 394 days. Coding was by one reader. As a partial check, a
 pre-specified random sample of 15 papers was re-coded from the full
-texts by an automated agent that did not see the original coding: it
+texts by a language-model agent that did not see the original coding: it
 agreed on whether the policy has state and whether the initial holding
 is stated in 14 of 15 papers each, and it likewise found no paper with a
 warm-up before evaluation or a sensitivity analysis of the initial
@@ -4423,8 +4448,9 @@ how that question was studied and report the answers.
 \chapter{Details of the reproduction
 study}\label{appendix-c.-details-of-the-reproduction-study}
 
-Sections of the full report that the conclusions do not depend on. Text
-unchanged; only section numbers are changed.
+Further details of the reproduction study. Section C.6 gives the
+eligibility and exclusions for the extension of the unified protocol
+reported in Chapter 5.
 
 \section{Check of the code-availability
 judgments}\label{c.1-check-of-the-code-availability-judgments}
@@ -4684,18 +4710,18 @@ methods}\label{c.6-the-unified-protocol-for-two-further-methods}
 The unified protocol had been applied only to FinRL. As for FinRL, only
 methods whose reported figures were reproduced or partially reproduced
 were eligible; under this rule, the four papers that were not reproduced
-were not considered. Of the eight eligible papers, we extended the
-protocol, under classification rules fixed in advance and identical to
-those for FinRL, to two: Practical DRL and WaveCorr (the latter on
-date-aligned data, Section 5.8). The other five were excluded before any
-run of the extension, for the following reasons. The Relation-Aware
-Transformer would have required about 4.5 GPU hours per run for 15 runs,
-which did not fit the time available. The ensemble strategy retrains
-every quarter, which makes the computation large, and its turbulence
-thresholds are hard-coded for the trading periods of the original study.
-In Adaptive DDPG, the forced-sale windows are hard-coded as row
-positions of the original test period, so the method cannot be moved to
-other windows. For HARLF, the data needed for the runs were not
+were not considered. Of the seven eligible papers other than FinRL, we
+extended the protocol, under classification rules fixed in advance and
+identical to those for FinRL, to two: Practical DRL and WaveCorr (the
+latter on date-aligned data, Section 5.8). The other five were excluded
+before any run of the extension, for the following reasons. The
+Relation-Aware Transformer would have required about 4.5 GPU hours per
+run for 15 runs, which did not fit the time available. The ensemble
+strategy retrains every quarter, which makes the computation large, and
+its turbulence thresholds are hard-coded for the trading periods of the
+original study. In Adaptive DDPG, the forced-sale windows are hard-coded
+as row positions of the original test period, so the method cannot be
+moved to other windows. For HARLF, the data needed for the runs were not
 available, and its meta-agent is trained on data that include the test
 period. Markowitz Meets Bellman was to be registered separately if time
 allowed, and time did not allow.
@@ -4973,6 +4999,10 @@ returns; we kept the code's definition.
   Li 2024. A deep reinforcement learning framework for financial
   portfolio management (master's thesis). arXiv 2409.08426
 \item
+  Li, Tam \& Yeung 2024. Li, Tam, Yeung. Developing a multi-agent and
+  self-adaptive framework with deep reinforcement learning for dynamic
+  portfolio risk management. AAMAS 2024. arXiv 2402.00515
+\item
   Liu 2020. Liu et al.~FinRL: A deep reinforcement learning library for
   automated stock trading in quantitative finance. NeurIPS 2020 Deep
   reinforcement learning Workshop. arXiv 2011.09607
@@ -5121,10 +5151,6 @@ returns; we kept the code's definition.
   Zhang 2024. Reinforcement learning with maskable stock representation
   for portfolio management in customizable stock pools. WWW 2024. arXiv
   2311.10801
-\item
-  Zhang 2026. Short windows, unmodelled costs, unknown cutoffs: A
-  pre-registered evidence audit of 91 LLM trading papers. arXiv
-  2611.18934
 \end{itemize}
 
 \end{document}

@@ -42,6 +42,7 @@
 - Li 2019. Li, Li, Zhan et al. Optimistic bull or pessimistic bear. arXiv 1907.01503
 - Li 2023. Jiahao Li, Yong Zhang, Xingyu Yang, Liangwei Chen. Online portfolio management via deep reinforcement learning with high-frequency data. Information Processing & Management 60(3):103247, 2023. 10.1016/j.ipm.2022.103247
 - Li 2024. A deep reinforcement learning framework for financial portfolio management (master's thesis). arXiv 2409.08426
+- Li, Tam & Yeung 2024. Li, Tam, Yeung. Developing a multi-agent and self-adaptive framework with deep reinforcement learning for dynamic portfolio risk management. AAMAS 2024. arXiv 2402.00515
 - Liu 2020. Liu et al. FinRL: A deep reinforcement learning library for automated stock trading in quantitative finance. NeurIPS 2020 Deep reinforcement learning Workshop. arXiv 2011.09607
 - Liu 2021. Liu, Yang, Gao, Wang. FinRL: Deep reinforcement learning framework to automate trading in quantitative finance. ICAIF 2021, 1–9. 10.1145/3490354.3494366; arXiv 2111.09395
 - Liu 2024. Liu, Hu, Zhang, Wu, Wang, Ma, Long. iTransformer: Inverted transformers are effective for time series forecasting. ICLR 2024. ArXiv 2310.06625
@@ -79,4 +80,3 @@
 - Zha 2022. Zha, Dai, Xu, Wu. A hierarchical reinforcement learning framework for stock selection and portfolio. IJCNN 2022, 1–7. 10.1109/IJCNN55064.2022.9892378
 - Zhang 2020. Zhang, Zhao, Li, Wu et al. Cost-sensitive portfolio selection via deep reinforcement learning. IEEE TKDE. 10.1109/TKDE.2020.2979700
 - Zhang 2024. Reinforcement learning with maskable stock representation for portfolio management in customizable stock pools. WWW 2024. arXiv 2311.10801
-- Zhang 2026. Short windows, unmodelled costs, unknown cutoffs: A pre-registered evidence audit of 91 LLM trading papers. arXiv 2611.18934
