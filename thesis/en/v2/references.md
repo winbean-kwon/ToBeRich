@@ -50,10 +50,12 @@
 - Lo 2008. Where do alphas come from? A measure of the value of active investment management. Journal of Investment Management 6(3):1–29
 - Marzban 2021. Marzban, Delage, Li et al. WaveCorr: Correlation-savvy deep reinforcement learning for portfolio management. arXiv 2109.07005
 - Marzban et al. 2023. Marzban, Delage, Li, Desgagne-Bouchard, Dussault. WaveCorr: Deep reinforcement learning with permutation invariant convolutional policy networks for portfolio management. Operations Research Letters 51(6):680–686. 10.1016/j.orl.2023.10.011
+- Moody & Saffell 1999. Moody, Saffell. Reinforcement learning for trading. Advances in Neural Information Processing Systems 11 (NIPS 1998), 917–923
+- Moody & Saffell 2001. Moody, Saffell. Learning to trade via direct reinforcement. IEEE Transactions on Neural Networks 12(4):875–889. 10.1109/72.935097
 - Mysore 2021. Mysore, Mabsout, Mancuso, Saenko. Regularizing action policies for smooth control with reinforcement learning. ICRA 2021, 1810–1816. 10.1109/ICRA48506.2021.9561138; arXiv 2012.06644
+- Neuneier 1996. Neuneier. Optimal asset allocation using adaptive dynamic programming. Advances in Neural Information Processing Systems 8 (NIPS 1995), 952–958
 - Nie 2023. Nie, Nguyen, Sinthong, Kalagnanam. A time series is worth 64 words: Long-term forecasting with transformers. ICLR 2023. ArXiv 2211.14730
 - Open Science Collaboration 2015. Open Science Collaboration. Estimating the reproducibility of psychological science. Science 349(6251):aac4716, 2015. 10.1126/science.aac4716
-- Page et al. 2021. Page, McKenzie, Bossuyt et al. The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. BMJ 372:n71. 10.1136/bmj.n71
 - Pavithra & Vijayashree 2026a. Event-driven graph reinforcement learning for risk-aware portfolio optimization. Machine Learning with Applications 26, 101018. 10.1016/j.mlwa.2026.101018
 - Pavithra & Vijayashree 2026b. Memory-augmented deep reinforcement learning framework for portfolio optimization with path-dependent transaction costs. Array 31, 100991. 10.1016/j.array.2026.100991
 - Prata et al. 2024. LOB-based deep learning models for stock price trend prediction: A benchmark study. Artificial Intelligence Review 57(5). 10.1007/s10462-024-10715-4
