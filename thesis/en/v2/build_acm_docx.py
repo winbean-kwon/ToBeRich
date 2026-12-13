@@ -298,13 +298,13 @@ def heading(kind, t):
         return '<w:p><w:pPr><w:pStyle w:val="Head1"/><w:keepNext/></w:pPr>%s</w:p>' % run('%s\t%s' % (m.group(1) or m.group(2), m.group(3)))
     m = re.match(r'^부록 ([A-C])\. (.*)$', t)
     if m:
-        return '<w:p><w:pPr><w:pStyle w:val="Head1"/><w:keepNext/><w:ind w:left="0" w:firstLine="0"/></w:pPr>%s</w:p>' % run('부록 %s. %s' % (m.group(1), m.group(2)))
+        return '<w:p><w:pPr><w:pStyle w:val="Head1"/><w:keepNext/>%s<w:ind w:left="0" w:firstLine="0"/></w:pPr>%s</w:p>' % ('<w:pageBreakBefore/>' if m.group(1) == 'A' else '', run('부록 %s. %s' % (m.group(1), m.group(2))))
     m = None
     if m:
         return '<w:p><w:pPr><w:pStyle w:val="Head1"/><w:keepNext/></w:pPr>%s</w:p>' % run('%s\t%s' % (m.group(1), m.group(2)))
     m = re.match(r'^Appendix ([A-C])\. (.*)$', t)
     if m:
-        return '<w:p><w:pPr><w:pStyle w:val="Head1"/><w:keepNext/><w:ind w:left="0" w:firstLine="0"/></w:pPr>%s</w:p>' % run('Appendix %s. %s' % (m.group(1), m.group(2)))
+        return '<w:p><w:pPr><w:pStyle w:val="Head1"/><w:keepNext/>%s<w:ind w:left="0" w:firstLine="0"/></w:pPr>%s</w:p>' % ('<w:pageBreakBefore/>' if m.group(1) == 'A' else '', run('Appendix %s. %s' % (m.group(1), m.group(2))))
     style = {'h2': 'Head2', 'h3': 'Head3', 'h4': 'Head4'}[kind]
     m = re.match(r'^([A-C]?\d*(?:\.\d+)+) (.*)$', t)
     text = ('%s\t%s' % (m.group(1), m.group(2))) if m else t

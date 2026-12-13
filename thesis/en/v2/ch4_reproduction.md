@@ -22,7 +22,7 @@ We assembled three samples of papers that propose an RL method for multi-asset p
 - **Title search.** Twelve papers not already in the earlier list, from a recorded title search (Semantic Scholar, titles containing both "portfolio" and "reinforcement learning", 2017–2026, eleven machine-learning and AI venues).
 - **Supplementary.** Five papers added because code was known to exist. They are excluded from any code-availability rate.
 
-The unit of analysis is the paper; papers that share a code lineage are counted separately.
+The unit of analysis is the paper. Papers that share a code lineage are counted separately.
 
 ### 4.2.2 Stages
 
@@ -45,7 +45,7 @@ Each paper passes through the stages of Table 4.1 in order and is counted once, 
 
 ## 4.3 Targets and verdict criteria
 
-**Official code.** A repository is official if the paper or the authors state that it implements the paper; forks and third-party implementations are excluded. Each repository was used at a fixed commit, where possible the one closest to publication.
+**Official code.** A repository is official if the paper or the authors state that it implements the paper. Forks and third-party implementations are excluded. Each repository was used at a fixed commit, where possible the one closest to publication.
 
 **Pre-selected targets.** Four methods were studied in depth: DeepAries (T1; Kim et al., 2025), AlphaMix+ from PRUDEX-Compass (T2; Sun et al., 2023a), the FinRL portfolio-allocation agents A2C, PPO, DDPG and TD3 (T3; Liu et al., 2021), and MARS (T4; Chen et al., 2026).
 
@@ -80,13 +80,13 @@ Table 4.2 and Figure 4.1 give the first stage at which each paper exited.
 | F7 verdict reached | 7 | 1 | 0 | 4 |
 
 ᵃ An upper bound on papers without code (Appendix C.1).
-ᵇ Includes FRONTIER (128 hours per seed under the paper's procedure), of which a reduced scope was run (Section 4.5); it is not counted as a verdict.
+ᵇ Includes FRONTIER (128 hours per seed under the paper's procedure), of which a reduced scope was run (Section 4.5). It is not counted as a verdict.
 
 ![Figure 4.1](figures/fig1_funnel.png)
 
 **Figure 4.1.** Reproduction funnel: number of papers by the first stage at which they exited, stacked by sample (the four pre-selected methods are not included).
 
-The most common outcome was that no official code was found: 31 of the 52 papers in the earlier list (60%; 95% Wilson (1927) interval 46–72%) and 9 of the 12 from the title search (75%; 47–91%) exited at F1. Of the 17 papers in the earlier list that passed F1, 7 reached a verdict. A second search of the papers that had not passed F1 found code for five more, none linked from its paper; they were taken through the later stages and are included in the table (Appendix C.1). "No official code found" is therefore an upper bound.
+The most common outcome was that no official code was found: 31 of the 52 papers in the earlier list (60%; 95% Wilson (1927) interval 46–72%) and 9 of the 12 from the title search (75%; 47–91%) exited at F1. Of the 17 papers in the earlier list that passed F1, 7 reached a verdict. A second search of the papers that had not passed F1 found code for five more, none linked from its paper. They were taken through the later stages and are included in the table (Appendix C.1). "No official code found" is therefore an upper bound.
 
 ## 4.5 Reproduction verdicts
 
@@ -116,7 +116,7 @@ The most common outcome was that no official code was found: 31 of the 52 papers
 ᵃ Seed selected by the paper's rule (lowest validation loss among ten seeds).
 ᵇ Judged over three test years (R1 and R2 each need at least two of three). The verdict depends on two choices the paper leaves unspecified: under validation-based epoch selection it becomes *reproduced*, and under a buy-and-hold market average *partially reproduced*. On the 29-stock price files distributed by the authors: partially reproduced.
 ᶜ Outside the band by less than 0.01 percentage points.
-ᵈ Reported alongside, not as the MARS verdict; the revision also widened the range of episodes from which a checkpoint is selected.
+ᵈ Reported alongside, not as the MARS verdict. The revision also widened the range of episodes from which a checkpoint is selected.
 ᵉ Exploratory: the code was found only in the second search for code (Appendix C.1), after the funnel had been fixed, and the later stages for this paper were run outside the pre-registered funnel.
 
 CAGR, compound annual growth rate; TR, total return; CR, cumulative return; fAPV, final portfolio value relative to the initial value.
@@ -125,19 +125,19 @@ CAGR, compound annual growth rate; TR, total return; CR, cumulative return; fAPV
 
 **AlphaMix+ (T2).** The reported total return was matched in only one of three test years, and the advantage over the market average did not hold. One of 29 stocks could not be downloaded, so our runs used 28. Choosing the epoch with the best test return placed the result inside the band in all three years, which is consistent with, but does not show, epoch selection on the test period. Verdict: not reproduced.
 
-**FinRL (T3).** Using 28 of the paper's 30 stocks, PPO and TD3 were reproduced; A2C (35.36% against 42.57%) and DDPG (outside the band by less than 0.01 percentage points) were partially reproduced. The advantage over the Dow Jones Industrial Average and the minimum-variance portfolio held for all four (for A2C in exactly the required four of five runs). Because the paper counts as reproduced only if at least three of the four algorithms are, the verdict is partially reproduced.
+**FinRL (T3).** Using 28 of the paper's 30 stocks, PPO and TD3 were reproduced. A2C (35.36% against 42.57%) and DDPG (outside the band by less than 0.01 percentage points) were partially reproduced. The advantage over the Dow Jones Industrial Average and the minimum-variance portfolio held for all four (for A2C in exactly the required four of five runs). Because the paper counts as reproduced only if at least three of the four algorithms are, the verdict is partially reproduced.
 
-**MARS (T4).** With the code as of publication, the median cumulative return over ten seeds was 15.26%, below the reported 29.50% and close to the index. The evaluation period had to be inferred from the paper's index value; over an alternative 251-day period the verdict would be partially reproduced. A later revision by the authors meets both criteria. Verdict: not reproduced.
+**MARS (T4).** With the code as of publication, the median cumulative return over ten seeds was 15.26%, below the reported 29.50% and close to the index. The evaluation period had to be inferred from the paper's index value. Over an alternative 251-day period the verdict would be partially reproduced. A later revision by the authors meets both criteria. Verdict: not reproduced.
 
 **Ensemble strategy (Yang et al., 2020).** The mean Sharpe ratio over five runs was 1.01, within the band around the reported 1.30, but only one of five runs exceeded the paper's strongest baseline. Verdict: partially reproduced.
 
-**Relation-Aware Transformer (Xu et al., 2020).** The mean final portfolio value was 378.35, far above the reported 156.53 and outside the band, while the ranking against baselines held in all runs. The code selects its checkpoint on test-period performance and permits leverage, and the authors state that the released code differs from the paper's version; which of these caused the difference could not be determined. Verdict: partially reproduced.
+**Relation-Aware Transformer (Xu et al., 2020).** The mean final portfolio value was 378.35, far above the reported 156.53 and outside the band, while the ranking against baselines held in all runs. The code selects its checkpoint on test-period performance and permits leverage, and the authors state that the released code differs from the paper's version. Which of these caused the difference could not be determined. Verdict: partially reproduced.
 
 **WaveCorr (Marzban et al., 2021).** The latest public commit, run unchanged for five of the authors' seeds on the Canadian dataset, gave a mean test Sharpe ratio of 1.75 (reported 1.73), and all five seeds exceeded the paper's strongest baseline. Verdict: reproduced. However, the code joins price files by row position rather than by date, and in our run two of the fifty files were offset by three trading days. With these two files aligned by date, the advantage over equal weight disappeared, and retraining on aligned data gave a mean Sharpe ratio of 0.24 (Section 5.8).
 
-**Adaptive DDPG (Li et al., 2019).** The public code reached the reported Sharpe level (mean 1.49 against 1.63), and every seed exceeded the index. However, the test environment replaces all actions with sales during two hard-coded windows of the test period, a rule the paper does not mention. With the rule disabled, the same models averaged 0.82, below equal weight of the same stocks (1.02) in every seed; untrained networks with the rule enabled averaged 1.50. The asset path stored by the authors does not stay in cash throughout these windows, so this does not show how the reported value arose. Verdict: reproduced, but the level reached cannot be told apart from the effect of the hard-coded sales.
+**Adaptive DDPG (Li et al., 2019).** The public code reached the reported Sharpe level (mean 1.49 against 1.63), and every seed exceeded the index. However, the test environment replaces all actions with sales during two hard-coded windows of the test period, a rule the paper does not mention. With the rule disabled, the same models averaged 0.82, below equal weight of the same stocks (1.02) in every seed. Untrained networks with the rule enabled averaged 1.50. The asset path stored by the authors does not stay in cash throughout these windows, so this does not show how the reported value arose. Verdict: reproduced, but the level reached cannot be told apart from the effect of the hard-coded sales.
 
-**Markowitz Meets Bellman (Hu and Gu, 2024).** The paper proposes teaching an RL agent (FinRL's DDPG), by knowledge distillation, portfolio weights from Markowitz optimization, and reports a Sharpe ratio of 2.03 on the Dow Jones 30 stocks, above DDPG and the index. The public script that produces the reported curve, however, uses only five stocks, and the distillation component is switched off in the public code; whether it was on for the reported run cannot be determined. Retraining with five seeds gave 1.81, within the band, but no seed exceeded equal weight of the same five stocks (2.00), the comparator fixed in advance; against the paper's own comparators (DDPG 0.98, index 1.21) every seed would pass. Every policy, including those behind the reported curve, bought on the first day and held (Section 5.6). Verdict: partially reproduced (exploratory; Table 4.3, note e).
+**Markowitz Meets Bellman (Hu and Gu, 2024).** The paper proposes teaching an RL agent (FinRL's DDPG), by knowledge distillation, portfolio weights from Markowitz optimization, and reports a Sharpe ratio of 2.03 on the Dow Jones 30 stocks, above DDPG and the index. The public script that produces the reported curve, however, uses only five stocks, and the distillation component is switched off in the public code. Whether it was on for the reported run cannot be determined. Retraining with five seeds gave 1.81, within the band, but no seed exceeded equal weight of the same five stocks (2.00), the comparator fixed in advance. Against the paper's own comparators (DDPG 0.98, index 1.21) every seed would pass. Every policy, including those behind the reported curve, bought on the first day and held (Section 5.6). Verdict: partially reproduced (exploratory; Table 4.3, note e).
 
 **Practical DRL (Xiong et al., 2018).** The mean Sharpe ratio of DDPG over five seeds was 1.49 (reported 1.77). Every seed exceeded the reported index value (1.27), but only three of five exceeded the paper's minimum-variance portfolio (1.45), and equal weight of the same 28 stocks reached 1.30. The code charges no transaction cost. Verdict: partially reproduced.
 
@@ -177,13 +177,13 @@ Figure 4.2 shows the same results on a continuous scale. Several partial or nega
 
 ![Figure 4.2](figures/fig_r1_continuous.png)
 
-**Figure 4.2.** Our value relative to the reported value for each judged unit (dot), with the 95% t-interval of the mean of our runs (solid line) and the range of the runs (dotted line), as a percentage of the reported value; colour gives the verdict under the main criterion. The shaded band marks ±10%. The Relation-Aware Transformer (+142%) lies off the scale.
+**Figure 4.2.** Our value relative to the reported value for each judged unit (dot), with the 95% t-interval of the mean of our runs (solid line) and the range of the runs (dotted line), as a percentage of the reported value. Colour gives the verdict under the main criterion. The shaded band marks ±10%. The Relation-Aware Transformer (+142%) lies off the scale.
 
 ## 4.7 A further sample from a recorded search
 
 The twelve papers come from a sample whose search was not recorded. To see whether similar results appear outside it, we screened a recorded search with criteria fixed in advance and ran the code of the papers it included. Its verdicts are not added to the counts above.
 
-**Screening.** A Semantic Scholar search for publications from 2017 to 2026 whose titles contain both "portfolio" and "reinforcement learning" was retrieved once (494 records), and records already in the samples above were removed (435 remain). These were screened in a fixed random order (Table 4.5). A record is included if it applies RL to two or more risky assets with out-of-sample results (S1), has a free full text (S2) and links an author repository with training or evaluation code (S3). The criteria were written after the twelve verdicts were known; departures from the registered procedure are listed in Appendix C.11.
+**Screening.** A Semantic Scholar search for publications from 2017 to 2026 whose titles contain both "portfolio" and "reinforcement learning" was retrieved once (494 records), and records already in the samples above were removed (435 remain). These were screened in a fixed random order (Table 4.5). A record is included if it applies RL to two or more risky assets with out-of-sample results (S1), has a free full text (S2) and links an author repository with training or evaluation code (S3). The criteria were written after the twelve verdicts were known. Departures from the registered procedure are listed in Appendix C.11.
 
 **Table 4.5.** Screening flow of the further sample.
 
