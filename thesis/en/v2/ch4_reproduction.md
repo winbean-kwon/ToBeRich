@@ -8,7 +8,7 @@ We followed 69 papers through fixed stages from eligibility to a reproduction ve
 
 ## 4.1 Design
 
-The study has two parts. The first follows a sample of papers through a sequence of stages, from eligibility to an attempted reproduction (the reproduction funnel). The second re-runs the official code of selected methods and asks whether the reported values and claims are reproduced (this chapter) and whether a reproduced advantage remains under a common evaluation protocol (Chapter 5).
+The study has two parts. The first follows a sample of papers through a sequence of stages, from eligibility to an attempted reproduction (the reproduction funnel). The second reruns the official code of selected methods and asks whether the reported values and claims are reproduced (this chapter) and whether a reproduced advantage remains under a common evaluation protocol (Chapter 5).
 
 For every reproduction, the value to compare with and the decision rule were fixed before any performance output was seen. Deviations were recorded with their reasons. Analyses added after a result was known are marked as exploratory in their headings and do not change the verdicts. Hardware and software are described in Appendix C.10.
 
@@ -18,7 +18,7 @@ For every reproduction, the value to compare with and the decision rule were fix
 
 We assembled three samples of papers that propose an RL method for multi-asset portfolio allocation and report out-of-sample performance.
 
-- **Earlier list.** 56 papers (2017–2026) compiled earlier for a different purpose. Its search strings and selection rules were not recorded. Four of these papers (T1–T4) were set aside for in-depth reproduction (three before the funnel's stages and criteria were fixed, one later) and are reported separately, leaving 52.
+- **Earlier list.** 56 papers (2017–2026) compiled earlier for a different purpose. Its search strings and selection rules were not recorded. Four of these papers (DeepAries, AlphaMix+, FinRL and MARS) were run directly without passing through the stages and have their own column in Table 4.2, leaving 52.
 - **Title search.** Twelve papers not already in the earlier list, from a recorded title search (Semantic Scholar, titles containing both "portfolio" and "reinforcement learning", 2017–2026, eleven machine-learning and AI venues).
 - **Supplementary.** Five papers added because code was known to exist. They are excluded from any code-availability rate.
 
@@ -47,7 +47,7 @@ Each paper passes through the stages of Table 4.1 in order and is counted once, 
 
 **Official code.** A repository is official if the paper or the authors state that it implements the paper. Forks and third-party implementations are excluded. Each repository was used at a fixed commit, where possible the one closest to publication.
 
-**Pre-selected targets.** Four methods were studied in depth: DeepAries (T1; Kim et al., 2025), AlphaMix+ from PRUDEX-Compass (T2; Sun et al., 2023a), the FinRL portfolio-allocation agents A2C, PPO, DDPG and TD3 (T3; Liu et al., 2021), and MARS (T4; Chen et al., 2026).
+**Targets.** Code was run for twelve papers (Table 4.3), among them DeepAries (Kim et al., 2025), AlphaMix+ from PRUDEX-Compass (Sun et al., 2023a), the FinRL portfolio-allocation agents A2C, PPO, DDPG and TD3 (Liu et al., 2021), and MARS (Chen et al., 2026). The other eight are cited in Section 4.5.
 
 **Permitted changes.** The official code was changed only as far as needed to run it: compatibility fixes for library versions, setting the periods, logging and, only in the common protocol of Chapter 5, the cost calculation. Algorithms, rewards, observations and hyperparameters were not changed.
 
@@ -64,7 +64,7 @@ Table 4.2 and Figure 4.1 give the first stage at which each paper exited.
 
 **Table 4.2.** Reproduction funnel: first stage at which each paper exited, by sample.
 
-| Exit stage / outcome | Earlier list (n = 52) | Title search (n = 12) | Suppl. (n = 5) | Pre-selected T1–T4 (n = 4) |
+| Exit stage / outcome | Earlier list (n = 52) | Title search (n = 12) | Suppl. (n = 5) | Run directly (n = 4) |
 |---|---:|---:|---:|---:|
 | F0 not eligible | 4 | 0 | 1 | 0 |
 | F1 no official code foundᵃ | 25 | 9 | 0 | 0 |
@@ -84,7 +84,7 @@ Table 4.2 and Figure 4.1 give the first stage at which each paper exited.
 
 ![Figure 4.1](figures/fig1_funnel.png)
 
-**Figure 4.1.** Reproduction funnel: number of papers by the first stage at which they exited, stacked by sample (the four pre-selected methods are not included).
+**Figure 4.1.** Reproduction funnel: number of papers by the first stage at which they exited, stacked by sample (DeepAries, AlphaMix+, FinRL and MARS are not included).
 
 The most common outcome was that no official code was found, which applied to 31 of the 52 papers in the earlier list (60%; 95% Wilson (1927) interval 46–72%) and 9 of the 12 from the title search (75%; 47–91%) exited at F1. Of the 17 papers in the earlier list that passed F1, 7 reached a verdict. A second search of the papers that had not passed F1 found code for five more, none linked from its paper. They were taken through the later stages and are included in the table (Appendix C.1). "No official code found" is therefore an upper bound.
 
@@ -94,16 +94,16 @@ The most common outcome was that no official code was found, which applied to 31
 
 | Paper (target) | Metric | Reported | Tolerance | Ours | Runs in band | R1 | R2 | Verdict |
 |---|---|---:|---:|---:|---:|:-:|:-:|---|
-| DeepAries (T1) | CAGR (%) | 7.90 | ±0.87 | 5.04ᵃ | 2/10 | ✗ | ✗ | Not reproduced |
-| AlphaMix+ (T2), US 2021 | TR (%) | 20.7 | ±1.61 | 18.47 | 1/5 | ✗ | ✗ | Not reproducedᵇ |
-| AlphaMix+ (T2), US 2020 | TR (%) | 12.7 | ±1.52 | 9.42 | 1/5 | ✗ | ✗ | |
-| AlphaMix+ (T2), US 2019 | TR (%) | 25.1 | ±1.27 | 26.09 | 3/5 | ✓ | ✗ | |
-| FinRL (T3), A2C | Ann. return (%) | 42.57 | ±4.87 | 35.36 | 0/5 | ✗ | ✓ | Partially reproduced |
-| FinRL (T3), PPO | Ann. return (%) | 36.17 | ±1.67 | 36.41 | 3/5 | ✓ | ✓ | Reproduced |
-| FinRL (T3), DDPG | Ann. return (%) | 36.01 | ±1.59 | 37.60 | 2/5 | ✗ᶜ | ✓ | Partially reproduced |
-| FinRL (T3), TD3 | Ann. return (%) | 39.38 | ±3.27 | 37.99 | 3/5 | ✓ | ✓ | Reproduced |
-| MARS (T4), code at publication | CR (%) | 29.50 | ±7.07 | 15.26 | 1/10 | ✗ | ✗ | Not reproduced |
-| MARS (T4), later author revision | CR (%) | 29.50 | ±7.07 | 26.41 | 7/10 | ✓ | ✓ | Reproducedᵈ |
+| DeepAries | CAGR (%) | 7.90 | ±0.87 | 5.04ᵃ | 2/10 | ✗ | ✗ | Not reproduced |
+| AlphaMix+, US 2021 | TR (%) | 20.7 | ±1.61 | 18.47 | 1/5 | ✗ | ✗ | Not reproducedᵇ |
+| AlphaMix+, US 2020 | TR (%) | 12.7 | ±1.52 | 9.42 | 1/5 | ✗ | ✗ | |
+| AlphaMix+, US 2019 | TR (%) | 25.1 | ±1.27 | 26.09 | 3/5 | ✓ | ✗ | |
+| FinRL, A2C | Ann. return (%) | 42.57 | ±4.87 | 35.36 | 0/5 | ✗ | ✓ | Partially reproduced |
+| FinRL, PPO | Ann. return (%) | 36.17 | ±1.67 | 36.41 | 3/5 | ✓ | ✓ | Reproduced |
+| FinRL, DDPG | Ann. return (%) | 36.01 | ±1.59 | 37.60 | 2/5 | ✗ᶜ | ✓ | Partially reproduced |
+| FinRL, TD3 | Ann. return (%) | 39.38 | ±3.27 | 37.99 | 3/5 | ✓ | ✓ | Reproduced |
+| MARS, code at publication | CR (%) | 29.50 | ±7.07 | 15.26 | 1/10 | ✗ | ✗ | Not reproduced |
+| MARS, later author revision | CR (%) | 29.50 | ±7.07 | 26.41 | 7/10 | ✓ | ✓ | Reproducedᵈ |
 | Ensemble strategy | Sharpe | 1.30 | ±0.415 | 1.01 | 4/5 | ✓ | ✗ | Partially reproduced |
 | Relation-Aware Transformer | fAPV | 156.53 | ±68.42 | 378.35 | 0/5 | ✗ (above) | ✓ | Partially reproduced |
 | WaveCorr, Canadian data | Sharpe | 1.73 | ±0.295 | 1.75 | 4/5 | ✓ | ✓ | Reproduced |
@@ -121,13 +121,13 @@ The most common outcome was that no official code was found, which applied to 31
 
 CAGR, compound annual growth rate; TR, total return; CR, cumulative return; fAPV, final portfolio value relative to the initial value.
 
-**DeepAries (T1)** was not reproduced. Under the paper's rule of reporting the seed with the lowest validation loss among ten, our compound annual growth rate was 5.04% (reported 7.90%). Only two of ten seeds fell inside the band, and the advantage over the index did not hold.
+**DeepAries** was not reproduced. Under the paper's rule of reporting the seed with the lowest validation loss among ten, our compound annual growth rate was 5.04% (reported 7.90%). Only two of ten seeds fell inside the band, and the advantage over the index did not hold.
 
-**AlphaMix+ (T2)** was not reproduced either. The reported total return was matched in only one of three test years, and the advantage over the market average did not hold. One of 29 stocks could not be downloaded, so our runs used 28. Choosing the epoch with the best test return placed the result inside the band in all three years, a pattern that epoch selection on the test period would produce, although other causes cannot be ruled out.
+**AlphaMix+** was not reproduced either. The reported total return was matched in only one of three test years, and the advantage over the market average did not hold. One of 29 stocks could not be downloaded, so our runs used 28. Choosing the epoch with the best test return placed the result inside the band in all three years, a pattern that epoch selection on the test period would produce, although other causes cannot be ruled out.
 
-**FinRL (T3).** Using 28 of the paper's 30 stocks, PPO and TD3 were reproduced. A2C (35.36% against 42.57%) and DDPG (outside the band by less than 0.01 percentage points) were partially reproduced. The advantage over the Dow Jones Industrial Average and the minimum-variance portfolio held for all four (for A2C in exactly the required four of five runs). Because the paper counts as reproduced only if at least three of the four algorithms are, the verdict is partially reproduced.
+**FinRL.** Using 28 of the paper's 30 stocks, PPO and TD3 were reproduced. A2C (35.36% against 42.57%) and DDPG (outside the band by less than 0.01 percentage points) were partially reproduced. The advantage over the Dow Jones Industrial Average and the minimum-variance portfolio held for all four (for A2C in exactly the required four of five runs). Because the paper counts as reproduced only if at least three of the four algorithms are, the verdict is partially reproduced.
 
-**MARS (T4)** was not reproduced. With the code as of publication, the median cumulative return over ten seeds was 15.26%, below the reported 29.50% and close to the index. The evaluation period had to be inferred from the paper's index value. Over an alternative 251-day period the verdict would be partially reproduced. A later revision by the authors meets both criteria.
+**MARS** was not reproduced. With the code as of publication, the median cumulative return over ten seeds was 15.26%, below the reported 29.50% and close to the index. The evaluation period had to be inferred from the paper's index value. Over an alternative 251-day period the verdict would be partially reproduced. A later revision by the authors meets both criteria.
 
 **The ensemble strategy (Yang et al., 2020)** was partially reproduced. The mean Sharpe ratio over five runs was 1.01, within the band around the reported 1.30, but only one of five runs exceeded the paper's strongest baseline.
 
@@ -141,7 +141,7 @@ CAGR, compound annual growth rate; TR, total return; CR, cumulative return; fAPV
 
 **Practical DRL (Xiong et al., 2018)** was partially reproduced. The mean Sharpe ratio of DDPG over five seeds was 1.49 (reported 1.77). Every seed exceeded the reported index value (1.27), but only three of five exceeded the paper's minimum-variance portfolio (1.45), and equal weight of the same 28 stocks reached 1.30. The code charges no transaction cost.
 
-**HARLF (Coriat and Benhamou, 2025)** was partially reproduced. The public notebook simulates the sentiment scores with random numbers, so only the sentiment-independent meta-agent row could be compared. Its Sharpe ratio was 0.60 (reported 0.80; five further seeds 0.60–0.68). It exceeded the S&P 500 only narrowly (0.59), and the meta-agent is trained on data that include the test period.
+**HARLF (Coriat and Benhamou, 2025)** was partially reproduced. The public notebook simulates the sentiment scores with random numbers, so only the row of the meta-agent without sentiment could be compared. Its Sharpe ratio was 0.60 (reported 0.80; five further seeds 0.60–0.68). It exceeded the S&P 500 only narrowly (0.59), and the meta-agent is trained on data that include the test period.
 
 **Margin Trader (Gu et al., 2023)** was not reproduced. Compared with the paper's A2C long–short row, the mean Sharpe ratio over five seeds was 0.26 (reported 0.793), and no seed exceeded the index (0.790), whose value in our data matched the reported one. A long-only equal-weight portfolio of the same 28 stocks reached 0.92.
 
@@ -151,16 +151,16 @@ FRONTIER (Pretorius and van Zyl, 2022) needs 128 hours per seed, over the 10-hou
 
 At the paper level, two of the twelve papers were reproduced (WaveCorr and Adaptive DDPG), six partially reproduced (FinRL, the ensemble strategy, the Relation-Aware Transformer, Markowitz Meets Bellman (exploratory), Practical DRL and HARLF) and four not reproduced (DeepAries, AlphaMix+, MARS and Margin Trader). A reproduction means only that the public code yields the reported figure. Whether the method has the advantage the paper claims is a separate question. The twelve papers are not a random sample, so these counts are not a reproduction rate for the literature (Section 6.3).
 
-**Alternative value criteria (exploratory).** We also re-judged the twelve papers with R1 replaced by three alternatives: the reported value lies inside the 95% interval of our mean (B), within the range of our runs (C), or within ±10% of our value (D) (Table 4.4). WaveCorr and Adaptive DDPG were reproduced, and MARS and Margin Trader not reproduced, under every criterion. FinRL was reproduced under all three alternatives, so "no pre-selected method was fully reproduced" holds only under the main criterion.
+**Alternative value criteria (exploratory).** We also rejudged the twelve papers with R1 replaced by three alternatives: the reported value lies inside the 95% interval of our mean (B), within the range of our runs (C), or within ±10% of our value (D) (Table 4.4). WaveCorr and Adaptive DDPG were reproduced, and MARS and Margin Trader not reproduced, under every criterion. FinRL was reproduced under all three alternatives.
 
 **Table 4.4.** Verdicts under alternative value criteria (exploratory). R: reproduced; P: partially reproduced; N: not reproduced.
 
 | Paper | A (main) | B | C | D |
 |---|:-:|:-:|:-:|:-:|
-| DeepAries (T1) | N | N | P | N |
-| AlphaMix+ (T2) | N | P | P | N |
-| FinRL (T3) | P | R | R | R |
-| MARS (T4) | N | N | N | N |
+| DeepAries | N | N | P | N |
+| AlphaMix+ | N | P | P | N |
+| FinRL | P | R | R | R |
+| MARS | N | N | N | N |
 | Ensemble strategy | P | N | N | N |
 | Relation-Aware Transformer | P | P | P | P |
 | WaveCorr | R | R | R | R |

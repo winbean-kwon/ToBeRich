@@ -18,14 +18,14 @@ TITLE = 'Beyond the Reported Sharpe Ratio: Reproducing Reinforcement-Learning Po
 SHORT = 'Beyond the Reported Sharpe Ratio'
 AUTHOR = 'Seungbin Kwon'
 VENUE = 'Graduation Project Final Report, Hanyang University, 2026'
-SUMMARY_EN = ("Reinforcement-learning (RL) portfolio methods are often reported to beat market indices. We ask whether the "
-           "authors' official code regenerates the reported result, whether the result exceeds an equal-weight (1/N) "
+SUMMARY_EN = ("Portfolio methods based on reinforcement learning (RL) are often reported to beat market indices. We ask "
+           "whether the authors' official code regenerates the reported result, whether the result exceeds an equal-weight (1/N) "
            "portfolio of the same assets under the same conditions, and whether any remaining advantage is due to training. "
-           "Of 69 papers followed from eligibility to a verdict, 41 exited at the code-availability stage, and the official "
-           "code of twelve was run under criteria fixed in advance: two were reproduced, six partially reproduced and four "
-           "not reproduced. Six were not ahead of 1/N in at least 80% of our runs; of the six that were, three advantages came "
-           "from sources other than training, and for three the source was not identified. Two of three official "
-           "environments did not charge their configured cost. From these cases we propose a four-step minimum checklist.")
+           "Of 69 papers we followed, 41 exited at the code check, and the "
+           "official code of twelve was run under criteria set before the runs. Two were reproduced, six partially reproduced "
+           "and four not reproduced. Six were not ahead of 1/N in at least 80% of our runs. Of the six that were, three "
+           "advantages came from sources other than training, and for three the source was not identified. Two of three "
+           "official environments did not charge their configured cost. From these cases we propose a minimum checklist of four steps.")
 SUMMARY = SUMMARY_EN
 L = dict(abs_md='## Abstract', ch1='# Chapter 1.', abs_head='ABSTRACT', ccs_head='CCS CONCEPTS', kw_head='KEYWORDS',
          reffmt_head='ACM Reference format:', ref_head='REFERENCES', table='**Table ', figure='**Figure', notes='*Notes.*',

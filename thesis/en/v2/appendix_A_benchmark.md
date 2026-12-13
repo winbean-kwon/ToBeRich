@@ -49,7 +49,7 @@ One failure was included because the check cannot detect it. A policy that used 
 
 Let Δ be the daily log return of the method minus that of 1/N, averaged over the five seeds and summed within blocks of 21 trading days. Five windows give 60 blocks.
 
-- **Better:** the two-sided 95% t-interval of the mean block value lies above zero, and the seed-averaged Δ is positive in at least two thirds of the windows (four of five).
+- **Better:** the two-sided 95% t-interval of the mean block value lies above zero, and Δ averaged over seeds is positive in at least two thirds of the windows (four of five).
 - **Undetermined:** otherwise. This is not evidence that no advantage exists. If the mirror-image condition holds, the result is described as below 1/N. This side was not calibrated and is descriptive only.
 
 The difference in annual log growth, its interval and all window values are reported with the decision. The Sharpe ratio is secondary. Results are not combined into one score, and methods evaluated on different assets or dates are not ranked.

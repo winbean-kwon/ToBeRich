@@ -1,8 +1,8 @@
-# Chapter 5. Re-evaluation of official code
+# Chapter 5. Reevaluation of official code
 
 ---
 
-Two of three official environments did not charge their configured transaction cost. Under a common protocol, none of the four FinRL algorithms retained an advantage over equal weight. Exploratory diagnostics found fixed-weight and untrained-like policies, first-day buy-and-hold behind one reported curve, an advantage matched by equal weight under the same turbulence rule, and an advantage that depended on misaligned inputs. Sections 5.2 and 5.8 concern step B of the checklist (is the evaluation valid), Sections 5.3, 5.5 and 5.9 step C (is it better than 1/N), and Sections 5.4, 5.6 and 5.7 step D (is the advantage due to training).
+Two of three official environments did not charge their configured transaction cost. Under a common protocol, none of the four FinRL algorithms retained an advantage over equal weight. Exploratory diagnostics found policies with fixed weights or with the behaviour of an untrained policy, a policy that bought on the first day and held behind one reported curve, an advantage matched by equal weight under the same turbulence rule, and an advantage that depended on misaligned inputs. Sections 5.2 and 5.8 concern step B of the checklist (is the evaluation valid), Sections 5.3, 5.5 and 5.9 step C (is it better than 1/N), and Sections 5.4, 5.6 and 5.7 step D (is the advantage due to training).
 
 ---
 
@@ -12,22 +12,22 @@ Two of three official environments did not charge their configured transaction c
 
 The cost check asks two questions. (1) In evaluation, is the configured cost actually deducted from returns? If not, the reported figures are zero-cost results whatever rate was configured. (2) In training, does the learning signal (reward or loss) change with the cost? If not, the policy learns as though trading were free, even when evaluation charges the cost, and may trade too often. The two answers can differ (MASA in Section 5.2 is such a case).
 
-For (1), we first predicted from the code whether, and how, each official environment charges the cost. We then fed the unmodified environment three fixed sequences of trades (holding equal weights, switching back and forth between two non-overlapping sets of assets, and buying everything from an all-cash start) and compared the cost actually deducted with a hand calculation, $c\,\sum_i |w_{t,i} - \tilde w_{t-1,i}|$, that is, the rate times the total change between the new weights and the previous weights after price movements ($\tilde w_{t-1}$).
+For (1), we first predicted from the code whether, and how, each official environment charges the cost. We then fed the unmodified environment three fixed sequences of trades (holding equal weights, switching back and forth between two non-overlapping sets of assets, and buying everything when starting from cash) and compared the cost actually deducted with a hand calculation, $c\,\sum_i |w_{t,i} - \tilde w_{t-1,i}|$, that is, the rate times the total change between the new weights and the previous weights after price movements ($\tilde w_{t-1}$).
 
 For (2), which was pre-registered, we compared the learning signal at a cost of 0.01 and at zero, on synthetic prices and without training (thresholds in Appendix C.12).
 
 ### 5.1.2 The common protocol
 
-To see whether reproduced methods exceed equal weight under fair conditions, the same conditions were applied to every method. The targets were the four FinRL algorithms, the pre-selected method reproduced at least in part. The protocol was later extended, under a separate pre-registration, to Practical DRL and WaveCorr (Section 5.3).
+To see whether reproduced methods exceed equal weight under fair conditions, the same conditions were applied to every method. The targets were the four FinRL algorithms. The protocol was later extended, under a separate pre-registration, to Practical DRL and WaveCorr (Section 5.3).
 
-- **Cost.** An environment that charges its configured cost correctly (in the checks of Section 5.1.1, the cost enters both rewards and returns, and the charge is 90–110% of the hand calculation) was left as it is. Otherwise its cost calculation was replaced by the hand-calculation formula. FinRL, which does not charge its cost, was replaced. The rate is the one configured in each repository (0.1% for FinRL).
+- **Cost.** An environment that charges its configured cost correctly (in the checks of Section 5.1.1, the cost enters both rewards and returns, and the charge is 90–110% of the hand calculation) was left as it is. Otherwise its cost calculation was replaced by the formula of the hand calculation. FinRL, which does not charge its cost, was replaced. The rate is the one configured in each repository (0.1% for FinRL).
 - **Start.** Policy and baselines start from cash and pay for the first purchase.
 - **Test windows.** For FinRL, the paper's test year (W0: July 2020–June 2021) and the two years before it (W1: July 2018–June 2019; W2: July 2019–June 2020), each trained on all data from 2009 to the day before the window.
 - **Seeds.** Five per algorithm and window.
 - **Baseline.** A daily-rebalanced equal-weight portfolio of all assets in the environment under the same cost. Monthly-rebalanced and buy-and-hold equal weight were used as sensitivity analyses.
-- **Training conditions.** (a) The original code; (b) retraining with the corrected cost at the configured rate (primary); (c) retraining at a higher rate (0.2%). Hyperparameters were not re-tuned.
+- **Training conditions.** (a) The original code; (b) retraining with the corrected cost at the configured rate (primary); (c) retraining at a higher rate (0.2%). Hyperparameters were not retuned.
 
-The measure Δ is the difference in annualized log growth between a policy and the baseline. A window counts as an *advantage* or a *disadvantage* when at least four of five seeds have Δ of the same sign, and as *indeterminate* otherwise. A method *retains* its advantage if W0 and at least two of the three windows are advantages, *loses* it if W0 or at least half of the windows are disadvantages, and is *indeterminate* otherwise. A method whose seed-median |Δ| is below 2 percentage points per year in every window is also marked *small difference*. This label does not affect the classification. In a calibration (Appendix A.6), the four-of-five rule accepted up to 37% of portfolios without skill. A stricter rule could only make an advantage harder to establish, so it would not turn any result below into a retained advantage.
+The measure Δ is the difference in annualized log growth between a policy and the baseline. A window counts as an *advantage* or a *disadvantage* when at least four of five seeds have Δ of the same sign, and as *indeterminate* otherwise. A method *retains* its advantage if W0 and at least two of the three windows are advantages, *loses* it if W0 or at least half of the windows are disadvantages, and is *indeterminate* otherwise. A method whose median |Δ| across seeds is below 2 percentage points per year in every window is also marked *small difference*. This label does not affect the classification. In a calibration (Appendix A.6), the rule requiring four of five seeds accepted up to 37% of portfolios without skill. A stricter rule could only make an advantage harder to establish, so it would not turn any result below into a retained advantage.
 
 ### 5.1.3 Effect sizes
 
@@ -45,13 +45,13 @@ Table 5.1 gives the result of question (1) for the official environments of Deep
 
 | Implementation | Configured cost | Is the cost charged? | Agreement with the hand calculation |
 |---|---|---|---|
-| FinRL portfolio environment (T3) | 0.1% | No: rewards and returns are identical to those at zero cost | — |
-| AlphaMix+ (T2) | 0.1% | No: the configured rate is read but never enters the return | — |
-| DeepAries (T1) | 0.01% | Yes | No: the charge uses the target of two steps earlier, and the first purchase is charged one step late |
+| FinRL portfolio environment | 0.1% | No: rewards and returns are identical to those at zero cost | — |
+| AlphaMix+ | 0.1% | No: the configured rate is read but never enters the return | — |
+| DeepAries | 0.01% | Yes | No: the charge uses the target of two steps earlier, and the first purchase is charged one step late |
 
 The DeepAries deviation changed annual log growth by less than 0.12 percentage points for every seed, so it does not explain the DeepAries reproduction gap.
 
-**Does the training signal respond to the cost? (pre-registered)** Of thirteen implementations from eight code lineages, nine had a training signal that responded to the cost (listed in Appendix C.12). In four it did not: three (the FinRL portfolio environment, AlphaMix+ and EarnMore (Zhang et al., 2024)) deduct the cost neither in training nor in evaluation, and one (MASA) deducts it in evaluation but not in training. The check shows whether the training signal responds to the cost. Whether the trained policy trades less is a separate question.
+**Does the training signal respond to the cost? (pre-registered)** Of thirteen implementations from eight code lineages, nine had a training signal that responded to the cost (listed in Appendix C.12). Nine of the thirteen are among the twelve judged code bases. The other three judged code bases (Adaptive DDPG, Practical DRL and HARLF) configure no transaction cost, so the check does not apply to them. The remaining four (TradeMaster, the PGPortfolio fork of Li (2024), EarnMore and MASA) are official implementations added to widen the check, which needs no training. In four it did not: three (the FinRL portfolio environment, AlphaMix+ and EarnMore (Zhang et al., 2024)) deduct the cost neither in training nor in evaluation, and one (MASA) deducts it in evaluation but not in training. The check shows whether the training signal responds to the cost. Whether the trained policy trades less is a separate question.
 
 ## 5.3 FinRL under the common protocol (checklist C1, C2)
 
@@ -103,9 +103,9 @@ The equivalence holds only for this setting (28 assets, 0.1% cost), where it fol
 
 The same pattern appeared in a stronger form in Markowitz Meets Bellman. No rule in its code forces purchases or sales. The pattern comes from what the policy learned and from how the environment trades. The environment trades whole shares. An action of +1 for a stock means "buy as many shares as allowed" and −1 means "sell all shares held". The trained policy gave the same action every day whatever its input, +1 for some stocks and −1 for the others. On the first day it therefore bought the "+1" stocks, in the order of the environment's columns, until the cash ran out. From then on there was no cash left to buy more, and the "−1" stocks were never held, so every later action left the portfolio unchanged. In effect, the policy bought on the first day and held.
 
-Re-evaluating the released checkpoint reproduced the authors' stored account-value curve exactly. All five stored runs averaged into the reported curve were such first-day purchases held to the end of the test period (maximum absolute residual below 10⁻¹¹ USD). The reported Sharpe ratio (2.03) is that of their date-wise mean, which is higher than that of each run (1.61–1.81) because the averaged holdings are more diversified.
+Reevaluating the released checkpoint reproduced the authors' stored curve of account value exactly. All five stored runs averaged into the reported curve were such purchases on the first day, held to the end of the test period (maximum absolute residual below 10⁻¹¹ USD). The reported Sharpe ratio (2.03) is that of their mean on each date, which is higher than that of each run (1.61–1.81) because the averaged holdings are more diversified.
 
-Which stocks were bought, and how many shares, was thus set by the column order and the remaining cash. Market data played no part. Reordering the columns alone gave Sharpe ratios from 1.24 to 1.96, and none of the 120 orderings exceeded equal weight of the same stocks (2.00). Training produced only the fixed buy-or-sell sign for each stock. Untrained policies of the same architecture also gave actions of ±1 but kept trading for 43 to 382 days (Appendix C.12). The ensemble strategy and Margin Trader, which also trade in shares, did not show this pattern.
+Which stocks were bought, and how many shares, was thus set by the column order and the remaining cash. Market data played no part. Reordering the columns alone gave Sharpe ratios from 1.24 to 1.96, and none of the 120 orderings exceeded equal weight of the same stocks (2.00). Training produced only a fixed sign, buy or sell, for each stock. Untrained policies of the same architecture also gave actions of ±1 but kept trading for 43 to 382 days (Appendix C.12). The ensemble strategy and Margin Trader, which also trade in shares, did not show this pattern.
 
 ## 5.7 The ensemble strategy and its turbulence rule (exploratory; checklist D2)
 
