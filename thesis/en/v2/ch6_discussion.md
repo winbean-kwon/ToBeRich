@@ -2,7 +2,7 @@
 
 ## 6.1 What the results show
 
-Advantages that could be traced lay in fixed allocations, exposure, the initial holding, hard-coded rules or misaligned inputs. None lay in period-by-period decisions. Table 6.1 lists the diagnosis for each judged code base. The cases are described in Chapters 3 to 5. The initial holding mattered in the author's system but not in the published code bases tested (Appendix B.5).
+Advantages that could be traced lay in fixed allocations, exposure, the initial holding, hard-coded rules or misaligned inputs. None lay in period-by-period decisions. Table 6.1 lists the diagnosis for each judged code base. The cases are described in Chapters 3 to 5. The initial holding mattered in our own system but not in the published code bases tested (Appendix B.5).
 
 **Table 6.1.** Source-of-advantage diagnostics for the judged code bases.
 
@@ -31,10 +31,10 @@ Near-equal-weight behaviour has been reported for EIIE (Li, 2024) and for RL fac
 
 ## 6.3 Limitations
 
-**What the verdicts can support.** The verdicts say whether the released code, run under definitions fixed in advance, yields the reported values and claims. They do not show that a paper's numbers are wrong, because no record links the reported numbers to a specific run, and our hardware and library versions differ from the authors'.
+**What the verdicts can support.** The verdicts say whether the released code, run under definitions set before it was run, yields the reported values and claims. They do not show that a paper's numbers are wrong, because no record links the reported numbers to a specific run, and our hardware and library versions differ from the authors'.
 
-**Sample.** The code bases were not drawn at random. They are those with official code that we could run within our budget. The claims concern the code bases examined, not the literature as a whole.
+**Sample.** The code bases were not drawn at random. They are those with official code that we could run within our budget. The claims concern only the code bases examined.
 
 **Seeds.** Most targets were run with five or ten seeds, so small differences cannot be excluded (for FinRL, below 0.07–0.19 in Sharpe ratio).
 
-**Exploratory analyses.** The diagnostics of Chapter 5 and most of Chapter 3 were chosen after earlier results had been seen. They are marked as exploratory where they are introduced. Further limitations of the search, data, seeds and protocol are given in Appendix C.9, and those of the author's system in Appendix B.
+**Exploratory analyses.** The diagnostics of Chapter 5 and most of Chapter 3 were chosen after earlier results had been seen. They are marked as exploratory where they are introduced. Further limitations of the search, data, seeds and protocol are given in Appendix C.9, and those of our own system in Appendix B.

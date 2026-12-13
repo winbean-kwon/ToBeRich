@@ -19,7 +19,7 @@ Second, a reproduced number was not sufficient evidence. Two of the twelve paper
 
 Third, simple checks that run the released code, without training a model again, revealed most of these problems. Comparisons with equal weight under the same conditions, an untrained policy with the same seed, injected trades and a date check of the inputs found most of them. The rest were found by reading the code. These checks form the checklist of Section 7.2.
 
-**Scope.** These conclusions concern the twelve code bases we ran. For most papers the questions could not be asked at all, because 41 of the 69 papers exited at the code-availability stage, and in a further sample from a recorded search only 7 of 169 records linked author code. They show that these failures occur in released code. They cannot tell how common the failures are, and they do not show that any paper's numbers are wrong or that RL cannot outperform equal weight. The author's own system, which motivated the study (test return +8.73%, Sharpe ratio 2.60), failed two of the same checks: a second initial holding lowered the return to +2.86%, and in a held-out period it returned −0.32% against +2.03% for equal weight with the same exposure.
+**Scope.** These conclusions concern the twelve code bases we ran. For most papers the questions could not be asked at all, because 41 of the 69 papers exited at the code-availability stage, and in a further sample from a recorded search only 7 of 169 records linked author code. They show that these failures occur in released code. They cannot tell how common the failures are, and they do not show that any paper's numbers are wrong or that RL cannot outperform equal weight. Our own system, which motivated the study (test return +8.73%, Sharpe ratio 2.60), failed two of the same checks: a second initial holding lowered the return to +2.86%, and in a held-out period it returned −0.32% against +2.03% for equal weight with the same exposure.
 
 ## 7.2 A minimum checklist
 
@@ -32,7 +32,7 @@ The failures found here show what a reader needs in order to judge an RL portfol
 | **A** | **Can the result be regenerated?** | |
 | A1 | Link from the paper to the code, and the version used | 41 of 69 papers exited at the code-availability stage; the MARS verdict differs between code versions |
 | A2 | Assets and dates actually used by the released scripts, with the data or a script that rebuilds them | The released Markowitz Meets Bellman script uses five stocks, the paper describes thirty |
-| A3 | Number of runs and configurations tried, and the rule that selects the reported configuration, seed or epoch | The AlphaMix+ verdict changes with the epoch; the author's seed was second-best of sixteen |
+| A3 | Number of runs and configurations tried, and the rule that selects the reported configuration, seed or epoch | The AlphaMix+ verdict changes with the epoch; our chosen seed was second-best of sixteen |
 | A4 | All final hyperparameters and seeds, and a command that regenerates the reported table | WaveCorr's released hyperparameters differ from the paper's; the ensemble strategy's thresholds are hard-coded |
 | **B** | **Is the evaluation valid?** | |
 | B1 | An executed check that all inputs are joined by date and contain nothing from after the decision | WaveCorr: Sharpe ratio 1.39–1.95 with the original inputs, 0.12–0.23 with two files aligned by date; reading the code did not find this |
@@ -41,15 +41,15 @@ The failures found here show what a reader needs in order to judge an RL portfol
 | **C** | **Is it better than 1/N?** | |
 | C1 | Daily-rebalanced 1/N on the same assets and dates at the same cost | FinRL exceeded the index it reported, but for none of its four algorithms were most of our runs ahead of this 1/N (1 to 3 of 5); no seed of Markowitz Meets Bellman exceeded 1/N of its five stocks; long-only 1/N of Margin Trader's stocks (0.92) exceeded the method (0.26) |
 | C2 | Several seeds and non-overlapping test windows, all reported, with intervals | WaveCorr on aligned data exceeded 1/N in log growth in one of three windows |
-| C3 | If decisions depend on previous holdings, a second initial holding | The author's system: +8.73% fully invested at the start, +2.86% after a warm-up |
+| C3 | If decisions depend on previous holdings, a second initial holding | Our system: +8.73% fully invested at the start, +2.86% after a warm-up |
 | **D** | **Is the advantage due to training?** | |
 | D1 | An untrained policy with the same seeds in the same environment | Adaptive DDPG: mean Sharpe ratio 1.50 untrained, 1.49 trained, both with the sales rule |
 | D2 | The environment's fixed rules applied to 1/N | Ensemble strategy: 1/N with the turbulence rule 1.19; best RL run 1.18 |
-| D3 | 1/N held with the policy's exposure, and the policy's mean weights held fixed | The author's system: 2.60, against 2.00 for 1/N with the same exposure |
+| D3 | 1/N held with the policy's exposure, and the policy's mean weights held fixed | Our system: 2.60, against 2.00 for 1/N with the same exposure |
 
 **Status of the proposal.** It is not a validated standard. The items were derived after the results were known, from the same cases that illustrate them, and have not been tested on an independent sample. Passing every item does not establish skill, but failing one limits the claim that can be made. REFORMS (Kapoor et al., 2024) covers machine-learning-based science in general, and PRUDEX-Compass (Sun et al., 2023a) evaluates financial RL along several axes, whereas this checklist is specific to RL portfolio methods.
 
-Three points govern its use. B1 has to be run, not read. Our reading of the code (Appendix C.2) did not find the WaveCorr misalignment, because the problem lay in the data the code loads. The items under D can weaken a claim but not prove it, and an untrained policy that outputs uniform weights adds little to C1. C2 has no validated threshold. In a calibration, our four-of-five-seeds rule accepted up to 37% of portfolios without skill, and Appendix A outlines a stricter rule.
+B1 has to be checked by running the code. Our reading of the code (Appendix C.2) did not find the WaveCorr misalignment, because the problem lay in the data the code loads. The items under D can weaken a claim but not prove it, and an untrained policy that outputs uniform weights adds little to C1. C2 has no validated threshold. In a calibration, our four-of-five-seeds rule accepted up to 37% of portfolios without skill, and Appendix A outlines a stricter rule.
 
 **A report card.** We recommend reporting the items side by side, without combining them into one score. "Not tested" is a valid entry and not a failure. Table 7.2 fills in the card for the FinRL agents from results already reported.
 
