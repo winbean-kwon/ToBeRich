@@ -2,7 +2,7 @@
 
 ---
 
-**Summary.** We followed 69 papers through fixed stages from eligibility to a reproduction verdict and ran the official code of twelve. Of the 52 papers in the earlier list, 31 exited at the code-availability stage. Of the twelve judged under criteria fixed before results were seen, two were reproduced, six partially reproduced and four not reproduced, and both reproductions carry a qualification. This chapter concerns step A of the checklist in Chapter 7: whether the result can be regenerated from the authors' code.
+**Summary.** We followed 69 papers through fixed stages from eligibility to a reproduction verdict and ran the official code of twelve. Of the 69, 41 exited at the code-availability stage. Of the twelve judged under criteria fixed before results were seen, two were reproduced, six partially reproduced and four not reproduced, and both reproductions carry a qualification. This chapter concerns step A of the checklist in Chapter 7: whether the result can be regenerated from the authors' code.
 
 ---
 

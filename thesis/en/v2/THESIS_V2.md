@@ -4,15 +4,15 @@
 
 Reinforcement-learning (RL) portfolio methods are often reported to outperform market indices. We ask three questions of such reports: does the official code regenerate the reported result, does the result exceed an equal-weight (1/N) portfolio of the same assets under the same conditions, and is any remaining advantage due to training? The questions arose from the author's own RL system for 44 cryptocurrency pairs, whose test Sharpe ratio of 2.60 (0.26 for equal weight) was largely matched by equal weight held with the same exposure and did not hold in a pre-registered held-out period.
 
-We followed 69 papers that propose RL methods for multi-asset allocation (52 from a list compiled earlier, 12 from a title search and 5 whose code was known to exist) through fixed stages from eligibility to a reproduction verdict, and ran the official code of twelve under criteria fixed in advance. Of the 52 papers in the earlier list, 31 exited at the code-availability stage. Of the twelve, two were reproduced, six partially reproduced and four not reproduced. Six were not ahead of 1/N on the same assets in at least 80% of our runs. Of the six that were, three advantages came from sources other than training: two price files misaligned by three trading days, a sales rule hard-coded in the test environment that untrained networks also exploited, and a rule-based move to cash with which 1/N did as well. For the other three, the source was not identified. Two of three official environments did not charge their configured transaction cost, and under a common protocol none of the re-evaluated methods retained an advantage over 1/N.
+We followed 69 papers that propose RL methods for multi-asset allocation through fixed stages from eligibility to a reproduction verdict, and ran the official code of twelve under criteria fixed in advance; 41 of the 69 exited at the code-availability stage. Of the twelve, two were reproduced, six partially reproduced and four not reproduced. Six were not ahead of 1/N on the same assets in at least 80% of our runs. Of the six that were, three advantages came from sources other than training: two price files misaligned by three trading days, a sales rule hard-coded in the test environment that untrained networks also exploited, and a rule-based move to cash with which 1/N did as well. For the other three, the source was not identified. Two of three official environments did not charge their configured transaction cost, and under a common protocol none of the re-evaluated methods retained an advantage over 1/N.
 
-In none of the twelve was an advantage shown to be due to training, and a reproduced number was not sufficient evidence; these findings show that such failures occur in released code, not how often. From these cases we propose a minimum checklist in four steps (can the result be regenerated, is the evaluation valid, is it better than 1/N, is the advantage due to training), in which each item is tied to a case where it changed a conclusion and most checks need no retraining. Applied to two papers not used in its derivation, it took under an hour per paper and found that one paper's code does not charge the transaction cost stated in the paper.
+In none of the twelve was an advantage shown to be due to training, and a reproduced number was not sufficient evidence; these findings show that such failures occur in released code, not how often. From these cases we propose a minimum checklist in four steps (can the result be regenerated, is the evaluation valid, is it better than 1/N, is the advantage due to training), in which each item is tied to a case where it changed a conclusion and most checks only require running the released code, without training a model again. Applied to two papers not used in its derivation, it took under an hour per paper and found that one paper's code does not charge the transaction cost stated in the paper.
 
 # Chapter 1. Introduction
 
 ## 1.1 Motivation
 
-Deep reinforcement learning (RL) is widely used for portfolio allocation. A typical paper trains a policy that maps recent market data to portfolio weights, evaluates it on a held-out period, and reports that it outperforms a market index and a set of baselines (e.g., Jiang et al., 2017; Liu et al., 2021; Sun et al., 2023a; Kim et al., 2025; Chen et al., 2026). How far such reports can be trusted is hard to judge from the papers alone, for three reasons.
+Deep reinforcement learning (RL) is widely used for portfolio allocation. A typical paper trains a policy that maps recent market data to portfolio weights, evaluates it on a held-out period, and reports that it outperforms a market index and a set of baselines. How far such reports can be trusted is hard to judge from the papers alone, for three reasons.
 
 - A result may come from a single training run on a single test period, without the seed or the final settings that produced it. Because RL results vary considerably with the seed and with implementation details (Henderson et al., 2018), one run does not show how well the method typically performs.
 - Transaction costs are described in the text, but whether the code charges them is not shown.
@@ -38,7 +38,7 @@ Answering these questions in order yields the main practical result of the thesi
 
 ## 1.3 Approach
 
-**RQ1.** We collected 69 papers (52 from a list compiled earlier for another purpose, 12 from a recorded title search and 5 whose code was known to exist) and followed each through fixed stages, from eligibility and code availability to execution and a reproduction verdict (the reproduction funnel; Section 4.2). Exits at the execution and compute stages are outcomes under our environment and time limits, not reproduction failures.
+**RQ1.** We collected 69 papers and followed each through fixed stages, from eligibility and code availability to execution and a reproduction verdict (the reproduction funnel; Section 4.2). Exits at the execution and compute stages are outcomes under our environment and time limits, not reproduction failures.
 
 **RQ2.** We ran the official code of four methods selected in advance for in-depth study (DeepAries, AlphaMix+, the FinRL portfolio agents and MARS) and of the eight papers that reached the last stage of the funnel. What would count as a reproduction was fixed for each paper before its code was run (Section 4.3), and the code was changed only as far as needed to run it.
 
@@ -46,9 +46,9 @@ Answering these questions in order yields the main practical result of the thesi
 
 ## 1.4 Summary of findings
 
-**Main finding.** Six of the twelve code bases we ran were not ahead of equal weight on the same assets in at least 80% of our runs. Of the six that were, three advantages came from sources other than training: a data misalignment, a sales rule hard-coded in the test environment, and a rule-based move to cash that equal weight matched; for the other three, the source was not identified. In none was an advantage shown to be due to training. Most of these problems were found by checks that need the released code to be run but not retrained, and these checks form the four-step checklist of Chapter 7.
+**Main finding.** Six of the twelve code bases we ran were not ahead of equal weight on the same assets in at least 80% of our runs. Of the six that were, three advantages came from sources other than training: a data misalignment, a sales rule hard-coded in the test environment, and a rule-based move to cash that equal weight matched; for the other three, the source was not identified. In none was an advantage shown to be due to training. Most of these problems were found by simple checks that run the released code without training a model again, and these checks form the four-step checklist of Chapter 7.
 
-**Availability.** Of the 52 papers in the earlier list, 31 exited at the code-availability stage, 25 of them because no official code could be found; re-checking found code for a few on authors' personal accounts, so this is an upper bound.
+**Availability.** Of the 69 papers, 41 exited at the code-availability stage, 34 of them because no official code could be found; re-checking found code for a few on authors' personal accounts, so this is an upper bound.
 
 **Reproduction.** Of the twelve papers judged, two were reproduced, six partially reproduced and four not reproduced; none of the four pre-selected methods was fully reproduced. Both full reproductions are among the cases whose advantage came from a source other than training (WaveCorr and Adaptive DDPG). In a separate sample from a recorded search, the three papers that reached a verdict were all not reproduced (Section 4.7).
 
@@ -62,11 +62,11 @@ Answering these questions in order yields the main practical result of the thesi
 2. **Comparison under the same conditions.** A check of whether official portfolio environments charge their configured transaction costs and whether training signals respond to them, and a re-evaluation of reproduced methods against equal weight under a common protocol.
 3. **What the policies do, and a checklist.** Descriptions of how policies obtained from released code degenerate (fixed weights, behaviour indistinguishable from initialization, first-day buy-and-hold; exploratory), and a minimum checklist in four steps derived from these cases (Chapter 7).
 
-The motivating case of Chapter 3 also contributes a pre-registered test of how the evaluation's initial holding affects the measured performance of slowly adjusting policies.
+Chapter 3 also shows, with hypotheses fixed in advance, that for a policy that moves only slowly towards its target weights, the portfolio held when the evaluation starts can change the measured result by several percentage points.
 
 ## 1.6 Scope and outline
 
-The verdicts concern the released code run under the stated definitions and do not show that a paper's reported numbers are wrong, and the papers studied are a selected group, so we report no single reproduction rate (Section 6.3). The author's system was developed before pre-registration was adopted; only tests identified as pre-registered are confirmatory.
+The verdicts concern the released code run under the stated definitions and do not show that a paper's reported numbers are wrong, and the papers studied are a selected group, so we report no single reproduction rate (Section 6.3).
 
 Chapter 2 reviews related work. Chapter 3 presents the motivating case, Chapter 4 the design of the reproduction study with the funnel and the verdicts, and Chapter 5 the cost checks, the common-protocol re-evaluation and the diagnostics. Chapter 6 discusses the results and their limitations. Chapter 7 states the conclusions and proposes a minimum checklist. Appendix A gives a draft evaluation protocol, Appendix B the development and further checks of the author's system, and Appendix C further details of the reproduction study.
 
@@ -132,7 +132,7 @@ The sign of the test result mostly held across seeds; its size and the validatio
 
 ## 3.3 Exposure and asset choice
 
-Because of the gate and the damping, the policy invested on average only 10.4% of the portfolio in risky assets in the test period and 20.9% in validation. To see how much this contributed, we built two benchmarks with the same accounting: equal weight held at the policy's average share invested, and equal weight held at the policy's share invested at every step (Table 3.2).
+Because of the gate and the damping, the policy invested on average only 10.4% of the portfolio in risky assets in the test period and 20.9% in validation. With so little invested, a comparison with fully invested equal weight cannot tell whether the result came from the choice of assets or from the share invested. We therefore built two benchmarks with the same accounting: equal weight held at the policy's average share invested, and equal weight held at the policy's share invested at every step (Table 3.2).
 
 **Table 3.2.** The chosen policy against equal weight with the same share invested.
 
@@ -143,7 +143,7 @@ Because of the gate and the damping, the policy invested on average only 10.4% o
 | Equal weight × average share invested | −4.41% | −0.483 | +0.54% | 0.203 | −5.06% |
 | Equal weight × policy's exposure path | +0.32% | 0.230 | +6.48% | 1.998 | −4.60% |
 
-The low drawdown came from the low share invested: equal weight held at a constant 10.4% already has a test drawdown of −5.06%. Equal weight held along the policy's exposure path reached a test Sharpe ratio of 1.998, not far from the policy's 2.602, so the choice of assets added about 0.6 to the Sharpe ratio and 2.3 percentage points to the return. The scores the policy used to choose assets had a mean rank correlation with next-period returns of 0.001–0.005 across four agents, consistent with a small contribution from asset choice. Further baselines, the fee sensitivity and a survivorship check are reported in Appendices B.4 and B.8.
+Equal weight held along the policy's exposure path reached a test Sharpe ratio of 1.998, against the policy's 2.602, so the choice of assets added about 0.6 to the Sharpe ratio and 2.3 percentage points to the return, and the low drawdown came mostly from the low share invested (−5.06% for equal weight held at a constant 10.4%). The headline comparison with fully invested equal weight does not show this; the comparison becomes item D3 of the checklist in Chapter 7. Further baselines, the fee sensitivity and a survivorship check are reported in Appendices B.4 and B.8.
 
 ## 3.4 The evaluation start state
 
@@ -175,7 +175,7 @@ These problems need not be specific to cryptocurrency or to the author's design.
 
 ---
 
-**Summary.** We followed 69 papers through fixed stages from eligibility to a reproduction verdict and ran the official code of twelve. Of the 52 papers in the earlier list, 31 exited at the code-availability stage. Of the twelve judged under criteria fixed before results were seen, two were reproduced, six partially reproduced and four not reproduced, and both reproductions carry a qualification. This chapter concerns step A of the checklist in Chapter 7: whether the result can be regenerated from the authors' code.
+**Summary.** We followed 69 papers through fixed stages from eligibility to a reproduction verdict and ran the official code of twelve. Of the 69, 41 exited at the code-availability stage. Of the twelve judged under criteria fixed before results were seen, two were reproduced, six partially reproduced and four not reproduced, and both reproductions carry a qualification. This chapter concerns step A of the checklist in Chapter 7: whether the result can be regenerated from the authors' code.
 
 ---
 
@@ -431,7 +431,7 @@ Table 5.1 gives the result of question (1) for the official environments of Deep
 
 The DeepAries deviation changed annual log growth by less than 0.12 percentage points for every seed, so it does not explain the DeepAries reproduction gap.
 
-**Does the training signal respond to the cost? (pre-registered)** Of thirteen implementations from eight code lineages, nine had a training signal that responded to the cost (listed in Appendix C.12). In four it did not: three (the FinRL portfolio environment, AlphaMix+ and EarnMore (Zhang et al., 2024)) deduct the cost neither in training nor in evaluation, and one (MASA) deducts it in evaluation but not in training. The pre-registered hypothesis that such evaluation-only deduction would recur in at least two lineages was not supported (MASA alone). The check shows whether the training signal responds to the cost, not whether the trained policy trades less.
+**Does the training signal respond to the cost? (pre-registered)** Of thirteen implementations from eight code lineages, nine had a training signal that responded to the cost (listed in Appendix C.12). In four it did not: three (the FinRL portfolio environment, AlphaMix+ and EarnMore (Zhang et al., 2024)) deduct the cost neither in training nor in evaluation, and one (MASA) deducts it in evaluation but not in training. The check shows whether the training signal responds to the cost, not whether the trained policy trades less.
 
 ## 5.3 FinRL under the common protocol
 
@@ -454,7 +454,7 @@ Each FinRL algorithm was retrained with five seeds in three one-year windows, st
 
 None of the four algorithms retained an advantage over equal weight; two lost it and two were indeterminate. The classifications did not change under the higher cost or the original training code, nor, for A2C and PPO, with the alternative equal-weight baselines.
 
-**Two further methods.** Under a separate pre-registration, the protocol was extended to Practical DRL and to WaveCorr on date-aligned data (Appendix C.6). Practical DRL was indeterminate in each of three windows, with differences below 2 percentage points per year. WaveCorr exceeded equal weight only in the original test period and was classified as having lost its advantage; its earlier windows have shorter training sets, so this cannot separate dependence on the test period from less training data.
+**Two further methods.** Under a separate pre-registration, the protocol was extended to Practical DRL and to WaveCorr on date-aligned data (Appendix C.6). Practical DRL was indeterminate in each of three windows, with differences below 2 percentage points per year. WaveCorr exceeded equal weight only in the original test period and fell behind it in the two earlier windows (about 2010–2011 and 2012–2013), so it was classified as having lost its advantage. Each window is trained only on data before it, so the earlier windows have less training data, and the result cannot separate dependence on the original test period from the shorter training data.
 
 ## 5.4 What the FinRL policies do (exploratory)
 
@@ -612,20 +612,20 @@ In none of the twelve was an advantage shown to be due to training. An open ques
 
 **2. A reproduced number was not sufficient evidence.** Two of the twelve papers were reproduced, six partially reproduced and four not reproduced (Table 4.3), and both reproductions are among the cases whose advantage came from another source. FinRL reproduced its advantage over the Dow Jones Industrial Average, yet none of its four algorithms retained an advantage over equal weight under a common protocol. Two of three official environments did not charge their configured cost. None of this was visible in the reported return or Sharpe ratio.
 
-**3. Checks that need no retraining revealed most of these problems.** Comparisons with equal weight under the same conditions, an untrained policy with the same seed, injected trades and a date check of the inputs found most of them; the rest were found by reading the code. These checks form the checklist of Section 7.2.
+**3. Simple checks that run the released code, without training a model again, revealed most of these problems.** Comparisons with equal weight under the same conditions, an untrained policy with the same seed, injected trades and a date check of the inputs found most of them; the rest were found by reading the code. These checks form the checklist of Section 7.2.
 
-**Scope.** These conclusions concern the twelve code bases we ran; for most papers the questions could not be asked at all, because 31 of the 52 papers in the earlier list exited at the code-availability stage, and in a further sample from a recorded search only 7 of 169 records linked author code. They show that these failures occur in released code, not how often, and they do not show that any paper's numbers are wrong or that RL cannot outperform equal weight. The author's own system, which motivated the study (test return +8.73%, Sharpe ratio 2.60), failed two of the same checks: a second initial holding lowered the return to +2.86%, and in a held-out period it returned −0.32% against +2.03% for equal weight with the same exposure.
+**Scope.** These conclusions concern the twelve code bases we ran; for most papers the questions could not be asked at all, because 41 of the 69 papers exited at the code-availability stage, and in a further sample from a recorded search only 7 of 169 records linked author code. They show that these failures occur in released code, not how often, and they do not show that any paper's numbers are wrong or that RL cannot outperform equal weight. The author's own system, which motivated the study (test return +8.73%, Sharpe ratio 2.60), failed two of the same checks: a second initial holding lowered the return to +2.86%, and in a held-out period it returned −0.32% against +2.03% for equal weight with the same exposure.
 
 ## 7.2 A minimum checklist
 
-The failures found here show what a reader needs in order to judge an RL portfolio result. We propose a checklist in four steps, in the order in which a claim is built: can the result be regenerated, is the evaluation valid, is the method better than 1/N, and is the advantage due to training (Table 7.1). A claim at one step presupposes the steps before it. Items such as reporting seeds or comparing with 1/N are not new in themselves. What this checklist adds is that every item is tied to a case from this study in which it changed or qualified a conclusion (right-hand column of Table 7.1), and that most items are checked by running the code, without retraining, rather than by reading the paper.
+The failures found here show what a reader needs in order to judge an RL portfolio result. We propose a checklist in four steps, in the order in which a claim is built: can the result be regenerated, is the evaluation valid, is the method better than 1/N, and is the advantage due to training (Table 7.1). A claim at one step presupposes the steps before it. Items such as reporting seeds or comparing with 1/N are not new in themselves. What this checklist adds is that every item is tied to a case from this study in which it changed or qualified a conclusion (right-hand column of Table 7.1), and that most items are checked by running the released code, without training a model again, rather than by reading the paper.
 
 **Table 7.1.** Proposed minimum checklist.
 
 | | Item | Case in this study |
 |---|---|---|
 | **A** | **Can the result be regenerated?** | |
-| A1 | Link from the paper to the code, and the version used | 31 of 52 papers in the earlier list exited at the code-availability stage; the MARS verdict differs between code versions |
+| A1 | Link from the paper to the code, and the version used | 41 of 69 papers exited at the code-availability stage; the MARS verdict differs between code versions |
 | A2 | Assets and dates actually used by the released scripts, with the data or a script that rebuilds them | The released Markowitz Meets Bellman script uses five stocks, the paper describes thirty |
 | A3 | Number of runs and configurations tried, and the rule that selects the reported configuration, seed or epoch | The AlphaMix+ verdict changes with the epoch; the author's seed was second-best of sixteen |
 | A4 | All final hyperparameters and seeds, and a command that regenerates the reported table | WaveCorr's released hyperparameters differ from the paper's; the ensemble strategy's thresholds are hard-coded |
@@ -663,7 +663,7 @@ Three points govern its use. B1 has to be run, not read: our reading of the code
 
 *Notes.* C1–C2 use the corrected cost model and, for A2C and PPO, the stochastic prediction of the official tutorial. Further notes are given in Appendix C.13. The card is not a ranking.
 
-**Applying the checklist to two further papers.** Under a pre-registered procedure, we applied the checklist by reading to the first two papers included in Section 4.7 (Gurgul et al., 2026; Pavithra and Vijayashree, 2026a), which were not among the cases it was derived from. Every item could be coded, in under an hour per paper, and for Gurgul et al. reading found that the public code does not charge the cost stated in the paper (B2). Two papers show only that the items can be coded, not that they are valid (Appendix C.13).
+**Applying the checklist to two further papers.** Applied by reading alone to the first two papers included in Section 4.7 (Gurgul et al., 2026; Pavithra and Vijayashree, 2026a), which were not among the cases it was derived from, every item could be coded in under an hour per paper, and for Gurgul et al. it found that the public code does not charge the cost stated in the paper (B2; Appendix C.13).
 
 ## 7.3 An evaluation protocol for comparing methods
 
@@ -673,7 +673,7 @@ Appendix A turns the checklist into a draft protocol with a reference scorer. A 
 
 A future paper on RL portfolio management could report the four steps of Table 7.1 beside its return and Sharpe ratio, so that readers can judge a claim from the paper itself rather than by reconstructing it afterwards, as this thesis had to do.
 
-**Use of generative AI.** English is not the author's first language; generative AI tools (mainly Claude, Anthropic) were used to edit the English text and to assist in writing code. The author is responsible for all content.
+**Use of generative AI.** English is not the author's first language; generative AI tools (mainly Claude, Anthropic) were used to edit the English text and to assist in writing code.
 
 # Appendix A. A draft evaluation protocol for RL portfolio methods (v0.1)
 
@@ -1185,7 +1185,7 @@ Compute times are wall-clock times on shared hardware and partly overlap between
 
 ## C.12 Further details of Chapter 5
 
-**Training-signal check.** For methods trained directly on a portfolio loss, we computed the relative difference between the parameter gradients at a cost of 0.01 and at zero (above 10⁻³: responds; at most 10⁻⁴: does not; otherwise inconclusive). For methods trained by RL on an environment reward, we compared the rewards received along the same sequence of trades. The thresholds were set after checking control implementations with and without a cost signal, before any target was run. The nine implementations whose training signal responded to the cost were the Relation-Aware Transformer, the ensemble strategy, WaveCorr, TradeMaster (Sun et al., 2023b), the PGPortfolio code of Jiang et al. (2017) as forked by Li (2024), DeepAries, MARS, Margin Trader and Markowitz Meets Bellman. In the EIIE loss of FinRL's portfolio-optimization environment, a reference case, the cost enters as a constant inside a logarithm and so has zero gradient. The DeepAries deviation of Table 5.1 neither systematically under- nor over-charges.
+**Training-signal check.** For methods trained directly on a portfolio loss, we computed the relative difference between the parameter gradients at a cost of 0.01 and at zero (above 10⁻³: responds; at most 10⁻⁴: does not; otherwise inconclusive). For methods trained by RL on an environment reward, we compared the rewards received along the same sequence of trades. The thresholds were set after checking control implementations with and without a cost signal, before any target was run. The nine implementations whose training signal responded to the cost were the Relation-Aware Transformer, the ensemble strategy, WaveCorr, TradeMaster (Sun et al., 2023b), the PGPortfolio code of Jiang et al. (2017) as forked by Li (2024), DeepAries, MARS, Margin Trader and Markowitz Meets Bellman. In the EIIE loss of FinRL's portfolio-optimization environment, a reference case, the cost enters as a constant inside a logarithm and so has zero gradient. The DeepAries deviation of Table 5.1 neither systematically under- nor over-charges. The pre-registered hypothesis that evaluation-only deduction would occur in at least two code lineages was not supported (MASA alone).
 
 **Effect sizes.** Sharpe ratios use daily net returns and a zero risk-free rate. The 95% intervals come from a studentized circular block bootstrap in the manner of Ledoit and Wolf (2008) (blocks of 20 days, with 5 and 10 as sensitivity; 4,999 replications), with Holm's (1979) correction across the four algorithms; they are conditional on the five seeds and three windows. The margin δ_G = ln(1.3601/1.3284). *Equivalent* means that two one-sided tests place the interval within (−δ, δ). The size of the tests was checked beforehand on synthetic data and on observed returns transformed to satisfy the null hypothesis. A2C and PPO were inferior with Holm-adjusted p ≤ 0.001; for DDPG the Sharpe category is sensitive to block length. DeepAries runs, which were not judged under the protocol, correlated at 0.976–0.985 with an equal-weight portfolio of the assets they could hold, with a Sharpe difference of −0.04 (−0.13, +0.06). In the common protocol, the baseline grew at 30.99, 16.33 and 3.31% per year (log) in W0, W1 and W2.
 
@@ -1201,7 +1201,7 @@ Compute times are wall-clock times on shared hardware and partly overlap between
 
 **Released code and item A.** Released code is not sufficient for A. Where code cannot be released, daily weights and the prices used allow returns and costs to be recomputed, but not training or the absence of future information. Links also change: near the end of the study, 29 of 32 official repositories still resolved, and of the 21 for which we had recorded the commit we ran, the files we ran had since changed in five.
 
-**Application to two further papers.** Items were coded from the paper and repository only, without running code. None was coded as undeterminable, and two items were not applicable to one paper. Both papers met A2 and, for the parts of the code read, B1; both partly met A1, C1 and C2; neither met D1 or D3. A reading-based B1 code is weak evidence, since in this study a date misalignment was found only by execution (WaveCorr). The pre-registered procedure planned a second rater; with two included papers it was not used, so agreement was not assessed. The details of the B2 finding for Gurgul et al. are given in Section C.11.
+**Application to two further papers.** Items were coded from the paper and repository only, without running code. None was coded as undeterminable, and two items were not applicable to one paper. Both papers met A2 and, for the parts of the code read, B1; both partly met A1, C1 and C2; neither met D1 or D3. A reading-based B1 code is weak evidence, since in this study a date misalignment was found only by execution (WaveCorr). The pre-registered procedure planned a second rater; with two included papers it was not used, so agreement was not assessed. The details of the B2 finding for Gurgul et al. are given in Section C.11. Two papers show only that the items can be coded, not that they are valid.
 
 # References
 

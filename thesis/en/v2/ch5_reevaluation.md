@@ -53,7 +53,7 @@ Table 5.1 gives the result of question (1) for the official environments of Deep
 
 The DeepAries deviation changed annual log growth by less than 0.12 percentage points for every seed, so it does not explain the DeepAries reproduction gap.
 
-**Does the training signal respond to the cost? (pre-registered)** Of thirteen implementations from eight code lineages, nine had a training signal that responded to the cost (listed in Appendix C.12). In four it did not: three (the FinRL portfolio environment, AlphaMix+ and EarnMore (Zhang et al., 2024)) deduct the cost neither in training nor in evaluation, and one (MASA) deducts it in evaluation but not in training. The pre-registered hypothesis that such evaluation-only deduction would recur in at least two lineages was not supported (MASA alone). The check shows whether the training signal responds to the cost, not whether the trained policy trades less.
+**Does the training signal respond to the cost? (pre-registered)** Of thirteen implementations from eight code lineages, nine had a training signal that responded to the cost (listed in Appendix C.12). In four it did not: three (the FinRL portfolio environment, AlphaMix+ and EarnMore (Zhang et al., 2024)) deduct the cost neither in training nor in evaluation, and one (MASA) deducts it in evaluation but not in training. The check shows whether the training signal responds to the cost, not whether the trained policy trades less.
 
 ## 5.3 FinRL under the common protocol
 
@@ -76,7 +76,7 @@ Each FinRL algorithm was retrained with five seeds in three one-year windows, st
 
 None of the four algorithms retained an advantage over equal weight; two lost it and two were indeterminate. The classifications did not change under the higher cost or the original training code, nor, for A2C and PPO, with the alternative equal-weight baselines.
 
-**Two further methods.** Under a separate pre-registration, the protocol was extended to Practical DRL and to WaveCorr on date-aligned data (Appendix C.6). Practical DRL was indeterminate in each of three windows, with differences below 2 percentage points per year. WaveCorr exceeded equal weight only in the original test period and was classified as having lost its advantage; its earlier windows have shorter training sets, so this cannot separate dependence on the test period from less training data.
+**Two further methods.** Under a separate pre-registration, the protocol was extended to Practical DRL and to WaveCorr on date-aligned data (Appendix C.6). Practical DRL was indeterminate in each of three windows, with differences below 2 percentage points per year. WaveCorr exceeded equal weight only in the original test period and fell behind it in the two earlier windows (about 2010–2011 and 2012–2013), so it was classified as having lost its advantage. Each window is trained only on data before it, so the earlier windows have less training data, and the result cannot separate dependence on the original test period from the shorter training data.
 
 ## 5.4 What the FinRL policies do (exploratory)
 

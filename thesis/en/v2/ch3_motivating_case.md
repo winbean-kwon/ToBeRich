@@ -32,7 +32,7 @@ The sign of the test result mostly held across seeds; its size and the validatio
 
 ## 3.3 Exposure and asset choice
 
-Because of the gate and the damping, the policy invested on average only 10.4% of the portfolio in risky assets in the test period and 20.9% in validation. To see how much this contributed, we built two benchmarks with the same accounting: equal weight held at the policy's average share invested, and equal weight held at the policy's share invested at every step (Table 3.2).
+Because of the gate and the damping, the policy invested on average only 10.4% of the portfolio in risky assets in the test period and 20.9% in validation. With so little invested, a comparison with fully invested equal weight cannot tell whether the result came from the choice of assets or from the share invested. We therefore built two benchmarks with the same accounting: equal weight held at the policy's average share invested, and equal weight held at the policy's share invested at every step (Table 3.2).
 
 **Table 3.2.** The chosen policy against equal weight with the same share invested.
 
@@ -43,7 +43,7 @@ Because of the gate and the damping, the policy invested on average only 10.4% o
 | Equal weight × average share invested | −4.41% | −0.483 | +0.54% | 0.203 | −5.06% |
 | Equal weight × policy's exposure path | +0.32% | 0.230 | +6.48% | 1.998 | −4.60% |
 
-The low drawdown came from the low share invested: equal weight held at a constant 10.4% already has a test drawdown of −5.06%. Equal weight held along the policy's exposure path reached a test Sharpe ratio of 1.998, not far from the policy's 2.602, so the choice of assets added about 0.6 to the Sharpe ratio and 2.3 percentage points to the return. The scores the policy used to choose assets had a mean rank correlation with next-period returns of 0.001–0.005 across four agents, consistent with a small contribution from asset choice. Further baselines, the fee sensitivity and a survivorship check are reported in Appendices B.4 and B.8.
+Equal weight held along the policy's exposure path reached a test Sharpe ratio of 1.998, against the policy's 2.602, so the choice of assets added about 0.6 to the Sharpe ratio and 2.3 percentage points to the return, and the low drawdown came mostly from the low share invested (−5.06% for equal weight held at a constant 10.4%). The headline comparison with fully invested equal weight does not show this; the comparison becomes item D3 of the checklist in Chapter 7. Further baselines, the fee sensitivity and a survivorship check are reported in Appendices B.4 and B.8.
 
 ## 3.4 The evaluation start state
 

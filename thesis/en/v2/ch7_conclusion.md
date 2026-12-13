@@ -17,20 +17,20 @@ In none of the twelve was an advantage shown to be due to training. An open ques
 
 **2. A reproduced number was not sufficient evidence.** Two of the twelve papers were reproduced, six partially reproduced and four not reproduced (Table 4.3), and both reproductions are among the cases whose advantage came from another source. FinRL reproduced its advantage over the Dow Jones Industrial Average, yet none of its four algorithms retained an advantage over equal weight under a common protocol. Two of three official environments did not charge their configured cost. None of this was visible in the reported return or Sharpe ratio.
 
-**3. Checks that need no retraining revealed most of these problems.** Comparisons with equal weight under the same conditions, an untrained policy with the same seed, injected trades and a date check of the inputs found most of them; the rest were found by reading the code. These checks form the checklist of Section 7.2.
+**3. Simple checks that run the released code, without training a model again, revealed most of these problems.** Comparisons with equal weight under the same conditions, an untrained policy with the same seed, injected trades and a date check of the inputs found most of them; the rest were found by reading the code. These checks form the checklist of Section 7.2.
 
-**Scope.** These conclusions concern the twelve code bases we ran; for most papers the questions could not be asked at all, because 31 of the 52 papers in the earlier list exited at the code-availability stage, and in a further sample from a recorded search only 7 of 169 records linked author code. They show that these failures occur in released code, not how often, and they do not show that any paper's numbers are wrong or that RL cannot outperform equal weight. The author's own system, which motivated the study (test return +8.73%, Sharpe ratio 2.60), failed two of the same checks: a second initial holding lowered the return to +2.86%, and in a held-out period it returned −0.32% against +2.03% for equal weight with the same exposure.
+**Scope.** These conclusions concern the twelve code bases we ran; for most papers the questions could not be asked at all, because 41 of the 69 papers exited at the code-availability stage, and in a further sample from a recorded search only 7 of 169 records linked author code. They show that these failures occur in released code, not how often, and they do not show that any paper's numbers are wrong or that RL cannot outperform equal weight. The author's own system, which motivated the study (test return +8.73%, Sharpe ratio 2.60), failed two of the same checks: a second initial holding lowered the return to +2.86%, and in a held-out period it returned −0.32% against +2.03% for equal weight with the same exposure.
 
 ## 7.2 A minimum checklist
 
-The failures found here show what a reader needs in order to judge an RL portfolio result. We propose a checklist in four steps, in the order in which a claim is built: can the result be regenerated, is the evaluation valid, is the method better than 1/N, and is the advantage due to training (Table 7.1). A claim at one step presupposes the steps before it. Items such as reporting seeds or comparing with 1/N are not new in themselves. What this checklist adds is that every item is tied to a case from this study in which it changed or qualified a conclusion (right-hand column of Table 7.1), and that most items are checked by running the code, without retraining, rather than by reading the paper.
+The failures found here show what a reader needs in order to judge an RL portfolio result. We propose a checklist in four steps, in the order in which a claim is built: can the result be regenerated, is the evaluation valid, is the method better than 1/N, and is the advantage due to training (Table 7.1). A claim at one step presupposes the steps before it. Items such as reporting seeds or comparing with 1/N are not new in themselves. What this checklist adds is that every item is tied to a case from this study in which it changed or qualified a conclusion (right-hand column of Table 7.1), and that most items are checked by running the released code, without training a model again, rather than by reading the paper.
 
 **Table 7.1.** Proposed minimum checklist.
 
 | | Item | Case in this study |
 |---|---|---|
 | **A** | **Can the result be regenerated?** | |
-| A1 | Link from the paper to the code, and the version used | 31 of 52 papers in the earlier list exited at the code-availability stage; the MARS verdict differs between code versions |
+| A1 | Link from the paper to the code, and the version used | 41 of 69 papers exited at the code-availability stage; the MARS verdict differs between code versions |
 | A2 | Assets and dates actually used by the released scripts, with the data or a script that rebuilds them | The released Markowitz Meets Bellman script uses five stocks, the paper describes thirty |
 | A3 | Number of runs and configurations tried, and the rule that selects the reported configuration, seed or epoch | The AlphaMix+ verdict changes with the epoch; the author's seed was second-best of sixteen |
 | A4 | All final hyperparameters and seeds, and a command that regenerates the reported table | WaveCorr's released hyperparameters differ from the paper's; the ensemble strategy's thresholds are hard-coded |
@@ -68,7 +68,7 @@ Three points govern its use. B1 has to be run, not read: our reading of the code
 
 *Notes.* C1–C2 use the corrected cost model and, for A2C and PPO, the stochastic prediction of the official tutorial. Further notes are given in Appendix C.13. The card is not a ranking.
 
-**Applying the checklist to two further papers.** Under a pre-registered procedure, we applied the checklist by reading to the first two papers included in Section 4.7 (Gurgul et al., 2026; Pavithra and Vijayashree, 2026a), which were not among the cases it was derived from. Every item could be coded, in under an hour per paper, and for Gurgul et al. reading found that the public code does not charge the cost stated in the paper (B2). Two papers show only that the items can be coded, not that they are valid (Appendix C.13).
+**Applying the checklist to two further papers.** Applied by reading alone to the first two papers included in Section 4.7 (Gurgul et al., 2026; Pavithra and Vijayashree, 2026a), which were not among the cases it was derived from, every item could be coded in under an hour per paper, and for Gurgul et al. it found that the public code does not charge the cost stated in the paper (B2; Appendix C.13).
 
 ## 7.3 An evaluation protocol for comparing methods
 
@@ -78,4 +78,4 @@ Appendix A turns the checklist into a draft protocol with a reference scorer. A 
 
 A future paper on RL portfolio management could report the four steps of Table 7.1 beside its return and Sharpe ratio, so that readers can judge a claim from the paper itself rather than by reconstructing it afterwards, as this thesis had to do.
 
-**Use of generative AI.** English is not the author's first language; generative AI tools (mainly Claude, Anthropic) were used to edit the English text and to assist in writing code. The author is responsible for all content.
+**Use of generative AI.** English is not the author's first language; generative AI tools (mainly Claude, Anthropic) were used to edit the English text and to assist in writing code.

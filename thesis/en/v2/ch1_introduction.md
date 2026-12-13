@@ -2,7 +2,7 @@
 
 ## 1.1 Motivation
 
-Deep reinforcement learning (RL) is widely used for portfolio allocation. A typical paper trains a policy that maps recent market data to portfolio weights, evaluates it on a held-out period, and reports that it outperforms a market index and a set of baselines (e.g., Jiang et al., 2017; Liu et al., 2021; Sun et al., 2023a; Kim et al., 2025; Chen et al., 2026). How far such reports can be trusted is hard to judge from the papers alone, for three reasons.
+Deep reinforcement learning (RL) is widely used for portfolio allocation. A typical paper trains a policy that maps recent market data to portfolio weights, evaluates it on a held-out period, and reports that it outperforms a market index and a set of baselines. How far such reports can be trusted is hard to judge from the papers alone, for three reasons.
 
 - A result may come from a single training run on a single test period, without the seed or the final settings that produced it. Because RL results vary considerably with the seed and with implementation details (Henderson et al., 2018), one run does not show how well the method typically performs.
 - Transaction costs are described in the text, but whether the code charges them is not shown.
@@ -28,7 +28,7 @@ Answering these questions in order yields the main practical result of the thesi
 
 ## 1.3 Approach
 
-**RQ1.** We collected 69 papers (52 from a list compiled earlier for another purpose, 12 from a recorded title search and 5 whose code was known to exist) and followed each through fixed stages, from eligibility and code availability to execution and a reproduction verdict (the reproduction funnel; Section 4.2). Exits at the execution and compute stages are outcomes under our environment and time limits, not reproduction failures.
+**RQ1.** We collected 69 papers and followed each through fixed stages, from eligibility and code availability to execution and a reproduction verdict (the reproduction funnel; Section 4.2). Exits at the execution and compute stages are outcomes under our environment and time limits, not reproduction failures.
 
 **RQ2.** We ran the official code of four methods selected in advance for in-depth study (DeepAries, AlphaMix+, the FinRL portfolio agents and MARS) and of the eight papers that reached the last stage of the funnel. What would count as a reproduction was fixed for each paper before its code was run (Section 4.3), and the code was changed only as far as needed to run it.
 
@@ -36,9 +36,9 @@ Answering these questions in order yields the main practical result of the thesi
 
 ## 1.4 Summary of findings
 
-**Main finding.** Six of the twelve code bases we ran were not ahead of equal weight on the same assets in at least 80% of our runs. Of the six that were, three advantages came from sources other than training: a data misalignment, a sales rule hard-coded in the test environment, and a rule-based move to cash that equal weight matched; for the other three, the source was not identified. In none was an advantage shown to be due to training. Most of these problems were found by checks that need the released code to be run but not retrained, and these checks form the four-step checklist of Chapter 7.
+**Main finding.** Six of the twelve code bases we ran were not ahead of equal weight on the same assets in at least 80% of our runs. Of the six that were, three advantages came from sources other than training: a data misalignment, a sales rule hard-coded in the test environment, and a rule-based move to cash that equal weight matched; for the other three, the source was not identified. In none was an advantage shown to be due to training. Most of these problems were found by simple checks that run the released code without training a model again, and these checks form the four-step checklist of Chapter 7.
 
-**Availability.** Of the 52 papers in the earlier list, 31 exited at the code-availability stage, 25 of them because no official code could be found; re-checking found code for a few on authors' personal accounts, so this is an upper bound.
+**Availability.** Of the 69 papers, 41 exited at the code-availability stage, 34 of them because no official code could be found; re-checking found code for a few on authors' personal accounts, so this is an upper bound.
 
 **Reproduction.** Of the twelve papers judged, two were reproduced, six partially reproduced and four not reproduced; none of the four pre-selected methods was fully reproduced. Both full reproductions are among the cases whose advantage came from a source other than training (WaveCorr and Adaptive DDPG). In a separate sample from a recorded search, the three papers that reached a verdict were all not reproduced (Section 4.7).
 
@@ -52,10 +52,10 @@ Answering these questions in order yields the main practical result of the thesi
 2. **Comparison under the same conditions.** A check of whether official portfolio environments charge their configured transaction costs and whether training signals respond to them, and a re-evaluation of reproduced methods against equal weight under a common protocol.
 3. **What the policies do, and a checklist.** Descriptions of how policies obtained from released code degenerate (fixed weights, behaviour indistinguishable from initialization, first-day buy-and-hold; exploratory), and a minimum checklist in four steps derived from these cases (Chapter 7).
 
-The motivating case of Chapter 3 also contributes a pre-registered test of how the evaluation's initial holding affects the measured performance of slowly adjusting policies.
+Chapter 3 also shows, with hypotheses fixed in advance, that for a policy that moves only slowly towards its target weights, the portfolio held when the evaluation starts can change the measured result by several percentage points.
 
 ## 1.6 Scope and outline
 
-The verdicts concern the released code run under the stated definitions and do not show that a paper's reported numbers are wrong, and the papers studied are a selected group, so we report no single reproduction rate (Section 6.3). The author's system was developed before pre-registration was adopted; only tests identified as pre-registered are confirmatory.
+The verdicts concern the released code run under the stated definitions and do not show that a paper's reported numbers are wrong, and the papers studied are a selected group, so we report no single reproduction rate (Section 6.3).
 
 Chapter 2 reviews related work. Chapter 3 presents the motivating case, Chapter 4 the design of the reproduction study with the funnel and the verdicts, and Chapter 5 the cost checks, the common-protocol re-evaluation and the diagnostics. Chapter 6 discusses the results and their limitations. Chapter 7 states the conclusions and proposes a minimum checklist. Appendix A gives a draft evaluation protocol, Appendix B the development and further checks of the author's system, and Appendix C further details of the reproduction study.
