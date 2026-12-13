@@ -2,7 +2,7 @@
 
 ## 6.1 What the results show
 
-**Advantages that could be traced lay in fixed allocations, exposure, the initial holding, hard-coded rules or misaligned inputs, not in period-by-period decisions.** Table 6.1 lists the diagnosis for each judged code base. The cases are described in Chapters 3 to 5. The initial holding mattered in the author's system but not in the published code bases tested (Appendix B.5).
+Advantages that could be traced lay in fixed allocations, exposure, the initial holding, hard-coded rules or misaligned inputs. None lay in period-by-period decisions. Table 6.1 lists the diagnosis for each judged code base. The cases are described in Chapters 3 to 5. The initial holding mattered in the author's system but not in the published code bases tested (Appendix B.5).
 
 **Table 6.1.** Source-of-advantage diagnostics for the judged code bases.
 
@@ -21,9 +21,9 @@
 | Adaptive DDPG | Reproduced | Level reached with hard-coded sales; untrained networks reached it too |
 | HARLF | Partially reproduced | Not applied |
 
-**Summary metrics did not reveal these properties.** In every case, the reported return and Sharpe ratio looked like evidence that training had produced a good allocation. The behaviour was revealed by simple checks, mostly comparisons with portfolios that need no training: dating the inputs and injecting trades (checklist items B1 and B2), 1/N under the same conditions (C1), an untrained policy with the same seed (D1), the environment's rules applied to 1/N (D2), and the policy's mean weights held fixed (D3). Chapter 7 builds the checklist from these checks.
+Summary metrics did not reveal these properties. In every case, the reported return and Sharpe ratio looked like evidence that training had produced a good allocation. The behaviour was revealed by simple checks, mostly comparisons with portfolios that need no training: dating the inputs and injecting trades (checklist items B1 and B2), 1/N under the same conditions (C1), an untrained policy with the same seed (D1), the environment's rules applied to 1/N (D2), and the policy's mean weights held fixed (D3). Chapter 7 builds the checklist from these checks.
 
-**Verdicts and costs depended on details the papers do not state.** The AlphaMix+ verdict changes with the epoch and with how the market average is defined, and the MARS verdict with the code version and evaluation window. Two of three official environments did not charge the configured cost. Both, and three of the four implementations whose training signal ignored the cost (FinRL, AlphaMix+ and MASA; Li, Tam and Yeung, 2024), derive from the FinRL stock-portfolio environment, so an error in one environment carried over into code built on it. A configured value or a sentence in a paper was not enough to establish that a cost was applied, but injecting trades was.
+Verdicts and costs depended on details the papers do not state. The AlphaMix+ verdict changes with the epoch and with how the market average is defined, and the MARS verdict with the code version and evaluation window. Two of three official environments did not charge the configured cost. Both, and three of the four implementations whose training signal ignored the cost (FinRL, AlphaMix+ and MASA; Li, Tam and Yeung, 2024), derive from the FinRL stock-portfolio environment, so an error in one environment carried over into code built on it. A configured value or a sentence in a paper was not enough to establish that a cost was applied, but injecting trades was.
 
 ## 6.2 Relation to prior work
 
@@ -31,7 +31,7 @@ Near-equal-weight behaviour has been reported for EIIE (Li, 2024) and for RL fac
 
 ## 6.3 Limitations
 
-**What the verdicts can support.** The verdicts say whether the released code, run under definitions fixed in advance, yields the reported values and claims. They do not show that a paper's numbers are wrong: no record links the reported numbers to a specific run, and our hardware and library versions differ from the authors'.
+**What the verdicts can support.** The verdicts say whether the released code, run under definitions fixed in advance, yields the reported values and claims. They do not show that a paper's numbers are wrong, because no record links the reported numbers to a specific run, and our hardware and library versions differ from the authors'.
 
 **Sample.** The code bases were not drawn at random. They are those with official code that we could run within our budget. The claims concern the code bases examined, not the literature as a whole.
 

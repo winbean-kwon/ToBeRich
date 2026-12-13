@@ -2,7 +2,7 @@
 
 ---
 
-**Summary.** Two of three official environments did not charge their configured transaction cost. Under a common protocol, none of the four FinRL algorithms retained an advantage over equal weight. Exploratory diagnostics found fixed-weight and untrained-like policies, first-day buy-and-hold behind one reported curve, an advantage matched by equal weight under the same turbulence rule, and an advantage that depended on misaligned inputs. Sections 5.2 and 5.8 concern step B of the checklist (is the evaluation valid), Sections 5.3, 5.5 and 5.9 step C (is it better than 1/N), and Sections 5.4, 5.6 and 5.7 step D (is the advantage due to training).
+Two of three official environments did not charge their configured transaction cost. Under a common protocol, none of the four FinRL algorithms retained an advantage over equal weight. Exploratory diagnostics found fixed-weight and untrained-like policies, first-day buy-and-hold behind one reported curve, an advantage matched by equal weight under the same turbulence rule, and an advantage that depended on misaligned inputs. Sections 5.2 and 5.8 concern step B of the checklist (is the evaluation valid), Sections 5.3, 5.5 and 5.9 step C (is it better than 1/N), and Sections 5.4, 5.6 and 5.7 step D (is the advantage due to training).
 
 ---
 
@@ -12,7 +12,7 @@
 
 The cost check asks two questions. (1) In evaluation, is the configured cost actually deducted from returns? If not, the reported figures are zero-cost results whatever rate was configured. (2) In training, does the learning signal (reward or loss) change with the cost? If not, the policy learns as though trading were free, even when evaluation charges the cost, and may trade too often. The two answers can differ (MASA in Section 5.2 is such a case).
 
-For (1), we first predicted from the code whether, and how, each official environment charges the cost. We then fed the unmodified environment three fixed sequences of trades (holding equal weights, switching back and forth between two non-overlapping sets of assets, and buying everything from an all-cash start) and compared the cost actually deducted with a hand calculation, $c\,\sum_i |w_{t,i} - \tilde w_{t-1,i}|$: the rate times the total change between the new weights and the previous weights after price movements ($\tilde w_{t-1}$).
+For (1), we first predicted from the code whether, and how, each official environment charges the cost. We then fed the unmodified environment three fixed sequences of trades (holding equal weights, switching back and forth between two non-overlapping sets of assets, and buying everything from an all-cash start) and compared the cost actually deducted with a hand calculation, $c\,\sum_i |w_{t,i} - \tilde w_{t-1,i}|$, that is, the rate times the total change between the new weights and the previous weights after price movements ($\tilde w_{t-1}$).
 
 For (2), which was pre-registered, we compared the learning signal at a cost of 0.01 and at zero, on synthetic prices and without training (thresholds in Appendix C.12).
 
@@ -31,7 +31,7 @@ The measure Δ is the difference in annualized log growth between a policy and t
 
 ### 5.1.3 Effect sizes
 
-After the classifications were known, we added 95% intervals for the FinRL differences from daily equal weight in Sharpe ratio (ΔSR) and annualized log growth (ΔG), averaged over windows and seeds. As an equivalence margin we used the smallest advantage over the index that the original FinRL paper presents (δ_G = 2.36 percentage points per year, δ_SR = 0.09): a difference smaller than this is treated as no difference. A result is *superior* or *inferior* if the adjusted p-value is below 0.05, *equivalent* if the interval lies within the margin, and *undetermined* otherwise (method in Appendix C.12).
+After the classifications were known, we added 95% intervals for the FinRL differences from daily equal weight in Sharpe ratio (ΔSR) and annualized log growth (ΔG), averaged over windows and seeds. As an equivalence margin we used the smallest advantage over the index that the original FinRL paper presents (δ_G = 2.36 percentage points per year, δ_SR = 0.09). A difference smaller than this is treated as no difference. A result is *superior* or *inferior* if the adjusted p-value is below 0.05, *equivalent* if the interval lies within the margin, and *undetermined* otherwise (method in Appendix C.12).
 
 ### 5.1.4 Exploratory analyses
 
@@ -39,7 +39,7 @@ Two further analyses were made after the confirmatory results. First, we examine
 
 ## 5.2 Do the implementations charge the configured transaction cost?
 
-*Checklist item B2.*
+This section bears on checklist item B2.
 
 Table 5.1 gives the result of question (1) for the official environments of DeepAries, AlphaMix+ and FinRL. MARS was not checked.
 
@@ -57,7 +57,7 @@ The DeepAries deviation changed annual log growth by less than 0.12 percentage p
 
 ## 5.3 FinRL under the common protocol
 
-*Checklist items C1 and C2.*
+This section bears on checklist items C1 and C2.
 
 Each FinRL algorithm was retrained with five seeds in three one-year windows, starting from cash and charged 0.1% under the corrected cost calculation (Table 5.2, Figure 5.1).
 
@@ -74,13 +74,13 @@ Each FinRL algorithm was retrained with five seeds in three one-year windows, st
 
 **Figure 5.1.** FinRL under the common protocol: Δ for each of five seeds (dots) and the seed median (bar), by algorithm and window, against daily-rebalanced equal weight at 0.1% cost. The label at the right of each row is the window classification.
 
-None of the four algorithms retained an advantage over equal weight: two lost it and two were indeterminate. The classifications did not change under the higher cost or the original training code, nor, for A2C and PPO, with the alternative equal-weight baselines.
+None of the four algorithms retained an advantage over equal weight. Two lost it and two were indeterminate. The classifications did not change under the higher cost or the original training code, nor, for A2C and PPO, with the alternative equal-weight baselines.
 
 **Two further methods.** Under a separate pre-registration, the protocol was extended to Practical DRL and to WaveCorr on date-aligned data (Appendix C.6). Practical DRL was indeterminate in each of three windows, with differences below 2 percentage points per year. WaveCorr exceeded equal weight only in the original test period and fell behind it in the two earlier windows (about 2010–2011 and 2012–2013), so it was classified as having lost its advantage. Each window is trained only on data before it, so the earlier windows have less training data, and the result cannot separate dependence on the original test period from the shorter training data.
 
 ## 5.4 What the FinRL policies do (exploratory)
 
-*Checklist items D1 and D3.*
+This section bears on checklist items D1 and D3.
 
 Details are given in Appendix C.3.
 
@@ -88,13 +88,13 @@ Details are given in Appendix C.3.
 
 **An untrained policy (PPO).** The distribution of PPO actions matched that of the library's initial policy (mean action 0.314 against a theoretical 0.316), and untrained policies with the same seeds gave the same summary statistics to within 10⁻⁶. Training moved the PPO policy negligibly from its initialization.
 
-**Sampling at prediction time (A2C, PPO).** The official tutorial predicts with stochastic actions, which produces an average daily turnover of about 0.40 (A2C) and 0.46 (PPO), against about 0.01 for DDPG and TD3. At 0.1% cost, this turnover costs about 10–11 percentage points per year, most of the A2C and PPO deficit. With deterministic prediction the large deficit disappears, but no advantage appears: A2C becomes indeterminate and PPO remains lost, both with differences below 2 percentage points per year.
+**Sampling at prediction time (A2C, PPO).** The official tutorial predicts with stochastic actions, which produces an average daily turnover of about 0.40 (A2C) and 0.46 (PPO), against about 0.01 for DDPG and TD3. At 0.1% cost, this turnover costs about 10–11 percentage points per year, most of the A2C and PPO deficit. With deterministic prediction the large deficit disappears, but no advantage appears. A2C becomes indeterminate and PPO remains lost, both with differences below 2 percentage points per year.
 
 **Relation to the reproduced claim.** In the paper's window, a deterministic PPO policy that is in effect daily-rebalanced equal weight earns 36.78% per year at zero cost, above the Dow Jones Industrial Average (34.07%) and within the tolerance band of the reported PPO value. The paper's comparison does not include equal weight. The reproduced advantage over the index is therefore consistent with an allocation close to equal weight having outperformed the index in that year. This is the same model and window, not an independent test.
 
 ## 5.5 Effect sizes and detectable differences
 
-*Checklist item C2.*
+This section bears on checklist item C2.
 
 **Table 5.3.** FinRL against daily-rebalanced equal weight, 0.1% cost (95% intervals).
 
@@ -111,31 +111,31 @@ The equivalence holds for this setting (28 assets, 0.1% cost) and follows from t
 
 ## 5.6 A policy that holds what it buys on the first day (exploratory)
 
-*Checklist step D.*
+This section bears on step D of the checklist.
 
-The same pattern appeared in a stronger form in Markowitz Meets Bellman. No rule in its code forces purchases or sales. The pattern comes from what the policy learned and from how the environment trades. The environment trades whole shares: an action of +1 for a stock means "buy as many shares as allowed" and −1 means "sell all shares held". The trained policy gave the same action every day whatever its input, +1 for some stocks and −1 for the others. On the first day it therefore bought the "+1" stocks, in the order of the environment's columns, until the cash ran out. From then on there was no cash left to buy more, and the "−1" stocks were never held, so every later action left the portfolio unchanged: the policy bought on the first day and held.
+The same pattern appeared in a stronger form in Markowitz Meets Bellman. No rule in its code forces purchases or sales. The pattern comes from what the policy learned and from how the environment trades. The environment trades whole shares. An action of +1 for a stock means "buy as many shares as allowed" and −1 means "sell all shares held". The trained policy gave the same action every day whatever its input, +1 for some stocks and −1 for the others. On the first day it therefore bought the "+1" stocks, in the order of the environment's columns, until the cash ran out. From then on there was no cash left to buy more, and the "−1" stocks were never held, so every later action left the portfolio unchanged. In effect, the policy bought on the first day and held.
 
 Re-evaluating the released checkpoint reproduced the authors' stored account-value curve exactly. All five stored runs averaged into the reported curve were such first-day purchases held to the end of the test period (maximum absolute residual below 10⁻¹¹ USD). The reported Sharpe ratio (2.03) is that of their date-wise mean, which is higher than that of each run (1.61–1.81) because the averaged holdings are more diversified.
 
-Which stocks were bought, and how many shares, was thus set by the column order and the remaining cash rather than by market data: reordering the columns alone gave Sharpe ratios from 1.24 to 1.96, and none of the 120 orderings exceeded equal weight of the same stocks (2.00). Training produced only the fixed buy-or-sell sign for each stock. Untrained policies of the same architecture also gave actions of ±1 but kept trading for 43 to 382 days (Appendix C.12). The ensemble strategy and Margin Trader, which also trade in shares, did not show this pattern.
+Which stocks were bought, and how many shares, was thus set by the column order and the remaining cash. Market data played no part. Reordering the columns alone gave Sharpe ratios from 1.24 to 1.96, and none of the 120 orderings exceeded equal weight of the same stocks (2.00). Training produced only the fixed buy-or-sell sign for each stock. Untrained policies of the same architecture also gave actions of ±1 but kept trading for 43 to 382 days (Appendix C.12). The ensemble strategy and Margin Trader, which also trade in shares, did not show this pattern.
 
 ## 5.7 The ensemble strategy and its turbulence rule (exploratory)
 
-*Checklist item D2.*
+This section bears on checklist item D2.
 
-The ensemble strategy moves to cash when a market turbulence index exceeds a threshold. In the released code the threshold is 140 and is overwritten to 100 and then 90 in later trading periods. With five runs per condition, using 140 throughout lowered the mean Sharpe ratio from 1.01 to 0.79 (difference −0.22; Welch 95% interval −0.44 to −0.003), weak evidence of sensitivity to the threshold, and disabling the rule lowered it to 0.27. The authors' later quantile-based rule gave 0.79, not distinguishable from the released code. No variant approached the reported value of 1.30 (Appendix C.8).
+The ensemble strategy moves to cash when a market turbulence index exceeds a threshold. In the released code the threshold is 140 and is overwritten to 100 and then 90 in later trading periods. With five runs per condition, using 140 throughout lowered the mean Sharpe ratio from 1.01 to 0.79 (difference −0.22; Welch 95% interval −0.44 to −0.003), weak evidence of sensitivity to the threshold, and disabling the rule lowered it to 0.27. The authors' later quantile-based rule gave 0.79, which could not be distinguished from the released code. No variant approached the reported value of 1.30 (Appendix C.8).
 
-Against daily-rebalanced equal weight of the same stocks under the same cost, all five runs had a higher Sharpe ratio (mean 1.01 against 0.44). The difference came from early 2020: between 19 February and 12 May 2020, equal weight lost 17.9% while each run lost less than 0.5%, consistent with the move to cash. Equal weight with the same turbulence rule and no RL policy reached 1.19, at least as high as every run (1.18 at most). Over this period, the learned policy was not distinguishable from the rule alone. The thresholds are hard-coded and the paper does not say how they were chosen, so this is not an out-of-sample comparison. Further checks are in Appendix C.8.
+Against daily-rebalanced equal weight of the same stocks under the same cost, all five runs had a higher Sharpe ratio (mean 1.01 against 0.44). The difference came from early 2020. Between 19 February and 12 May 2020, equal weight lost 17.9% while each run lost less than 0.5%, consistent with the move to cash. Equal weight with the same turbulence rule and no RL policy reached 1.19, at least as high as every run (1.18 at most). Over this period, the learned policy was not distinguishable from the rule alone. The thresholds are hard-coded and the paper does not say how they were chosen, so this is not an out-of-sample comparison. Further checks are in Appendix C.8.
 
 ## 5.8 The source of WaveCorr's advantage (exploratory)
 
-*Checklist item B1.*
+This section bears on checklist item B1.
 
 After WaveCorr's verdict we examined its five runs. The order of analyses was chosen as results became known.
 
 **Mean allocation.** Following the decomposition of performance into a static and a dynamic part (Lo, 2008), we compared each run with a constant-rebalanced portfolio (Cover, 1991) holding the policy's mean training-period weights under the code's cost formula. This portfolio reproduced only 13–14% of the policy's advantage over equal weight in annual log growth. The policies were far from fixed, and about 80% of the mean daily gross return came from the covariance between weights and returns. Unlike the FinRL agents and Markowitz Meets Bellman, WaveCorr's advantage was not reproduced by its mean allocation.
 
-**A data misalignment.** The released loader joins the fifty price files by row position, not by date. Two files in our run lack three trading days in May 2006, so from then on their rows carry dates three trading days later than the other 48. As a result, the inputs for these two stocks contain their returns on the very day the other 48 stocks' rewards are earned (correlation with the other stocks' mean return 0.47 and 0.55, against 0.01–0.03 when aligned). This is a form of data leakage, information from after the decision entering the inputs (Kapoor and Narayanan, 2023).
+**A data misalignment.** The released loader joins the fifty price files by row position and does not match their dates. Two files in our run lack three trading days in May 2006, so from then on their rows carry dates three trading days later than the other 48. As a result, the inputs for these two stocks contain their returns on the very day the other 48 stocks' rewards are earned (correlation with the other stocks' mean return 0.47 and 0.55, against 0.01–0.03 when aligned). This is a form of data leakage, information from after the decision entering the inputs (Kapoor and Narayanan, 2023).
 
 **Evaluation with aligned inputs.** Restoring the trained networks and changing only the inputs of the two misaligned stocks so that they carry the same dates as the others, without retraining, removed the advantage over equal weight (median retained fraction −0.02; Sharpe ratios 0.12–0.23 against 1.39–1.95 with the original inputs and 0.24 for equal weight on the original data). The same shift applied to the two most heavily weighted aligned stocks retained 0.63–0.76 of the advantage, so part of the fall may reflect sensitivity to changed inputs rather than to the leaked information alone.
 
@@ -149,7 +149,7 @@ Figure 5.2 sets this evaluation beside the corresponding one for Adaptive DDPG (
 
 ## 5.9 Comparison with 1/N across the twelve papers (exploratory)
 
-*Checklist item C1.*
+This section bears on checklist item C1.
 
 Table 5.4 brings together, for all twelve judged papers, the comparison of our runs with an equal-weight portfolio of the same assets in the paper's test period. The grouping was made after all results were known.
 
