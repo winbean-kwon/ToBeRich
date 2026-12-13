@@ -22,7 +22,7 @@ If code cannot be released, the weights and prices alone can be scored; checks t
 | Future information | In the raw files, by calendar date, all values after day *t* are changed and the data are reloaded through the method's own loader; with the trained model and random state fixed, the weights of day *t* are unchanged, for a sample of dates specified in advance |
 | Scorer cost | Injected trades are charged the amount calculated by hand |
 
-The future-information check needs no retraining and does not detect leakage during training. A failed check means that no result is reported. A check that could not be run is recorded as "not tested", and the result is provisional. Whether the method's own environment charges the cost is reported separately, because the common scorer recomputes it.
+The future-information check does not require training the model again and does not detect leakage during training. A failed check means that no result is reported. A check that could not be run is recorded as "not tested", and the result is provisional. Whether the method's own environment charges the cost is reported separately, because the common scorer recomputes it.
 
 **Worked examples.** Each check was run on correct and deliberately broken synthetic inputs. All ten cases gave the expected outcome. The expected outcomes were written into the test script and were not registered beforehand; this is a software test, not evidence about any method.
 

@@ -9,7 +9,6 @@
 - Chen 2026. Chen, Li, Wang. MARS: A meta-adaptive reinforcement learning framework for risk-aware multi-agent portfolio management. AAAI 2026, 40(24):20092–20099. ArXiv 2508.01173
 - Choi 2024. Choi, Kim, Gim, Lee, Kang. DeepClair: Utilizing market forecasts for effective portfolio selection. CIKM 2024, 4414–4422. 10.1145/3627673.3680008; arXiv 2407.13427
 - Chuang et al. 2026. Chuang, Lin, Chen, Yeh, Huang, Jang. VisionTrader: Portfolio optimization with deep reinforcement learning and vision transformer. IEEE Access 14:175172–175205. 10.1109/ACCESS.2026.3749024
-- Cohen 1960. A coefficient of agreement for nominal scales. EPM 20(1):37–46. 10.1177/001316446002000104
 - Coriat & Benhamou 2025. HARLF: Hierarchical reinforcement learning and lightweight LLM-driven sentiment integration for financial portfolio optimization. arXiv 2507.18560
 - Cover 1991. Universal portfolios. Mathematical Finance 1(1):1–29. 10.1111/j.1467-9965.1991.tb00002.x
 - Cuturi & Blondel 2017. Soft-DTW: A differentiable loss function for time-series. ICML 2017, PMLR 70:894–903. arXiv 1703.01541

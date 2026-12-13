@@ -1,0 +1,477 @@
+"""Build the ACM-format final report (.docx) from thesis/en/v2/THESIS_V2.md using the course template."""
+import re, os, shutil, struct, zipfile, sys
+from xml.sax.saxutils import escape
+
+ROOT = '/Users/seungbin/school/4-1/졸업프로젝트'
+TPL = ROOT + '/[DS_AI_PRJ]_4_Final_Report_[StudentID]_[Name]_ACM_format1_acknowledgments_new-1.docx'
+MD = ROOT + '/thesis/en/v2/THESIS_V2.md'
+REFS = ROOT + '/thesis/en/v2/references.md'
+FIG = ROOT + '/thesis/en/figures/'
+WORK = '/private/tmp/claude-501/s/888082652332/scratchpad/tpl/build'
+OUT = sys.argv[1]
+LANG = sys.argv[2] if len(sys.argv) > 2 else 'en'
+KO = LANG == 'ko'
+if KO:
+    MD = ROOT + '/thesis/en/v2/THESIS_V2_KO.md'
+
+TITLE = 'Beyond the Reported Sharpe Ratio: Reproducing Reinforcement-Learning Portfolio Methods from Their Official Code'
+SHORT = 'Beyond the Reported Sharpe Ratio'
+AUTHOR = 'Seungbin Kwon'
+VENUE = 'Graduation Project Final Report, Hanyang University, 2026'
+SUMMARY_EN = ("Reinforcement-learning (RL) portfolio methods are often reported to beat market indices. We ask whether the "
+           "authors' official code regenerates the reported result, whether the result exceeds an equal-weight (1/N) "
+           "portfolio of the same assets under the same conditions, and whether any remaining advantage is due to training. "
+           "Of 69 papers followed from eligibility to a verdict, 41 exited at the code-availability stage, and the official "
+           "code of twelve was run under criteria fixed in advance: two were reproduced, six partially reproduced and four "
+           "not reproduced. Six were not ahead of 1/N in at least 80% of our runs; of the six that were, three advantages came "
+           "from sources other than training, and for three the source was not identified. Two of three official "
+           "environments did not charge their configured cost. From these cases we propose a four-step minimum checklist.")
+SUMMARY = SUMMARY_EN
+L = dict(abs_md='## Abstract', ch1='# Chapter 1.', abs_head='ABSTRACT', ccs_head='CCS CONCEPTS', kw_head='KEYWORDS',
+         reffmt_head='ACM Reference format:', ref_head='REFERENCES', table='**Table ', figure='**Figure', notes='*Notes.*',
+         ccs='• Computing methodologies → Reinforcement learning; • General and reference → Evaluation; • Applied computing → Economics',
+         kw='reinforcement learning, portfolio allocation, reproducibility, equal-weight benchmark, transaction costs, evaluation checklist',
+         reffmt='%s. 2026. %s. %s.' % (AUTHOR, TITLE, VENUE), venue=VENUE, short=SHORT, title=TITLE)
+if KO:
+    KTITLE = '보고된 샤프 지수 너머: 강화학습 포트폴리오 방법을 공식 코드로 재현하기'
+    SUMMARY = ('강화학습(RL) 포트폴리오 방법이 시장 지수보다 낫다는 보고가 자주 나온다. 이 연구는 세 가지를 묻는다. 저자의 공식 코드를 돌리면 '
+               '보고된 결과가 다시 나오는가, 그 결과가 같은 조건에서 같은 자산의 동일 비중(1/N) 포트폴리오보다 나은가, 남은 우위가 학습 덕분인가. '
+               '자격 확인부터 판정까지 따라간 논문 69편 중 41편은 코드 확보 단계에서 빠졌고, 12편의 공식 코드를 미리 정한 기준으로 돌렸다. '
+               '2편은 재현, 6편은 부분 재현, 4편은 미재현이었다. 6편은 우리 실행의 80% 이상에서 1/N을 앞서지 못했다. 앞선 6편 중 3편의 우위는 '
+               '학습이 아닌 데서 나왔고, 나머지 3편은 그 원인을 밝히지 못했다. 공식 환경 3개 중 2개는 설정된 거래 비용을 물리지 않았다. '
+               '이 사례들로부터 네 단계의 최소 점검표를 제안한다.')
+    L.update(abs_md='## 초록', ch1='# 1장 ', abs_head='초록', ccs_head='CCS 분류', kw_head='키워드', reffmt_head='인용 형식:',
+             ref_head='참고문헌', table='**표 ', figure='**그림', notes='*주.*',
+             kw='강화학습, 포트폴리오 배분, 재현성, 동일 비중 벤치마크, 거래 비용, 평가 점검표',
+             reffmt='%s. 2026. %s. 졸업프로젝트 최종 보고서, 한양대학교 데이터사이언스대학.' % (AUTHOR, KTITLE),
+             venue='졸업프로젝트 최종 보고서, 한양대학교, 2026', short='보고된 샤프 지수 너머', title=KTITLE)
+    TITLE = KTITLE
+
+if os.path.exists(WORK):
+    shutil.rmtree(WORK)
+zipfile.ZipFile(TPL).extractall(WORK)
+W = WORK + '/word/'
+doc = open(W + 'document.xml', encoding='utf-8').read()
+
+# ---------------------------------------------------------------- helpers
+FONT = '<w:rFonts w:ascii="Linux Libertine" w:hAnsi="Linux Libertine" w:cs="Linux Libertine"%s/>' % (' w:eastAsia="Batang"' if KO else '')
+
+def run(text, b=False, i=False, vert=None, sz=None, font=True):
+    if text == '':
+        return ''
+    rpr = (FONT if font and sz else '') + ('<w:b/>' if b else '') + ('<w:i/>' if i else '')
+    if vert:
+        rpr += '<w:vertAlign w:val="%s"/>' % vert
+    if sz:
+        rpr += '<w:sz w:val="%d"/><w:szCs w:val="%d"/>' % (sz, sz)
+    parts = text.split('\t')
+    out = []
+    for k, p in enumerate(parts):
+        if k:
+            out.append('<w:tab/>')
+        if p:
+            out.append('<w:t xml:space="preserve">%s</w:t>' % escape(p))
+    return '<w:r>%s%s</w:r>' % ('<w:rPr>%s</w:rPr>' % rpr if rpr else '', ''.join(out))
+
+GREEK = {'alpha': 'α', 'beta': 'β', 'gamma': 'γ', 'epsilon': 'ε', 'lambda': 'λ', 'rho': 'ρ', 'sigma': 'σ',
+         'tau': 'τ', 'top': '⊤', 'dots': '…', 'geq': '≥', 'leq': '≤', 'times': '×', 'in': '∈', 'pm': '±',
+         'sum': 'Σ', 'lVert': '‖', 'rVert': '‖', 'delta': 'δ', 'cdot': '·'}
+
+def latex(s):
+    """Convert a small LaTeX subset to [(text, vert)] segments."""
+    s = s.replace('\\,', ' ').replace('\\left', '').replace('\\right', '')
+    s = re.sub(r'\\(mathrm|text|mathbf)\{([^}]*)\}', r'\2', s)
+    s = re.sub(r'\\tilde\s*\{?(\w)\}?', lambda m: m.group(1) + '\u0303', s)
+    # \frac{a}{b}
+    def frac(m):
+        return '%s / (%s)' % (m.group(1), m.group(2))
+    for _ in range(3):
+        s = re.sub(r'\\frac\{((?:[^{}]|\{[^{}]*\})*)\}\{((?:[^{}]|\{[^{}]*\})*)\}', frac, s)
+    s = re.sub(r'\\([A-Za-z]+)', lambda m: GREEK.get(m.group(1), m.group(1)), s)
+    s = s.replace('-', '−')
+    segs = []
+    i = 0
+    buf = ''
+    while i < len(s):
+        c = s[i]
+        if c in '_^':
+            if buf:
+                segs.append((buf, None)); buf = ''
+            vert = 'subscript' if c == '_' else 'superscript'
+            if i + 1 < len(s) and s[i + 1] == '{':
+                depth = 0; j = i + 1
+                while j < len(s):
+                    if s[j] == '{': depth += 1
+                    elif s[j] == '}':
+                        depth -= 1
+                        if depth == 0: break
+                    j += 1
+                inner = s[i + 2:j].replace('{', '').replace('}', '')
+                segs.append((inner, vert)); i = j + 1
+            else:
+                segs.append((s[i + 1:i + 2], vert)); i += 2
+            continue
+        if c in '{}':
+            i += 1; continue
+        buf += c; i += 1
+    if buf:
+        segs.append((buf, None))
+    return segs
+
+TOK = re.compile(r'(\*\*.+?\*\*|\$[^$]+?\$|(?<![\w*])\*(?!\s)[^*]+?\*(?![\w*])|`[^`]+`)')
+
+def inline(text, b=False, i=False, sz=None):
+    out = []
+    pos = 0
+    for m in TOK.finditer(text):
+        out.append(run(text[pos:m.start()], b, i, sz=sz))
+        t = m.group(0)
+        if t.startswith('**'):
+            out.append(inline(t[2:-2], True, i, sz))
+        elif t.startswith('$'):
+            for seg, vert in latex(t[1:-1]):
+                out.append(run(seg, b, i, vert, sz))
+        elif t.startswith('`'):
+            out.append(run(t[1:-1], b, i, sz=sz))
+        else:
+            out.append(inline(t[1:-1], b, True, sz))
+        pos = m.end()
+    out.append(run(text[pos:], b, i, sz=sz))
+    return ''.join(out)
+
+def para(text, style='Para', extra_ppr='', **kw):
+    return '<w:p><w:pPr><w:pStyle w:val="%s"/>%s</w:pPr>%s</w:p>' % (style, extra_ppr, inline(text, **kw))
+
+def plain(t):
+    return re.sub(r'[*$`\\{}]', '', t)
+
+# ---------------------------------------------------------------- section breaks
+sects = re.findall(r'<w:sectPr\b.*?</w:sectPr>', doc, re.S)
+SECT_TITLE, SECT_AUTH, SECT_ONE, SECT_TWO = sects
+SPAN_ON = '<w:p><w:pPr><w:spacing w:before="0" w:after="0"/><w:sectPr>%s</w:sectPr></w:pPr></w:p>' % re.sub(r'^<w:sectPr[^>]*>|</w:sectPr>$', '', SECT_TWO)
+SPAN_OFF = '<w:p><w:pPr><w:spacing w:before="0" w:after="0"/><w:sectPr>%s</w:sectPr></w:pPr></w:p>' % re.sub(r'^<w:sectPr[^>]*>|</w:sectPr>$', '', SECT_ONE)
+
+# ---------------------------------------------------------------- numbering
+num = open(W + 'numbering.xml', encoding='utf-8').read()
+max_abs = max(int(x) for x in re.findall(r'w:abstractNumId="(\d+)"', num))
+max_num = max(int(x) for x in re.findall(r'<w:num w:numId="(\d+)"', num))
+ABS_BUL, ABS_DEC = max_abs + 1, max_abs + 2
+abs_xml = ('<w:abstractNum w:abstractNumId="%d"><w:multiLevelType w:val="singleLevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/>'
+           '<w:numFmt w:val="bullet"/><w:lvlText w:val="•"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="300" w:hanging="200"/></w:pPr>'
+           '<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/></w:rPr></w:lvl></w:abstractNum>' % ABS_BUL +
+           '<w:abstractNum w:abstractNumId="%d"><w:multiLevelType w:val="singleLevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/>'
+           '<w:numFmt w:val="decimal"/><w:lvlText w:val="%%1."/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="300" w:hanging="300"/></w:pPr>'
+           '</w:lvl></w:abstractNum>' % ABS_DEC)
+num_defs = []
+next_num = [max_num + 1]
+def new_num(abs_id, restart=False):
+    n = next_num[0]; next_num[0] += 1
+    over = '<w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride>' if restart else ''
+    num_defs.append('<w:num w:numId="%d"><w:abstractNumId w:val="%d"/>%s</w:num>' % (n, abs_id, over))
+    return n
+BUL_NUM = new_num(ABS_BUL)
+
+# ---------------------------------------------------------------- images
+rels = open(W + '_rels/document.xml.rels', encoding='utf-8').read()
+img_rels = []
+docpr = [1000]
+def image(path, width_in):
+    name = os.path.basename(path)
+    shutil.copy(path, W + 'media/' + name)
+    rid = 'rIdImg%d' % (len(img_rels) + 1)
+    img_rels.append('<Relationship Id="%s" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/%s"/>' % (rid, name))
+    b = open(path, 'rb').read(32)
+    pw, ph = struct.unpack('>II', b[16:24])
+    cx = int(width_in * 914400)
+    cy = int(cx * ph / pw)
+    if cy > 4.2 * 914400:
+        cy = int(4.2 * 914400); cx = int(cy * pw / ph)
+    docpr[0] += 1
+    d = docpr[0]
+    return ('<w:p><w:pPr><w:pStyle w:val="Image"/><w:keepNext/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">'
+            '<wp:extent cx="%d" cy="%d"/><wp:docPr id="%d" name="Figure %d"/><wp:cNvGraphicFramePr>'
+            '<a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr>'
+            '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+            '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="%d" name="%s"/><pic:cNvPicPr/></pic:nvPicPr>'
+            '<pic:blipFill><a:blip r:embed="%s"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+            '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="%d" cy="%d"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
+            '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>') % (cx, cy, d, d, d, name, rid, cx, cy)
+
+# ---------------------------------------------------------------- tables
+FULL_W, COL_W = 10080, 4800
+def table(lines):
+    rows = []
+    aligns = None
+    for ln in lines:
+        cells = [c.strip() for c in ln.strip().strip('|').split('|')]
+        if all(re.fullmatch(r':?-{2,}:?', c) for c in cells if c):
+            aligns = ['center' if c.startswith(':') and c.endswith(':') else 'right' if c.endswith(':') else 'left' for c in cells]
+            continue
+        rows.append(cells)
+    n = max(len(r) for r in rows)
+    rows = [r + [''] * (n - len(r)) for r in rows]
+    aligns = (aligns or ['left'] * n) + ['left'] * n
+    longest = max(sum(len(plain(c)) for c in r) for r in rows)
+    span = n >= 5 or longest > 90
+    width = FULL_W if span else COL_W
+    sz = 14
+    wts = []
+    for j in range(n):
+        lens = [len(plain(r[j])) for r in rows]
+        wts.append(min(max(lens), 60) * 0.6 + min(sum(lens) / len(lens), 60) * 0.4 + 4)
+    tot = sum(wts)
+    widths = [int(width * w / tot) for w in wts]
+    widths[-1] += width - sum(widths)
+    x = ['<w:tbl><w:tblPr><w:tblW w:w="%d" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>'
+         '<w:top w:val="single" w:sz="8" w:space="0" w:color="000000"/><w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>'
+         '</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="50" w:type="dxa"/><w:right w:w="50" w:type="dxa"/></w:tblCellMar>'
+         '<w:tblLook w:val="0000" w:firstRow="0" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="0" w:noVBand="0"/></w:tblPr><w:tblGrid>' % width]
+    x += ['<w:gridCol w:w="%d"/>' % w for w in widths]
+    x.append('</w:tblGrid>')
+    for ri, r in enumerate(rows):
+        x.append('<w:tr>%s' % ('<w:trPr><w:cantSplit/><w:tblHeader/></w:trPr>' if ri == 0 else '<w:trPr><w:cantSplit/></w:trPr>'))
+        for j, c in enumerate(r):
+            border = '<w:tcBorders><w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/></w:tcBorders>' if ri == 0 else ''
+            x.append('<w:tc><w:tcPr><w:tcW w:w="%d" w:type="dxa"/>%s</w:tcPr><w:p><w:pPr><w:spacing w:before="20" w:after="20" w:line="220" w:lineRule="auto"/>'
+                     '<w:jc w:val="%s"/></w:pPr>%s</w:p></w:tc>' % (widths[j], border, aligns[j] if ri else ('left' if aligns[j] == 'left' else 'center'),
+                                                               inline(c, b=(ri == 0), sz=sz)))
+        x.append('</w:tr>')
+    x.append('</w:tbl>')
+    return ''.join(x), span
+
+# ---------------------------------------------------------------- markdown -> blocks
+md = open(MD, encoding='utf-8').read()
+abstract_md = md.split(L['abs_md'], 1)[1].split(L['ch1'], 1)[0].strip().strip('-').strip()
+body_md = L['ch1'] + md.split(L['ch1'], 1)[1].split('\n# References', 1)[0]
+
+FOOTSTART = tuple('ᵃᵇᶜᵈᵉ¹')
+blocks = []   # (kind, payload)
+lines = body_md.split('\n')
+i = 0
+buf = []
+def flush():
+    if buf:
+        blocks.append(('p', ' '.join(s.strip() for s in buf)))
+        del buf[:]
+while i < len(lines):
+    ln = lines[i]
+    s = ln.strip()
+    if not s:
+        flush(); i += 1; continue
+    if s == '---':
+        flush(); i += 1; continue
+    m = re.match(r'^(#{1,4}) (.*)$', s)
+    if m:
+        flush(); blocks.append(('h%d' % len(m.group(1)), m.group(2))); i += 1; continue
+    m = re.match(r'^!\[[^\]]*\]\(([^)]+)\)$', s)
+    if m:
+        flush(); blocks.append(('img', m.group(1))); i += 1; continue
+    if s.startswith('|'):
+        flush()
+        tl = []
+        while i < len(lines) and lines[i].strip().startswith('|'):
+            tl.append(lines[i]); i += 1
+        blocks.append(('table', tl)); continue
+    if s.startswith('$$'):
+        flush()
+        eq = s
+        while not (eq.endswith('$$') and len(eq) > 2):
+            i += 1; eq += ' ' + lines[i].strip()
+        blocks.append(('eq', eq.strip('$').strip())); i += 1; continue
+    m = re.match(r'^- (.*)$', s)
+    if m:
+        flush(); blocks.append(('li', m.group(1))); i += 1; continue
+    m = re.match(r'^\d+\. (.*)$', s)
+    if m:
+        flush(); blocks.append(('ol', m.group(1))); i += 1; continue
+    buf.append(s); i += 1
+flush()
+
+# ---------------------------------------------------------------- blocks -> xml
+out = []
+k = 0
+prev_list = None
+cur_ol = None
+def heading(kind, t):
+    m = re.match(r'^(?:Chapter (\d+)\.|(\d+)장) (.*)$', t)
+    if m:
+        return '<w:p><w:pPr><w:pStyle w:val="Head1"/><w:keepNext/></w:pPr>%s</w:p>' % run('%s\t%s' % (m.group(1) or m.group(2), m.group(3)))
+    m = re.match(r'^부록 ([A-C])\. (.*)$', t)
+    if m:
+        return '<w:p><w:pPr><w:pStyle w:val="Head1"/><w:keepNext/><w:ind w:left="0" w:firstLine="0"/></w:pPr>%s</w:p>' % run('부록 %s. %s' % (m.group(1), m.group(2)))
+    m = None
+    if m:
+        return '<w:p><w:pPr><w:pStyle w:val="Head1"/><w:keepNext/></w:pPr>%s</w:p>' % run('%s\t%s' % (m.group(1), m.group(2)))
+    m = re.match(r'^Appendix ([A-C])\. (.*)$', t)
+    if m:
+        return '<w:p><w:pPr><w:pStyle w:val="Head1"/><w:keepNext/><w:ind w:left="0" w:firstLine="0"/></w:pPr>%s</w:p>' % run('Appendix %s. %s' % (m.group(1), m.group(2)))
+    style = {'h2': 'Head2', 'h3': 'Head3', 'h4': 'Head4'}[kind]
+    m = re.match(r'^([A-C]?\d*(?:\.\d+)+) (.*)$', t)
+    text = ('%s\t%s' % (m.group(1), m.group(2))) if m else t
+    ind = '' if m else '<w:ind w:left="0" w:firstLine="0"/>'
+    return '<w:p><w:pPr><w:pStyle w:val="%s"/><w:keepNext/>%s</w:pPr>%s</w:p>' % (style, ind, inline(text))
+
+while k < len(blocks):
+    kind, pay = blocks[k]
+    if kind != 'ol':
+        cur_ol = None
+    if kind.startswith('h'):
+        out.append(heading(kind, pay))
+    elif kind == 'p' and pay.startswith(L['table']) and k + 1 < len(blocks) and blocks[k + 1][0] == 'table':
+        tx, span = table(blocks[k + 1][1])
+        grp = [para(pay, 'TableCaption', '<w:keepNext/><w:spacing w:before="200" w:after="100"/>')]
+        grp.append(tx)
+        k += 2
+        while k < len(blocks) and blocks[k][0] == 'p' and (blocks[k][1].startswith(FOOTSTART) or blocks[k][1].startswith(L['notes'])
+                                                         or blocks[k][1].startswith(('CAGR,', 'CAGR:', 'Compute times', '계산 시간은 공유'))):
+            grp.append(para(blocks[k][1], 'TableFootnote', '<w:jc w:val="both"/>'))
+            k += 1
+        if not grp[-1].startswith('<w:p>'):
+            grp.append('<w:p><w:pPr><w:spacing w:before="0" w:after="60"/></w:pPr></w:p>')
+        out.extend(([SPAN_ON] if span else []) + grp + ([SPAN_OFF] if span else []))
+        continue
+    elif kind == 'table':
+        tx, span = table(pay)
+        out.extend(([SPAN_ON] if span else []) + [tx, '<w:p/>'] + ([SPAN_OFF] if span else []))
+    elif kind == 'img':
+        path = FIG + os.path.basename(pay)
+        grp = [image(path, 6.0)]
+        if k + 1 < len(blocks) and blocks[k + 1][0] == 'p' and blocks[k + 1][1].startswith(L['figure']):
+            grp.append(para(blocks[k + 1][1], 'FigureCaption', '<w:spacing w:before="120" w:after="200"/><w:jc w:val="both"/>', ))
+            k += 1
+        out.extend([SPAN_ON] + grp + [SPAN_OFF])
+    elif kind == 'eq':
+        out.append('<w:p><w:pPr><w:pStyle w:val="DisplayFormulaUnnum"/><w:spacing w:before="80" w:after="80"/><w:jc w:val="center"/></w:pPr>%s</w:p>'
+                   % ''.join(run(sg, vert=v, sz=18) for sg, v in latex(pay)))
+    elif kind == 'li':
+        out.append('<w:p><w:pPr><w:pStyle w:val="Para"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="%d"/></w:numPr>'
+                   '<w:spacing w:before="20" w:after="20"/><w:ind w:left="300" w:hanging="200"/><w:jc w:val="both"/></w:pPr>%s</w:p>' % (BUL_NUM, inline(pay)))
+    elif kind == 'ol':
+        if cur_ol is None:
+            cur_ol = new_num(ABS_DEC, restart=True)
+        out.append('<w:p><w:pPr><w:pStyle w:val="Para"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="%d"/></w:numPr>'
+                   '<w:spacing w:before="20" w:after="20"/><w:ind w:left="300" w:hanging="300"/><w:jc w:val="both"/></w:pPr>%s</w:p>' % (cur_ol, inline(pay)))
+    elif kind == 'p':
+        if pay.startswith(FOOTSTART):
+            out.append(para(pay, 'af9', '<w:spacing w:before="60" w:after="60"/><w:jc w:val="both"/>'))
+        else:
+            out.append(para(pay, 'Para', '<w:jc w:val="both"/>'))
+    k += 1
+
+# ---------------------------------------------------------------- references
+def ref_entry(line):
+    t = line[2:].strip()
+    m = re.match(r'^(.*?)\s(\d{4})\.\s(.*)$', t)
+    if not m:
+        return t
+    key, year, rest = m.groups()
+    keyname = key.replace(' et al.', ' et al.')
+    seg, _, after = rest.partition('. ')
+    parts = [p.strip() for p in seg.split(',')]
+    is_auth = (seg.strip() == key) or (',' in seg and all(p and p[0].isupper() and len(p.split()) <= 4 for p in parts)) \
+        or (seg.strip() == keyname)
+    if is_auth and after:
+        return '%s. %s. %s' % (seg.strip(), year, after)
+    return '%s. %s. %s' % (key, year, rest)
+refs = [ref_entry(l) for l in open(REFS, encoding='utf-8').read().split('\n') if l.startswith('- ')]
+ref_xml = [para(r, 'Bibentry') for r in refs]
+
+# ---------------------------------------------------------------- front matter
+abs_xml_paras = [para(p.strip(), 'Abstract') for p in abstract_md.split('\n\n') if p.strip()]
+front = [
+    '<w:p><w:pPr><w:pStyle w:val="AbsHead"/></w:pPr>%s</w:p>' % run(L['abs_head']),
+] + abs_xml_paras + [
+    '<w:p><w:pPr><w:pStyle w:val="CCSHead"/></w:pPr>%s</w:p>' % run(L['ccs_head']),
+    para(L['ccs'], 'CCSDescription'),
+    '<w:p><w:pPr><w:pStyle w:val="KeyWordHead"/></w:pPr>%s</w:p>' % run(L['kw_head']),
+    para(L['kw'], 'KeyWords'),
+    '<w:p><w:pPr><w:pStyle w:val="RefFormatHead"/></w:pPr>%s</w:p>' % run(L['reffmt_head']),
+    para(L['reffmt'], 'RefFormatPara'),
+]
+
+# ---------------------------------------------------------------- reassemble document
+body_start = doc.index('<w:body>') + len('<w:body>')
+title_p = doc.rfind('<w:p ', 0, doc.index('w:val="Titledocument"'))
+cover = doc[body_start:title_p]
+
+# fill cover tables
+def fill_cell(xml, label, value, justify=False):
+    rows = re.findall(r'<w:tr[ >].*?</w:tr>', xml, re.S)
+    for r in rows:
+        tcs = re.findall(r'<w:tc>.*?</w:tc>', r, re.S)
+        if len(tcs) >= 2 and ''.join(re.findall(r'<w:t[^>]*>([^<]*)</w:t>', tcs[0])).startswith(label):
+            tc = tcs[1]
+            pos = tc.rfind('</w:p>')
+            new = tc[:pos] + run(value, sz=20) + tc[pos:]
+            if justify:
+                new = new.replace('<w:jc w:val="center"/>', '<w:jc w:val="both"/>')
+            nr = r.replace(tc, new)
+            return xml.replace(r, nr)
+    raise SystemExit('cover cell not found: ' + label)
+cover = fill_cell(cover, 'Title', TITLE)
+cover = fill_cell(cover, 'Summary', SUMMARY, justify=True)
+# name: first empty row of the second table, first cell
+t2 = re.findall(r'<w:tbl>.*?</w:tbl>', cover, re.S)[1]
+r2 = re.findall(r'<w:tr[ >].*?</w:tr>', t2, re.S)[1]
+c1 = re.findall(r'<w:tc>.*?</w:tc>', r2, re.S)[0]
+pos = c1.rfind('</w:p>')
+cover = cover.replace(t2, t2.replace(r2, r2.replace(c1, c1[:pos] + run(AUTHOR, sz=20) + c1[pos:], 1), 1), 1)
+
+title_xml = '<w:p><w:pPr><w:pStyle w:val="Titledocument"/></w:pPr>%s</w:p>' % run(TITLE)
+author_xml = ('<w:p><w:pPr><w:pStyle w:val="Authors"/><w:jc w:val="center"/></w:pPr>%s<w:r><w:br/></w:r>%s<w:r><w:br/></w:r>%s</w:p>'
+              % (run(AUTHOR), run('College of Data Science, Hanyang University', sz=20), run('Seoul, Republic of Korea', sz=20)))
+end_title = '<w:p><w:pPr><w:pStyle w:val="Authors"/><w:spacing w:before="0" w:after="0"/>%s</w:pPr></w:p>' % SECT_TITLE
+
+# acknowledgments: copy the template's paragraphs verbatim
+ack_head = re.search(r'<w:p [^>]*>(?:(?!</w:p>).)*w:val="AckHead".*?</w:p>', doc, re.S).group(0)
+ack_para = [p for p in re.findall(r'<w:p [^>]*>.*?</w:p>', doc, re.S) if 'supported by the MSIT' in p][0]
+# the ack paragraph may contain the AckHead paragraph inside the lazy match; take the last <w:p from it
+ack_para = ack_para[ack_para.rfind('<w:p '):]
+ack_head = ack_head[ack_head.rfind('<w:p ', 0, ack_head.index('AckHead')):]
+ref_head = '<w:p><w:pPr><w:pStyle w:val="ReferenceHead"/></w:pPr>%s</w:p>' % run(L['ref_head'])
+
+body = ''.join([cover, title_xml, author_xml, end_title] + front + out + [ack_head, ack_para, ref_head] + ref_xml + [SECT_TWO])
+doc = doc[:body_start] + body + '</w:body></w:document>'
+open(W + 'document.xml', 'w', encoding='utf-8').write(doc)
+
+num = num.replace('<w:num ', abs_xml + '<w:num ', 1) if False else num
+first_num = num.index('<w:num ')
+num = num[:first_num] + abs_xml + num[first_num:]
+ln = num.rindex('</w:num>') + len('</w:num>')
+num = num[:ln] + ''.join(num_defs) + num[ln:]
+open(W + 'numbering.xml', 'w', encoding='utf-8').write(num)
+
+rels = rels.replace('</Relationships>', ''.join(img_rels) + '</Relationships>')
+open(W + '_rels/document.xml.rels', 'w', encoding='utf-8').write(rels)
+ct = open(WORK + '/[Content_Types].xml', encoding='utf-8').read()
+if 'Extension="png"' not in ct:
+    ct = ct.replace('<Default Extension="rels"', '<Default Extension="png" ContentType="image/png"/><Default Extension="rels"')
+open(WORK + '/[Content_Types].xml', 'w', encoding='utf-8').write(ct)
+
+for h in ['header1.xml', 'header2.xml']:
+    x = open(W + h, encoding='utf-8').read()
+    x = x.replace('WOODSTOCK’18, June, 2018, El Paso, Texas USA', L['venue']).replace('F. Surname et al.', 'S. Kwon').replace('Insert Your Title Here', L['short'])
+    open(W + h, 'w', encoding='utf-8').write(x)
+
+if KO:
+    st = open(W + 'styles.xml', encoding='utf-8').read()
+    st = re.sub(r'(<w:rFonts\b[^>]*?)w:eastAsia="[^"]*"', r'\1w:eastAsia="Batang"', st)
+    st = re.sub(r'<w:rFonts\b(?![^>]*w:eastAsia)', '<w:rFonts w:eastAsia="Batang"', st)
+    st = st.replace('w:eastAsia="it-IT"', 'w:eastAsia="ko-KR"')
+    open(W + 'styles.xml', 'w', encoding='utf-8').write(st)
+
+# core properties title
+cp = open(WORK + '/docProps/core.xml', encoding='utf-8').read()
+cp = re.sub(r'<dc:title>.*?</dc:title>', '<dc:title>%s</dc:title>' % escape(TITLE), cp)
+open(WORK + '/docProps/core.xml', 'w', encoding='utf-8').write(cp)
+
+if os.path.exists(OUT):
+    os.remove(OUT)
+z = zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED)
+for dp, dn, fn in os.walk(WORK):
+    for f in fn:
+        full = os.path.join(dp, f)
+        arc = os.path.relpath(full, WORK)
+        z.write(full, arc)
+z.close()
+print('blocks', len(blocks), 'figures', len(img_rels), 'refs', len(refs), 'summary words', len(SUMMARY.split()))
