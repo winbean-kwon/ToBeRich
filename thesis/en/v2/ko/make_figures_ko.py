@@ -30,7 +30,7 @@ src = patched(FIG / "make_figures.py", [
     ('"F1  Third-party code only"', '"F1  제3자 코드만 있음"'),
     ('"F1  Full text unavailable"', '"F1  전문 구할 수 없음"'),
     ('"F2  Incomplete code"', '"F2  코드 불완전"'),
-    ('"F3  No test period stated"', '"F3  시험 기간 명시 없음"'),
+    ('"F3  Reported values not comparable"', '"F3  보고값 비교 불가"'),
     ('"F4  Data not obtainable"', '"F4  자료를 얻을 수 없음"'),
     ('"F5  Not executable"', '"F5  실행 불가"'),
     ('"F5  Not tested"', '"F5  시험 안 함"'),

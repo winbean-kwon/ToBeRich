@@ -318,3 +318,5 @@
    - 4.7절 선별: "records already in the [-samples-]{+sample+} above" (한글은 그대로)
    - 초록, 1.3절(두 곳), 7장 범위 문단, 표 7.1 A1 행: "69" → "73" (영·한)
    - 부록 C 한계 "Selection": "[-The earlier list of papers was not compiled by a recorded search, the title search was run after that list was known, and papers-]{+Papers+} over the compute budget were not run, so…" / 한: "[-기존 목록은 기록된 검색으로 모으지 않았고, 제목 검색은 기존 목록을 안 뒤에 했으며, 계산 예산을-]{+계산 예산을+} 넘는 논문은 돌리지 않았다."
+
+16. 그림 4.1 F3 막대 이름을 표 4.2에 맞춤(영·한, 2026-12-14): "F3  [-No test period stated-]{+Reported values not comparable+}" / 한: "F3  [-시험 기간 명시 없음-]{+보고값 비교 불가+}". fig1_funnel.png / fig1_funnel_ko.png 다시 교체.
