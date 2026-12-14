@@ -80,3 +80,11 @@
    - inertia/관성 삭제: 3.3절 H3 제목 "(small without damping)" / "(완화 없는 정책은 작다)", 부록 B 전체에서 "slow adjustment"/"천천히 조정"으로 풀어 씀
    - 부록 B: 머리 문장에 B.6 추가. B.1 Data 문단에서 긴 학습 기간 문장을 빼고 바로 아래 새 단락 "**Training period.**". "Designs" 문단을 항목(Single PPO, v1–v4)으로, v1 항목에 β가 구간 추출 빈도로만 들어갔다는 설명 추가. B.3 H1 제목 "(slow adjustment)", H3 문장 "without damping". B.3의 "In published code"부터 끝까지를 새 절 "## B.6 Do policies trained with published code adjust slowly?"로 옮기고, 첫 단락·"Measure." 단락(α_eff 설명)을 새로 쓰고 소제목 셋(FinRL's portfolio-optimization environment / Restoring the cost gradient / WaveCorr and the original EIIE)을 붙임. 표 B.5 제목 괄호와 마지막 행 이름 바뀜
    - 3.3절 끝·6.1절의 공개 코드 참조 (Appendix B.3) → (Appendix B.6)
+
+12. 부록 C.1 F1 점검 문장(영·한, 2026-12-14): "F1을 통과하지 못한"이 처음 판정을 뜻함을 밝힘
+   - Procedure: "every paper that [-had not passed F1-]{+our first F1 judgment had not passed+} (44, …"
+     한: "[-F1을 통과하지 못한-]{+처음 F1 판정에서 통과하지 못한+} 논문 전부(44편, …"
+   - Results 첫 문장: "Among the 44 papers that [-had not passed F1, official code was located for 4-]{+the first F1 judgment had not passed, the second search located official code for 4+} (9.1%; …"
+     한: "[-F1을 통과하지 못한 44편 중 4편(…)에서 공식 코드를 찾았다.-]{+처음 F1 판정에서 공식 코드가 없다고 본 44편 중 4편(…)에서 다시 찾아 공식 코드를 발견했다.+}"
+   - Results 끝 문장: "None of the 10 sampled [-passes was overturned-]{+papers that the first judgment had passed changed its judgment+} (0/10; …"
+     한: "[-표본으로 뽑은 통과 10편 중 뒤집힌 것은-]{+처음 판정에서 통과로 보고 표본으로 뽑은 10편 중 판정이 바뀐 것은+} 없었다(0/10; …"
