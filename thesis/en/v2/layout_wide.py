@@ -87,10 +87,10 @@ def choose(key, place, pos, meta):
             break
         first = on_p[0]
         t, clean = None, False
-        if first[1] == 0:                                   # blocks open the page: stack under them if all fit
+        if first[1] == 0:                                   # blocks open the page: stack under them, at most two a page
             stacked = [x for x in meta['order'][:k] if place.get(x) == first[0]]
             t = first[0]
-            clean = sum(HEIGHTS.get(x, PAGE_H / 2) for x in stacked + [key]) <= 0.85 * PAGE_H
+            clean = len(stacked) < 2 and sum(HEIGHTS.get(x, PAGE_H / 2) for x in stacked + [key]) <= 0.85 * PAGE_H
         elif first[5] >= COLTOP - LINE and first[4] < MID:  # a paragraph opens the page
             t, clean = first[0], True
         else:                                               # the page opens with the tail of a paragraph
