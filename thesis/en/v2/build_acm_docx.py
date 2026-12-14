@@ -7,7 +7,7 @@ TPL = ROOT + '/[DS_AI_PRJ]_4_Final_Report_[StudentID]_[Name]_ACM_format1_acknowl
 MD = ROOT + '/thesis/en/v2/THESIS_V2.md'
 REFS = ROOT + '/thesis/en/v2/references.md'
 FIG = ROOT + '/thesis/en/figures/'
-WORK = '/private/tmp/claude-501/s/888082652332/scratchpad/tpl/build'
+WORK = os.environ.get('WORK') or '/private/tmp/claude-501/s/888082652332/scratchpad/tpl/build'
 OUT = sys.argv[1]
 LANG = sys.argv[2] if len(sys.argv) > 2 else 'en'
 KO = LANG == 'ko'
@@ -30,8 +30,8 @@ SUMMARY_EN = ("Portfolio methods based on reinforcement learning (RL) are often 
            "portfolio of the same assets under the same conditions, and whether any remaining advantage is due to training. "
            "Of 73 papers we followed, 41 exited at the code check, and the "
            "official code of twelve was run under criteria set before the runs. Two were reproduced, six partially reproduced "
-           "and four not reproduced. Six were not ahead of 1/N in at least 80% of our runs. Of the six that were, three "
-           "advantages came from sources other than training, and for three the source was not identified. Two of three "
+           "and four not reproduced. Six were ahead of 1/N in at least 80% of our runs. For three of these six, the "
+           "advantage came from sources other than training, and for the other three the source was not identified. Two of three "
            "official environments did not charge their configured cost. From these cases we propose a minimum checklist of four steps.")
 SUMMARY = SUMMARY_EN
 L = dict(abs_md='## Abstract', ch1='# Chapter 1.', abs_head='ABSTRACT', ccs_head='CCS CONCEPTS', kw_head='KEYWORDS',
@@ -44,7 +44,7 @@ if KO:
     SUMMARY = ('강화학습(RL) 포트폴리오 방법이 시장 지수보다 낫다는 보고가 자주 나온다. 이 연구는 세 가지를 묻는다. 저자의 공식 코드를 돌리면 '
                '보고된 결과가 다시 나오는가, 그 결과가 같은 조건에서 같은 자산의 동일 비중(1/N) 포트폴리오보다 나은가, 남은 우위가 학습 덕분인가. '
                '자격 확인부터 판정까지 따라간 논문 73편 중 41편은 코드 확보 단계에서 빠졌고, 12편의 공식 코드를 미리 정한 기준으로 돌렸다. '
-               '2편은 재현, 6편은 부분 재현, 4편은 미재현이었다. 6편은 우리 실행의 80% 이상에서 1/N을 앞서지 못했다. 앞선 6편 중 3편의 우위는 '
+               '2편은 재현, 6편은 부분 재현, 4편은 미재현이었다. 6편은 우리 실행의 80% 이상에서 1/N을 앞섰다. 이 6편 중 3편의 우위는 '
                '학습이 아닌 데서 나왔고, 나머지 3편은 그 원인을 밝히지 못했다. 공식 환경 3개 중 2개는 설정된 거래 비용을 물리지 않았다. '
                '이 사례들로부터 네 단계의 최소 점검표를 제안한다.')
     L.update(abs_md='## 초록', ch1='# 1장 ', abs_head='초록', ccs_head='CCS 분류', kw_head='키워드', reffmt_head='인용 형식:',
