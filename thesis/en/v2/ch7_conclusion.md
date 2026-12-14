@@ -23,7 +23,7 @@ Third, simple checks that run the released code, without training a model again,
 
 ## 7.2 A minimum checklist
 
-The failures found here show what a reader needs in order to judge an RL portfolio result. We propose a checklist in four steps, in the order in which a claim is built: can the result be regenerated, is the evaluation valid, is the method better than 1/N, and is the advantage due to training (Table 7.1). A claim at one step presupposes the steps before it. Items such as reporting seeds or comparing with 1/N are not new in themselves. What this checklist adds is that every item is tied to a case from this study in which it changed or qualified a conclusion (right-hand column of Table 7.1), and that most items are checked by running the released code, without training a model again, rather than by reading the paper.
+The failures found here show what a reader needs in order to judge an RL portfolio result. We propose a checklist in four steps, in the order in which a claim is built: can the result be regenerated, is the evaluation valid, is the method better than 1/N, and is the advantage due to training (Table 7.1). A claim at one step presupposes the steps before it.
 
 **Table 7.1.** Proposed minimum checklist.
 
@@ -77,5 +77,3 @@ Appendix A turns the checklist into a draft protocol with a reference scorer. A 
 ## 7.4 Outlook
 
 A future paper on an RL portfolio method could report the four steps of Table 7.1 beside its return and Sharpe ratio, so that readers can judge a claim from the paper itself instead of reconstructing it afterwards, as this thesis had to do.
-
-**Use of generative AI.** English is not the author's first language. Generative AI tools (mainly Claude, Anthropic) were used to edit the English text and to assist in writing code.

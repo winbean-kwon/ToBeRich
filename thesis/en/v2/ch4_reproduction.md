@@ -123,7 +123,7 @@ CAGR, compound annual growth rate; TR, total return; CR, cumulative return; fAPV
 
 **FinRL.** Using 28 of the paper's 30 stocks, PPO and TD3 were reproduced. A2C (35.36% against 42.57%) and DDPG (outside the band by less than 0.01 percentage points) were partially reproduced. The advantage over the Dow Jones Industrial Average and the minimum-variance portfolio held for all four (for A2C in exactly the required four of five runs). Because the paper counts as reproduced only if at least three of the four algorithms are, the verdict is partially reproduced.
 
-**MARS** was not reproduced. With the code as of publication, the median cumulative return over ten seeds was 15.26%, below the reported 29.50% and close to the index. The evaluation period had to be inferred from the paper's index value. Over an alternative 251-day period the verdict would be partially reproduced. A later revision by the authors meets both criteria.
+**MARS** was not reproduced. With the code released at publication, the median cumulative return over ten seeds was 15.26%, below the reported 29.50% and close to the index. The evaluation period had to be inferred from the paper's index value. Over an alternative 251-day period the verdict would be partially reproduced. After publication the authors updated the public code. The update also widened the range of episodes from which the checkpoint is selected. With the updated code the median was 26.41%, which meets both criteria (Table 4.3). The verdict refers to the code released with the paper.
 
 **The ensemble strategy (Yang et al., 2020)** was partially reproduced. The mean Sharpe ratio over five runs was 1.01, within the band around the reported 1.30, but only one of five runs exceeded the paper's strongest baseline.
 
@@ -141,7 +141,7 @@ CAGR, compound annual growth rate; TR, total return; CR, cumulative return; fAPV
 
 **Margin Trader (Gu et al., 2023)** was not reproduced. Compared with the paper's A2C long–short row, the mean Sharpe ratio over five seeds was 0.26 (reported 0.793), and no seed exceeded the index (0.790), whose value in our data matched the reported one. A long-only equal-weight portfolio of the same 28 stocks reached 0.92.
 
-FRONTIER (Pretorius and van Zyl, 2022) needs 128 hours per seed, over the 10-hour budget, and is not counted. In a reduced run its frontier matched the paper's figure (11.71% against 11.79%), but the frontier is built from parameters chosen on the test period, so this shows only that the procedure was followed. A reading of the public code for leakage of future information is reported in Appendix C.2.
+**FRONTIER (Pretorius and van Zyl, 2022)** needs 128 hours per seed, over the 10-hour budget, and is not counted. In a reduced run its frontier matched the paper's figure (11.71% against 11.79%), but the frontier is built from parameters chosen on the test period, so this shows only that the procedure was followed. A reading of the public code for leakage of future information is reported in Appendix C.2.
 
 ## 4.6 What the verdicts show
 
