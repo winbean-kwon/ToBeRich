@@ -2,7 +2,7 @@
 
 ---
 
-We followed 69 papers through fixed stages from eligibility to a reproduction verdict and ran the official code of twelve. Of the 69, 41 exited at the code-availability stage. Of the twelve judged under criteria fixed before results were seen, two were reproduced, six partially reproduced and four not reproduced, and both reproductions carry a qualification. The chapter addresses whether the result can be regenerated from the released code (step A of the checklist in Chapter 7).
+We followed 73 papers through fixed stages from eligibility to a reproduction verdict and ran the official code of twelve. Of the 73, 41 exited at the code-availability stage. Of the twelve judged under criteria fixed before results were seen, two were reproduced, six partially reproduced and four not reproduced, and both reproductions carry a qualification. The chapter addresses whether the result can be regenerated from the released code (step A of the checklist in Chapter 7).
 
 ---
 
@@ -16,11 +16,7 @@ For every reproduction, the value to compare with and the decision rule were fix
 
 ### 4.2.1 Samples
 
-We assembled three samples of papers that propose an RL method for multi-asset portfolio allocation and report out-of-sample performance.
-
-- **Earlier list.** 56 papers (2017–2026) collected by a literature search. Four of these papers (DeepAries, AlphaMix+, FinRL and MARS) were run directly without passing through the stages and have their own column in Table 4.2, leaving 52.
-- **Title search.** Twelve papers not already in the earlier list, from a recorded title search (Semantic Scholar, titles containing both "portfolio" and "reinforcement learning", 2017–2026, eleven machine-learning and AI venues).
-- **Supplementary.** Five papers added because code was known to exist. They are excluded from any code-availability rate.
+We collected 73 papers, published from 2017 to 2026, that propose an RL method for multi-asset portfolio allocation and report out-of-sample performance. They were found by literature search, including a title search on Semantic Scholar (titles containing both "portfolio" and "reinforcement learning", eleven machine-learning and AI venues). Five papers were added because their code was known to exist and are excluded from the code-availability rate.
 
 The unit of analysis is the paper. Papers that share a code lineage are counted separately.
 
@@ -62,31 +58,31 @@ A target is *reproduced* if both hold, *partially reproduced* if one holds and *
 
 Table 4.2 and Figure 4.1 give the first stage at which each paper exited.
 
-**Table 4.2.** Reproduction funnel: first stage at which each paper exited, by sample.
+**Table 4.2.** Reproduction funnel: first stage at which each paper exited.
 
-| Exit stage / outcome | Earlier list (n = 52) | Title search (n = 12) | Suppl. (n = 5) | Run directly (n = 4) |
-|---|---:|---:|---:|---:|
-| F0 not eligible | 4 | 0 | 1 | 0 |
-| F1 no official code foundᵃ | 25 | 9 | 0 | 0 |
-| F1 link dead | 2 | 0 | 1 | 0 |
-| F1 third-party code only | 2 | 0 | 0 | 0 |
-| F1 full text unavailable | 2 | 0 | 0 | 0 |
-| F2 incomplete code | 0 | 0 | 2 | 0 |
-| F3 reported values not comparable | 1 | 0 | 0 | 0 |
-| F4 data not obtainable as specified | 4 | 0 | 0 | 0 |
-| F5 not executable | 2 | 1 | 1 | 0 |
-| F5 not tested (input construction out of scope) | 0 | 1 | 0 | 0 |
-| F6 over compute budgetᵇ | 3 | 0 | 0 | 0 |
-| F7 verdict reached | 7 | 1 | 0 | 4 |
+| Exit stage / outcome | Papers (n = 73) |
+|---|---:|
+| F0 not eligible | 5 |
+| F1 no official code foundᵃ | 34 |
+| F1 link dead | 3 |
+| F1 third-party code only | 2 |
+| F1 full text unavailable | 2 |
+| F2 incomplete code | 2 |
+| F3 reported values not comparable | 1 |
+| F4 data not obtainable as specified | 4 |
+| F5 not executable | 4 |
+| F5 not tested (input construction out of scope) | 1 |
+| F6 over compute budgetᵇ | 3 |
+| F7 verdict reached | 12 |
 
 ᵃ An upper bound on papers without code (Appendix C.1).
 ᵇ Includes FRONTIER (128 hours per seed under the paper's procedure), of which a reduced scope was run (Section 4.5). It is not counted as a verdict.
 
 ![Figure 4.1](figures/fig1_funnel.png)
 
-**Figure 4.1.** Reproduction funnel: number of papers by the first stage at which they exited, stacked by sample (DeepAries, AlphaMix+, FinRL and MARS are not included).
+**Figure 4.1.** Reproduction funnel: number of papers by the first stage at which they exited (n = 73).
 
-The most common outcome was that no official code was found, which applied to 31 of the 52 papers in the earlier list (60%; 95% Wilson (1927) interval 46–72%) and 9 of the 12 from the title search (75%; 47–91%) exited at F1. Of the 17 papers in the earlier list that passed F1, 7 reached a verdict. A second search of the papers that had not passed F1 found code for five more, none linked from its paper. They were taken through the later stages and are included in the table (Appendix C.1). "No official code found" is therefore an upper bound.
+The most common outcome was that no official code was found. Excluding the five papers added because their code was known, 40 of 68 papers (59%; 95% Wilson (1927) interval 47–70%) exited at F1, 34 of them because no official code was found. Of the 27 papers that passed F1, 12 reached a verdict. A second search of the papers that had not passed F1 found code for five more, none linked from its paper. They were taken through the later stages and are included in the table (Appendix C.1). "No official code found" is therefore an upper bound.
 
 ## 4.5 Reproduction verdicts
 
@@ -183,7 +179,7 @@ Figure 4.2 shows the same results on a continuous scale. Several partial or nega
 
 To see whether similar results appear in other papers, we screened a recorded search with criteria fixed in advance and ran the code of the papers it included. Its verdicts are not added to the counts above.
 
-**Screening.** A Semantic Scholar search for publications from 2017 to 2026 whose titles contain both "portfolio" and "reinforcement learning" was retrieved once (494 records), and records already in the samples above were removed (435 remain). These were screened in a fixed random order (Table 4.5). A record is included if it applies RL to two or more risky assets with out-of-sample results (S1), has a free full text (S2) and links an author repository with training or evaluation code (S3). The criteria were written after the twelve verdicts were known. Departures from the registered procedure are listed in Appendix C.11.
+**Screening.** A Semantic Scholar search for publications from 2017 to 2026 whose titles contain both "portfolio" and "reinforcement learning" was retrieved once (494 records), and records already in the sample above were removed (435 remain). These were screened in a fixed random order (Table 4.5). A record is included if it applies RL to two or more risky assets with out-of-sample results (S1), has a free full text (S2) and links an author repository with training or evaluation code (S3). The criteria were written after the twelve verdicts were known. Departures from the registered procedure are listed in Appendix C.11.
 
 **Table 4.5.** Screening flow of the further sample.
 

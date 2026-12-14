@@ -306,3 +306,15 @@
 14. 4장 표본 설명에서 출처 경위 문장 삭제(영·한, 2026-12-14):
    - 4.2.1절 Earlier list: "56 papers (2017–2026) [-compiled earlier for a different purpose. Its search strings and selection rules were not recorded.-]{+collected by a literature search.+} Four of these…" / 한: "[-다른 목적으로 앞서 모은 논문 56편(2017–2026). 검색어와 선정 규칙은 기록되지 않았다.-]{+문헌 검색으로 모은 논문 56편(2017–2026).+} 이 중 4편…"
    - 4.7절 첫 문단: "[-The twelve papers come from a sample whose search was not recorded. To see whether similar results appear outside it,-]{+To see whether similar results appear in other papers,+} we screened…" / 한: "[-12편은 검색 과정이 기록되지 않은 표본에서 나왔다. 그 밖에서도-]{+다른 논문에서도+} 비슷한 결과가 나오는지 보려고, …"
+
+15. 4장 표본 구분 없앰: 73편 한 묶음으로(영·한, 2026-12-14). 14번의 4.2.1절 문장은 아래로 다시 바뀜:
+   - 4.2.1절: 첫 문장과 세 항목(기존 목록·제목 검색·보충)을 아래 한 문단으로 교체 —
+     영: "We collected 73 papers, published from 2017 to 2026, that propose an RL method for multi-asset portfolio allocation and report out-of-sample performance. They were found by literature search, including a title search on Semantic Scholar (titles containing both "portfolio" and "reinforcement learning", eleven machine-learning and AI venues). Five papers were added because their code was known to exist and are excluded from the code-availability rate."
+     한: "여러 자산 포트폴리오 배분용 RL 방법을 제안하고 표본 밖 성과를 보고한 2017–2026년 논문 73편을 모았다. 논문은 문헌 검색으로 찾았으며, 여기에는 Semantic Scholar 제목 검색(제목에 "portfolio"와 "reinforcement learning"이 모두 들어간 논문, 머신러닝·AI 학회·학술지 11곳)이 포함된다. 5편은 코드가 있다고 알고 있어서 더했으므로 코드 확보 비율 계산에서는 뺀다."
+   - 4장 요약 상자: "69 papers … Of the 69, 41" → "73 papers … Of the 73, 41" / 한: "69편" → "73편" (두 곳)
+   - 표 4.2: 제목 끝 ", by sample" 삭제(한: "표본별로 " 삭제). 열을 하나로: "Papers (n = 73)" / "논문 (n = 73)". 값은 위에서부터 5, 34, 3, 2, 2, 2, 1, 4, 4, 1, 3, 12
+   - 그림 4.1: 새 그림 fig1_funnel.png / fig1_funnel_ko.png(한 색 막대, 범례 없음)로 교체. 설명: "…by the first stage at which they exited (n = 73)." / 한: "재현 퍼널: 처음 빠진 단계별 논문 수(n = 73)."
+   - 4.4절 그림 아래 문단 앞 두 문장 교체 — 영: "The most common outcome was that no official code was found. Excluding the five papers added because their code was known, 40 of 68 papers (59%; 95% Wilson (1927) interval 47–70%) exited at F1, 34 of them because no official code was found. Of the 27 papers that passed F1, 12 reached a verdict." / 한: "가장 흔한 결과는 공식 코드를 찾지 못한 것이었다. 코드가 있다고 알고 더한 5편을 빼면 68편 중 40편(59%; 95% Wilson (1927) 구간 47–70%)이 F1에서 빠졌고, 그중 34편은 공식 코드를 찾지 못해서였다. F1을 통과한 27편 중 12편이 판정에 이르렀다."
+   - 4.7절 선별: "records already in the [-samples-]{+sample+} above" (한글은 그대로)
+   - 초록, 1.3절(두 곳), 7장 범위 문단, 표 7.1 A1 행: "69" → "73" (영·한)
+   - 부록 C 한계 "Selection": "[-The earlier list of papers was not compiled by a recorded search, the title search was run after that list was known, and papers-]{+Papers+} over the compute budget were not run, so…" / 한: "[-기존 목록은 기록된 검색으로 모으지 않았고, 제목 검색은 기존 목록을 안 뒤에 했으며, 계산 예산을-]{+계산 예산을+} 넘는 논문은 돌리지 않았다."

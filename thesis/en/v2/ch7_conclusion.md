@@ -19,7 +19,7 @@ Second, a reproduced number was not sufficient evidence. Two of the twelve paper
 
 Third, simple checks that run the released code, without training a model again, revealed most of these problems. Comparisons with equal weight under the same conditions, an untrained policy with the same seed, injected trades and a date check of the inputs found most of them. The rest were found by reading the code. These checks form the checklist of Section 7.2.
 
-**Scope.** These conclusions concern the twelve code bases we ran. For most papers the questions could not be asked at all, because 41 of the 69 papers exited at the code-availability stage, and in a further sample from a recorded search only 7 of 169 records linked author code. They show that these failures occur in released code. They cannot tell how common the failures are, and they do not show that any paper's numbers are wrong or that RL cannot outperform equal weight. Our own system, which motivated the study (test return +8.73%, Sharpe ratio 2.60), failed two of the same checks: a second initial holding lowered the return to +2.86%, and in a held-out period it returned −0.32%, below the equal-weight benchmark fixed in advance (+2.03%).
+**Scope.** These conclusions concern the twelve code bases we ran. For most papers the questions could not be asked at all, because 41 of the 73 papers exited at the code-availability stage, and in a further sample from a recorded search only 7 of 169 records linked author code. They show that these failures occur in released code. They cannot tell how common the failures are, and they do not show that any paper's numbers are wrong or that RL cannot outperform equal weight. Our own system, which motivated the study (test return +8.73%, Sharpe ratio 2.60), failed two of the same checks: a second initial holding lowered the return to +2.86%, and in a held-out period it returned −0.32%, below the equal-weight benchmark fixed in advance (+2.03%).
 
 ## 7.2 A minimum checklist
 
@@ -30,7 +30,7 @@ The failures found here show what a reader needs in order to judge an RL portfol
 | | Item | Case in this study |
 |---|---|---|
 | **A** | **Can the result be regenerated?** | |
-| A1 | Link from the paper to the code, and the version used | 41 of 69 papers exited at the code-availability stage; the MARS verdict differs between code versions |
+| A1 | Link from the paper to the code, and the version used | 41 of 73 papers exited at the code-availability stage; the MARS verdict differs between code versions |
 | A2 | Assets and dates actually used by the released scripts, with the data or a script that rebuilds them | The released Markowitz Meets Bellman script uses five stocks, the paper describes thirty |
 | A3 | Number of runs and configurations tried, and the rule that selects the reported configuration, seed or epoch | The AlphaMix+ verdict changes with the epoch; our chosen seed was second-best of sixteen |
 | A4 | All final hyperparameters and seeds, and a command that regenerates the reported table | WaveCorr's released hyperparameters differ from the paper's; the ensemble strategy's thresholds are hard-coded |

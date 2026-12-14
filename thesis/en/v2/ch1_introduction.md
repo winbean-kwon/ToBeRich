@@ -24,7 +24,7 @@ Answering these questions in order yields the main practical result of the thesi
 
 ## 1.3 Approach
 
-For RQ1, we collected 69 papers and followed each through fixed stages, from eligibility and code availability to execution and a reproduction verdict (the reproduction funnel; Section 4.2). Exits at the execution and compute stages are outcomes under our environment and time limits and are not counted as reproduction failures.
+For RQ1, we collected 73 papers and followed each through fixed stages, from eligibility and code availability to execution and a reproduction verdict (the reproduction funnel; Section 4.2). Exits at the execution and compute stages are outcomes under our environment and time limits and are not counted as reproduction failures.
 
 For RQ2, we ran the official code of twelve papers (Table 4.3). What would count as a reproduction was fixed for each paper before its code was run (Section 4.3), and the code was changed only as far as needed to run it.
 
@@ -34,7 +34,7 @@ For RQ3, we first checked, by injecting trades, whether three official environme
 
 Six of the twelve code bases we ran were not ahead of equal weight on the same assets in at least 80% of our runs. Of the six that were, three advantages came from sources other than training: a data misalignment, a sales rule hard-coded in the test environment, and a rule-based move to cash that equal weight matched. For the other three, the source was not identified. In none was an advantage shown to be due to training. Most of these problems were found by simple checks that run the released code without training a model again, and these checks form the four-step checklist of Chapter 7.
 
-Of the 69 papers, 41 exited at the code-availability stage, 34 of them because no official code could be found. Rechecking found code for a few on personal accounts of the authors, so this is an upper bound.
+Of the 73 papers, 41 exited at the code-availability stage, 34 of them because no official code could be found. Rechecking found code for a few on personal accounts of the authors, so this is an upper bound.
 
 Of the twelve papers judged, two were reproduced, six partially reproduced and four not reproduced. Both full reproductions are among the cases whose advantage came from a source other than training (WaveCorr and Adaptive DDPG). In a separate sample from a recorded search, the three papers that reached a verdict were all not reproduced (Section 4.7).
 

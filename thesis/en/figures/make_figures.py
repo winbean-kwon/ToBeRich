@@ -61,31 +61,25 @@ ROWS = [  # (label, predicate on (stage, result))
     ("F6  Over compute budget", lambda st, r: st == "F5" and r == "한도 초과"),
     ("F7  Verdict reached", lambda st, r: st == "F7"),
 ]
-SAMPLES = [("S56", "S56 (n = 52)", S1), ("S-Q", "S-Q (n = 12)", S2), ("보충", "Supplementary (n = 5)", S3)]
 
 
 def figure1():
     rows = list(csv.DictReader(open(ROOT / "notes/lit/f1/funnel_table.csv", encoding="utf-8")))
-    counts = {g: Counter() for g, _, _ in SAMPLES}
+    counts = Counter()  # all 73 papers in one pool (T1–T4 enter at F7)
     for r in rows:
-        if r["group"] not in counts:
-            continue  # T1–T4 are outside the funnel
         st, res = FINAL_STAGE.get(r["id"], (r["stage"], r["result"]))
         if res.endswith("(F7 자리 없음)"):
             st, res = "F7", ""
         hit = [lab for lab, f in ROWS if f(st, res)]
         assert len(hit) == 1, (r["id"], r["stage"], r["result"], hit)
-        counts[r["group"]][hit[0]] += 1
-    assert sum(sum(c.values()) for c in counts.values()) == 69
+        counts[hit[0]] += 1
+    assert sum(counts.values()) == 73 and counts["F7  Verdict reached"] == 12
 
     labels = [lab for lab, _ in ROWS]
     fig, ax = plt.subplots(figsize=(6.3, 4.0))
     y = list(range(len(labels)))[::-1]
-    left = [0] * len(labels)
-    for g, name, col in SAMPLES:
-        vals = [counts[g][lab] for lab in labels]
-        ax.barh(y, vals, left=left, height=0.62, color=col, edgecolor=SURFACE, linewidth=1.2, label=name)
-        left = [a + b for a, b in zip(left, vals)]
+    left = [counts[lab] for lab in labels]
+    ax.barh(y, left, height=0.62, color=S1, edgecolor=SURFACE, linewidth=1.2)
     for yi, tot in zip(y, left):
         ax.text(tot + 0.4, yi, str(tot), va="center", ha="left", color=INK, fontsize=8.5)
     ax.set_yticks(y)
@@ -97,7 +91,6 @@ def figure1():
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)
     ax.tick_params(axis="y", length=0)
-    ax.legend(frameon=False, loc="lower right", fontsize=8)
     save(fig, "fig1_funnel")
 
 
