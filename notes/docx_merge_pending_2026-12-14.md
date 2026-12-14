@@ -35,3 +35,11 @@
    - C.11 실행 규칙: "…a budget of 48 hours of compute[-, 8 hours of human time-] and 20 GB of disk. [-Human time was not recorded, so only compute time is reported.-] Papers were started in their random order. [-Screening and execution of further records continue under the same rules.-]" (한글 같은 취지)
    - 표 C.2 제목: "[-Final status-]{+Status+} of the included papers of Section 4.7[- (7 December 2026)-]." / 한: "4.7절에 포함된 논문의 [-최종 -]상태[-(2026년 12월 7일)-]."
    - C.12 "Ensemble strategy" 단락 삭제(C.4와 중복) / 한: "앙상블 전략" 단락 삭제
+
+6. 부록 A 다시 씀(영·한). 외부 docx의 부록 A는 thesis/en/v2/appendix_A_benchmark.md(한: ko/appendix_A_benchmark_KO.md) 전체로 바꿔 넣는다.
+   - A.1: 질문 한 문장만 남김(초안 지위·판정 불변·참조 구현 URL 문장 삭제). 제목 "Purpose and status" → "Purpose" / 한: "목적과 지위" → "목적"
+   - A.3: 제목 "Checks before scoring" / 한: "채점 전 점검". 점검 표에 "What it asks / 묻는 것" 열 추가, 설명 문단을 풀어 씀, "Worked examples" → "Testing the checks / 점검 자체의 시험", 공개 코드 적용 단락 정리(지표·공분산 탐색 문장 삭제)
+   - A.5 첫 문단: Δ 정의를 "the portfolio produced by the method under evaluation"(한: "평가하는 방법이 만든 포트폴리오")으로 풀어 씀
+   - A.6: 제목 "How often the rule errs (exploratory)" / 한: "규칙은 얼마나 자주 틀리는가(탐색적)". 무엇을 쟀는지 먼저 설명하고 한계 문단 축약(표 A.1 수치는 그대로)
+   - A.7 3번: "A public implementation of the scoring and the checks, tested by people other than those who wrote it." / 한: "채점과 점검을 공개 구현으로 내고, 만든 사람이 아닌 사람들이 시험한다."
+   - 7.3절 첫 문장: "…into a draft [-protocol with a reference scorer-]{+evaluation protocol+}." / 한: "…평가 규약 초안[-과 기준 채점기-]으로 만든 것이다."
