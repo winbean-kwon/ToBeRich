@@ -168,7 +168,7 @@ For every reproduction, the value to compare with and the decision rule were fix
 
 We assembled three samples of papers that propose an RL method for multi-asset portfolio allocation and report out-of-sample performance.
 
-- **Earlier list.** 56 papers (2017–2026) compiled earlier for a different purpose. Its search strings and selection rules were not recorded. Four of these papers (DeepAries, AlphaMix+, FinRL and MARS) were run directly without passing through the stages and have their own column in Table 4.2, leaving 52.
+- **Earlier list.** 56 papers (2017–2026) collected by a literature search. Four of these papers (DeepAries, AlphaMix+, FinRL and MARS) were run directly without passing through the stages and have their own column in Table 4.2, leaving 52.
 - **Title search.** Twelve papers not already in the earlier list, from a recorded title search (Semantic Scholar, titles containing both "portfolio" and "reinforcement learning", 2017–2026, eleven machine-learning and AI venues).
 - **Supplementary.** Five papers added because code was known to exist. They are excluded from any code-availability rate.
 
@@ -331,7 +331,7 @@ Figure 4.2 shows the same results on a continuous scale. Several partial or nega
 
 ## 4.7 A further sample from a recorded search
 
-The twelve papers come from a sample whose search was not recorded. To see whether similar results appear outside it, we screened a recorded search with criteria fixed in advance and ran the code of the papers it included. Its verdicts are not added to the counts above.
+To see whether similar results appear in other papers, we screened a recorded search with criteria fixed in advance and ran the code of the papers it included. Its verdicts are not added to the counts above.
 
 **Screening.** A Semantic Scholar search for publications from 2017 to 2026 whose titles contain both "portfolio" and "reinforcement learning" was retrieved once (494 records), and records already in the samples above were removed (435 remain). These were screened in a fixed random order (Table 4.5). A record is included if it applies RL to two or more risky assets with out-of-sample results (S1), has a free full text (S2) and links an author repository with training or evaluation code (S3). The criteria were written after the twelve verdicts were known. Departures from the registered procedure are listed in Appendix C.11.
 

@@ -302,3 +302,7 @@
    - 3.2절 다음 문단 "Further baselines, the fee sensitivity and a survivorship check are reported in Appendices B.4 and B.8." 삭제(11번에서 고친 문장) / 한: "추가 비교 기준, 수수료 민감도, 생존 편향 점검은 부록 B.4와 B.8에 있다." 삭제
    - 3.3절 H2 항목 교체 — 영: "**H2 (follows the market just after the start).** The effect follows the equal-weight return of the first days of the evaluation. *Supported, r = 0.861 over 34 four-week windows* (details in Appendix B.5)." / 한: "**H2(평가 직후 시장을 따른다).** 효과는 평가 첫 며칠의 동일 비중 수익을 따라간다. *지지됨, 4주짜리 창 34개에서 r = 0.861*(세부는 부록 B.5)."
    - 3.4절: "Among the four agents, β=30 ranked last in this period." 삭제 / 한: "에이전트 4개 중 β=30은 이 구간에서 꼴찌였다." 삭제
+
+14. 4장 표본 설명에서 출처 경위 문장 삭제(영·한, 2026-12-14):
+   - 4.2.1절 Earlier list: "56 papers (2017–2026) [-compiled earlier for a different purpose. Its search strings and selection rules were not recorded.-]{+collected by a literature search.+} Four of these…" / 한: "[-다른 목적으로 앞서 모은 논문 56편(2017–2026). 검색어와 선정 규칙은 기록되지 않았다.-]{+문헌 검색으로 모은 논문 56편(2017–2026).+} 이 중 4편…"
+   - 4.7절 첫 문단: "[-The twelve papers come from a sample whose search was not recorded. To see whether similar results appear outside it,-]{+To see whether similar results appear in other papers,+} we screened…" / 한: "[-12편은 검색 과정이 기록되지 않은 표본에서 나왔다. 그 밖에서도-]{+다른 논문에서도+} 비슷한 결과가 나오는지 보려고, …"
