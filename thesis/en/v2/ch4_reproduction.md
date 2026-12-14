@@ -2,7 +2,7 @@
 
 ---
 
-We followed 69 papers through fixed stages from eligibility to a reproduction verdict and ran the official code of twelve. Of the 69, 41 exited at the code-availability stage. Of the twelve judged under criteria fixed before results were seen, two were reproduced, six partially reproduced and four not reproduced, and both reproductions carry a qualification. The chapter addresses whether the result can be regenerated from the authors' code (step A of the checklist in Chapter 7).
+We followed 69 papers through fixed stages from eligibility to a reproduction verdict and ran the official code of twelve. Of the 69, 41 exited at the code-availability stage. Of the twelve judged under criteria fixed before results were seen, two were reproduced, six partially reproduced and four not reproduced, and both reproductions carry a qualification. The chapter addresses whether the result can be regenerated from the released code (step A of the checklist in Chapter 7).
 
 ---
 
@@ -33,7 +33,7 @@ Each paper passes through the stages of Table 4.1 in order and is counted once, 
 | Stage | Question | Pass criterion |
 |---|---|---|
 | F0 Eligibility | Does the paper propose a multi-asset RL method and report out-of-sample results? | Both hold; platforms and surveys are excluded |
-| F1 Official code | Is the authors' code publicly available? | The paper or an author page points to the repository, or it is on an author's or the authors' organization's account, and it opens on the day of checking |
+| F1 Official code | Is the official code publicly available? | The paper or an author page points to the repository, or it is on the account of an author or of the organization the authors belong to, and it opens on the day of checking |
 | F2 Code completeness | Is there code to run training and evaluation? | Training and evaluation scripts plus environment and reward code |
 | F3 Comparison target | Are there reported values to compare with? | An evaluation period and values in a table or the text |
 | F4 Data | Can the original data be obtained without asking the authors or paying for a subscription? | The data are in the repository, the same public data can be downloaded, or they can be downloaded again with the assets and period stated in the paper or code |
@@ -133,7 +133,7 @@ CAGR, compound annual growth rate; TR, total return; CR, cumulative return; fAPV
 
 **The Relation-Aware Transformer (Xu et al., 2020)** was partially reproduced. The mean final portfolio value was 378.35, far above the reported 156.53 and outside the band, while the ranking against baselines held in all runs. The code selects its checkpoint on test-period performance and permits leverage, and the authors state that the released code differs from the paper's version. Which of these caused the difference could not be determined.
 
-**WaveCorr (Marzban et al., 2021).** The latest public commit, run unchanged for five of the authors' seeds on the Canadian dataset, gave a mean test Sharpe ratio of 1.75 (reported 1.73), and all five seeds exceeded the paper's strongest baseline, so it counts as reproduced. However, the code joins price files by row position rather than by date, and in our run two of the fifty files were offset by three trading days. With these two files aligned by date, the advantage over equal weight disappeared, and retraining on aligned data gave a mean Sharpe ratio of 0.24 (Section 5.8).
+**WaveCorr (Marzban et al., 2021).** The latest public commit, run unchanged for the five seeds used by the authors on the Canadian dataset, gave a mean test Sharpe ratio of 1.75 (reported 1.73), and all five seeds exceeded the paper's strongest baseline, so it counts as reproduced. However, the code joins price files by row position rather than by date, and in our run two of the fifty files were offset by three trading days. With these two files aligned by date, the advantage over equal weight disappeared, and retraining on aligned data gave a mean Sharpe ratio of 0.24 (Section 5.8).
 
 **Adaptive DDPG (Li et al., 2019).** The public code reached the reported Sharpe level (mean 1.49 against 1.63), and every seed exceeded the index. However, the test environment replaces all actions with sales during two hard-coded windows of the test period, a rule the paper does not mention. With the rule disabled, the same models averaged 0.82, below equal weight of the same stocks (1.02) in every seed. Untrained networks with the rule enabled averaged 1.50. The asset path stored by the authors does not stay in cash throughout these windows, so this does not show how the reported value arose. It counts as reproduced, but the level reached cannot be told apart from the effect of the hard-coded sales.
 

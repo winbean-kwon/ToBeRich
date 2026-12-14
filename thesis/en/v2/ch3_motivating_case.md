@@ -2,7 +2,7 @@
 
 ---
 
-Before the reproduction study, we built an RL allocation system for 44 cryptocurrency pairs. Its final configuration earned +8.73% with a Sharpe ratio of 2.60 in the test period, against −0.81% and 0.26 for equal weight. The result did not survive the checks reported below. The training seed affected the result more than the design did. Most of the test result was also obtained by equal weight held along the policy's exposure path, and about two thirds of the log growth came from the portfolio held at the start of the evaluation. In a period not used in development, the policy fell behind both benchmarks with the same exposure. Chapters 4 and 5 look for these problems in published work. The development of the system and the remaining checks are given in Appendix B.
+Before the reproduction study, we built an RL allocation system for 44 cryptocurrency pairs. Its final configuration earned +8.73% with a Sharpe ratio of 2.60 in the test period, against −0.81% and 0.26 for equal weight. The result did not survive the checks reported below. The training seed affected the result more than the design did, about two thirds of the log growth came from the portfolio held at the start of the evaluation, and in a period not used in development the policy did not keep its advantage. Chapters 4 and 5 look for these problems in published work. The development of the system and the remaining checks are given in Appendix B.
 
 ---
 
@@ -28,28 +28,15 @@ The final configuration was retrained with fifteen further seeds, with the archi
 | Mean (16 seeds) | −0.651 | 1.073 |
 | Equal weight | −0.459 | 0.255 |
 
-The sign of the test result mostly held across seeds, but its size and the validation result did not. Thirteen of the sixteen seeds had a negative validation Sharpe ratio, so the property that made the chosen seed stand out, being positive in both periods, held for three seeds. The chosen seed was the second-best of the sixteen in both periods, and the correlation between validation and test Sharpe ratios across seeds was 0.36. Its Deflated Sharpe Ratio (Bailey and López de Prado, 2014), which corrects for the sixteen trials, was 0.707, below the conventional threshold of 0.95. A block-bootstrap 95% interval for its test Sharpe ratio, [−0.95, 5.43], includes zero, as do the intervals of the other agents, so the selection among agents rested on differences within sampling noise (Appendix B.7).
+The sign of the test result mostly held across seeds, but its size and the validation result did not. Thirteen of the sixteen seeds had a negative validation Sharpe ratio, so the property that made the chosen seed stand out, being positive in both periods, held for three seeds. The chosen seed was the second-best of the sixteen in both periods, and the correlation between validation and test Sharpe ratios across seeds was 0.36. Its Deflated Sharpe Ratio (Bailey and López de Prado, 2014), which corrects for the sixteen trials, was 0.707, below the conventional threshold of 0.95. A block-bootstrap 95% interval for its test Sharpe ratio, [−0.95, 5.43], includes zero, as do the intervals of the other agents, so the selection among agents rested on differences within sampling noise (Appendix B.7). Training on a longer period, January 2021 to September 2025, instead of 2025 alone did not improve the test result over sixteen seeds (Appendix B.6).
 
-## 3.3 Exposure and asset choice
+Further baselines, the share of the portfolio invested, the fee sensitivity and a survivorship check are reported in Appendices B.4 and B.8.
 
-Because of the gate and the damping, the policy invested on average only 10.4% of the portfolio in risky assets in the test period and 20.9% in validation. With so little invested, a comparison with fully invested equal weight cannot tell whether the result came from the choice of assets or from the share invested. We therefore built two benchmarks with the same accounting: equal weight held at the policy's average share invested, and equal weight held at the policy's share invested at every step (Table 3.2).
-
-**Table 3.2.** The chosen policy against equal weight with the same share invested.
-
-| | Val. return | Val. Sharpe | Test return | Test Sharpe | Test max. drawdown |
-|---|---|---|---|---|---|
-| Policy ($\beta=30$) | +2.98% | 0.653 | +8.73% | 2.602 | −4.38% |
-| Equal weight, fully invested | −32.56% | −0.459 | −0.81% | 0.255 | −40.46% |
-| Equal weight × average share invested | −4.41% | −0.483 | +0.54% | 0.203 | −5.06% |
-| Equal weight × policy's exposure path | +0.32% | 0.230 | +6.48% | 1.998 | −4.60% |
-
-Equal weight held along the policy's exposure path reached a test Sharpe ratio of 1.998, against the policy's 2.602, so the choice of assets added about 0.6 to the Sharpe ratio and 2.3 percentage points to the return, and the low drawdown came mostly from the low share invested (−5.06% for equal weight held at a constant 10.4%). A comparison with fully invested equal weight hides this, and item D3 of the checklist in Chapter 7 is meant to catch it. Further baselines, the fee sensitivity and a survivorship check are reported in Appendices B.4 and B.8.
-
-## 3.4 The evaluation start state
+## 3.3 The evaluation start state
 
 Every evaluation above began fully invested in equal weight. With $\alpha = 0.01$ the policy moves only 1% of the way toward its target at each step, so the equal-weight portfolio held on the first day remains largely in place for weeks, and if the market rises in that time the gain is credited to the policy.
 
-To measure this effect, we ran the same policy on the two weeks before the test period (a warm-up) so that it started the test from holdings of its own making. Starting the test from cash instead would not remove the problem. The policy would then buy only 1% of its target at each step and stay under-invested for weeks, which lowered the measured result by 0.5–4.0 log percentage points in our periods (Appendix B.5). A warm-up lets the test start from the holdings the policy itself would have had. The test return then fell from +8.73% to +2.86% (Sharpe 2.60 to 1.03) and the validation return from +2.98% to −0.08%. Of the test-period log growth under the original start, 8.37 log percentage points, 5.55 points (about two thirds) came from the start state, 0.97 from the average share invested, 0.41 from the timing of changes in the share invested, 1.76 from asset choice and −0.32 from costs. The benchmark of Table 3.2 that follows the policy's exposure path also starts fully invested, so this effect and that result account for largely the same returns in two different ways.
+To measure this effect, we ran the same policy on the two weeks before the test period (a warm-up) so that it started the test from holdings of its own making. Starting the test from cash instead would not remove the problem. The policy would then buy only 1% of its target at each step and stay under-invested for weeks, which lowered the measured result by 0.5–4.0 log percentage points in our periods (Appendix B.5). A warm-up lets the test start from the holdings the policy itself would have had. The test return then fell from +8.73% to +2.86% (Sharpe 2.60 to 1.03) and the validation return from +2.98% to −0.08%. Of the test-period log growth under the original start, 8.37 log percentage points, 5.55 points (about two thirds) came from the start state (Appendix B.5).
 
 Whether this was a coincidence of one period was then tested with three pre-specified hypotheses, using saved models and none of the unseen period:
 
@@ -59,13 +46,13 @@ Whether this was a coincidence of one period was then tested with three pre-spec
 
 The start-state effect therefore does not always favour the policy. It raises performance when the market rises just after the start and lowers it when the market falls, and it grows the more slowly the policy moves. In our validation and test periods the market rose early, which added several percentage points. The same test was applied to three published code bases (four implementations): the EIIE and EI3 agents of FinRL's portfolio-optimization environment (code different from the FinRL agents of Chapter 5), WaveCorr and the original EIIE code. Their trained policies had no inertia, and the effect was about the cost of the first rebalancing (Appendix B.5). The Relation-Aware Transformer could not be measured within the available compute. The other judged code bases were not tested, because each would need its own retraining or saved models. The effect can be large only for policies that move slowly towards their targets.
 
-## 3.5 The unseen period
+## 3.4 The unseen period
 
-All the results above come from periods used to build and choose this policy. To see whether the advantage holds in a period unconnected to that process, the period from 14 July to 26 October 2026 was kept out of development entirely (the unseen period). The evaluation method and decision rule were fixed before the data were processed, and the evaluation was run once (one recorded deviation is described in Appendix B.8). The chosen agent was run with $\alpha = 0.01$, the top-10 action, a fee of 0.1% and a two-week warm-up, and compared with (a) BTC and (b) equal weight over the 44 pairs, each held along the policy's own exposure path. The advantage over the same exposure would count as maintained only if the policy's total return exceeded both (a) and (b).
+All the results above come from periods used to build and choose this policy. To see whether the advantage holds in a period unconnected to that process, the period from 14 July to 26 October 2026 was kept out of development entirely (the unseen period). The evaluation method and decision rule were fixed before the data were processed, and the evaluation was run once (one recorded deviation is described in Appendix B.8). The chosen agent was run with $\alpha = 0.01$, the top-10 action, a fee of 0.1% and a two-week warm-up, and compared with two benchmarks fixed in advance, (a) BTC and (b) equal weight over the 44 pairs, each holding the same amount of cash as the policy at every step. The advantage would count as maintained only if the policy's total return exceeded both (a) and (b).
 
-BTC rose by about 28% over the period. The policy returned −0.32%, against +2.47% for (a) and +2.03% for (b). Under the pre-specified rule, the advantage over the same exposure was not maintained. Among the four agents, $\beta=30$ ranked last in this period. One period of about three months cannot show that the policy has no value in other conditions, but the comparison that had looked favourable in development did not hold in the first period unconnected to development.
+BTC rose by about 28% over the period. The policy returned −0.32%, against +2.47% for (a) and +2.03% for (b). Under the pre-specified rule, the advantage was not maintained. Among the four agents, $\beta=30$ ranked last in this period. One period of about three months cannot show that the policy has no value in other conditions, but the comparison that had looked favourable in development did not hold in the first period unconnected to development.
 
-## 3.6 The questions this case leaves
+## 3.5 The questions this case leaves
 
 No part of the original result could be shown to be due to training, and none of these problems was visible in the headline comparison of the policy with fully invested equal weight. Each appeared only when the system was run again with another seed, benchmark, start or period.
 

@@ -1,5 +1,5 @@
 """Build the ACM-format final report (.docx) from thesis/en/v2/THESIS_V2.md using the course template."""
-import re, os, shutil, struct, zipfile, sys
+import re, os, shutil, struct, zipfile, sys, json
 from xml.sax.saxutils import escape
 
 ROOT = '/Users/seungbin/school/4-1/졸업프로젝트'
@@ -19,7 +19,7 @@ SHORT = 'Beyond the Reported Sharpe Ratio'
 AUTHOR = 'Seungbin Kwon'
 VENUE = 'Graduation Project Final Report, Hanyang University, 2026'
 SUMMARY_EN = ("Portfolio methods based on reinforcement learning (RL) are often reported to beat market indices. We ask "
-           "whether the authors' official code regenerates the reported result, whether the result exceeds an equal-weight (1/N) "
+           "whether the official code regenerates the reported result, whether the result exceeds an equal-weight (1/N) "
            "portfolio of the same assets under the same conditions, and whether any remaining advantage is due to training. "
            "Of 69 papers we followed, 41 exited at the code check, and the "
            "official code of twelve was run under criteria set before the runs. Two were reproduced, six partially reproduced "
@@ -152,6 +152,82 @@ SECT_TITLE, SECT_AUTH, SECT_ONE, SECT_TWO = sects
 SPAN_ON = '<w:p><w:pPr><w:spacing w:before="0" w:after="0"/><w:sectPr>%s</w:sectPr></w:pPr></w:p>' % re.sub(r'^<w:sectPr[^>]*>|</w:sectPr>$', '', SECT_TWO)
 SPAN_OFF = '<w:p><w:pPr><w:spacing w:before="0" w:after="0"/><w:sectPr>%s</w:sectPr></w:pPr></w:p>' % re.sub(r'^<w:sectPr[^>]*>|</w:sectPr>$', '', SECT_ONE)
 
+
+# ---------------------------------------------------------------- floats (wide tables and figures at the top of a page)
+PAGE_H = 15840 - 1500 - 1600
+def _txt(x):
+    return re.sub(r'<[^>]+>', '', x)
+def est_height(grp):
+    """Rough height in twips of the blocks of a float, used only for the initial box size and the fallback."""
+    h = 0
+    for x in grp:
+        if x.startswith('<w:tbl>'):
+            ws = [int(w) for w in re.findall(r'<w:gridCol w:w="(\d+)"/>', x)]
+            for tr in re.findall(r'<w:tr>.*?</w:tr>', x, re.S):
+                cells = [_txt(c) for c in re.findall(r'<w:tc>.*?</w:tc>', tr, re.S)]
+                lines = max([-(-len(c) * 72 // max(w - 100, 200)) or 1 for c, w in zip(cells, ws)] or [1])
+                h += lines * 175 + 40
+        elif 'drawing' in x:
+            h += int(re.search(r'<wp:extent cx="\d+" cy="(\d+)"', x).group(1)) // 635 + 40
+        else:
+            t = _txt(x)
+            size = 14 if 'TableFootnote' in x else 18
+            per = 10080 * 10 // (size * 45)
+            h += (-(-len(t) // per) or 1) * size * 13 + 300
+    return h
+def float_box(grp, h=None):
+    h = h or int(est_height(grp) * 1.3)
+    cy = h * 635
+    cx = 10080 * 635
+    docpr[0] += 1
+    d = docpr[0]
+    return ('<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr><w:r><mc:AlternateContent><mc:Choice Requires="wps"><w:drawing>'
+            '<wp:anchor distT="0" distB="180000" distL="0" distR="0" simplePos="0" relativeHeight="%d" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="0">'
+            '<wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="margin"><wp:align>center</wp:align></wp:positionH>'
+            '<wp:positionV relativeFrom="margin"><wp:align>top</wp:align></wp:positionV>'
+            '<wp:extent cx="%d" cy="%d"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapTopAndBottom/>'
+            '<wp:docPr id="%d" name="Float %d"/><wp:cNvGraphicFramePr/>'
+            '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">'
+            '<wps:wsp><wps:cNvSpPr txBox="1"/><wps:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="%d" cy="%d"/></a:xfrm>'
+            '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln><a:noFill/></a:ln></wps:spPr>'
+            '<wps:txbx><w:txbxContent>%s</w:txbxContent></wps:txbx>'
+            '<wps:bodyPr rot="0" vert="horz" wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="t" anchorCtr="0"><a:spAutoFit/></wps:bodyPr></wps:wsp>'
+            '</a:graphicData></a:graphic></wp:anchor></w:drawing></mc:Choice></mc:AlternateContent></w:r></w:p>'
+            ) % (251659264 + d, cx, cy, d, d, cx, cy, ''.join(g.replace('<w:keepNext/>', '') for g in grp))
+SPAN_OFF_NEWPAGE = SPAN_OFF.replace('<w:type w:val="continuous"/>', '<w:type w:val="nextPage"/>')
+def float_table(grp, slot):
+    """Wrap a caption, table or figure and its notes in a one-cell floating table that spans both columns, pinned to
+    the top or the bottom of the page its anchor falls on. Text flows in its columns around it. A floating table
+    sizes itself to its content, so nothing is clipped, and Word draws tables and pictures inside it."""
+    body = [g.replace('<w:keepNext/>', '') for g in grp]
+    if body[-1].startswith('<w:tbl>'):
+        body.append('<w:p><w:pPr><w:spacing w:before="0" w:after="0"/></w:pPr></w:p>')
+    gap = 'w:topFromText="0" w:bottomFromText="300"' if slot == 'top' else 'w:topFromText="300" w:bottomFromText="0"'
+    return ('<w:tbl><w:tblPr><w:tblpPr w:leftFromText="0" w:rightFromText="0" %s '
+            'w:vertAnchor="margin" w:horzAnchor="margin" w:tblpXSpec="center" w:tblpYSpec="%s"/><w:tblOverlap w:val="never"/>'
+            '<w:tblW w:w="10080" w:type="dxa"/><w:tblLayout w:type="fixed"/>'
+            '<w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="0" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar>'
+            '<w:tblLook w:val="0000"/></w:tblPr><w:tblGrid><w:gridCol w:w="10080"/></w:tblGrid>'
+            '<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="10080" w:type="dxa"/></w:tcPr>%s</w:tc></w:tr></w:tbl>'
+            '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr></w:p>') % (gap, slot, ''.join(body))
+WIDE = []
+FLOATS = {}
+MEASURE = os.environ.get('MEASURE')          # set to build a page-per-block document for measuring heights
+HEIGHTS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'float_heights_%s.json' % LANG)
+HEIGHTS = json.load(open(HEIGHTS_FILE)) if os.path.exists(HEIGHTS_FILE) and not MEASURE else {}
+def place(grp, span):
+    """Narrow blocks stay in the column. Wide tables and figures are taken out of the text flow and placed at the
+    top of the page in a box that spans both columns, so the text keeps flowing in its columns. The box height is
+    measured height of each block (float_heights_*.json) decides how many fit on one page."""
+    if not span:
+        return grp
+    WIDE.append(grp)
+    key = re.sub(r'<[^>]+>', '', grp[0])[:60] or 'figure %d' % len(WIDE)
+    h = HEIGHTS.get(key)
+    marker = '<!--FLOAT %d-->' % len(WIDE)
+    FLOATS[marker] = (grp, (h if h is not None else est_height(grp)) / PAGE_H)
+    return [marker]
+
 # ---------------------------------------------------------------- numbering
 num = open(W + 'numbering.xml', encoding='utf-8').read()
 max_abs = max(int(x) for x in re.findall(r'w:abstractNumId="(\d+)"', num))
@@ -205,7 +281,7 @@ def table(lines):
     aligns = None
     for ln in lines:
         cells = [c.strip() for c in ln.strip().strip('|').split('|')]
-        if all(re.fullmatch(r':?-{2,}:?', c) for c in cells if c):
+        if all(re.fullmatch(r':?-+:?', c) for c in cells if c):
             aligns = ['center' if c.startswith(':') and c.endswith(':') else 'right' if c.endswith(':') else 'left' for c in cells]
             continue
         rows.append(cells)
@@ -329,18 +405,18 @@ while k < len(blocks):
             k += 1
         if not grp[-1].startswith('<w:p>'):
             grp.append('<w:p><w:pPr><w:spacing w:before="0" w:after="60"/></w:pPr></w:p>')
-        out.extend(([SPAN_ON] if span else []) + grp + ([SPAN_OFF] if span else []))
+        out.extend(place(grp, span))
         continue
     elif kind == 'table':
         tx, span = table(pay)
-        out.extend(([SPAN_ON] if span else []) + [tx, '<w:p/>'] + ([SPAN_OFF] if span else []))
+        out.extend(place([tx, '<w:p/>'], span))
     elif kind == 'img':
         path = FIG + os.path.basename(pay)
         grp = [image(path, 6.0)]
         if k + 1 < len(blocks) and blocks[k + 1][0] == 'p' and blocks[k + 1][1].startswith(L['figure']):
             grp.append(para(blocks[k + 1][1], 'FigureCaption', '<w:spacing w:before="120" w:after="200"/><w:jc w:val="both"/>', ))
             k += 1
-        out.extend([SPAN_ON] + grp + [SPAN_OFF])
+        out.extend(place(grp, True))
     elif kind == 'eq':
         out.append('<w:p><w:pPr><w:pStyle w:val="DisplayFormulaUnnum"/><w:spacing w:before="80" w:after="80"/><w:jc w:val="center"/></w:pPr>%s</w:p>'
                    % ''.join(run(sg, vert=v, sz=18) for sg, v in latex(pay)))
@@ -431,7 +507,62 @@ ack_para = ack_para[ack_para.rfind('<w:p '):]
 ack_head = ack_head[ack_head.rfind('<w:p ', 0, ack_head.index('AckHead')):]
 ref_head = '<w:p><w:pPr><w:pStyle w:val="ReferenceHead"/></w:pPr>%s</w:p>' % run(L['ref_head'])
 
+def _keep_together(tbl):
+    """Keep a table on one page: every paragraph except those in the last row keeps with the next."""
+    rows = re.findall(r'<w:tr\b.*?</w:tr>', tbl, re.S)
+    for tr in rows[:-1]:
+        new = re.sub(r'<w:pPr>', '<w:pPr><w:keepNext/>', tr)
+        new = re.sub(r'<w:p>(?!<w:pPr>)', '<w:p><w:pPr><w:keepNext/></w:pPr>', new)
+        tbl = tbl.replace(tr, new, 1)
+    return tbl
+# Place the wide tables and figures. Each one is set full width between two continuous section breaks. Text keeps
+# flowing in two columns above and below it, so a wide block in the middle of a page splits the text above it into
+# two short columns. To avoid that, each block is moved to the start of a page: layout_wide.py renders the document,
+# finds the paragraph that begins the page on which the block was first mentioned, and records it in
+# wide_place_<lang>.json (block -> index of the paragraph it goes before). Without that file a block stays where
+# it is written.
+base, src, KEYS = [], {}, {}
+for x in out:
+    if x in FLOATS:
+        src[x] = len(base)
+        continue
+    base.append(x)
+for i, m in enumerate(FLOATS):
+    KEYS[m] = re.sub(r'<[^>]+>', '', FLOATS[m][0][0])[:60] or 'figure %d' % (i + 1)
+PLACE_FILE = os.environ.get('PLACE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wide_place_%s.json' % LANG)
+PLACE = json.load(open(PLACE_FILE)) if os.path.exists(PLACE_FILE) else {}
+ONLY = os.environ.get('ONLY_FIRST')            # used by layout_wide.py: include only the first n wide blocks
+at = {}
+for i, m in enumerate(FLOATS):
+    if ONLY is not None and i >= int(ONLY):
+        break
+    at.setdefault(PLACE.get(KEYS[m], src[m]), []).append(m)
+spaced = []
+for i, x in enumerate(base + ['']):
+    lead = []
+    if at.get(i) and spaced and 'w:pStyle w:val="Head' in spaced[-1]:
+        lead = [spaced.pop()]       # a heading right above a block goes full width with it, not split over two columns
+    for n, m in enumerate(at.get(i, [])):
+        grp = list(FLOATS[m][0])
+        if os.environ.get('BOOKMARKS'):
+            j = list(FLOATS).index(m)
+            grp[0] = re.sub(r'^(<w:p\b[^>]*>(?:<w:pPr>.*?</w:pPr>)?)', r'\1<w:bookmarkStart w:id="%d" w:name="W%d"/><w:bookmarkEnd w:id="%d"/>' % (95000 + j, j, 95000 + j), grp[0], count=1, flags=re.S)
+        grp = [_keep_together(g) if g.startswith('<w:tbl>') else g for g in grp]
+        spaced += [SPAN_ON] + (lead if n == 0 else []) + grp + [SPAN_OFF]
+    if os.environ.get('BOOKMARKS') and x.startswith('<w:p>') or os.environ.get('BOOKMARKS') and x.startswith('<w:p '):
+        x = re.sub(r'^(<w:p\b[^>]*>(?:<w:pPr>.*?</w:pPr>)?)', r'\1<w:bookmarkStart w:id="%d" w:name="P%d"/><w:bookmarkEnd w:id="%d"/>' % (90000 + i, i, 90000 + i), x, count=1, flags=re.S)
+    spaced.append(x)
+if os.environ.get('META'):
+    json.dump({'src': {KEYS[m]: src[m] for m in FLOATS}, 'order': [KEYS[m] for m in FLOATS],
+               'head1': [i for i, x in enumerate(base) if 'w:val="Head1"' in x],
+               'is_par': [x.startswith('<w:p') for x in base]}, open(os.environ['META'], 'w'), ensure_ascii=False)
+out = spaced
 body = ''.join([cover, title_xml, author_xml, end_title] + front + out + [ack_head, ack_para, ref_head] + ref_xml + [SECT_TWO])
+if MEASURE:
+    pb = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>'
+    keys = [re.sub(r'<[^>]+>', '', g[0])[:60] or 'figure %d' % (i + 1) for i, g in enumerate(WIDE)]
+    body = pb.join(''.join(g) for g in WIDE) + SECT_ONE
+    json.dump(keys, open(MEASURE, 'w'))
 doc = doc[:body_start] + body + '</w:body></w:document>'
 open(W + 'document.xml', 'w', encoding='utf-8').write(doc)
 

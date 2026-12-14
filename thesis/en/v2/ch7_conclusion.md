@@ -2,7 +2,7 @@
 
 ## 7.1 Conclusions
 
-This thesis asked, for published reinforcement-learning portfolio methods, whether the authors' official code regenerates the reported result, whether the result exceeds equal weight on the same assets under the same conditions, and whether any remaining advantage is due to training. We draw three conclusions.
+This thesis asked, for published reinforcement-learning portfolio methods, whether the official code regenerates the reported result, whether the result exceeds equal weight on the same assets under the same conditions, and whether any remaining advantage is due to training. We draw three conclusions.
 
 First, where the source of an advantage over equal weight could be traced, it was not training. Six of the twelve code bases were not ahead of equal weight on the same assets in at least 80% of our runs (Table 5.4). Of the six that were, three advantages came from sources other than training, and for three the source was not established:
 
@@ -19,7 +19,7 @@ Second, a reproduced number was not sufficient evidence. Two of the twelve paper
 
 Third, simple checks that run the released code, without training a model again, revealed most of these problems. Comparisons with equal weight under the same conditions, an untrained policy with the same seed, injected trades and a date check of the inputs found most of them. The rest were found by reading the code. These checks form the checklist of Section 7.2.
 
-**Scope.** These conclusions concern the twelve code bases we ran. For most papers the questions could not be asked at all, because 41 of the 69 papers exited at the code-availability stage, and in a further sample from a recorded search only 7 of 169 records linked author code. They show that these failures occur in released code. They cannot tell how common the failures are, and they do not show that any paper's numbers are wrong or that RL cannot outperform equal weight. Our own system, which motivated the study (test return +8.73%, Sharpe ratio 2.60), failed two of the same checks: a second initial holding lowered the return to +2.86%, and in a held-out period it returned −0.32% against +2.03% for equal weight with the same exposure.
+**Scope.** These conclusions concern the twelve code bases we ran. For most papers the questions could not be asked at all, because 41 of the 69 papers exited at the code-availability stage, and in a further sample from a recorded search only 7 of 169 records linked author code. They show that these failures occur in released code. They cannot tell how common the failures are, and they do not show that any paper's numbers are wrong or that RL cannot outperform equal weight. Our own system, which motivated the study (test return +8.73%, Sharpe ratio 2.60), failed two of the same checks: a second initial holding lowered the return to +2.86%, and in a held-out period it returned −0.32%, below the equal-weight benchmark fixed in advance (+2.03%).
 
 ## 7.2 A minimum checklist
 
@@ -45,7 +45,7 @@ The failures found here show what a reader needs in order to judge an RL portfol
 | **D** | **Is the advantage due to training?** | |
 | D1 | An untrained policy with the same seeds in the same environment | Adaptive DDPG: mean Sharpe ratio 1.50 untrained, 1.49 trained, both with the sales rule |
 | D2 | The environment's fixed rules applied to 1/N | Ensemble strategy: 1/N with the turbulence rule 1.19; best RL run 1.18 |
-| D3 | 1/N held with the policy's exposure, and the policy's mean weights held fixed | Our system: 2.60, against 2.00 for 1/N with the same exposure |
+| D3 | The policy's mean weights held fixed as a constant portfolio | FinRL DDPG and TD3 set the same target weights on every day after the first; WaveCorr's mean weights reproduced only 13–14% of its advantage, which led to the search that found its misaligned inputs |
 
 **Status of the proposal.** It is not a validated standard. The items were derived after the results were known, from the same cases that illustrate them, and have not been tested on an independent sample. Passing every item does not establish skill, but failing one limits the claim that can be made. REFORMS (Kapoor et al., 2024) covers machine-learning-based science in general, and PRUDEX-Compass (Sun et al., 2023a) evaluates financial RL along several axes, whereas this checklist is specific to RL portfolio methods.
 

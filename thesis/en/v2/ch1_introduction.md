@@ -4,16 +4,16 @@
 
 Deep reinforcement learning (RL) is widely used for portfolio allocation. A typical paper trains a policy that maps recent market data to portfolio weights, evaluates it on a held-out period, and reports that it outperforms a market index and a set of baselines. How far such reports can be trusted is hard to judge from the papers alone. A result may come from a single training run on a single test period, without the seed or the final settings that produced it. Because RL results vary considerably with the seed and with implementation details (Henderson et al., 2018), one run does not show how well the method typically performs. Transaction costs are described in the text, but the paper does not show whether the code charges them. The comparison set also often omits the equal-weight (1/N) portfolio, which is hard to beat out of sample (DeMiguel et al., 2009).
 
-These problems first arose in our own development work. An RL allocation system built for this thesis on 44 cryptocurrency pairs earned a test Sharpe ratio of 2.60 against 0.26 for equal weight, yet the chosen seed was the second-best of sixteen, equal weight held with the policy's exposure reproduced most of the result, and in a period not used in development the policy fell behind equal weight with the same exposure (Chapter 3). None of this was visible in the headline comparison, which raised the question of how published methods would fare under the same checks.
+These problems first arose in our own development work. An RL allocation system built for this thesis on 44 cryptocurrency pairs earned a test Sharpe ratio of 2.60 against 0.26 for equal weight, yet the chosen seed was the second-best of sixteen, about two thirds of the result came from the portfolio held when the evaluation started, and in a period not used in development the system did not keep its advantage (Chapter 3). None of this was visible in the headline comparison, which raised the question of how published methods would fare under the same checks.
 
 Surveys have found source code for few papers on RL for trading (Felizardo et al., 2022; and, for machine-learning stock prediction more broadly, Srikantha et al., 2026), and benchmarks have rerun generic RL agents under common conditions (Velay et al., 2023; Kruthof and Müller, 2025). We did not find a study that reruns the official code of RL portfolio papers under criteria fixed in advance and asks both whether the reported values are obtained and whether any advantage remains once transaction costs and equal weight are included. This thesis sets out to provide one.
 
 ## 1.2 Research questions
 
-For papers that propose an RL method for multi-asset portfolio allocation, we examine a reported advantage in three steps: whether the authors' code regenerates it, whether it exceeds equal weight under the same conditions, and whether it is actually due to training. The research questions are:
+For papers that propose an RL method for multi-asset portfolio allocation, we examine a reported advantage in three steps: whether the code released by the authors regenerates it, whether it exceeds equal weight under the same conditions, and whether it is actually due to training. The research questions are:
 
-- **RQ1 (availability).** For how many papers can a reproduction from the authors' code be attempted at all, and at which stage do the others drop out?
-- **RQ2 (reproduction).** When the authors' code is run under its own procedure, does it yield the reported values and support the paper's comparative claim?
+- **RQ1 (availability).** For how many papers can a reproduction from the released code be attempted at all, and at which stage do the others drop out?
+- **RQ2 (reproduction).** When the released code is run under its own procedure, does it yield the reported values and support the paper's comparative claim?
 - **RQ3 (robustness).** For methods reproduced at least in part, does the advantage remain under a common protocol with correctly charged transaction costs, several test windows and seeds, and an equal-weight baseline?
 
 The third step, whether an advantage is due to training, is addressed with diagnostics designed after the results were known, and is therefore exploratory. We ask, for example, whether a policy's weights change over time, and whether an untrained network with the same seed does as well.
@@ -34,7 +34,7 @@ For RQ3, we first checked, by injecting trades, whether three official environme
 
 Six of the twelve code bases we ran were not ahead of equal weight on the same assets in at least 80% of our runs. Of the six that were, three advantages came from sources other than training: a data misalignment, a sales rule hard-coded in the test environment, and a rule-based move to cash that equal weight matched. For the other three, the source was not identified. In none was an advantage shown to be due to training. Most of these problems were found by simple checks that run the released code without training a model again, and these checks form the four-step checklist of Chapter 7.
 
-Of the 69 papers, 41 exited at the code-availability stage, 34 of them because no official code could be found. Rechecking found code for a few on authors' personal accounts, so this is an upper bound.
+Of the 69 papers, 41 exited at the code-availability stage, 34 of them because no official code could be found. Rechecking found code for a few on personal accounts of the authors, so this is an upper bound.
 
 Of the twelve papers judged, two were reproduced, six partially reproduced and four not reproduced. Both full reproductions are among the cases whose advantage came from a source other than training (WaveCorr and Adaptive DDPG). In a separate sample from a recorded search, the three papers that reached a verdict were all not reproduced (Section 4.7).
 
@@ -44,7 +44,7 @@ Under the common protocol, none of the four FinRL algorithms retained an advanta
 
 ## 1.5 Contributions
 
-1. **Regeneration.** A reproduction funnel that follows RL portfolio papers through fixed stages and separates papers that could not be attempted from those that were attempted and not reproduced, together with reproduction verdicts from the authors' own code under criteria fixed before results were seen.
+1. **Regeneration.** A reproduction funnel that follows RL portfolio papers through fixed stages and separates papers that could not be attempted from those that were attempted and not reproduced, together with reproduction verdicts from the code released by the authors under criteria fixed before results were seen.
 2. **Comparison under the same conditions.** A check of whether official portfolio environments charge their configured transaction costs and whether training signals respond to them, and a reevaluation of reproduced methods against equal weight under a common protocol.
 3. **What the policies do, and a checklist.** Descriptions of how policies obtained from released code degenerate (fixed weights, behaviour indistinguishable from initialization, buying on the first day and holding; exploratory), and a minimum checklist in four steps derived from these cases (Chapter 7).
 
