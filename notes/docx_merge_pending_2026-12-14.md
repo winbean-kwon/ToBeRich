@@ -98,3 +98,24 @@
      한: "C.2 [-누출에 대한 정적 읽기-]{+공개 코드에서 찾은 누출 경로+}(사전 등록, 서술)"
    - 첫 문단: "[-The reading was static, and no effect on performance was measured.-]{+How much these paths change performance was not measured.+}"
      한: "[-읽기는 정적이었고, 성과에 미치는 효과는 재지 않았다.-]{+이 경로들이 성과를 얼마나 바꾸는지는 재지 않았다.+}"
+
+15. 군더더기 정리(영·한, 2026-12-14). 삭제는 [-…-], 문장은 thesis/en/v2 md(한: ko/)에서 그대로 확인:
+   - 1.3절 RQ1 문단: [-Exits at the execution and compute stages … not counted as reproduction failures.-] / 한 [-실행이나 계산 단계에서 빠진 것은 … 재현 실패로 세지 않는다.-]
+   - 1.6절: "(steps B to D[-, with the items named in each section heading-])" / 한 "(B~D단계[-, 각 절 제목에 해당 항목 표시-])"
+   - 4.3절 Targets: "Code was run for twelve papers (Table 4.3).[- among them DeepAries … The other eight are cited in Section 4.5.-]" / 한 "코드를 돌린 논문은 12편이다(표 4.3)." 대신 4.5절 단락 머리에 인용: **DeepAries (Kim et al., 2025)**, **AlphaMix+ from PRUDEX-Compass (Sun et al., 2023a)**, **FinRL (Liu et al., 2021).**, **MARS (Chen et al., 2026)** / 한 **DeepAries(Kim et al., 2025).**, **PRUDEX-Compass의 AlphaMix+(Sun et al., 2023a).**, **FinRL(Liu et al., 2021).**, **MARS(Chen et al., 2026).**
+   - 4.6절 첫 문단 끝: [-The twelve papers are not a random sample, … (Section 6.3).-] / 한 [-12편은 무작위 표본이 아니므로 … (6.3절).-]
+   - 5.6절: "…43 to 382 days[- (Appendix C.12)-]." / 한 "…계속 거래했다[-(부록 C.12)-]."
+   - 6.1절: [-In every case, the reported return and Sharpe ratio looked like evidence …-] / 한 [-모든 사례에서 보고된 수익과 샤프 지수는 … 증거처럼 보였다.-]
+   - 6.2절: [-Kruthof and Müller (2025) test agents they implement themselves, …-] / 한 [-Kruthof and Müller (2025)는 직접 구현한 에이전트를 …-]
+   - 7.1절: [-An open question does not mean that an advantage is spurious.-] / 한 [-남은 질문이 있다는 것이 우위가 가짜라는 뜻은 아니다.-]
+   - 부록 B.3 끝 문단: [-A closed-form approximation … it is not a test.-] / 한 [-이 결과 뒤에 유도한 효과의 닫힌 형태 근사는 …-]
+   - 부록 B.4: "**Limitations of this work.**" / "**이 작업의 한계.**" 단락 통째 삭제
+   - 부록 B.6: "In exploratory comparisons made after the first verdict, …" / "첫 판정 뒤의 탐색적 비교에서 …" 단락 통째 삭제
+   - 부록 C 머리 문단("Further details of the reproduction study. Section C.6 …" / "재현 연구의 세부 사항이다. C.6절은 …") 삭제
+   - C.2: [-Several other paths are not triggered in the configuration we ran.-] / 한 [-그 밖의 몇몇 경로는 …-] 한 줄 문단 삭제
+   - C.3 첫 줄 [-These details supplement Section 5.4.-] / 한 [-5.4절을 보충하는 세부다.-] 삭제
+   - C.6 Practical DRL: "An indeterminate classification is not evidence of no advantage[-, and the 4-of-5 criterion is loose with five seeds (Appendix A)-]." / 한 "판단 불가 분류는 우위가 없다는 증거가 아니[-며, … 느슨하다(부록 A)-]{+다+}."
+   - C.6 WaveCorr 끝 문장 [-With three windows, … is a loose one (Appendix A).-] / 한 [-창 3개(그중 둘은 2년), … 느슨하다(부록 A).-]
+   - C.9 Selection: [-The further sample of Section 4.7 … Authors were not asked for code (Section C.1).-] / 한 [-4.7절의 추가 표본은 … (C.1절).-]
+   - C.10: [-Every change is listed in the supplementary material.-] / 한 [-모든 수정은 보충 자료에 나열한다.-]
+   - C.12: "**Markowitz Meets Bellman.**" 단락 삭제. WaveCorr 단락에서 [-The result concerns the public code and data as we ran them.-] / 한 [-이 결과는 우리가 돌린 공개 코드와 자료에 관한 것이다.-]

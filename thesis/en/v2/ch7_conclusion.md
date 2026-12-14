@@ -9,7 +9,7 @@ First, where the source of an advantage over equal weight could be traced, it wa
 - **Other sources.** WaveCorr's advantage depended on two price files misaligned by three trading days. Retrained on aligned data, it was comparable to equal weight (Sharpe ratio 0.24 against 0.23). Adaptive DDPG's reported level was also reached by untrained networks under the sales rule hard-coded in its test environment. The ensemble strategy was matched by equal weight under the same turbulence rule (1.19 against at most 1.18).
 - **Not established.** The Relation-Aware Transformer can use leverage and short positions that its 1/N cannot, and the source of its advantage was not identified. Practical DRL's small advantage could not be attributed to training and was indeterminate once costs were charged. HARLF's meta-agent is trained on data that include the test period.
 
-In none of the twelve was an advantage shown to be due to training. An open question does not mean that an advantage is spurious. Figure 7.1 summarises the twelve papers in three steps.
+In none of the twelve was an advantage shown to be due to training. Figure 7.1 summarises the twelve papers in three steps.
 
 ![Figure 7.1](figures/fig_three_levels.png)
 

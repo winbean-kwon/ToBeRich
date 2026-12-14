@@ -43,7 +43,7 @@ Each paper passes through the stages of Table 4.1 in order and is counted once, 
 
 **Official code.** A repository is official if the paper or the authors state that it implements the paper. Forks and third-party implementations are excluded. Each repository was used at a fixed commit, where possible the one closest to publication.
 
-**Targets.** Code was run for twelve papers (Table 4.3), among them DeepAries (Kim et al., 2025), AlphaMix+ from PRUDEX-Compass (Sun et al., 2023a), the FinRL portfolio-allocation agents A2C, PPO, DDPG and TD3 (Liu et al., 2021), and MARS (Chen et al., 2026). The other eight are cited in Section 4.5.
+**Targets.** Code was run for twelve papers (Table 4.3).
 
 **Permitted changes.** The official code was changed only as far as needed to run it: compatibility fixes for library versions, setting the periods, logging and, only in the common protocol of Chapter 5, the cost calculation. Algorithms, rewards, observations and hyperparameters were not changed.
 
@@ -117,13 +117,13 @@ The most common outcome was that no official code was found. Of all 73 papers, 4
 
 CAGR, compound annual growth rate; TR, total return; CR, cumulative return; fAPV, final portfolio value relative to the initial value.
 
-**DeepAries** was not reproduced. Under the paper's rule of reporting the seed with the lowest validation loss among ten, our compound annual growth rate was 5.04% (reported 7.90%). Only two of ten seeds fell inside the band, and the advantage over the index did not hold.
+**DeepAries (Kim et al., 2025)** was not reproduced. Under the paper's rule of reporting the seed with the lowest validation loss among ten, our compound annual growth rate was 5.04% (reported 7.90%). Only two of ten seeds fell inside the band, and the advantage over the index did not hold.
 
-**AlphaMix+** was not reproduced either. The reported total return was matched in only one of three test years, and the advantage over the market average did not hold. One of 29 stocks could not be downloaded, so our runs used 28. Choosing the epoch with the best test return placed the result inside the band in all three years, a pattern that epoch selection on the test period would produce, although other causes cannot be ruled out.
+**AlphaMix+ from PRUDEX-Compass (Sun et al., 2023a)** was not reproduced either. The reported total return was matched in only one of three test years, and the advantage over the market average did not hold. One of 29 stocks could not be downloaded, so our runs used 28. Choosing the epoch with the best test return placed the result inside the band in all three years, a pattern that epoch selection on the test period would produce, although other causes cannot be ruled out.
 
-**FinRL.** Using 28 of the paper's 30 stocks, PPO and TD3 were reproduced. A2C (35.36% against 42.57%) and DDPG (outside the band by less than 0.01 percentage points) were partially reproduced. The advantage over the Dow Jones Industrial Average and the minimum-variance portfolio held for all four (for A2C in exactly the required four of five runs). Because the paper counts as reproduced only if at least three of the four algorithms are, the verdict is partially reproduced.
+**FinRL (Liu et al., 2021).** Using 28 of the paper's 30 stocks, PPO and TD3 were reproduced. A2C (35.36% against 42.57%) and DDPG (outside the band by less than 0.01 percentage points) were partially reproduced. The advantage over the Dow Jones Industrial Average and the minimum-variance portfolio held for all four (for A2C in exactly the required four of five runs). Because the paper counts as reproduced only if at least three of the four algorithms are, the verdict is partially reproduced.
 
-**MARS** was not reproduced. With the code released at publication, the median cumulative return over ten seeds was 15.26%, below the reported 29.50% and close to the index. The evaluation period had to be inferred from the paper's index value. Over an alternative 251-day period the verdict would be partially reproduced. After publication the authors updated the public code. The update also widened the range of episodes from which the checkpoint is selected. With the updated code the median was 26.41%, which meets both criteria (Table 4.3). The verdict refers to the code released with the paper.
+**MARS (Chen et al., 2026)** was not reproduced. With the code released at publication, the median cumulative return over ten seeds was 15.26%, below the reported 29.50% and close to the index. The evaluation period had to be inferred from the paper's index value. Over an alternative 251-day period the verdict would be partially reproduced. After publication the authors updated the public code. The update also widened the range of episodes from which the checkpoint is selected. With the updated code the median was 26.41%, which meets both criteria (Table 4.3). The verdict refers to the code released with the paper.
 
 **The ensemble strategy (Yang et al., 2020)** was partially reproduced. The mean Sharpe ratio over five runs was 1.01, within the band around the reported 1.30, but only one of five runs exceeded the paper's strongest baseline.
 
@@ -145,7 +145,7 @@ CAGR, compound annual growth rate; TR, total return; CR, cumulative return; fAPV
 
 ## 4.6 What the verdicts show
 
-At the paper level, two of the twelve papers were reproduced (WaveCorr and Adaptive DDPG), six partially reproduced (FinRL, the ensemble strategy, the Relation-Aware Transformer, Markowitz Meets Bellman (exploratory), Practical DRL and HARLF) and four not reproduced (DeepAries, AlphaMix+, MARS and Margin Trader). A reproduction means only that the public code yields the reported figure. Whether the method has the advantage the paper claims is a separate question. The twelve papers are not a random sample, so these counts are not a reproduction rate for the literature (Section 6.3).
+At the paper level, two of the twelve papers were reproduced (WaveCorr and Adaptive DDPG), six partially reproduced (FinRL, the ensemble strategy, the Relation-Aware Transformer, Markowitz Meets Bellman (exploratory), Practical DRL and HARLF) and four not reproduced (DeepAries, AlphaMix+, MARS and Margin Trader). A reproduction means only that the public code yields the reported figure. Whether the method has the advantage the paper claims is a separate question.
 
 **Alternative value criteria (exploratory).** We also rejudged the twelve papers with R1 replaced by three alternatives: the reported value lies inside the 95% interval of our mean (B), within the range of our runs (C), or within ±10% of our value (D) (Table 4.4). WaveCorr and Adaptive DDPG were reproduced, and MARS and Margin Trader not reproduced, under every criterion. FinRL was reproduced under all three alternatives.
 

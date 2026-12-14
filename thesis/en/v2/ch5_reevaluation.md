@@ -111,7 +111,7 @@ The same pattern appeared in a stronger form in Markowitz Meets Bellman. No rule
 
 Reevaluating the released checkpoint reproduced exactly the curve of account value stored by the authors. All five stored runs averaged into the reported curve were such purchases on the first day, held to the end of the test period (maximum absolute residual below 10⁻¹¹ USD). The reported Sharpe ratio (2.03) is that of their mean on each date, which is higher than that of each run (1.61–1.81) because the averaged holdings are more diversified.
 
-Which stocks were bought, and how many shares, was thus set by the column order and the remaining cash. Market data played no part. Reordering the columns alone gave Sharpe ratios from 1.24 to 1.96, and none of the 120 orderings exceeded equal weight of the same stocks (2.00). Training produced only a fixed sign, buy or sell, for each stock. Untrained policies of the same architecture also gave actions of ±1 but kept trading for 43 to 382 days (Appendix C.12). The ensemble strategy and Margin Trader, which also trade in shares, did not show this pattern.
+Which stocks were bought, and how many shares, was thus set by the column order and the remaining cash. Market data played no part. Reordering the columns alone gave Sharpe ratios from 1.24 to 1.96, and none of the 120 orderings exceeded equal weight of the same stocks (2.00). Training produced only a fixed sign, buy or sell, for each stock. Untrained policies of the same architecture also gave actions of ±1 but kept trading for 43 to 382 days. The ensemble strategy and Margin Trader, which also trade in shares, did not show this pattern.
 
 ## 5.7 The ensemble strategy and its turbulence rule (exploratory)
 
