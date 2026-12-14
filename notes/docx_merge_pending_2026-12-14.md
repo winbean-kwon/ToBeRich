@@ -43,3 +43,10 @@
    - A.6: 제목 "How often the rule errs (exploratory)" / 한: "규칙은 얼마나 자주 틀리는가(탐색적)". 무엇을 쟀는지 먼저 설명하고 한계 문단 축약(표 A.1 수치는 그대로)
    - A.7 3번: "A public implementation of the scoring and the checks, tested by people other than those who wrote it." / 한: "채점과 점검을 공개 구현으로 내고, 만든 사람이 아닌 사람들이 시험한다."
    - 7.3절 첫 문장: "…into a draft [-protocol with a reference scorer-]{+evaluation protocol+}." / 한: "…평가 규약 초안[-과 기준 채점기-]으로 만든 것이다."
+
+7. 부록 A의 A.1 제목 삭제·번호 당김(영·한):
+   - "## A.1 Purpose"(한: "## A.1 목적") 제목만 지우고, 질문 문장은 부록 A 제목 바로 아래 첫 문단으로 둔다.
+   - A.2→A.1, A.3→A.2, A.4→A.3, A.5→A.4, A.6→A.5, A.7→A.6.
+   - A.5(새 번호) 안의 "Section A.5"→"Section A.4" / 한: "A.5절"→"A.4절"
+   - 5.2절(평가 기준 단락) "Appendix A.6"→"Appendix A.5" / 한: "부록 A.6"→"부록 A.5"
+   - 7.3절 끝 "Appendix A.7"→"Appendix A.6" / 한: "부록 A.7에"→"부록 A.6에"
