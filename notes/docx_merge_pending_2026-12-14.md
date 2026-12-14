@@ -52,3 +52,11 @@
    - 7.3절 끝 "Appendix A.7"→"Appendix A.6" / 한: "부록 A.7에"→"부록 A.6에"
 
 8. 한글판 기울임 별표 처리(원고 변경 없음, 빌더 수정): 한글 조사가 바로 붙은 *…*가 기울임으로 바뀌지 않고 별표째 찍혔다(예: "*작은 차이*로", "*미재현*이다", "*판단 불가*로", "*열위*로", "*미정*이다" — 5.2절, 4장 판정 기준·표 4.5 각주). 외부 한글 docx에서는 이 별표를 지우고 해당 낱말을 기울임으로 바꾼다. 영문판은 해당 없음.
+
+9. 부록 B.1 학습 기간·인코더 문장, 7.3절 첫 문장(영·한, 2026-12-14):
+   - B.1 "Data." 문단: "…tested on the first half of 2026 (9,319 rebalancing steps). {+A longer training period, January 2021 to September 2025, was also tested with sixteen seeds under a comparison fixed in advance. It did not improve the test result: the mean test Sharpe ratio was 0.96 against 1.07 for the sixteen seeds of Section 3.2, and −0.21 against 0.24 when each evaluation started after a two-week warm-up (Appendix B.3), and neither difference could be distinguished (Mann–Whitney p = 0.87 and 0.16). The two groups also differ in the encoder and in the minute at which the 30-minute grid starts, so the comparison does not isolate the length of training.+} The fourth quarter…"
+     한: "…(재조정 9,319번). {+더 긴 학습 기간(2021년 1월–2025년 9월)도 미리 정한 비교로 시드 16개를 써서 시험했다. 시험 결과는 나아지지 않았다. 평균 시험 샤프 지수는 3.2절의 시드 16개가 1.07일 때 0.96이었고, 평가를 2주 예열 뒤에 시작하면(부록 B.3) 0.24일 때 −0.21이었으며, 두 차이 모두 가려낼 수 없었다(맨–휘트니 p = 0.87, 0.16). 두 묶음은 인코더와 30분 격자가 시작하는 분(分)도 달라서, 이 비교가 학습 기간의 효과만 떼어 보여 주지는 않는다.+} 2025년 4분기…"
+   - B.1 "State." 문단: "The encoder was trained on data up to June 2025[-and its checkpoint chosen on July–December 2025, so the validation quarter was used in choosing it but the test period was not.-]{+, with its checkpoint chosen on July–December 2025, and used no data from the test period.+}"
+     한: "인코더는 … 체크포인트는 2025년 7–12월로 골랐[-으므로, 검증 분기는 인코더 선택에 쓰였지만 시험 구간은 쓰이지 않았다.-]{+으며, 시험 구간 자료는 쓰지 않았다.+}"
+   - 7.3절 첫 문장: "[-Appendix A turns the checklist into a draft evaluation protocol.-]{+Appendix A drafts a protocol that applies one step of the checklist, the comparison with 1/N (step C), to different methods under the same conditions.+}" 같은 문단 셋째 문장 끝 "…the scorer's cost are checked{+ (step B)+}."
+     한: "[-부록 A는 이 점검표를 평가 규약 초안으로 만든 것이다.-]{+부록 A는 점검표의 한 단계인 1/N과의 비교(C단계)를 여러 방법에 같은 조건으로 적용하는 평가 규약 초안이다.+}" / "…채점기의 비용을 점검한다{+(B단계)+}."
