@@ -4,7 +4,7 @@
 
 This thesis asked, for published reinforcement-learning portfolio methods, whether the official code regenerates the reported result, whether the result exceeds equal weight on the same assets under the same conditions, and whether any remaining advantage is due to training. We draw three conclusions.
 
-First, where the source of an advantage over equal weight could be traced, it was not training. Six of the twelve code bases were not ahead of equal weight on the same assets in at least 80% of our runs (Table 5.4). Of the six that were, three advantages came from sources other than training, and for three the source was not established:
+First, where the source of an advantage over equal weight could be traced, it was not training. Six of the twelve code bases were ahead of equal weight on the same assets in at least 80% of our runs (Table 5.4). For three of them the advantage came from sources other than training, and for the other three the source was not established:
 
 - **Other sources.** WaveCorr's advantage depended on two price files misaligned by three trading days. Retrained on aligned data, it was comparable to equal weight (Sharpe ratio 0.24 against 0.23). Adaptive DDPG's reported level was also reached by untrained networks under the sales rule hard-coded in its test environment. The ensemble strategy was matched by equal weight under the same turbulence rule (1.19 against at most 1.18).
 - **Not established.** The Relation-Aware Transformer can use leverage and short positions that its 1/N cannot, and the source of its advantage was not identified. Practical DRL's small advantage could not be attributed to training and was indeterminate once costs were charged. HARLF's meta-agent is trained on data that include the test period.

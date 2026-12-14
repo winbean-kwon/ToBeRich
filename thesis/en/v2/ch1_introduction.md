@@ -10,27 +10,27 @@ Surveys have found source code for few papers on RL for trading (Felizardo et al
 
 ## 1.2 Research questions
 
-For papers that propose an RL method for multi-asset portfolio allocation, we examine a reported advantage in three steps: whether the code released by the authors regenerates it, whether it exceeds equal weight under the same conditions, and whether it is actually due to training. The research questions are:
+For papers that propose an RL method for multi-asset portfolio allocation, we ask three questions of a reported advantage. The research questions are:
 
-- **RQ1 (availability).** For how many papers can a reproduction from the released code be attempted at all, and at which stage do the others drop out?
-- **RQ2 (reproduction).** When the released code is run under its own procedure, does it yield the reported values and support the paper's comparative claim?
-- **RQ3 (robustness).** For methods reproduced at least in part, does the advantage remain under a common protocol with correctly charged transaction costs, several test windows and seeds, and an equal-weight baseline?
+- **RQ1 (regeneration).** Does the code released by the authors regenerate the reported result? This includes how many papers can be attempted at all, and at which stage the others drop out.
+- **RQ2 (comparison with 1/N).** Does the result exceed an equal-weight portfolio of the same assets under the same conditions, with the cost charged correctly and with several test windows and seeds?
+- **RQ3 (source).** Is any remaining advantage due to training?
 
-The third step, whether an advantage is due to training, is addressed with diagnostics designed after the results were known, and is therefore exploratory. We ask, for example, whether a policy's weights change over time, and whether an untrained network with the same seed does as well.
+RQ3 is addressed with diagnostics chosen after earlier results were known, so it is exploratory. We ask, for example, whether a policy's weights change over time, and whether an untrained network with the same seed does as well.
 
 Answering these questions in order yields the main practical result of the thesis. Before a method can be compared with 1/N, the evaluation itself has to be valid. Costs must be charged as configured, the inputs must contain nothing from after each decision, and any rule in the environment that overrides the policy must be known. Adding this as a separate step gives a minimum checklist in four steps, proposed in Chapter 7: **(A)** can the result be regenerated, **(B)** is the evaluation valid, **(C)** is the method better than 1/N, and **(D)** is the advantage due to training.
 
 ## 1.3 Approach
 
-For RQ1, we collected 73 papers and followed each through fixed stages, from eligibility and code availability to execution and a reproduction verdict (the reproduction funnel; Section 4.2). Exits at the execution and compute stages are outcomes under our environment and time limits and are not counted as reproduction failures.
+For RQ1, we collected 73 papers and followed each through fixed stages, from eligibility and code availability to execution and a reproduction verdict (the reproduction funnel; Section 4.2). Exits at the execution and compute stages are outcomes under our environment and time limits and are not counted as reproduction failures. We then ran the official code of the twelve papers that reached the last stage (Table 4.3). What would count as a reproduction was fixed for each paper before its code was run (Section 4.3), and the code was changed only as far as needed to run it.
 
-For RQ2, we ran the official code of twelve papers (Table 4.3). What would count as a reproduction was fixed for each paper before its code was run (Section 4.3), and the code was changed only as far as needed to run it.
+For RQ2, we first checked, by injecting trades, whether three official environments charge the cost they are configured with, and whether the training signals of thirteen implementations (nine of them among the code bases we ran, and four others) respond to that cost. The FinRL agents were then retrained under a common protocol and compared with a daily-rebalanced equal-weight portfolio of the same assets. The protocol was later extended to two further reproduced methods.
 
-For RQ3, we first checked, by injecting trades, whether three official environments charge the cost they are configured with, and whether the training signals of thirteen implementations (nine of them among the code bases we ran, and four others) respond to that cost. The FinRL agents were then retrained under a common protocol and compared with a daily-rebalanced equal-weight portfolio of the same assets. The protocol was later extended to two further reproduced methods. Diagnostics of what the trained policies do were added afterwards and are labelled exploratory.
+For RQ3, we examined what the trained policies do, for example whether their weights change over time, whether an untrained network with the same seed does as well, and whether a rule in the environment explains the result.
 
 ## 1.4 Summary of findings
 
-Six of the twelve code bases we ran were not ahead of equal weight on the same assets in at least 80% of our runs. Of the six that were, three advantages came from sources other than training: a data misalignment, a sales rule hard-coded in the test environment, and a rule-based move to cash that equal weight matched. For the other three, the source was not identified. In none was an advantage shown to be due to training. Most of these problems were found by simple checks that run the released code without training a model again, and these checks form the four-step checklist of Chapter 7.
+Six of the twelve code bases we ran were ahead of equal weight on the same assets in at least 80% of our runs. For three of these six, the advantage came from sources other than training: a data misalignment, a sales rule hard-coded in the test environment, and a rule-based move to cash that equal weight matched. For the other three, the source was not identified. In none was an advantage shown to be due to training. Most of these problems were found by simple checks that run the released code without training a model again, and these checks form the four-step checklist of Chapter 7.
 
 Of the 73 papers, 41 exited at the code-availability stage, 34 of them because no official code could be found. Rechecking found code for a few on personal accounts of the authors, so this is an upper bound.
 

@@ -49,7 +49,7 @@ On the 69 public WaveCorr price files, the date-alignment check flagged the thre
 For each trading day, take the log return of the portfolio produced by the method under evaluation minus that of 1/N, and average it over the five seeds. These daily differences are added up within blocks of 21 trading days (about one month), so five one-year windows give 60 monthly values, Δ.
 
 - **Better:** the two-sided 95% t-interval of the mean block value lies above zero, and Δ averaged over seeds is positive in at least two thirds of the windows (four of five).
-- **Undetermined:** otherwise. This is not evidence that no advantage exists. If the mirror-image condition holds, the result is described as below 1/N. This side was not calibrated and is descriptive only.
+- **Not shown:** otherwise. This is not evidence that no advantage exists. If the mirror-image condition holds, the result is described as below 1/N. This side was not calibrated and is descriptive only.
 
 The difference in annual log growth, its interval and all window values are reported with the decision. The Sharpe ratio is secondary. Results are not combined into one score, and methods evaluated on different assets or dates are not ranked.
 
@@ -68,7 +68,7 @@ A decision rule can go wrong in two ways: it can declare a method better than 1/
 
 The rule used in Chapter 5 (four of five seeds) accepted up to 37.3% of portfolios without skill, far above 5%. This happens when all seeds hold the same portfolio; with a different portfolio for each seed it was 6–7%. The rule of Section A.4 with five windows accepted 1.8% and detected 87.6% of 5-point advantages, and five was the smallest number of windows tested (1, 3, 5, 8 and 12) that met both targets. On the actual price path, whose mean returns were not equalized, its acceptance was 3.0%.
 
-**Limits.** The simulation used one set of stocks, chosen with later information, one cost level and fully invested portfolios, and the added advantage was the same every day, which is easier to detect than most real advantages. For portfolios that hold cash or concentrate in a few stocks, acceptance stayed low (at most 2.1%), but a 5-point advantage was detected only 19% of the time with five windows. About 15 points per year was needed for 80% detection, so for such methods an undetermined result says little about smaller advantages.
+**Limits.** The simulation used one set of stocks, chosen with later information, one cost level and fully invested portfolios, and the added advantage was the same every day, which is easier to detect than most real advantages. For portfolios that hold cash or concentrate in a few stocks, acceptance stayed low (at most 2.1%), but a 5-point advantage was detected only 19% of the time with five windows. About 15 points per year was needed for 80% detection, so for such methods a result of "not shown" says little about smaller advantages.
 
 ## A.6 What is needed for version 1.0
 

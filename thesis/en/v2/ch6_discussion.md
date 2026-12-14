@@ -2,7 +2,7 @@
 
 ## 6.1 What the results show
 
-Advantages that could be traced lay in fixed allocations, the initial holding, hard-coded rules or misaligned inputs. None lay in period-by-period decisions. Table 6.1 lists the diagnosis for each judged code base. The cases are described in Chapters 3 to 5. The initial holding mattered in our own system but not in the published code bases tested (Appendix B.3).
+Advantages that could be traced lay in fixed allocations, the initial holding, hard-coded rules or misaligned inputs. None lay in period-by-period decisions. Table 6.1 lists the diagnosis for each judged code base. The cases are described in Chapters 3 to 5. The initial holding mattered in our own system but not in the published code bases tested (Appendix B.6).
 
 **Table 6.1.** Diagnostics of the source of an advantage for the judged code bases.
 

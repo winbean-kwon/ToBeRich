@@ -70,3 +70,13 @@
    - 5.8절 retained fraction 정의를 괄호 안에 추가
    - 부록 C.2: 긴 문단을 문단 + 새 표 C.1(누출 경로) + 두 문단으로 나눔. 그에 따라 기존 표 C.1 → C.2(앙상블 문턱), C.2 → C.3(4.7절 포함 논문). 4.7절 본문의 "Table C.2"/"표 C.2" → C.3
    - 부록 C.4 앙상블 둘째 문단의 "In an exploratory extension…"부터 끝까지를 C.8 끝 새 단락 "**After the paper's data, and other definitions of the index (exploratory).**"로 옮김. C.4에는 "Checks after the period of the paper's data, and with other definitions of the turbulence index, are reported in Appendix C.8." 한 문장만 남김
+
+11. 읽기 쉬움 수정 1·2·3·7·8번(영·한, 2026-12-14). 문장은 thesis/en/v2 md(한: ko/)에서 그대로 복사:
+   - 1.2절 연구 질문 전체 교체: RQ1 (regeneration) / RQ2 (comparison with 1/N) / RQ3 (source), 다음 문단 "RQ3 is addressed with diagnostics chosen after earlier results were known, so it is exploratory. …"
+   - 1.3절: RQ1 문단 끝에 12편 실행·판정 기준 문장을 옮겨 붙임, RQ2 문단 = 비용 점검·공통 규약(옛 RQ3 문단 앞부분), RQ3 문단 새로 씀("For RQ3, we examined what the trained policies do, …")
+   - 80% 문장을 긍정형으로: 초록, 1.4절, 5.9절, 7.1절 "Six … were ahead of … in at least 80% of our runs. For three of these six, …" / 한: "…앞섰다. 이 6편 가운데 3편…". 5.9절 각주 ᵃ 숫자 바꿈: "Five if Practical DRL is charged costs. Seven if AlphaMix+ …" / 한: "비용을 물리면 5편 … 앞섬으로 세면 7편"
+   - 5.1.2절 판정 규칙을 항목 셋(retains / loses / indeterminate)으로, 다음 문장 "The rule is loose. In a calibration it accepted up to 37% … (Appendix A.5)."
+   - 용어: 5.1.3절·표 5.3·5.5절 undetermined → inconclusive(한글판은 원래 '미정'이라 그대로). 부록 A.4 "Undetermined" → "Not shown" / 한 "판단 불가" → "보이지 않음", A.5 끝 같은 말 바꿈
+   - inertia/관성 삭제: 3.3절 H3 제목 "(small without damping)" / "(완화 없는 정책은 작다)", 부록 B 전체에서 "slow adjustment"/"천천히 조정"으로 풀어 씀
+   - 부록 B: 머리 문장에 B.6 추가. B.1 Data 문단에서 긴 학습 기간 문장을 빼고 바로 아래 새 단락 "**Training period.**". "Designs" 문단을 항목(Single PPO, v1–v4)으로, v1 항목에 β가 구간 추출 빈도로만 들어갔다는 설명 추가. B.3 H1 제목 "(slow adjustment)", H3 문장 "without damping". B.3의 "In published code"부터 끝까지를 새 절 "## B.6 Do policies trained with published code adjust slowly?"로 옮기고, 첫 단락·"Measure." 단락(α_eff 설명)을 새로 쓰고 소제목 셋(FinRL's portfolio-optimization environment / Restoring the cost gradient / WaveCorr and the original EIIE)을 붙임. 표 B.5 제목 괄호와 마지막 행 이름 바뀜
+   - 3.3절 끝·6.1절의 공개 코드 참조 (Appendix B.3) → (Appendix B.6)

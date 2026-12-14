@@ -27,11 +27,17 @@ To see whether reproduced methods exceed equal weight under fair conditions, the
 - **Baseline.** A daily-rebalanced equal-weight portfolio of all assets in the environment under the same cost. Monthly-rebalanced and buy-and-hold equal weight were used as sensitivity analyses.
 - **Training conditions.** (a) The original code; (b) retraining with the corrected cost at the configured rate (primary); (c) retraining at a higher rate (0.2%). Hyperparameters were not retuned.
 
-The measure Δ is the difference in annualized log growth between a policy and the baseline. A window counts as an *advantage* or a *disadvantage* when at least four of five seeds have Δ of the same sign, and as *indeterminate* otherwise. A method *retains* its advantage if W0 and at least two of the three windows are advantages, *loses* it if W0 or at least half of the windows are disadvantages, and is *indeterminate* otherwise. A method whose median |Δ| across seeds is below 2 percentage points per year in every window is also marked *small difference*. This label does not affect the classification. In a calibration (Appendix A.5), the rule requiring four of five seeds accepted up to 37% of portfolios without skill. A stricter rule could only make an advantage harder to establish, so it would not turn any result below into a retained advantage.
+The measure Δ is the difference in annualized log growth between a policy and the baseline. Each window is an *advantage* if at least four of five seeds have Δ > 0, a *disadvantage* if at least four have Δ < 0, and *indeterminate* otherwise. A method
+
+- *retains* its advantage if W0 is an advantage and so is W1 or W2,
+- *loses* it if W0 is a disadvantage, or if two or more of the three windows are disadvantages,
+- is *indeterminate* otherwise.
+
+A method whose median |Δ| across seeds is below 2 percentage points per year in every window is also marked *small difference*. This label does not affect the classification. The rule is loose. In a calibration it accepted up to 37% of portfolios without skill (Appendix A.5). A stricter rule could only make an advantage harder to establish, so it would not turn any result below into a retained advantage.
 
 ### 5.1.3 Effect sizes
 
-After the classifications were known, we added 95% intervals for the FinRL differences from daily equal weight in Sharpe ratio (ΔSR) and annualized log growth (ΔG), averaged over windows and seeds. As an equivalence margin we used the smallest advantage over the index that the original FinRL paper presents (δ_G = 2.36 percentage points per year, δ_SR = 0.09). A difference smaller than this is treated as no difference. A result is *superior* or *inferior* if the adjusted p-value is below 0.05, *equivalent* if the interval lies within the margin, and *undetermined* otherwise (method in Appendix C.12).
+After the classifications were known, we added 95% intervals for the FinRL differences from daily equal weight in Sharpe ratio (ΔSR) and annualized log growth (ΔG), averaged over windows and seeds. As an equivalence margin we used the smallest advantage over the index that the original FinRL paper presents (δ_G = 2.36 percentage points per year, δ_SR = 0.09). A difference smaller than this is treated as no difference. A result is *superior* or *inferior* if the adjusted p-value is below 0.05, *equivalent* if the interval lies within the margin, and *inconclusive* otherwise (method in Appendix C.12).
 
 ### 5.1.4 Exploratory analyses
 
@@ -92,10 +98,10 @@ None of the four algorithms retained an advantage over equal weight. Two lost it
 |---|---|---|---|---|
 | A2C | −0.58 (−0.68, −0.48) | Inferior | −10.7 (−11.8, −9.6) | Inferior |
 | PPO | −0.66 (−0.77, −0.54) | Inferior | −12.3 (−13.5, −11.1) | Inferior |
-| DDPG | +0.02 (−0.04, +0.08) | Undetermined | +0.06 (−0.9, +1.0) | Equivalent |
-| TD3 | +0.01 (−0.06, +0.08) | Undetermined | −0.18 (−1.4, +1.0) | Equivalent |
+| DDPG | +0.02 (−0.04, +0.08) | Inconclusive | +0.06 (−0.9, +1.0) | Equivalent |
+| TD3 | +0.01 (−0.06, +0.08) | Inconclusive | −0.18 (−1.4, +1.0) | Equivalent |
 
-A2C and PPO are inferior to equal weight on both measures. For DDPG and TD3, the difference in log growth lies within the equivalence margin and the Sharpe difference is undetermined. Daily returns of every FinRL run correlated 0.982–0.998 with those of equal weight.
+A2C and PPO are inferior to equal weight on both measures. For DDPG and TD3, the difference in log growth lies within the equivalence margin and the Sharpe difference is inconclusive. Daily returns of every FinRL run correlated 0.982–0.998 with those of equal weight.
 
 The equivalence holds only for this setting (28 assets, 0.1% cost), where it follows from the weight range described in Section 5.4.
 
@@ -152,6 +158,6 @@ Table 5.4 brings together, for all twelve judged papers, the comparison of our r
 | AlphaMix+ (2021, 2020, 2019) | 1/5, 1/5, 3/5 | None; daily | No | — |
 | FinRL (A2C, PPO, DDPG, TD3) | 1/5, 2/5, 3/5, 3/5 | None; daily | No | — |
 
-ᵃ Seven if Practical DRL is charged costs. Five if AlphaMix+ is compared with 1/N bought and held (seed means), if the later revision of MARS by its authors is judged on return, or if FinRL counts as ahead when a majority of runs is ahead for two of its four algorithms. Several changes together could move it further.
+ᵃ Five if Practical DRL is charged costs. Seven if AlphaMix+ is compared with 1/N bought and held (seed means), if the later revision of MARS by its authors is judged on return, or if FinRL counts as ahead when a majority of runs is ahead for two of its four algorithms. Several changes together could move it further.
 
-Six papers were not ahead of equal weight in at least 80% of our runs. With any single change of rule, this number lies between five and seven.ᵃ Each of the other six left a question open that its return alone could not answer. Margin Trader can trade long and short, and the Relation-Aware Transformer can sell short, whereas their 1/N cannot. Costs and metrics differ between papers, so the rows are not a ranking. An open question does not mean that an advantage is spurious, and "No" does not mean that no advantage exists.
+Six papers were ahead of equal weight in at least 80% of our runs. With any single change of rule, this number lies between five and seven.ᵃ Each of these six left a question open that its return alone could not answer. Margin Trader can trade long and short, and the Relation-Aware Transformer can sell short, whereas their 1/N cannot. Costs and metrics differ between papers, so the rows are not a ranking. An open question does not mean that an advantage is spurious, and "No" does not mean that no advantage exists.
