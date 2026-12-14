@@ -530,6 +530,9 @@ for x in out:
 for i, m in enumerate(FLOATS):
     KEYS[m] = re.sub(r'<[^>]+>', '', FLOATS[m][0][0])[:60] or 'figure %d' % (i + 1)
 PLACE_FILE = os.environ.get('PLACE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wide_place_%s.json' % LANG)
+FLOAT_MODE = os.environ.get('SECTION_SPAN') is None   # default: wide blocks are floats at the page top
+if FLOAT_MODE and not os.environ.get('PLACE'):
+    PLACE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'float_place_%s.json' % LANG)
 PLACE = json.load(open(PLACE_FILE)) if os.path.exists(PLACE_FILE) else {}
 ONLY = os.environ.get('ONLY_FIRST')            # used by layout_wide.py: include only the first n wide blocks
 at = {}
@@ -548,7 +551,19 @@ for i, x in enumerate(base + ['']):
             j = list(FLOATS).index(m)
             grp[0] = re.sub(r'^(<w:p\b[^>]*>(?:<w:pPr>.*?</w:pPr>)?)', r'\1<w:bookmarkStart w:id="%d" w:name="W%d"/><w:bookmarkEnd w:id="%d"/>' % (95000 + j, j, 95000 + j), grp[0], count=1, flags=re.S)
         grp = [_keep_together(g) if g.startswith('<w:tbl>') else g for g in grp]
-        spaced += [SPAN_ON] + (lead if n == 0 else []) + grp + [SPAN_OFF]
+        if FLOAT_MODE:
+            # Floating box pinned to the top of the page, text wraps above/below only: the column text is never
+            # split by the block, it runs down the left column and continues at the top of the right column.
+            # Blocks anchored at the same paragraph are stacked in one box so they never overlap.
+            if lead:
+                spaced.append(lead.pop())
+            if n == 0:
+                stack = []
+            stack += ([] if n == 0 else ['<w:p><w:pPr><w:spacing w:before="0" w:after="200"/></w:pPr></w:p>']) + grp
+            if n == len(at[i]) - 1:
+                spaced.append(float_table(stack, 'top'))
+        else:
+            spaced += [SPAN_ON] + (lead if n == 0 else []) + grp + [SPAN_OFF]
     if os.environ.get('BOOKMARKS') and x.startswith('<w:p>') or os.environ.get('BOOKMARKS') and x.startswith('<w:p '):
         x = re.sub(r'^(<w:p\b[^>]*>(?:<w:pPr>.*?</w:pPr>)?)', r'\1<w:bookmarkStart w:id="%d" w:name="P%d"/><w:bookmarkEnd w:id="%d"/>' % (90000 + i, i, 90000 + i), x, count=1, flags=re.S)
     spaced.append(x)
