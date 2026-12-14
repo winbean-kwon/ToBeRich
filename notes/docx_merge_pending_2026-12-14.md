@@ -19,3 +19,19 @@
    - 2.3절: "Because there is no established benchmark for this, we fixed our own stages and criteria before running each code (Chapter 4)." 삭제 / 한: "이런 평가를 위한 정해진 벤치마크가 없으므로, … 직접 정했다(4장)." 삭제
    - 4.7절: "This describes only the sample." 삭제 / 한: "이 비율은 이 표본에만 해당한다." 삭제
    - 7.1절 Scope 끝: "Our own system, which motivated the study … (+2.03%)." 삭제 / 한: "이 연구의 동기가 된 우리 시스템 … 뒤졌다." 삭제
+
+4. 부록 B 전면 교체(영·한): 본문이 쓰는 내용만 남겨 다섯 절로 다시 씀. 외부 docx의 부록 B는 thesis/en/v2/appendix_B_author_system.md(한: ko/appendix_B_author_system_KO.md) 전체로 바꿔 넣는다.
+   - 새 구성: B.1 The system and its design(옛 B.3을 요약, 표 B.1 = 옛 표 B.4 설계표, 표 B.2 = 옛 표 B.3 에이전트표), B.2 Where the performance comes from(옛 B.4, 표 B.3), B.3 The evaluation start state(옛 B.5, 표 B.4·B.5; '56편 읽기' 단락과 B.9 참조 문장 삭제), B.4 Statistical uncertainty(옛 B.7; 한계 문단의 '연구자 한 명' 구절 삭제), B.5 Further checks(옛 B.8 중 생존 편향·미지 구간 단락만)
+   - 삭제: 옛 B.1(관련 연구), B.2(주식 예측), B.3 세부 서술, B.6, B.9, B.10(실계좌), B.11
+   - 본문 참조 번호: 3장·6장의 부록 B.3→B.1, B.5→B.3, B.7→B.4, B.8→B.5. 3장 첫 상자 "The development of the system and the remaining checks are given in Appendix B." → "Further details of the system are given in Appendix B." / 한: "시스템의 세부 사항은 부록 B에 있다." 3.1절 끝 "…described in Appendix B[+.1+]." / 한: "…부록 B[+.1+]에 있다."
+   - 1.6절: "Appendix B [-the development and further checks of-]{+further details of+} our own system" / 한: "부록 B는 우리 시스템의 [-개발 과정과 추가 점검-]{+세부 사항+}"
+   - 2.3절 끝 "Related work on hierarchical RL … Appendix B.1." 삭제 / 한: "우리 시스템에만 해당하는 … 부록 B.1에서 다룬다." 삭제
+   - 참고문헌에서 더는 인용되지 않는 12개 삭제: Cuturi & Blondel 2017, Fan & Shen 2024, Hu 2022, Ke 2017, Kim 2022, Liu 2024, Mysore 2021, Nie 2023, Sutton 1999, Tavenard 2020, Wang et al. 2021, Zha 2022. (Schulman et al. 2017은 새 B.1에서 PPO에 인용)
+
+5. 부록 C 문장 정리(영·한):
+   - C.3 첫 문장: "These details supplement Section 5.4[- and were obtained after the outcomes were known-]." / 한: "5.4절을 보충하는 세부[-이며, 결과를 안 뒤에 얻었-]다."
+   - C.4 MARS 항목: "With the code [-as of-]{+released at+} publication, …" "[-With the later revision by the authors, reported alongside,-]{+With the code as later updated by the authors,+} seven and eight of ten did." / 한: "[-출판 시점 코드로는-]{+논문 출판 때 공개된 코드로는+}", "[-함께 보고하는 저자의 이후 수정판으로는-]{+저자들이 나중에 고친 코드로는+}"
+   - C.6: "Markowitz Meets Bellman [-was to be registered separately if time allowed, and time did not allow-]{+was not extended for lack of time+}." / 한: "Markowitz Meets Bellman은 [-시간이 되면 따로 등록하기로 했는데 시간이 되지 않았다-]{+시간이 부족해 넓히지 못했다+}."
+   - C.11 실행 규칙: "…a budget of 48 hours of compute[-, 8 hours of human time-] and 20 GB of disk. [-Human time was not recorded, so only compute time is reported.-] Papers were started in their random order. [-Screening and execution of further records continue under the same rules.-]" (한글 같은 취지)
+   - 표 C.2 제목: "[-Final status-]{+Status+} of the included papers of Section 4.7[- (7 December 2026)-]." / 한: "4.7절에 포함된 논문의 [-최종 -]상태[-(2026년 12월 7일)-]."
+   - C.12 "Ensemble strategy" 단락 삭제(C.4와 중복) / 한: "앙상블 전략" 단락 삭제
