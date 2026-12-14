@@ -17,6 +17,13 @@ if KO:
 TITLE = 'Beyond the Reported Sharpe Ratio: Reproducing Reinforcement-Learning Portfolio Methods from Their Official Code'
 SHORT = 'Beyond the Reported Sharpe Ratio'
 AUTHOR = 'Seungbin Kwon'
+# Cover details (advisor, period, team members with student IDs, e-mails and phones) live in an untracked local file,
+# so personal data never reach the repository. Without it the cover keeps only the author's name.
+_INFO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cover_info.local.json')
+INFO = json.load(open(_INFO, encoding='utf-8')) if os.path.exists(_INFO) else {}
+AUTHORS = INFO.get('authors', [AUTHOR])
+AUTHOR_LINE = ', '.join(AUTHORS)
+AUTHOR_REF = AUTHORS[0] if len(AUTHORS) == 1 else ', '.join(AUTHORS[:-1]) + ' and ' + AUTHORS[-1]
 VENUE = 'Graduation Project Final Report, Hanyang University, 2026'
 SUMMARY_EN = ("Portfolio methods based on reinforcement learning (RL) are often reported to beat market indices. We ask "
            "whether the official code regenerates the reported result, whether the result exceeds an equal-weight (1/N) "
@@ -31,7 +38,7 @@ L = dict(abs_md='## Abstract', ch1='# Chapter 1.', abs_head='ABSTRACT', ccs_head
          reffmt_head='ACM Reference format:', ref_head='REFERENCES', table='**Table ', figure='**Figure', notes='*Notes.*',
          ccs='• Computing methodologies → Reinforcement learning; • General and reference → Evaluation; • Applied computing → Economics',
          kw='reinforcement learning, portfolio allocation, reproducibility, equal-weight benchmark, transaction costs, evaluation checklist',
-         reffmt='%s. 2026. %s. %s.' % (AUTHOR, TITLE, VENUE), venue=VENUE, short=SHORT, title=TITLE)
+         reffmt='%s. 2026. %s. %s.' % (AUTHOR_REF, TITLE, VENUE), venue=VENUE, short=SHORT, title=TITLE)
 if KO:
     KTITLE = '보고된 샤프 지수 너머: 강화학습 포트폴리오 방법을 공식 코드로 재현하기'
     SUMMARY = ('강화학습(RL) 포트폴리오 방법이 시장 지수보다 낫다는 보고가 자주 나온다. 이 연구는 세 가지를 묻는다. 저자의 공식 코드를 돌리면 '
@@ -43,7 +50,7 @@ if KO:
     L.update(abs_md='## 초록', ch1='# 1장 ', abs_head='초록', ccs_head='CCS 분류', kw_head='키워드', reffmt_head='인용 형식:',
              ref_head='참고문헌', table='**표 ', figure='**그림', notes='*주.*',
              kw='강화학습, 포트폴리오 배분, 재현성, 동일 비중 벤치마크, 거래 비용, 평가 점검표',
-             reffmt='%s. 2026. %s. 졸업프로젝트 최종 보고서, 한양대학교 데이터사이언스대학.' % (AUTHOR, KTITLE),
+             reffmt='%s. 2026. %s. 졸업프로젝트 최종 보고서, 한양대학교 데이터사이언스대학.' % (AUTHOR_REF, KTITLE),
              venue='졸업프로젝트 최종 보고서, 한양대학교, 2026', short='보고된 샤프 지수 너머', title=KTITLE)
     TITLE = KTITLE
 
@@ -487,16 +494,40 @@ def fill_cell(xml, label, value, justify=False):
     raise SystemExit('cover cell not found: ' + label)
 cover = fill_cell(cover, 'Title', TITLE)
 cover = fill_cell(cover, 'Summary', SUMMARY, justify=True)
-# name: first empty row of the second table, first cell
+def set_cell(tc, value):
+    """replace the runs of the cell's paragraph (e.g. a red placeholder) by one run of value"""
+    i = tc.index('<w:p')
+    j = tc.rfind('</w:p>')
+    head = re.match(r'<w:p\b[^>]*>(?:<w:pPr>.*?</w:pPr>)?', tc[i:], re.S).group(0)
+    return tc[:i] + head + run(value, sz=20) + tc[j:]
+def fill_row(xml, label, value):
+    for r in re.findall(r'<w:tr[ >].*?</w:tr>', xml, re.S):
+        tcs = re.findall(r'<w:tc>.*?</w:tc>', r, re.S)
+        if len(tcs) >= 2 and ''.join(re.findall(r'<w:t[^>]*>([^<]*)</w:t>', tcs[0])).startswith(label):
+            return xml.replace(r, r.replace(tcs[1], set_cell(tcs[1], value), 1), 1)
+    raise SystemExit('cover cell not found: ' + label)
+if INFO.get('advisor'):
+    cover = fill_row(cover, 'Advisor', INFO['advisor'])
+if INFO.get('period'):
+    cover = fill_row(cover, 'Period', INFO['period'])
+# members: one row of the second table per member (name, department, student ID, e-mail, phone)
+members = INFO.get('members') or [{'name': AUTHOR}]
 t2 = re.findall(r'<w:tbl>.*?</w:tbl>', cover, re.S)[1]
-r2 = re.findall(r'<w:tr[ >].*?</w:tr>', t2, re.S)[1]
-c1 = re.findall(r'<w:tc>.*?</w:tc>', r2, re.S)[0]
-pos = c1.rfind('</w:p>')
-cover = cover.replace(t2, t2.replace(r2, r2.replace(c1, c1[:pos] + run(AUTHOR, sz=20) + c1[pos:], 1), 1), 1)
+rows = re.findall(r'<w:tr[ >].*?</w:tr>', t2, re.S)[1:]
+assert len(rows) >= len(members), 'cover table has fewer rows than members'
+new_t2 = t2
+for r, m in zip(rows, members):
+    tcs = re.findall(r'<w:tc>.*?</w:tc>', r, re.S)
+    nr = r
+    for tc, key in zip(tcs, ['name', 'department', 'student_id', 'email', 'phone']):
+        if m.get(key):
+            nr = nr.replace(tc, set_cell(tc, m[key]), 1)
+    new_t2 = new_t2.replace(r, nr, 1)
+cover = cover.replace(t2, new_t2, 1)
 
 title_xml = '<w:p><w:pPr><w:pStyle w:val="Titledocument"/></w:pPr>%s</w:p>' % run(TITLE)
 author_xml = ('<w:p><w:pPr><w:pStyle w:val="Authors"/><w:jc w:val="center"/></w:pPr>%s<w:r><w:br/></w:r>%s<w:r><w:br/></w:r>%s</w:p>'
-              % (run(AUTHOR), run('College of Data Science, Hanyang University', sz=20), run('Seoul, Republic of Korea', sz=20)))
+              % (run(AUTHOR_LINE), run('College of Data Science, Hanyang University', sz=20), run('Seoul, Republic of Korea', sz=20)))
 end_title = '<w:p><w:pPr><w:pStyle w:val="Authors"/><w:spacing w:before="0" w:after="0"/>%s</w:pPr></w:p>' % SECT_TITLE
 
 # acknowledgments: copy the template's paragraphs verbatim
