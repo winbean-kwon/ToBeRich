@@ -88,3 +88,7 @@
      한: "[-F1을 통과하지 못한 44편 중 4편(…)에서 공식 코드를 찾았다.-]{+처음 F1 판정에서 공식 코드가 없다고 본 44편 중 4편(…)에서 다시 찾아 공식 코드를 발견했다.+}"
    - Results 끝 문장: "None of the 10 sampled [-passes was overturned-]{+papers that the first judgment had passed changed its judgment+} (0/10; …"
      한: "[-표본으로 뽑은 통과 10편 중 뒤집힌 것은-]{+처음 판정에서 통과로 보고 표본으로 뽑은 10편 중 판정이 바뀐 것은+} 없었다(0/10; …"
+
+13. 부록 C.1 "Consequence for Table 4.2" 끝 문장(영·한, 2026-12-14): F7에 이른 1편의 이름과 판정을 밝힘
+   - "…one (FRONTIER) at F6, and one[- reached F7 (Table 4.3)-]{+, Markowitz Meets Bellman, was run to a verdict (partially reproduced; Table 4.3, note e)+}."
+     한: "…1편(FRONTIER)은 F6에서 빠졌[-고, 1편은 F7에 이르렀다(표 4.3)-]{+다. 나머지 1편(Markowitz Meets Bellman)은 판정까지 진행해 부분 재현으로 판정했다(표 4.3, 주 e)+}."
