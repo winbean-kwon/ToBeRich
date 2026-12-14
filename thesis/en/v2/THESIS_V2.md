@@ -132,7 +132,9 @@ Whether this was a coincidence of one period was then tested with three pre-spec
 - **H2 (follows the market just after the start).** The effect follows the equal-weight return of the first days of the evaluation. *Supported, $r = 0.861$ over 34 four-week windows* (details in Appendix B.3).
 - **H3 (small without inertia).** For three policies without damping (single PPO, EIIE and LSRE-CAAN), the effect is smaller than for the damped agent in at least five of six comparisons. *Supported, 6 of 6.*
 
-The start-state effect therefore does not always favour the policy. It raises performance when the market rises just after the start and lowers it when the market falls, and it grows the more slowly the policy moves. In our validation and test periods the market rose early, which added several percentage points. The same test was applied to three published code bases (four implementations): the EIIE and EI3 agents of FinRL's portfolio-optimization environment (code different from the FinRL agents of Chapter 5), WaveCorr and the original EIIE code. Their trained policies had no inertia, and the effect was about the cost of the first rebalancing (Appendix B.3). The Relation-Aware Transformer could not be measured within the available compute. The other judged code bases were not tested, because each would need its own retraining or saved models. The effect can be large only for policies that move slowly towards their targets.
+The start-state effect therefore does not always favour the policy. It raises performance when the market rises just after the start and lowers it when the market falls, and it grows the more slowly the policy moves. In our validation and test periods the market rose early, which added several percentage points.
+
+Published policies could have the same problem if they also move slowly towards their targets. We tested three code bases: FinRL's portfolio-optimization environment with its EIIE and EI3 agents (a different code path from the FinRL agents of Chapter 5), WaveCorr, and the original EIIE code. None of the trained policies moved slowly, and the start changed their results by about the cost of the first rebalancing (Appendix B.3). The Relation-Aware Transformer could not be measured within the available compute. The other judged code bases were not tested, because each would need its own retraining or saved models. The effect can be large only for policies that move slowly towards their targets.
 
 ## 3.4 The unseen period
 
@@ -230,7 +232,7 @@ Table 4.2 and Figure 4.1 give the first stage at which each paper exited.
 
 **Figure 4.1.** Reproduction funnel: number of papers by the first stage at which they exited (n = 73).
 
-The most common outcome was that no official code was found. Excluding the five papers added because their code was known, 40 of 68 papers (59%; 95% Wilson (1927) interval 47–70%) exited at F1, 34 of them because no official code was found. Of the 27 papers that passed F1, 12 reached a verdict. A second search of the papers that had not passed F1 found code for five more, none linked from its paper. They were taken through the later stages and are included in the table (Appendix C.1). "No official code found" is therefore an upper bound.
+The most common outcome was that no official code was found. Of all 73 papers, 41 exited at F1. The rate below leaves out the five papers added because their code was already known. Of the other 68, 40 (59%; 95% Wilson (1927) interval 47–70%) exited at F1, 34 of them because no official code was found. Of the 27 papers that passed F1, 12 reached a verdict. A second search of the papers that had not passed F1 found code for five more, none linked from its paper. They were taken through the later stages and are included in the table (Appendix C.1). "No official code found" is therefore an upper bound.
 
 ## 4.5 Reproduction verdicts
 
@@ -345,7 +347,7 @@ Of the 169 records that passed S1 and whose full text we could read, 7 linked au
 
 **Execution rules.** For each paper, the proposed method's Sharpe ratio in its first out-of-sample table was compared with ours: reproduced if within 0.10, partially reproduced if within 0.25, otherwise not reproduced. One benchmark without learning was used to check that the data match. A paper over the budget (48 hours of compute) or not runnable without changing the method has no verdict (details in Appendix C.11).
 
-**What this sample shows.** Of the seven included papers, three reached a verdict, and none of the three was reproduced (Gurgul et al., 2026; Pavithra and Vijayashree, 2026b; Qiu et al., 2021). The other four reached no verdict: one could not be run without changing the method, one reports no out-of-sample value of its own, and two exceeded the compute budget. Three verdicts are too few to estimate a reproduction rate. The status of each paper is given in Table C.2, and details of the first executed paper in Appendix C.11.
+**What this sample shows.** Of the seven included papers, three reached a verdict, and none of the three was reproduced (Gurgul et al., 2026; Pavithra and Vijayashree, 2026b; Qiu et al., 2021). The other four reached no verdict: one could not be run without changing the method, one reports no out-of-sample value of its own, and two exceeded the compute budget. Three verdicts are too few to estimate a reproduction rate. The status of each paper is given in Table C.3, and details of the first executed paper in Appendix C.11.
 
 # Chapter 5. Reevaluation of official code
 
@@ -386,7 +388,7 @@ After the classifications were known, we added 95% intervals for the FinRL diffe
 
 Two further analyses were made after the confirmatory results. First, we examined what the trained policies do: whether actions are stuck at the ends of the allowed range, how much the weights change from day to day, and how the policy differs from an untrained one with the same seed. Second, we changed one documented element of the released code (such as a hard-coded threshold or the date alignment of an input file) and compared it with the unchanged code using Welch (1947) intervals.
 
-## 5.2 Do the implementations charge the configured transaction cost? (checklist B2)
+## 5.2 Do the implementations charge the configured transaction cost?
 
 Table 5.1 gives the result of question (1) for the official environments of DeepAries, AlphaMix+ and FinRL. MARS was not checked.
 
@@ -400,9 +402,9 @@ Table 5.1 gives the result of question (1) for the official environments of Deep
 
 The DeepAries deviation changed annual log growth by less than 0.12 percentage points for every seed, so it does not explain the DeepAries reproduction gap.
 
-**Does the training signal respond to the cost? (pre-registered)** Of thirteen implementations from eight code lineages, nine had a training signal that responded to the cost (listed in Appendix C.12). Nine of the thirteen are among the twelve judged code bases. The other three judged code bases (Adaptive DDPG, Practical DRL and HARLF) configure no transaction cost, so the check does not apply to them. The remaining four (TradeMaster, the PGPortfolio fork of Li (2024), EarnMore and MASA) are official implementations added to widen the check, which needs no training. In four it did not: three (the FinRL portfolio environment, AlphaMix+ and EarnMore (Zhang et al., 2024)) deduct the cost neither in training nor in evaluation, and one (MASA) deducts it in evaluation but not in training. The check shows whether the training signal responds to the cost. Whether the trained policy trades less is a separate question.
+**Does the training signal respond to the cost? (pre-registered)** We checked the nine judged code bases that configure a transaction cost. Adaptive DDPG, Practical DRL and HARLF configure none. Because the check needs no training, we added four further official implementations: TradeMaster, the PGPortfolio fork of Li (2024), EarnMore and MASA. Of the nine judged code bases, seven had a training signal that responded to the cost, and two, the FinRL portfolio environment and AlphaMix+, did not. Of the four added implementations, TradeMaster and the PGPortfolio fork responded, and EarnMore (Zhang et al., 2024) and MASA did not. FinRL, AlphaMix+ and EarnMore deduct the cost neither in training nor in evaluation. MASA deducts it in evaluation only. The implementations that responded are listed in Appendix C.12. The check shows whether the training signal responds to the cost. Whether the trained policy trades less is a separate question.
 
-## 5.3 FinRL under the common protocol (checklist C1, C2)
+## 5.3 FinRL under the common protocol
 
 Each FinRL algorithm was retrained with five seeds in three one-year windows, starting from cash and charged 0.1% under the corrected cost calculation (Table 5.2, Figure 5.1).
 
@@ -423,9 +425,9 @@ None of the four algorithms retained an advantage over equal weight. Two lost it
 
 **Two further methods.** Under a separate pre-registration, the protocol was extended to Practical DRL and to WaveCorr on date-aligned data (Appendix C.6). Practical DRL was indeterminate in each of three windows, with differences below 2 percentage points per year. WaveCorr exceeded equal weight only in the original test period and fell behind it in the two earlier windows (about 2010–2011 and 2012–2013), so it was classified as having lost its advantage. Each window is trained only on data before it, so the earlier windows have less training data, and the result cannot separate dependence on the original test period from the shorter training data.
 
-## 5.4 What the FinRL policies do (exploratory; checklist D1, D3; details in Appendix C.3)
+## 5.4 What the FinRL policies do (exploratory)
 
-**Fixed portfolios (DDPG, TD3).** In every stored DDPG and TD3 evaluation run, every action lay on the boundary of the action space, and the target weights were identical on every day after the first. The policies had become fixed-weight portfolios that do not respond to their inputs. Because the environment passes actions in [0, 1] through a softmax, each of 28 weights is confined to [1.34%, 9.15%], so such a portfolio differs only moderately from equal weight. Untrained policies with the same seeds did not show this pattern, so the fixed portfolios arise during training.
+**Fixed portfolios (DDPG, TD3).** In every stored DDPG and TD3 evaluation run, every action lay on the boundary of the action space, and the target weights were identical on every day after the first. The policies had become fixed-weight portfolios that do not respond to their inputs. Because the environment passes actions in [0, 1] through a softmax, each of 28 weights is confined to [1.34%, 9.15%], so such a portfolio differs only moderately from equal weight. Untrained policies with the same seeds did not show this pattern, so the fixed portfolios arise during training. Further details of these diagnostics are given in Appendix C.3.
 
 **An untrained policy (PPO).** The distribution of PPO actions matched that of the library's initial policy (mean action 0.314 against a theoretical 0.316), and untrained policies with the same seeds gave the same summary statistics to within 10⁻⁶. Training moved the PPO policy negligibly from its initialization.
 
@@ -433,7 +435,7 @@ None of the four algorithms retained an advantage over equal weight. Two lost it
 
 **Relation to the reproduced claim.** In the paper's window, a deterministic PPO policy that is in effect daily-rebalanced equal weight earns 36.78% per year at zero cost, above the Dow Jones Industrial Average (34.07%) and within the tolerance band of the reported PPO value. The paper's comparison does not include equal weight. The reproduced advantage over the index is therefore consistent with an allocation close to equal weight having outperformed the index in that year. This uses the same model and window and so is not an independent test.
 
-## 5.5 Effect sizes and detectable differences (checklist C2)
+## 5.5 Effect sizes and detectable differences
 
 **Table 5.3.** FinRL against daily-rebalanced equal weight, 0.1% cost (95% intervals).
 
@@ -448,7 +450,7 @@ A2C and PPO are inferior to equal weight on both measures. For DDPG and TD3, the
 
 The equivalence holds only for this setting (28 assets, 0.1% cost), where it follows from the weight range described in Section 5.4.
 
-## 5.6 A policy that holds what it buys on the first day (exploratory; checklist step D)
+## 5.6 A policy that holds what it buys on the first day (exploratory)
 
 The same pattern appeared in a stronger form in Markowitz Meets Bellman. No rule in its code forces purchases or sales. The pattern comes from what the policy learned and from how the environment trades. The environment trades whole shares. An action of +1 for a stock means "buy as many shares as allowed" and −1 means "sell all shares held". The trained policy gave the same action every day whatever its input, +1 for some stocks and −1 for the others. On the first day it therefore bought the "+1" stocks, in the order of the environment's columns, until the cash ran out. From then on there was no cash left to buy more, and the "−1" stocks were never held, so every later action left the portfolio unchanged. In effect, the policy bought on the first day and held.
 
@@ -456,13 +458,13 @@ Reevaluating the released checkpoint reproduced exactly the curve of account val
 
 Which stocks were bought, and how many shares, was thus set by the column order and the remaining cash. Market data played no part. Reordering the columns alone gave Sharpe ratios from 1.24 to 1.96, and none of the 120 orderings exceeded equal weight of the same stocks (2.00). Training produced only a fixed sign, buy or sell, for each stock. Untrained policies of the same architecture also gave actions of ±1 but kept trading for 43 to 382 days (Appendix C.12). The ensemble strategy and Margin Trader, which also trade in shares, did not show this pattern.
 
-## 5.7 The ensemble strategy and its turbulence rule (exploratory; checklist D2)
+## 5.7 The ensemble strategy and its turbulence rule (exploratory)
 
 The ensemble strategy moves to cash when a market turbulence index exceeds a threshold. In the released code the threshold is 140 and is overwritten to 100 and then 90 in later trading periods. With five runs per condition, using 140 throughout lowered the mean Sharpe ratio from 1.01 to 0.79 (difference −0.22; Welch 95% interval −0.44 to −0.003), weak evidence of sensitivity to the threshold, and disabling the rule lowered it to 0.27. The quantile-based rule that the authors added later gave 0.79, which could not be distinguished from the released code. No variant approached the reported value of 1.30 (Appendix C.8).
 
 Against daily-rebalanced equal weight of the same stocks under the same cost, all five runs had a higher Sharpe ratio (mean 1.01 against 0.44). The difference came from early 2020. Between 19 February and 12 May 2020, equal weight lost 17.9% while each run lost less than 0.5%, consistent with the move to cash. Equal weight with the same turbulence rule and no RL policy reached 1.19, at least as high as every run (1.18 at most). Over this period, the learned policy was not distinguishable from the rule alone. The thresholds are hard-coded and the paper does not say how they were chosen, so this is not an out-of-sample comparison. Further checks are in Appendix C.8.
 
-## 5.8 The source of WaveCorr's advantage (exploratory; checklist B1)
+## 5.8 The source of WaveCorr's advantage (exploratory)
 
 After WaveCorr's verdict we examined its five runs. The order of analyses was chosen as results became known.
 
@@ -470,7 +472,7 @@ After WaveCorr's verdict we examined its five runs. The order of analyses was ch
 
 **A data misalignment.** The released loader joins the fifty price files by row position and does not match their dates. Two files in our run lack three trading days in May 2006, so from then on their rows carry dates three trading days later than the other 48. As a result, the inputs for these two stocks contain their returns on the very day the other 48 stocks' rewards are earned (correlation with the other stocks' mean return 0.47 and 0.55, against 0.01–0.03 when aligned). This is a form of data leakage, information from after the decision entering the inputs (Kapoor and Narayanan, 2023).
 
-**Evaluation with aligned inputs.** Restoring the trained networks and changing only the inputs of the two misaligned stocks so that they carry the same dates as the others, without retraining, removed the advantage over equal weight (median retained fraction −0.02; Sharpe ratios 0.12–0.23 against 1.39–1.95 with the original inputs and 0.24 for equal weight on the original data). The same shift applied to the two most heavily weighted aligned stocks retained 0.63–0.76 of the advantage, so part of the fall may reflect sensitivity to changed inputs rather than to the leaked information alone.
+**Evaluation with aligned inputs.** Restoring the trained networks and changing only the inputs of the two misaligned stocks so that they carry the same dates as the others, without retraining, removed the advantage over equal weight (median retained fraction −0.02, where the retained fraction is the advantage over equal weight in annual log growth with aligned inputs divided by that with the original inputs; Sharpe ratios 0.12–0.23 against 1.39–1.95 with the original inputs and 0.24 for equal weight on the original data). The same shift applied to the two most heavily weighted aligned stocks retained 0.63–0.76 of the advantage, so part of the fall may reflect sensitivity to changed inputs rather than to the leaked information alone.
 
 **Retraining on aligned data.** Under a pre-specified protocol, we retrained with the released code and hyperparameters on data in which only the two files were aligned by date. The mean test Sharpe ratio was 0.24 (seeds 0.12–0.32), outside the tolerance band, against 0.23 for equal weight. The reported figures were not reproduced. Whether the original runs included these two files is unknown, because the choice of fifty files depends on file-system order.
 
@@ -480,7 +482,7 @@ Figure 5.2 sets this evaluation beside the corresponding one for Adaptive DDPG (
 
 **Figure 5.2.** Test Sharpe ratio of the two papers reproduced under the pre-specified criterion, before and after one change (five seeds, same trained models). WaveCorr: the inputs of two files aligned by date, without retraining. Policies retrained on aligned data had a mean of 0.24. Adaptive DDPG: the hard-coded sales rule switched off. Untrained networks with the rule reached 1.50. Dotted: reported value. Dashed: daily-rebalanced 1/N on the same assets.
 
-## 5.9 Comparison with 1/N across the twelve papers (exploratory; checklist C1)
+## 5.9 Comparison with 1/N across the twelve papers (exploratory)
 
 Table 5.4 brings together, for all twelve judged papers, the comparison of our runs with an equal-weight portfolio of the same assets in the paper's test period. The grouping was made after all results were known.
 
@@ -528,7 +530,7 @@ Advantages that could be traced lay in fixed allocations, the initial holding, h
 | Adaptive DDPG | Reproduced | Level reached with hard-coded sales; untrained networks reached it too |
 | HARLF | Partially reproduced | Not applied |
 
-Summary metrics did not reveal these properties. In every case, the reported return and Sharpe ratio looked like evidence that training had produced a good allocation. The behaviour was revealed by simple checks, mostly comparisons with portfolios that need no training: dating the inputs and injecting trades (checklist items B1 and B2), 1/N under the same conditions (C1), an untrained policy with the same seed (D1), the environment's rules applied to 1/N (D2), and the policy's mean weights held fixed (D3). Chapter 7 builds the checklist from these checks.
+Summary metrics did not reveal these properties. In every case, the reported return and Sharpe ratio looked like evidence that training had produced a good allocation. The behaviour was revealed by simple checks, mostly comparisons with portfolios that need no training: dating the inputs and injecting trades, 1/N under the same conditions, an untrained policy with the same seed, the environment's rules applied to 1/N, and the policy's mean weights held fixed. Chapter 7 builds the checklist from these checks.
 
 Verdicts and costs depended on details the papers do not state. The AlphaMix+ verdict changes with the epoch and with how the market average is defined, and the MARS verdict with the code version and evaluation window. Two of three official environments did not charge the configured cost. Both, and three of the four implementations whose training signal ignored the cost (FinRL, AlphaMix+ and MASA; Li, Tam and Yeung, 2024), derive from the FinRL stock-portfolio environment, so an error in one environment carried over into code built on it. A configured value or a sentence in a paper was not enough to establish that a cost was applied, but injecting trades was.
 
@@ -845,7 +847,24 @@ Further details of the reproduction study. Section C.6 gives the eligibility and
 
 ## C.2 Static reading for leakage (pre-registered, descriptive)
 
-We read the public code of nine of the twelve judged papers (all except Practical DRL, Adaptive DDPG and HARLF) and of FRONTIER against eight pre-specified leakage items: normalization statistics computed over a span that includes test data, features computed with data after the decision time, overlap of training, validation and test periods, model or epoch selection on test-period performance, logging of test metrics during training, a universe chosen with information from after the test start, misaligned targets, and any other look-ahead. Each code was recorded as yes, no, not applicable or undetermined, with file and line evidence. The reading was static, and no effect on performance was measured. Paths found include checkpoint selection on test-period portfolio value (Relation-Aware Transformer), training on the paper's validation years together with logging of test performance at every epoch (WaveCorr), volatility and volume estimates that include the same day's open-to-close range in the state used to choose that day's weights (FRONTIER), and, in an author notebook for a market we did not evaluate (SZ50), selection of the model configuration by test-period performance (AlphaMix+). For the DJ30 data we evaluated, no rule for choosing the epoch is given. Several paths are confined to the first rows of training, such as a missing-value fill in the AlphaMix+ environment that is not grouped by asset (and, in the same way, the FinRL preprocessing used by Margin Trader), or are not triggered in the configuration we ran. Universes were fixed with later information in most targets. The reading covered code only and did not verify the temporal alignment of the data that the code loads. It did not detect the join by row position in WaveCorr (Section 5.8). A separate, exploratory check found that the other eleven judged code bases and FRONTIER join assets by date in code. For nine of them the data used in our runs were available, and on every date they contained the same assets in the same order where this applies. For AlphaMix+ only test-period price snapshots were examined, and for Margin Trader and HARLF the run data were not retained. Fills with later values occurred only in training data in the ensemble strategy (indicator warm-up) and the Relation-Aware Transformer (before late listings), with none in their test periods. For Markowitz Meets Bellman the files were already filled, so the number of filled cells could not be counted. The cross-asset fills in AlphaMix+ and Margin Trader are confined to the first rows of training. In HARLF every missing price, including a holiday in one market, is filled with the next available price, an effect we could not quantify. The table is descriptive and implies no verdict on any paper and no estimate of prevalence.
+We read the public code of nine of the twelve judged papers (all except Practical DRL, Adaptive DDPG and HARLF) and of FRONTIER against eight pre-specified leakage items: normalization statistics computed over a span that includes test data, features computed with data after the decision time, overlap of training, validation and test periods, model or epoch selection on test-period performance, logging of test metrics during training, a universe chosen with information from after the test start, misaligned targets, and any other look-ahead. Each code was recorded as yes, no, not applicable or undetermined, with file and line evidence. The reading was static, and no effect on performance was measured. Table C.1 lists the paths found.
+
+**Table C.1.** Leakage paths found by reading the public code.
+
+| Path | Code base | Note |
+|---|---|---|
+| Checkpoint selected on test-period portfolio value | Relation-Aware Transformer | |
+| Training on the paper's validation years, with test performance logged at every epoch | WaveCorr | |
+| Volatility and volume estimates that include the same day's open-to-close range, in the state used to choose that day's weights | FRONTIER | |
+| Model configuration selected on test-period performance | AlphaMix+ | In an author notebook for a market we did not evaluate (SZ50). No rule for choosing the epoch is given for the DJ30 data we evaluated |
+| Missing values filled without grouping by asset | AlphaMix+ environment; FinRL preprocessing used by Margin Trader | Confined to the first rows of training |
+| Universe fixed with information from after the test start | Most targets | |
+
+Several other paths are not triggered in the configuration we ran.
+
+The reading covered code only and did not verify the temporal alignment of the data that the code loads. It did not detect the join by row position in WaveCorr (Section 5.8). A separate, exploratory check found that the other eleven judged code bases and FRONTIER join assets by date in code. For nine of them the data used in our runs were available, and on every date they contained the same assets in the same order where this applies. For AlphaMix+ only test-period price snapshots were examined, and for Margin Trader and HARLF the run data were not retained.
+
+Fills with later values occurred only in training data in the ensemble strategy (indicator warm-up) and the Relation-Aware Transformer (before late listings), with none in their test periods. For Markowitz Meets Bellman the files were already filled, so the number of filled cells could not be counted. The cross-asset fills in AlphaMix+ and Margin Trader are confined to the first rows of training. In HARLF every missing price, including a holiday in one market, is filled with the next available price, an effect we could not quantify. The table is descriptive and implies no verdict on any paper and no estimate of prevalence.
 
 ## C.3 Further details of the FinRL diagnostics (exploratory)
 
@@ -864,7 +883,7 @@ Under the eligibility rule of Section 5.1.2, the common protocol was first appli
 - **MARS.** With the code released at publication, two of ten seeds exceeded equal weight in Sharpe ratio and three of ten in cumulative return. Most did not exceed it. With the code as later updated by the authors, seven and eight of ten did.
 - **Ensemble strategy.** All five runs exceeded equal weight in Sharpe ratio (mean 1.01 against 0.44; Section 5.7). Before 2020, equal weight had a Sharpe ratio of 1.02 against a mean of about 1.07 for the runs, so the difference came from the first months of 2020. With the turbulence rule disabled, the strategy's Sharpe ratio was below that of equal weight.
 
-These comparisons involve five or ten runs and a single test period each. For the ensemble strategy, paired circular block bootstrap intervals (20-day blocks) for the difference in Sharpe ratio between each run and equal weight with the turbulence rule all contained zero (point estimates −0.01 to −0.34), so over this period the learned policy was not distinguishable from the rule alone. The period and the thresholds were not held out. In an exploratory extension to the period after the paper's data (29 of the 30 original constituents, because one has since been delisted; trading from 6 October 2020 to 10 October 2025; five runs), no run exceeded the Sharpe ratio of equal weight under the same cost (mean −0.02 against 0.85), nor that of equal weight with the same turbulence rule (0.36). The code's turbulence index is computed from price levels and exceeded the hard-coded thresholds on about half of the trading days of this period, so the result mainly reflects how the rule behaves outside the original test period rather than the learned policy alone. The extension required changing the number of assets in the code and uses a single data source. It is exploratory and does not estimate a decline after publication. The code computes its turbulence index from price levels rather than from returns as in Kritzman and Li (2010). With the index computed from returns and the threshold fixed beforehand at the 90% quantile of its 2009–2015 values, equal weight with the cash rule had a Sharpe ratio of 0.40 in the original test period, below equal weight (0.44) and well below the same rule with the code's price-level index (1.19), and −0.07 after publication against 0.85. Because both the definition of the index and the way the threshold is set differ from the code, this does not isolate which of the two produced the rule's advantage. It indicates that the advantage depends on these choices. Keeping the code's price-level index but fixing the threshold beforehand in the same way gave 0.62 in the original test period (0.88 with the 95% quantile), between equal weight and the code's rule, and values well below equal weight after publication, when the growing price-level index kept the portfolio in cash on most days. The rule's advantage in the original period therefore depended on both the price-level index and the code's hard-coded thresholds (exploratory; the two are not separated), in proportions that the choice of quantile changes.
+These comparisons involve five or ten runs and a single test period each. For the ensemble strategy, paired circular block bootstrap intervals (20-day blocks) for the difference in Sharpe ratio between each run and equal weight with the turbulence rule all contained zero (point estimates −0.01 to −0.34), so over this period the learned policy was not distinguishable from the rule alone. The period and the thresholds were not held out. Checks after the period of the paper's data, and with other definitions of the turbulence index, are reported in Appendix C.8.
 
 ## C.5 Untrained policies for three further code bases (pre-registered)
 
@@ -888,7 +907,7 @@ We contacted the authors of DeepAries and PRUDEX-Compass (AlphaMix+) by e-mail i
 
 The ensemble strategy moves to cash when a market turbulence index exceeds a threshold. In the released code the threshold is 140, described as based on the in-sample data, and is overwritten to 100 and then 90 in later trading periods. We compared, with five runs per condition, the released code (P) against three counterfactuals: the initial value of 140 throughout (C, pre-specified as the primary contrast), the quantile-based rule that the authors later added to the same repository (T), and no turbulence rule (O). The metric is the ensemble Sharpe ratio on the test period used for our reproduction verdict. Contrasts are mean differences with Welch 95% intervals.
 
-**Table C.1.** Ensemble Sharpe ratio under alternative turbulence thresholds (five runs each).
+**Table C.2.** Ensemble Sharpe ratio under alternative turbulence thresholds (five runs each).
 
 | Condition | Mean Sharpe | Difference from P | 95% interval |
 |---|---|---|---|
@@ -900,6 +919,8 @@ The ensemble strategy moves to cash when a market turbulence index exceeds a thr
 Using 140 throughout lowered the Sharpe ratio by 0.22. The interval barely excludes zero, and the difference is below the minimum detectable effect of the design (about 0.24), so we treat it as weak evidence of sensitivity to the threshold choice. Under the constant threshold, the number of days with zero return fell from 375 to 138 of 1,097, and annualized volatility (+3.6 percentage points) and maximum drawdown were larger in every run, whereas cumulative return did not differ distinguishably. Because the threshold also enters the validation environment used for model selection, these differences cannot be attributed to a single mechanism. The rule added later by the authors did not yield a distinguishable difference, although differences below roughly 0.5 cannot be excluded given its higher run-to-run variance (SD 0.29). In this code, disabling the rule (an ablation that also changes model selection) lowered the Sharpe ratio by 0.74. The test period includes the market fall of March 2020. None of the variants approached the reported Sharpe ratio of 1.30. This experiment does not account for the gap between the reported value and ours. The later rule was published after the end of the test period.
 
 These comparisons do not show whether the thresholds used in the paper were chosen with knowledge of the test period. The code computes the turbulence index from price levels, whereas the paper defines it on returns. We kept the code's definition.
+
+**After the paper's data, and other definitions of the index (exploratory).** In an extension to the period after the paper's data (29 of the 30 original constituents, because one has since been delisted; trading from 6 October 2020 to 10 October 2025; five runs), no run exceeded the Sharpe ratio of equal weight under the same cost (mean −0.02 against 0.85), nor that of equal weight with the same turbulence rule (0.36). The code's turbulence index is computed from price levels and exceeded the hard-coded thresholds on about half of the trading days of this period, so the result mainly reflects how the rule behaves outside the original test period rather than the learned policy alone. The extension required changing the number of assets in the code and uses a single data source. It is exploratory and does not estimate a decline after publication. With the index computed from returns, as in the paper and in Kritzman and Li (2010), and the threshold fixed beforehand at the 90% quantile of its 2009–2015 values, equal weight with the cash rule had a Sharpe ratio of 0.40 in the original test period, below equal weight (0.44) and well below the same rule with the code's price-level index (1.19), and −0.07 after publication against 0.85. Because both the definition of the index and the way the threshold is set differ from the code, this does not isolate which of the two produced the rule's advantage. It indicates that the advantage depends on these choices. Keeping the code's price-level index but fixing the threshold beforehand in the same way gave 0.62 in the original test period (0.88 with the 95% quantile), between equal weight and the code's rule, and values well below equal weight after publication, when the growing price-level index kept the portfolio in cash on most days. The rule's advantage in the original period therefore depended on both the price-level index and the code's hard-coded thresholds (exploratory; the two are not separated), in proportions that the choice of quantile changes.
 
 ## C.9 Further limitations
 
@@ -925,7 +946,7 @@ These comparisons do not show whether the thresholds used in the paper were chos
 
 **Execution rules.** The values to compare were fixed before running. The check benchmark matches if within 0.02 of the reported value. Only changes needed to run the code (paths, data download, device, library versions) were allowed. Each paper had a budget of 48 hours of compute and 20 GB of disk. Papers were started in their random order.
 
-**Table C.2.** Status of the included papers of Section 4.7.
+**Table C.3.** Status of the included papers of Section 4.7.
 
 | Paper | Status | Note | Compute |
 |---|---|---|---|

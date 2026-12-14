@@ -82,7 +82,7 @@ Table 4.2 and Figure 4.1 give the first stage at which each paper exited.
 
 **Figure 4.1.** Reproduction funnel: number of papers by the first stage at which they exited (n = 73).
 
-The most common outcome was that no official code was found. Excluding the five papers added because their code was known, 40 of 68 papers (59%; 95% Wilson (1927) interval 47–70%) exited at F1, 34 of them because no official code was found. Of the 27 papers that passed F1, 12 reached a verdict. A second search of the papers that had not passed F1 found code for five more, none linked from its paper. They were taken through the later stages and are included in the table (Appendix C.1). "No official code found" is therefore an upper bound.
+The most common outcome was that no official code was found. Of all 73 papers, 41 exited at F1. The rate below leaves out the five papers added because their code was already known. Of the other 68, 40 (59%; 95% Wilson (1927) interval 47–70%) exited at F1, 34 of them because no official code was found. Of the 27 papers that passed F1, 12 reached a verdict. A second search of the papers that had not passed F1 found code for five more, none linked from its paper. They were taken through the later stages and are included in the table (Appendix C.1). "No official code found" is therefore an upper bound.
 
 ## 4.5 Reproduction verdicts
 
@@ -197,4 +197,4 @@ Of the 169 records that passed S1 and whose full text we could read, 7 linked au
 
 **Execution rules.** For each paper, the proposed method's Sharpe ratio in its first out-of-sample table was compared with ours: reproduced if within 0.10, partially reproduced if within 0.25, otherwise not reproduced. One benchmark without learning was used to check that the data match. A paper over the budget (48 hours of compute) or not runnable without changing the method has no verdict (details in Appendix C.11).
 
-**What this sample shows.** Of the seven included papers, three reached a verdict, and none of the three was reproduced (Gurgul et al., 2026; Pavithra and Vijayashree, 2026b; Qiu et al., 2021). The other four reached no verdict: one could not be run without changing the method, one reports no out-of-sample value of its own, and two exceeded the compute budget. Three verdicts are too few to estimate a reproduction rate. The status of each paper is given in Table C.2, and details of the first executed paper in Appendix C.11.
+**What this sample shows.** Of the seven included papers, three reached a verdict, and none of the three was reproduced (Gurgul et al., 2026; Pavithra and Vijayashree, 2026b; Qiu et al., 2021). The other four reached no verdict: one could not be run without changing the method, one reports no out-of-sample value of its own, and two exceeded the compute budget. Three verdicts are too few to estimate a reproduction rate. The status of each paper is given in Table C.3, and details of the first executed paper in Appendix C.11.

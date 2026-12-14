@@ -60,3 +60,13 @@
      한: "인코더는 … 체크포인트는 2025년 7–12월로 골랐[-으므로, 검증 분기는 인코더 선택에 쓰였지만 시험 구간은 쓰이지 않았다.-]{+으며, 시험 구간 자료는 쓰지 않았다.+}"
    - 7.3절 첫 문장: "[-Appendix A turns the checklist into a draft evaluation protocol.-]{+Appendix A drafts a protocol that applies one step of the checklist, the comparison with 1/N (step C), to different methods under the same conditions.+}" 같은 문단 셋째 문장 끝 "…the scorer's cost are checked{+ (step B)+}."
      한: "[-부록 A는 이 점검표를 평가 규약 초안으로 만든 것이다.-]{+부록 A는 점검표의 한 단계인 1/N과의 비교(C단계)를 여러 방법에 같은 조건으로 적용하는 평가 규약 초안이다.+}" / "…채점기의 비용을 점검한다{+(B단계)+}."
+
+10. 읽기 쉬움 수정 4·5·6·9번(notes/readability_revision_proposal_2026-12-14.md, 영·한, 2026-12-14). 문장은 thesis/en/v2 md에서 그대로 복사:
+   - 5장 소제목 5.2–5.9에서 "checklist …"/"점검표 …" 괄호 삭제, "(exploratory)"/"(탐색적)"만 남김. 5.4절 첫 문단 끝에 "Further details of these diagnostics are given in Appendix C.3." / "이 진단의 세부는 부록 C.3에 있다." 추가
+   - 6.1절: 점검 나열에서 (B1, B2), (C1), (D1), (D2), (D3) 삭제
+   - 5.2절 "Does the training signal respond to the cost?" 문단 본문 교체(판정 코드 9개 중 7개 반응, 추가 4개 중 2개 반응 순서로)
+   - 3.3절 마지막 문단을 둘로 나눔: "Published policies could have the same problem…"부터 새 문단, "three published code bases (four implementations)" 표현 삭제
+   - 4.4절 그림 아래 문단 앞부분: "Of all 73 papers, 41 exited at F1. The rate below leaves out … Of the other 68, 40 (59%; …)"
+   - 5.8절 retained fraction 정의를 괄호 안에 추가
+   - 부록 C.2: 긴 문단을 문단 + 새 표 C.1(누출 경로) + 두 문단으로 나눔. 그에 따라 기존 표 C.1 → C.2(앙상블 문턱), C.2 → C.3(4.7절 포함 논문). 4.7절 본문의 "Table C.2"/"표 C.2" → C.3
+   - 부록 C.4 앙상블 둘째 문단의 "In an exploratory extension…"부터 끝까지를 C.8 끝 새 단락 "**After the paper's data, and other definitions of the index (exploratory).**"로 옮김. C.4에는 "Checks after the period of the paper's data, and with other definitions of the turbulence index, are reported in Appendix C.8." 한 문장만 남김
