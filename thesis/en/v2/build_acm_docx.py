@@ -125,7 +125,7 @@ def latex(s):
         segs.append((buf, None))
     return segs
 
-TOK = re.compile(r'(\*\*.+?\*\*|\$[^$]+?\$|(?<![\w*])\*(?!\s)[^*]+?\*(?![\w*])|`[^`]+`)')
+TOK = re.compile(r'(\*\*.+?\*\*|\$[^$]+?\$|(?<![\w*])\*(?!\s)[^*]+?\*(?![A-Za-z0-9_*])|`[^`]+`)')
 
 def inline(text, b=False, i=False, sz=None):
     text = re.sub(r'(?<![$\\\w])([\u03b1-\u03c9\u0391-\u03a9])_([A-Za-z]+)', r'$\1_{\2}$', text)
