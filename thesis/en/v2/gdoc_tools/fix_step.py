@@ -4,7 +4,9 @@ from lxml import etree
 W='http://schemas.openxmlformats.org/wordprocessingml/2006/main'; NS={'w':W}
 d,pdf,out=sys.argv[1:4]
 import shutil,tempfile; _src=d; d=tempfile.mkdtemp(); shutil.rmtree(d); shutil.copytree(_src,d)
-HEIGHTS=json.load(open('/Users/seungbin/school/4-1/졸업프로젝트/thesis/en/v2/float_heights_en.json'))
+LANG_=os.environ.get('DOCLANG','en')
+HEIGHTS=json.load(open('/Users/seungbin/school/4-1/졸업프로젝트/thesis/en/v2/float_heights_%s.json'%LANG_))
+CPL=28 if LANG_=='ko' else 45
 PAGE_H=12740.0
 SPILL=os.environ.get('SPILL')=='1'
 norm=lambda s: re.sub(r'\s+','',s)
@@ -49,17 +51,17 @@ def caps(f):
     out=[]
     for para in f.iter('{%s}p'%W):
         s=norm(txt(para))
-        if re.match(r'(Table|Figure)[A-C0-9]+\.\d+\.',s): out.append(s)
+        if re.match(r'(Table|Figure|표|그림)[A-C0-9]+\.\d+\.',s): out.append(s)
     return out or [norm(txt(f))[:25]]
 def key(c):
-    m=re.match(r'(Table|Figure)([A-C0-9]+)\.(\d+)\.',c)
+    m=re.match(r'(Table|Figure|표|그림)([A-C0-9]+)\.(\d+)\.',c)
     for k in HEIGHTS:
         if norm(k)[:14]==c[:14]: return k
     return None
 def height(f):
     h=0
     for c in caps(f):
-        if c.startswith('Figure'): h+=PAGE_H*0.5; continue
+        if c.startswith('Figure') or c.startswith('그림'): h+=PAGE_H*0.5; continue
         k=key(c); h+=HEIGHTS.get(k,PAGE_H*0.4) if k else PAGE_H*0.4
     return h
 def fpage(f):
@@ -81,7 +83,7 @@ def endpage(k):
 def est(k):
     s=txt(k)
     if len(s)<90 and re.match(r'\s*(\d+(\.\d+)*|[A-C](\.\d+)+|Appendix [A-C]\.)\s*\S', s) and not s.rstrip().endswith('.'): return 30
-    return math.ceil(max(len(s),1)/45)*11.3+5
+    return math.ceil(max(len(s),1)/CPL)*11.3+5
 def save():
     t.write(p,xml_declaration=True,encoding='UTF-8',standalone=True)
     if os.path.exists(out): os.remove(out)
