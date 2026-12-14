@@ -869,9 +869,9 @@ Further details of the reproduction study. Section C.6 gives the eligibility and
 
 **Consequence for Table 4.2.** The five papers whose code was located were taken through the later stages: one exited at F3 (the evaluation period is not reported), one at F4 (the dataset link given in the paper is not public and the news source is unspecified), one at F5 (the legacy exchange API used by the code no longer serves data), one (FRONTIER) at F6, and one, Markowitz Meets Bellman, was run to a verdict (partially reproduced; Table 4.3, note e).
 
-## C.2 Static reading for leakage (pre-registered, descriptive)
+## C.2 Leakage paths found in the public code (pre-registered, descriptive)
 
-We read the public code of nine of the twelve judged papers (all except Practical DRL, Adaptive DDPG and HARLF) and of FRONTIER against eight pre-specified leakage items: normalization statistics computed over a span that includes test data, features computed with data after the decision time, overlap of training, validation and test periods, model or epoch selection on test-period performance, logging of test metrics during training, a universe chosen with information from after the test start, misaligned targets, and any other look-ahead. Each code was recorded as yes, no, not applicable or undetermined, with file and line evidence. The reading was static, and no effect on performance was measured. Table C.1 lists the paths found.
+We read the public code of nine of the twelve judged papers (all except Practical DRL, Adaptive DDPG and HARLF) and of FRONTIER against eight pre-specified leakage items: normalization statistics computed over a span that includes test data, features computed with data after the decision time, overlap of training, validation and test periods, model or epoch selection on test-period performance, logging of test metrics during training, a universe chosen with information from after the test start, misaligned targets, and any other look-ahead. Each code was recorded as yes, no, not applicable or undetermined, with file and line evidence. How much these paths change performance was not measured. Table C.1 lists the paths found.
 
 **Table C.1.** Leakage paths found by reading the public code.
 

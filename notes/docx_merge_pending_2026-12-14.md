@@ -92,3 +92,9 @@
 13. 부록 C.1 "Consequence for Table 4.2" 끝 문장(영·한, 2026-12-14): F7에 이른 1편의 이름과 판정을 밝힘
    - "…one (FRONTIER) at F6, and one[- reached F7 (Table 4.3)-]{+, Markowitz Meets Bellman, was run to a verdict (partially reproduced; Table 4.3, note e)+}."
      한: "…1편(FRONTIER)은 F6에서 빠졌[-고, 1편은 F7에 이르렀다(표 4.3)-]{+다. 나머지 1편(Markowitz Meets Bellman)은 판정까지 진행해 부분 재현으로 판정했다(표 4.3, 주 e)+}."
+
+14. 부록 C.2 제목·문장(영·한, 2026-12-14): '정적 읽기' 은어 삭제
+   - 제목: "C.2 [-Static reading for leakage-]{+Leakage paths found in the public code+} (pre-registered, descriptive)"
+     한: "C.2 [-누출에 대한 정적 읽기-]{+공개 코드에서 찾은 누출 경로+}(사전 등록, 서술)"
+   - 첫 문단: "[-The reading was static, and no effect on performance was measured.-]{+How much these paths change performance was not measured.+}"
+     한: "[-읽기는 정적이었고, 성과에 미치는 효과는 재지 않았다.-]{+이 경로들이 성과를 얼마나 바꾸는지는 재지 않았다.+}"
