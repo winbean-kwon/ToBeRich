@@ -193,7 +193,7 @@ To see whether similar results appear in other papers, we screened a recorded se
 | No linked author repository with code (S3) | 45 (1 borderline) | 117 (2 borderline) |
 | **Included** | **2** | **5 (1 borderline)** |
 
-Of the 169 records that passed S1 and whose full text we could read, 7 linked author code (one borderline; 95% interval about 2–8%). This describes only the sample.
+Of the 169 records that passed S1 and whose full text we could read, 7 linked author code (one borderline; 95% interval about 2–8%).
 
 **Execution rules.** For each paper, the proposed method's Sharpe ratio in its first out-of-sample table was compared with ours: reproduced if within 0.10, partially reproduced if within 0.25, otherwise not reproduced. One benchmark without learning was used to check that the data match. A paper over the budget (48 hours of compute) or not runnable without changing the method has no verdict (details in Appendix C.11).
 

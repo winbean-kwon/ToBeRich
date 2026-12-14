@@ -55,6 +55,8 @@ src = patched(ROOT / "replication/r1_continuous_figure.py", [
     ("import matplotlib.pyplot as plt",
      f"import matplotlib.pyplot as plt\nplt.rcParams.update({{'font.family': {FONT}, 'axes.unicode_minus': False, 'pdf.fonttype': 42}})"),
     ("'Our aggregate relative to the reported value (%)'", "'보고값 대비 우리 집계값(%)'"),
+    ("'MARS (code at publication)'", "'MARS (출판 시점 코드)'"),
+    ("'Ensemble': 'Ensemble strategy'", "'Ensemble': '앙상블 전략'"),
     ("ax.plot([], [], 'o', color=c, label=k)",
      "ax.plot([], [], 'o', color=c, label={'reproduced': '재현', 'partially reproduced': '부분 재현', 'not reproduced': '미재현'}[k])"),
     ("'fig_r1_continuous')", "'fig_r1_continuous_ko')"),

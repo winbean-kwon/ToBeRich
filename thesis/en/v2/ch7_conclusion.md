@@ -19,7 +19,7 @@ Second, a reproduced number was not sufficient evidence. Two of the twelve paper
 
 Third, simple checks that run the released code, without training a model again, revealed most of these problems. Comparisons with equal weight under the same conditions, an untrained policy with the same seed, injected trades and a date check of the inputs found most of them. The rest were found by reading the code. These checks form the checklist of Section 7.2.
 
-**Scope.** These conclusions concern the twelve code bases we ran. For most papers the questions could not be asked at all, because 41 of the 73 papers exited at the code-availability stage, and in a further sample from a recorded search only 7 of 169 records linked author code. They show that these failures occur in released code. They cannot tell how common the failures are, and they do not show that any paper's numbers are wrong or that RL cannot outperform equal weight. Our own system, which motivated the study (test return +8.73%, Sharpe ratio 2.60), failed two of the same checks: a second initial holding lowered the return to +2.86%, and in a held-out period it returned −0.32%, below the equal-weight benchmark fixed in advance (+2.03%).
+**Scope.** These conclusions concern the twelve code bases we ran. For most papers the questions could not be asked at all, because 41 of the 73 papers exited at the code-availability stage, and in a further sample from a recorded search only 7 of 169 records linked author code. They show that these failures occur in released code. They cannot tell how common the failures are, and they do not show that any paper's numbers are wrong or that RL cannot outperform equal weight.
 
 ## 7.2 A minimum checklist
 

@@ -46,7 +46,9 @@ for i, w in enumerate(rows):
     else:
         ax.plot(x, y, 'o', color=c, ms=5)
 ax.set_yticks(range(len(rows)))
-ax.set_yticklabels([w['label'] for w in rows][::-1], fontsize=8)
+NAME = {'AlphaMix+ S2021': 'AlphaMix+ 2021', 'AlphaMix+ S2020': 'AlphaMix+ 2020', 'AlphaMix+ S2019': 'AlphaMix+ 2019',
+        'MARS L': 'MARS (code at publication)', 'Ensemble': 'Ensemble strategy', 'RAT': 'Relation-Aware Transformer'}
+ax.set_yticklabels([NAME.get(w['label'], w['label']) for w in rows][::-1], fontsize=8)
 ax.set_xlim(XMIN, XMAX)
 ax.set_xlabel('Our aggregate relative to the reported value (%)')
 for k, c in COL.items():

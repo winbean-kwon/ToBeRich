@@ -18,8 +18,6 @@ For papers that propose an RL method for multi-asset portfolio allocation, we ex
 
 The third step, whether an advantage is due to training, is addressed with diagnostics designed after the results were known, and is therefore exploratory. We ask, for example, whether a policy's weights change over time, and whether an untrained network with the same seed does as well.
 
-The answers to RQ2 and RQ3 concern individual cases. They can show that particular failure modes occur in released code and that the reported summary metrics do not reveal them, but not how common such failures are. The proportions for RQ1 likewise describe only our samples.
-
 Answering these questions in order yields the main practical result of the thesis. Before a method can be compared with 1/N, the evaluation itself has to be valid. Costs must be charged as configured, the inputs must contain nothing from after each decision, and any rule in the environment that overrides the policy must be known. Adding this as a separate step gives a minimum checklist in four steps, proposed in Chapter 7: **(A)** can the result be regenerated, **(B)** is the evaluation valid, **(C)** is the method better than 1/N, and **(D)** is the advantage due to training.
 
 ## 1.3 Approach
